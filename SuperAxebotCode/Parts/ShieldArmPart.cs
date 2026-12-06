@@ -5,7 +5,7 @@ namespace SuperAxebot.SuperAxebotCode.Parts;
 /// <summary>Shield arm (the Guardbot's shield on the hammer arm): Defends block more.</summary>
 public sealed class ShieldArmPart : AxebotPart
 {
-    public const int Bonus = 4;
+    public const int Bonus = 3;
 
     public override PartSlot Slot => PartSlot.Defend;
     public override AxebotRig.Graft Graft => WorkshopGrafts.GuardbotShield;

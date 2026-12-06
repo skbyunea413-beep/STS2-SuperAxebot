@@ -15,7 +15,7 @@ Adds the Act 3 mass-produced guard robot [b]Axebot[/b] as a full playable charac
 
 [h1]Included Content[/h1]
 [list]
-[*][b]94 Cards[/b] (Basic, Common, Uncommon, Rare, Ancient, and Token cards)
+[*][b]95 Cards[/b] (Basic, Common, Uncommon, Rare, Ancient, and Token cards)
 [*][b]16 Swappable Monster Arms[/b] (8 Axe-shoulder + 8 Hammer-shoulder parts with visual rig grafts)
 [*][b]9 Boss Discs[/b] (for all Act 1 & Act 2 bosses, each with its own Weapon Get and attack staging)
 [*][b]10 Relics[/b] & [b]3 Potions[/b]
@@ -39,7 +39,7 @@ Adds the Act 3 mass-produced guard robot [b]Axebot[/b] as a full playable charac
 
 [h1]Current Notes[/h1]
 [list]
-[*]This is the initial [b]v0.1.0[/b] release. Balance tuning, visual polish, and bug fixes are ongoing — feedback and bug reports are always welcome.
+[*]This is the initial [b]v0.1.1[/b] release. Balance tuning, visual polish, and bug fixes are ongoing — feedback and bug reports are always welcome.
 [/list]
 
 [h1]Dependencies[/h1]

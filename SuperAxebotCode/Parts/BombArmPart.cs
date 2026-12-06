@@ -11,7 +11,7 @@ namespace SuperAxebot.SuperAxebotCode.Parts;
 /// rest of the turn whoever attacks it is hurt back (the game's own Flame Barrier).</summary>
 public sealed class BombArmPart : AxebotPart
 {
-    public const int Blast = 4;
+    public const int Blast = 2;
 
     public override PartSlot Slot => PartSlot.Defend;
     public override AxebotRig.Graft Graft => WorkshopGrafts.MagiBomb;

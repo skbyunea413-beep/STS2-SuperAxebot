@@ -12,7 +12,7 @@ namespace SuperAxebot.SuperAxebotCode.Parts;
 /// furnace, so the Great Eruption hits a little harder for the rest of the fight.</summary>
 public sealed class LanternArmPart : AxebotPart
 {
-    public const int Charge = 3;
+    public const int Charge = 2;
 
     public override PartSlot Slot => PartSlot.Defend;
     public override AxebotRig.Graft Graft => WorkshopGrafts.AmalgamLantern;

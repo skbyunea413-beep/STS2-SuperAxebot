@@ -11,7 +11,7 @@ namespace SuperAxebot.SuperAxebotCode.Parts;
 /// length, so each one also gives a little Block that nothing adds to.</summary>
 public sealed class LanceArmPart : AxebotPart
 {
-    public const int Guard = 3;
+    public const int Guard = 2;
 
     public override PartSlot Slot => PartSlot.Strike;
     public override AxebotRig.Graft Graft => WorkshopGrafts.MagiLance;

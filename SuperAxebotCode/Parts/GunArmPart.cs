@@ -11,7 +11,7 @@ namespace SuperAxebot.SuperAxebotCode.Parts;
 /// little damage of its own that nothing adds to.</summary>
 public sealed class GunArmPart : AxebotPart
 {
-    public const int Damage = 3;
+    public const int Damage = 2;
 
     public override PartSlot Slot => PartSlot.Strike;
     public override AxebotRig.Graft Graft => WorkshopGrafts.TurretGun;

@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.0 - Initial release."
+      "changeNote": "v0.1.1 - Rebalanced 9 monster arms (Gripper, Shield, Bomb, Lantern, Lance, Gun, Crossbow, Stinger, Prong); added Scrap colorless token archetype and reworked 13 cards (Incinerate, Purge Defend, Scrap Cleanse, Scrap Dredge, Emergency Recall, Chain Ignition, Heavy Armor, Buddy Detonate, Hot Swap, Emergency Output, EMP Jam, Combine Protocol, Phase Leap)."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.0 - 초기 공개 버전."
+      "changeNote": "v0.1.1 - 몬스터 팔 9종 밸런스 조정(집게·방패·폭탄·등불·기창·기관포·석궁·독침·전극); 무색 토큰 카드 고철(Scrap) 아키타입 추가 및 13장 카드 개편(폐기 소각, 소각 수비, 고철 정화, 부품 인양, 긴급 회수, 연쇄 점화, 중량 장갑, 동료 폭파, 예비기 교체, 비상 출력, 전자기 교란, 합체 프로토콜, 위상 도약)."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.0 - 初始发布版本。"
+      "changeNote": "v0.1.1 - 调整 9 种怪物机械臂平衡性（机械钳、护盾、炸弹、提灯、骑枪、机炮、十字弩、毒针、电极）；新增无色衍生牌废铁体系并重做 13 张卡牌（废弃焚烧、焚烧防御、废铁净化、零件打捞、紧急回收、连锁点火、重型装甲、同伴引爆、备用机切换、紧急输出、电磁干扰、合体协议、相位跃迁）。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.0 - 初期公開バージョン。"
+      "changeNote": "v0.1.1 - モンスターアーム9種のバランス調整（爪・盾・爆弾・ランタン・騎槍・機銃・弩・毒針・電極）；無色トークン「スクラップ」軸を追加し、13枚のカードをリワーク（廃棄焼却、焼却防御、スクラップ浄化、パーツ引揚、緊急回収、連鎖点火、重装甲、相棒爆破、予備機交代、緊急出力、電磁撹乱、合体プロトコル、位相跳躍）。"
     }
   ]
 }

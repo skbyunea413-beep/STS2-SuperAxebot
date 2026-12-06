@@ -988,6 +988,23 @@ SETS = {
         "the side: the magnet and its dripping catch big in the foreground at the right, the robot and the "
         "jetty smaller at the upper left. Background: night-blue water and sky, a pale moon",
     ],
+    # Scrap (고철), the token: four takes of one plain picture, one to be put in by hand with "place".
+    "scrap": [
+        "(skill) a small heap of scrap that was a robot of this make: one cone leg lying on its side with "
+        "its three claw toes, a dented anvil head, a cogwheel, a coiled spring and a bent axe head, piled "
+        "together. SEEN CLOSE FROM THE FRONT, a little above, the heap filling the picture. Background: "
+        "dark teal",
+        "(skill) one cone forearm of the robot, torn off, standing upright on its wide end like a traffic "
+        "cone, its thin tube arm sticking up out of the top, bent, a last orange spark at its broken end; "
+        "one cogwheel and one bolt lying beside it. SEEN CLOSE FROM THE SIDE, at the height of the ground. "
+        "Background: dark teal",
+        "(skill) a dented anvil head of the robot lying upside down on the ground, its glowing slits gone "
+        "dark, with a cogwheel leaning on it and a spring poking out from under it. SEEN FROM THE FRONT "
+        "AND A LITTLE ABOVE, a three-quarter view, big in the picture. Background: dark teal",
+        "(skill) three pieces of scrap tumbling through the air: a cogwheel, a coiled spring and a "
+        "three-toed cone foot, turning as they fly, short flat streaks behind them. SEEN FROM BELOW, the "
+        "pieces big and overlapping across the picture's diagonal. Background: dark teal",
+    ],
 }
 
 # The sets drawn as jokes.
@@ -1025,6 +1042,8 @@ CARDS = {
     "new11": ["arm_check", "emp_jam", "heavy_armor", "barrier_shatter"],
     "new12": ["buddy_fetch", "hot_swap", "mass_deploy", "scrap_shards"],
     "new13": ["incinerate", "purge_defend", "scrap_cleanse", "scrap_dredge"],
+    # Four takes of the one token: the one chosen is put in by hand, "place <take.png> scrap".
+    "scrap": [None, None, None, None],
 }
 
 # A picture more for a set that needs one: the arm parts its pictures show, as the workshop preview draws
@@ -1063,6 +1082,10 @@ NOTES = {
               "the robot's cone forearm. Illustrations 1 and 3 show the globe arm, 2 and 4 the clam arm: ONE "
               "of the robot's arms carries the part named in place of its hammer; draw the part as the third "
               "reference shows it.\n",
+    "scrap": "EXCEPTION: these four illustrations show NO whole robot. Each shows only loose, broken parts "
+             "of a robot of this make, in its colours (dark rust-red iron, grey stone and steel), drawn the "
+             "same way. They are four takes of one plain little picture for a small, cheap card: few things, "
+             "big and simple, read at a glance.\n",
     "cosmos": "The third reference picture shows the robot CHANGED into its black hole form, twice: as the "
               "game draws it, and as a painted concept. IN ALL FOUR of these illustrations the robot is in "
               "that form, and this overrules what is said above about its head and its arms:\n"

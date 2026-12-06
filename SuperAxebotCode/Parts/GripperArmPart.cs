@@ -11,7 +11,7 @@ namespace SuperAxebot.SuperAxebotCode.Parts;
 /// over for the next turn.</summary>
 public sealed class GripperArmPart : AxebotPart
 {
-    public const int Held = 3;
+    public const int Held = 2;
 
     public override PartSlot Slot => PartSlot.Defend;
     public override AxebotRig.Graft Graft => WorkshopGrafts.FabricatorGripper;

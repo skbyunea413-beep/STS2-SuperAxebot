@@ -6,7 +6,7 @@ namespace SuperAxebot.SuperAxebotCode.Parts;
 /// <summary>Prong arm (the Zapbot's prong on the axe arm): Strikes hit harder.</summary>
 public sealed class ProngArmPart : AxebotPart
 {
-    public const int Bonus = 4;
+    public const int Bonus = 3;
 
     public override PartSlot Slot => PartSlot.Strike;
     public override AxebotRig.Graft Graft => WorkshopGrafts.ZapbotProng;

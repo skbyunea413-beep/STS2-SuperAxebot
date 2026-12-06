@@ -10,7 +10,7 @@ namespace SuperAxebot.SuperAxebotCode.Parts;
 /// <summary>Stinger arm (the Hunter Killer's barbed tail on the axe arm): Strikes leave their target Poisoned.</summary>
 public sealed class StingerArmPart : AxebotPart
 {
-    public const int Venom = 3;
+    public const int Venom = 2;
 
     public override PartSlot Slot => PartSlot.Strike;
     public override AxebotRig.Graft Graft => WorkshopGrafts.HunterTail;

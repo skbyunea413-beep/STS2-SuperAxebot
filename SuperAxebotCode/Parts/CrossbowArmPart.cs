@@ -11,7 +11,7 @@ namespace SuperAxebot.SuperAxebotCode.Parts;
 /// enemy nearest to death, for a little damage of its own that nothing adds to.</summary>
 public sealed class CrossbowArmPart : AxebotPart
 {
-    public const int Damage = 4;
+    public const int Damage = 3;
 
     public override PartSlot Slot => PartSlot.Strike;
     public override AxebotRig.Graft Graft => WorkshopGrafts.RaiderCrossbow;
