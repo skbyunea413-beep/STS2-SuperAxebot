@@ -14,7 +14,7 @@ public sealed class ReserveDefend() : SuperAxebotCard(1, CardType.Skill, CardRar
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new BlockVar(7m, ValueProp.Move), new PowerVar<BlockNextTurnPower>(4m)];
+        [new BlockVar(4m, ValueProp.Move), new PowerVar<BlockNextTurnPower>(4m)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -25,7 +25,7 @@ public sealed class ReserveDefend() : SuperAxebotCard(1, CardType.Skill, CardRar
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(3m);
+        DynamicVars.Block.UpgradeValueBy(2m);
         DynamicVars["BlockNextTurnPower"].UpgradeValueBy(2m);
     }
 }

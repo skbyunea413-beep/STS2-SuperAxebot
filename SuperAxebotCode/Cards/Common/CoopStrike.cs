@@ -15,7 +15,7 @@ public sealed class CoopStrike() : SuperAxebotCard(1, CardType.Attack, CardRarit
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(6m, ValueProp.Move), new IntVar(BuddyDamageKey, 6m)];
+        [new DamageVar(5m, ValueProp.Move), new IntVar(BuddyDamageKey, 5m)];
 
     protected override bool ShouldGlowGoldInternal => IsMutable && Owner != null && StockCmd.IsBuddyAlive(Owner);
 
@@ -36,7 +36,7 @@ public sealed class CoopStrike() : SuperAxebotCard(1, CardType.Attack, CardRarit
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(2m);
+        DynamicVars.Damage.UpgradeValueBy(1m);
         DynamicVars[BuddyDamageKey].UpgradeValueBy(2m);
     }
 }

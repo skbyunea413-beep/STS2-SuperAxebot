@@ -13,7 +13,7 @@ namespace SuperAxebot.SuperAxebotCode.Relics;
 /// </summary>
 public sealed class Toolbox : SuperAxebotRelic
 {
-    public const int StatBonus = 2;
+    public const int StatBonus = 1;
 
     public override RelicRarity Rarity => RelicRarity.Uncommon;
     public override int MerchantCost => 240;

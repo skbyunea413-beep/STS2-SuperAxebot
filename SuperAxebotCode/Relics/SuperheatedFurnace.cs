@@ -12,6 +12,9 @@ using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
+using SuperAxebot.SuperAxebotCode.Cards.Ancient;
+using SuperAxebot.SuperAxebotCode.Cards.Basic;
+using SuperAxebot.SuperAxebotCode.Cards.Token;
 using SuperAxebot.SuperAxebotCode.Commands;
 using SuperAxebot.SuperAxebotCode.Discs;
 using SuperAxebot.SuperAxebotCode.Parts;
@@ -298,18 +301,55 @@ public class SuperheatedFurnace : SuperAxebotRelic, IAxebotAfterDeathListener
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer,
         CardModel? cardSource, CardPlay? cardPlay)
     {
-        if (dealer != Owner.Creature || cardSource == null || !PartInstaller.IsDualTagged(cardSource))
+        if (dealer != Owner.Creature || cardSource == null)
         {
             return 0m;
         }
 
-        AxebotPart? strikeArm = PartInstaller.Docked(Owner, PartSlot.Strike);
-        if (strikeArm != null && cardSource.Enchantment?.Id != strikeArm.Id)
+        decimal bonus = 0m;
+
+        if (cardSource is (GreatEruptionCard or GrandEruptionCard or GammaRayEruption) && props.IsPoweredAttack())
         {
-            return strikeArm.EnchantDamageAdditive(amount, props);
+            if (AppliesArmsToEruption && PartInstaller.Docked(Owner, PartSlot.Strike) is ProngArmPart)
+            {
+                bonus += ProngArmPart.Bonus;
+            }
+
+            if (HasDisc(BossDiscId.SoulFysh))
+            {
+                bonus += 6m;
+            }
+
+            if (HasDisc(BossDiscId.TheInsatiable))
+            {
+                bonus += 10m;
+            }
+
+            if (HasDisc(BossDiscId.WaterfallGiant))
+            {
+                bonus += Owner.Creature.Block;
+            }
+
+            if (HasDisc(BossDiscId.CeremonialBeast))
+            {
+                int str = Owner.Creature.GetPowerAmount<StrengthPower>();
+                if (str > 0)
+                {
+                    bonus += str;
+                }
+            }
         }
 
-        return 0m;
+        if (PartInstaller.IsDualTagged(cardSource))
+        {
+            AxebotPart? strikeArm = PartInstaller.Docked(Owner, PartSlot.Strike);
+            if (strikeArm != null && cardSource.Enchantment?.Id != strikeArm.Id)
+            {
+                bonus += strikeArm.EnchantDamageAdditive(amount, props);
+            }
+        }
+
+        return bonus;
     }
 
     public override decimal ModifyBlockAdditive(Creature target, decimal block, ValueProp props, CardModel? cardSource,

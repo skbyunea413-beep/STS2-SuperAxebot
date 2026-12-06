@@ -16,7 +16,7 @@ public sealed class PreheatDefend() : SuperAxebotCard(1, CardType.Skill, CardRar
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new BlockVar(6m, ValueProp.Move), new PowerVar<FurnaceChargePower>(5m)];
+        [new BlockVar(5m, ValueProp.Move), new PowerVar<FurnaceChargePower>(3m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromCard<GreatEruptionCard>()];

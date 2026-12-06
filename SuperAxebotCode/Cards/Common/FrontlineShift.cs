@@ -13,6 +13,8 @@ public sealed class FrontlineShift() : SuperAxebotCard(0, CardType.Skill, CardRa
 {
     private const string StockKey = "Stock";
 
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new IntVar(StockKey, 3m), new EnergyVar(1)];
 

@@ -14,7 +14,7 @@ namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 public sealed class OverheatBurst() : SuperAxebotCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(9m, ValueProp.Move), new PowerVar<FurnaceChargePower>(6m), new EnergyVar(1)];
+        [new DamageVar(7m, ValueProp.Move), new PowerVar<FurnaceChargePower>(4m), new EnergyVar(1)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<VulnerablePower>(), HoverTipFactory.FromCard<GreatEruptionCard>(), EnergyHoverTip];
@@ -43,7 +43,7 @@ public sealed class OverheatBurst() : SuperAxebotCard(1, CardType.Attack, CardRa
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(4m);
-        DynamicVars["FurnaceChargePower"].UpgradeValueBy(3m);
+        DynamicVars.Damage.UpgradeValueBy(3m);
+        DynamicVars["FurnaceChargePower"].UpgradeValueBy(2m);
     }
 }

@@ -17,8 +17,8 @@ namespace SuperAxebot.SuperAxebotCode.Relics;
 /// </summary>
 public sealed class IllegalModKit : SuperAxebotRelic
 {
-    public const int EruptionDamagePerPart = 4;
-    public const int BuddyDamagePerPart = 2;
+    public const int EruptionDamagePerPart = 2;
+    public const int BuddyDamagePerPart = 1;
 
     public override RelicRarity Rarity => RelicRarity.Shop;
     public override int MerchantCost => 260;

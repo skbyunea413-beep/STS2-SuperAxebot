@@ -16,7 +16,7 @@ public sealed class FurnaceForge() : SuperAxebotCard(1, CardType.Skill, CardRari
     public override bool GainsBlock => true;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new BlockVar(9m, ValueProp.Move), new PowerVar<FurnaceChargePower>(3m)];
+        [new BlockVar(7m, ValueProp.Move), new PowerVar<FurnaceChargePower>(2m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<GreatEruptionCard>()];
 
@@ -35,7 +35,7 @@ public sealed class FurnaceForge() : SuperAxebotCard(1, CardType.Skill, CardRari
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(4m);
+        DynamicVars.Block.UpgradeValueBy(3m);
         DynamicVars["FurnaceChargePower"].UpgradeValueBy(2m);
     }
 }

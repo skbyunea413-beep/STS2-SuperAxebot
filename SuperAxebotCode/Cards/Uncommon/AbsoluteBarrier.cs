@@ -14,7 +14,7 @@ public sealed class AbsoluteBarrier() : SuperAxebotCard(2, CardType.Skill, CardR
     private const string BoostKey = "Boost";
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new IntVar(BarrierKey, 16m), new IntVar(BoostKey, 6m)];
+        [new IntVar(BarrierKey, 14m), new IntVar(BoostKey, 5m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BarrierPower>()];
 
@@ -34,7 +34,7 @@ public sealed class AbsoluteBarrier() : SuperAxebotCard(2, CardType.Skill, CardR
 
     protected override void OnUpgrade()
     {
-        DynamicVars[BarrierKey].UpgradeValueBy(6m);
-        DynamicVars[BoostKey].UpgradeValueBy(3m);
+        DynamicVars[BarrierKey].UpgradeValueBy(4m);
+        DynamicVars[BoostKey].UpgradeValueBy(2m);
     }
 }

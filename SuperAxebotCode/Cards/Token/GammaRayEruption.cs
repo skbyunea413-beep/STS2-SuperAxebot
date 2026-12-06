@@ -28,7 +28,8 @@ public sealed class GammaRayEruption() : SuperAxebotCard(2, CardType.Attack, Car
     [
         new DamageVar(8m, ValueProp.Move),
         new IntVar("HitCount", 3m),
-        new PowerVar<VulnerablePower>(8m)
+        new PowerVar<VulnerablePower>(8m),
+        new EruptionExtrasVar()
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VulnerablePower>()];
@@ -44,33 +45,8 @@ public sealed class GammaRayEruption() : SuperAxebotCard(2, CardType.Attack, Car
         int triggers = 1 + Owner.Creature.GetPowerAmount<DoubleEruptionPower>()
             + (furnace?.HasDisc(BossDiscId.EmperorCrab) == true ? 1 : 0);
 
+        // Boss Disc, Primordial Furnace, and Furnace Charge damage boosts are applied via ModifyDamageAdditive.
         decimal baseDamage = DynamicVars.Damage.BaseValue;
-        if (furnace != null)
-        {
-            if (furnace.HasDisc(BossDiscId.SoulFysh))
-            {
-                baseDamage += 6m;
-            }
-
-            if (furnace.HasDisc(BossDiscId.TheInsatiable))
-            {
-                baseDamage += 10m;
-            }
-
-            if (furnace.HasDisc(BossDiscId.WaterfallGiant))
-            {
-                baseDamage += Owner.Creature.Block;
-            }
-
-            if (furnace.HasDisc(BossDiscId.CeremonialBeast))
-            {
-                int str = Owner.Creature.GetPowerAmount<StrengthPower>();
-                if (str > 0)
-                {
-                    baseDamage += str;
-                }
-            }
-        }
 
         int wallBlock = Owner.Creature.GetPowerAmount<FurnaceWallPower>();
 

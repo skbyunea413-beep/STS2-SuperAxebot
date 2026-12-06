@@ -12,7 +12,7 @@
   "SUPERAXEBOT-SPARE_FUEL_CAN.description": "每场战斗开始时，本场战斗中 [gold]大喷发[/gold] 的伤害提高 [blue]6[/blue] 点。",
   "SUPERAXEBOT-SPARE_FUEL_CAN.flavor": "只需滴入一滴，腹中熔炉便会轰鸣升温。",
   "SUPERAXEBOT-TOOLBOX.title": "工具箱",
-  "SUPERAXEBOT-TOOLBOX.description": "拾起时随机获得 [blue]1[/blue] 个未拥有的改装部件。\n所有 [gold]打击[/gold] 牌的伤害提高 [blue]2[/blue] 点，所有 [gold]防御[/gold] 牌的 [gold]格挡[/gold] 提高 [blue]2[/blue] 点。",
+  "SUPERAXEBOT-TOOLBOX.description": "拾起时，随机获得[blue]1[/blue]个尚未拥有的改造部件。\n所有[gold]打击[/gold]牌的伤害提高[blue]1[/blue]点，所有[gold]防御[/gold]牌的[gold]格挡[/gold]提高[blue]1[/blue]点。",
   "SUPERAXEBOT-TOOLBOX.flavor": "拧紧和调校巨斧机器人手臂所需的一切都在里面。",
   "SUPERAXEBOT-SPARE_BATTERY.title": "备用电池",
   "SUPERAXEBOT-SPARE_BATTERY.description": "每场战斗开始时 [gold]库存[/gold] [blue]5[/blue]。",
@@ -27,6 +27,6 @@
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.description": "每场战斗首次打出 [gold]大喷发[/gold] 时，获得 {Energy:energyIcons()}。",
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.flavor": "喊出必杀技之后，真正的引擎才算点火！",
   "SUPERAXEBOT-ILLEGAL_MOD_KIT.title": "非法改装套件",
-  "SUPERAXEBOT-ILLEGAL_MOD_KIT.description": "你每拥有 1 个改装部件，[gold]大喷发[/gold] 的伤害提高 [blue]4[/blue] 点，同伴的攻击伤害提高 [blue]2[/blue] 点。",
+  "SUPERAXEBOT-ILLEGAL_MOD_KIT.description": "你每拥有1个改造部件，[gold]大喷发[/gold]的伤害提高[blue]2[/blue]点，同伴的攻击伤害提高[blue]1[/blue]点。",
   "SUPERAXEBOT-ILLEGAL_MOD_KIT.flavor": "安全标准？出力曲线上可没写那玩意。"
 }

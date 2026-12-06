@@ -20,7 +20,7 @@ public sealed class Meltdown() : SuperAxebotCard(0, CardType.Skill, CardRarity.R
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FurnaceChargePower>(12m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FurnaceChargePower>(8m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromCard<GreatEruptionCard>(), HoverTipFactory.FromCard<Burn>()];
@@ -56,6 +56,6 @@ public sealed class Meltdown() : SuperAxebotCard(0, CardType.Skill, CardRarity.R
 
     protected override void OnUpgrade()
     {
-        DynamicVars["FurnaceChargePower"].UpgradeValueBy(8m);
+        DynamicVars["FurnaceChargePower"].UpgradeValueBy(6m);
     }
 }

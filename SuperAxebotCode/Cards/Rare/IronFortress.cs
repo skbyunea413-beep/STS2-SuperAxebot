@@ -10,7 +10,7 @@ namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 /// <summary>철벽 요새 (Iron Fortress): At the start of each turn, deploy Barrier 7.</summary>
 public sealed class IronFortress() : SuperAxebotCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<IronFortressPower>(7m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<IronFortressPower>(5m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BarrierPower>()];
 

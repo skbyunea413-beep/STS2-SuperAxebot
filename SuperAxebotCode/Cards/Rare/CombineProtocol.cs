@@ -19,6 +19,6 @@ public sealed class CombineProtocol() : SuperAxebotCard(2, CardType.Power, CardR
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        AddKeyword(CardKeyword.Innate);
     }
 }

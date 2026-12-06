@@ -12,7 +12,7 @@
   "SUPERAXEBOT-SPARE_FUEL_CAN.description": "매 전투 시작 시 이번 전투 동안 [gold]대분화[/gold]의 피해량이 [blue]6[/blue] 증가합니다.",
   "SUPERAXEBOT-SPARE_FUEL_CAN.flavor": "한 방울만 부어도 배 속 용광로가 굉음을 내며 달아오릅니다.",
   "SUPERAXEBOT-TOOLBOX.title": "공구함",
-  "SUPERAXEBOT-TOOLBOX.description": "획득 시 보유하지 않은 개조 파츠를 무작위로 [blue]1[/blue]개 얻습니다.\n모든 [gold]타격[/gold] 카드의 피해가 [blue]2[/blue], 모든 [gold]수비[/gold] 카드의 [gold]방어도[/gold]가 [blue]2[/blue] 증가합니다.",
+  "SUPERAXEBOT-TOOLBOX.description": "획득 시 보유하지 않은 개조 파츠를 무작위로 [blue]1[/blue]개 얻습니다.\n모든 [gold]타격[/gold] 카드의 피해가 [blue]1[/blue], 모든 [gold]수비[/gold] 카드의 [gold]방어도[/gold]가 [blue]1[/blue] 증가합니다.",
   "SUPERAXEBOT-TOOLBOX.flavor": "잘라봇의 팔을 조이고 조율하는 데 필요한 건 전부 들어 있습니다.",
   "SUPERAXEBOT-SPARE_BATTERY.title": "예비 배터리",
   "SUPERAXEBOT-SPARE_BATTERY.description": "매 전투 시작 시 [gold]재고[/gold] [blue]5[/blue].",
@@ -27,6 +27,6 @@
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.description": "매 전투마다 처음으로 [gold]대분화[/gold]를 사용하면 {Energy:energyIcons()}를 얻습니다.",
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.flavor": "필살기를 외친 직후에야 진짜 엔진이 점화되는 법입니다!",
   "SUPERAXEBOT-ILLEGAL_MOD_KIT.title": "불법 개조 키트",
-  "SUPERAXEBOT-ILLEGAL_MOD_KIT.description": "보유한 개조 파츠 1개마다 [gold]대분화[/gold]의 피해량이 [blue]4[/blue], 동료의 공격 피해가 [blue]2[/blue] 증가합니다.",
+  "SUPERAXEBOT-ILLEGAL_MOD_KIT.description": "보유한 개조 파츠 1개마다 [gold]대분화[/gold]의 피해량이 [blue]2[/blue], 동료의 공격 피해가 [blue]1[/blue] 증가합니다.",
   "SUPERAXEBOT-ILLEGAL_MOD_KIT.flavor": "안전 규격? 그런 건 출력 그래프에 없습니다."
 }

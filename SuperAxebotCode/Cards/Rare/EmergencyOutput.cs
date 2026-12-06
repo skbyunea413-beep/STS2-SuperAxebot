@@ -12,6 +12,8 @@ namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 /// <summary>비상 출력 (Emergency Output): Can only be played while your companion is alive. Your companion loses 5 HP; gain 2 (3+) Energy and 3 (5+) Vigor.</summary>
 public sealed class EmergencyOutput() : SuperAxebotCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
     protected override bool IsPlayable => !IsMutable || Owner == null || StockCmd.IsBuddyAlive(Owner);
 
     protected override bool ShouldGlowRedInternal => IsMutable && Owner != null && !StockCmd.IsBuddyAlive(Owner);

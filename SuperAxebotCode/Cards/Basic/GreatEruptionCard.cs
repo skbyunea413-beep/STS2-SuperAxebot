@@ -29,7 +29,8 @@ public sealed class GreatEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DamageVar(8m, ValueProp.Move),
-        new PowerVar<VulnerablePower>(2m)
+        new PowerVar<VulnerablePower>(2m),
+        new EruptionExtrasVar()
     ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -53,39 +54,9 @@ public sealed class GreatEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
         AxebotPart? strikeArm = applyArms ? PartInstaller.Docked(Owner, PartSlot.Strike) : null;
         AxebotPart? defendArm = applyArms ? PartInstaller.Docked(Owner, PartSlot.Defend) : null;
 
+        // Boss Disc, Primordial Furnace, and Furnace Charge damage boosts are applied via ModifyDamageAdditive
+        // so the card's live damage preview matches the executed attack exactly.
         decimal baseDamage = DynamicVars.Damage.BaseValue;
-        if (strikeArm is ProngArmPart)
-        {
-            baseDamage += ProngArmPart.Bonus;
-        }
-
-        if (furnace != null)
-        {
-            if (furnace.HasDisc(BossDiscId.SoulFysh))
-            {
-                baseDamage += 6m;
-            }
-
-            if (furnace.HasDisc(BossDiscId.TheInsatiable))
-            {
-                baseDamage += 10m;
-            }
-
-            if (furnace.HasDisc(BossDiscId.WaterfallGiant))
-            {
-                baseDamage += Owner.Creature.Block;
-            }
-
-            if (furnace.HasDisc(BossDiscId.CeremonialBeast))
-            {
-                // Doubles Strength scaling by adding Strength once more before AttackCommand applies it.
-                int str = Owner.Creature.GetPowerAmount<StrengthPower>();
-                if (str > 0)
-                {
-                    baseDamage += str;
-                }
-            }
-        }
 
         for (int i = 0; i < repeats; i++)
         {

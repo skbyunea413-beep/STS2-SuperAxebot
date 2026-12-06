@@ -17,7 +17,7 @@ public sealed class CoverDefend() : SuperAxebotCard(1, CardType.Skill, CardRarit
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new BlockVar(6m, ValueProp.Move), new IntVar(StockKey, 4m)];
+        [new BlockVar(5m, ValueProp.Move), new IntVar(StockKey, 3m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [StockCmd.HoverTip(DynamicVars[StockKey])];
 
@@ -30,6 +30,6 @@ public sealed class CoverDefend() : SuperAxebotCard(1, CardType.Skill, CardRarit
     protected override void OnUpgrade()
     {
         DynamicVars.Block.UpgradeValueBy(2m);
-        DynamicVars[StockKey].UpgradeValueBy(2m);
+        DynamicVars[StockKey].UpgradeValueBy(1m);
     }
 }

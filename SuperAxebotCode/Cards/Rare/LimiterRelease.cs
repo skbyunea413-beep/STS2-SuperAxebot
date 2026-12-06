@@ -11,7 +11,7 @@ public sealed class LimiterRelease() : SuperAxebotCard(1, CardType.Skill, CardRa
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(2), new CardsVar(3)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(2), new CardsVar(2)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [EnergyHoverTip];
 
@@ -23,6 +23,6 @@ public sealed class LimiterRelease() : SuperAxebotCard(1, CardType.Skill, CardRa
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars.Cards.UpgradeValueBy(1m);
     }
 }

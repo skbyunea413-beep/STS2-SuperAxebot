@@ -13,7 +13,7 @@ public sealed class RushOrder() : SuperAxebotCard(1, CardType.Skill, CardRarity.
     private const string StockKey = "Stock";
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new IntVar(StockKey, 6m), new CardsVar(1)];
+        [new IntVar(StockKey, 4m), new CardsVar(1)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [StockCmd.HoverTip(DynamicVars[StockKey])];
 
@@ -25,6 +25,6 @@ public sealed class RushOrder() : SuperAxebotCard(1, CardType.Skill, CardRarity.
 
     protected override void OnUpgrade()
     {
-        DynamicVars[StockKey].UpgradeValueBy(3m);
+        DynamicVars[StockKey].UpgradeValueBy(2m);
     }
 }

@@ -14,7 +14,7 @@ public sealed class EmergencyEvade() : SuperAxebotCard(1, CardType.Skill, CardRa
     private const string BarrierKey = "Barrier";
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new IntVar(BarrierKey, 10m), new CardsVar(1)];
+        [new IntVar(BarrierKey, 6m), new CardsVar(1)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BarrierPower>()];
 
@@ -26,6 +26,6 @@ public sealed class EmergencyEvade() : SuperAxebotCard(1, CardType.Skill, CardRa
 
     protected override void OnUpgrade()
     {
-        DynamicVars[BarrierKey].UpgradeValueBy(4m);
+        DynamicVars[BarrierKey].UpgradeValueBy(3m);
     }
 }

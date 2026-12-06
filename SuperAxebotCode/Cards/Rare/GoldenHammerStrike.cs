@@ -17,7 +17,7 @@ public sealed class GoldenHammerStrike() : SuperAxebotCard(20, CardType.Attack, 
 {
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(60m, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(45m, ValueProp.Move)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [StockCmd.HoverTip()];
 
@@ -53,6 +53,6 @@ public sealed class GoldenHammerStrike() : SuperAxebotCard(20, CardType.Attack, 
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(20m);
+        DynamicVars.Damage.UpgradeValueBy(15m);
     }
 }

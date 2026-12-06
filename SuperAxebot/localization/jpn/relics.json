@@ -12,7 +12,7 @@
   "SUPERAXEBOT-SPARE_FUEL_CAN.description": "戦闘開始時、この戦闘中[gold]大噴火[/gold]のダメージが[blue]6[/blue]増加する。",
   "SUPERAXEBOT-SPARE_FUEL_CAN.flavor": "一滴注ぐだけで腹の溶鉱炉が轟音を上げて燃え上がる。",
   "SUPERAXEBOT-TOOLBOX.title": "工具箱",
-  "SUPERAXEBOT-TOOLBOX.description": "獲得時、未所持の改造パーツをランダムに[blue]1[/blue]個得る。\nすべての[gold]ストライク[/gold]のダメージ+[blue]2[/blue]、すべての[gold]防御[/gold]の[gold]ブロック[/gold]+[blue]2[/blue]。",
+  "SUPERAXEBOT-TOOLBOX.description": "獲得時、未所持の改造パーツをランダムに[blue]1[/blue]個得る。\nすべての[gold]ストライク[/gold]のダメージが[blue]1[/blue]、すべての[gold]防御[/gold]の[gold]ブロック[/gold]が[blue]1[/blue]増加する。",
   "SUPERAXEBOT-TOOLBOX.flavor": "アックスボットの腕を締め、調整するのに必要なものは全部揃っている。",
   "SUPERAXEBOT-SPARE_BATTERY.title": "予備バッテリー",
   "SUPERAXEBOT-SPARE_BATTERY.description": "戦闘開始時、[gold]在庫[/gold][blue]5[/blue]。",
@@ -27,6 +27,6 @@
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.description": "各戦闘で初めて[gold]大噴火[/gold]をプレイした時、{Energy:energyIcons()}を得る。",
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.flavor": "必殺技を叫んだ直後にこそ、本当のエンジンに火が入るのだ！",
   "SUPERAXEBOT-ILLEGAL_MOD_KIT.title": "違法改造キット",
-  "SUPERAXEBOT-ILLEGAL_MOD_KIT.description": "所持している改造パーツ1個につき、[gold]大噴火[/gold]のダメージ+[blue]4[/blue]、相棒の攻撃ダメージ+[blue]2[/blue]。",
+  "SUPERAXEBOT-ILLEGAL_MOD_KIT.description": "所持している改造パーツ1個につき、[gold]大噴火[/gold]のダメージが[blue]2[/blue]、相棒の攻撃ダメージが[blue]1[/blue]増加する。",
   "SUPERAXEBOT-ILLEGAL_MOD_KIT.flavor": "安全規格？出力グラフのどこにも載っていないな。"
 }

@@ -20,13 +20,13 @@ public sealed class DrillBreakCard() : SuperAxebotCard(3, CardType.Attack, CardR
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
 
-        decimal bonus = Owner.Creature.GetPowerAmount<FurnaceChargePower>();
         await AxebotMoveCmd.DrillBreak(Owner.Creature, cardPlay.Target);
         await AxebotMoveCmd.DrillBreakBlast();
 
         if (cardPlay.Target.IsAlive)
         {
-            await CreatureCmd.Damage(choiceContext, cardPlay.Target, DynamicVars.Damage.BaseValue + bonus,
+            // FurnaceChargePower boosts DrillBreakCard via ModifyDamageAdditive so preview matches execution.
+            await CreatureCmd.Damage(choiceContext, cardPlay.Target, DynamicVars.Damage.BaseValue,
                 ValueProp.Move | ValueProp.Unblockable, Owner.Creature, this, cardPlay);
         }
     }

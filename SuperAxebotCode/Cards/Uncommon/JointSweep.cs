@@ -17,7 +17,7 @@ public sealed class JointSweep() : SuperAxebotCard(1, CardType.Attack, CardRarit
     protected override bool ShouldGlowRedInternal => IsMutable && Owner != null && !StockCmd.IsBuddyAlive(Owner);
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new IntVar(BuddyDamageKey, 10m), new PowerVar<VulnerablePower>(1m)];
+        [new IntVar(BuddyDamageKey, 8m), new PowerVar<VulnerablePower>(1m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [StockCmd.HoverTip(), HoverTipFactory.FromPower<VulnerablePower>()];
@@ -47,7 +47,7 @@ public sealed class JointSweep() : SuperAxebotCard(1, CardType.Attack, CardRarit
 
     protected override void OnUpgrade()
     {
-        DynamicVars[BuddyDamageKey].UpgradeValueBy(4m);
+        DynamicVars[BuddyDamageKey].UpgradeValueBy(3m);
         DynamicVars["VulnerablePower"].UpgradeValueBy(1m);
     }
 }

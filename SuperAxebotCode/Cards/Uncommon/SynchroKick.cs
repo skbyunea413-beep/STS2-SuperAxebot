@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using SuperAxebot.SuperAxebotCode.Commands;
@@ -15,11 +16,19 @@ namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 /// <summary>
 /// 싱크로 킥 (Synchro Kick): Bond attack using the Synchro Kick animation (with cut-in and lethal finish blast).
 /// Doubles damage and applies Vulnerable 2 if your companion is alive.
+/// Shows the live final damage (including 2x Buddy bonus, Strength, Vigor, Weak, and target Vulnerable) via CalculatedDamage.
 /// </summary>
 public sealed class SynchroKick() : SuperAxebotCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(12m, ValueProp.Move), new PowerVar<VulnerablePower>(2m)];
+    [
+        new DamageVar(12m, ValueProp.Move),
+        new CalculationBaseVar(12m),
+        new ExtraDamageVar(12m),
+        new CalculatedDamageVar(ValueProp.Move).WithMultiplier((CardModel card, Creature? _) =>
+            card.Owner != null && StockCmd.IsBuddyAlive(card.Owner) ? 1m : 0m),
+        new PowerVar<VulnerablePower>(2m)
+    ];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<VulnerablePower>()];
@@ -32,7 +41,7 @@ public sealed class SynchroKick() : SuperAxebotCard(2, CardType.Attack, CardRari
 
         Creature? buddy = StockCmd.GetAliveBuddy(Owner);
         bool hasBuddy = buddy != null;
-        decimal damage = hasBuddy ? DynamicVars.Damage.BaseValue * 2m : DynamicVars.Damage.BaseValue;
+        decimal damage = DynamicVars.CalculatedDamage.Calculate(cardPlay.Target);
 
         bool finish = false;
         if (hasBuddy && CombatState != null)
@@ -66,5 +75,7 @@ public sealed class SynchroKick() : SuperAxebotCard(2, CardType.Attack, CardRari
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(3m);
+        DynamicVars.CalculationBase.UpgradeValueBy(3m);
+        DynamicVars.ExtraDamage.UpgradeValueBy(3m);
     }
 }
