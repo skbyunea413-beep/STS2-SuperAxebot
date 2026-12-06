@@ -1,0 +1,11 @@
+{
+  "SUPERAXEBOT-ENABLED.title": "Enable Super Axebot",
+  "SUPERAXEBOT-ENABLED.hover.desc": "Turn off to disable Super Axebot and restore the vanilla model hash without restarting, allowing you to join multiplayer lobbies without the mod. (Applies at the main menu if a run is in progress.)",
+  "SUPERAXEBOT-SHOW_JOIN_PROMPT.title": "Prompt Before Joining Multiplayer",
+  "SUPERAXEBOT-SHOW_JOIN_PROMPT.hover.desc": "Ask whether to disable Super Axebot when joining a friend's multiplayer lobby while the mod is enabled.",
+  "SUPERAXEBOT-RUN_SAVED_WHILE_OFF.title": "Super Axebot Is Disabled",
+  "SUPERAXEBOT-RUN_SAVED_WHILE_OFF.body": "You have a saved Axebot run. Re-enable Super Axebot in Mod Config before continuing it.",
+  "SUPERAXEBOT-JOIN_PROMPT.body": "[gold]Super Axebot[/gold] is currently enabled.\nTurn it off to join a lobby that does not have it? (No restart needed.)",
+  "SUPERAXEBOT-JOIN_PROMPT.keep_on": "Keep On",
+  "SUPERAXEBOT-JOIN_PROMPT.turn_off": "Turn Off & Join"
+}

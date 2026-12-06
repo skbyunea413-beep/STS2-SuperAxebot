@@ -1,0 +1,6 @@
+{
+  "SUPERAXEBOT_STOCK.title": "在庫",
+  "SUPERAXEBOT_STOCK.description": "相棒アックスボットを召喚するか、最大HPを増加させる。",
+  "SUPERAXEBOT_STOCK_DYNAMIC.title": "在庫{Stock}",
+  "SUPERAXEBOT_STOCK_DYNAMIC.description": "相棒アックスボットをHP[blue]{Stock}[/blue]で召喚する。"
+}

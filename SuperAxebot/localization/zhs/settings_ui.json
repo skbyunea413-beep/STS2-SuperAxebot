@@ -1,0 +1,11 @@
+{
+  "SUPERAXEBOT-ENABLED.title": "启用超级巨斧机器人",
+  "SUPERAXEBOT-ENABLED.hover.desc": "关闭后无需重启游戏即可禁用超级巨斧机器人并恢复原版模型哈希，以便直接加入未安装本模组的多人房间。（若正在对局中，将在返回主菜单时生效。）",
+  "SUPERAXEBOT-SHOW_JOIN_PROMPT.title": "加入多人房间前提示禁用",
+  "SUPERAXEBOT-SHOW_JOIN_PROMPT.hover.desc": "在模组开启状态下加入好友的多人房间时，弹出确认窗口询问是否先关闭模组再加入。",
+  "SUPERAXEBOT-RUN_SAVED_WHILE_OFF.title": "超级巨斧机器人已禁用",
+  "SUPERAXEBOT-RUN_SAVED_WHILE_OFF.body": "检测到已保存的巨斧机器人对局。如需继续该对局，请先在模组设置中重新启用超级巨斧机器人。",
+  "SUPERAXEBOT-JOIN_PROMPT.body": "当前已启用 [gold]超级巨斧机器人[/gold] 模组。\n要关闭模组后加入未安装该模组的房间吗？（无需重启游戏）",
+  "SUPERAXEBOT-JOIN_PROMPT.keep_on": "保持开启加入",
+  "SUPERAXEBOT-JOIN_PROMPT.turn_off": "关闭并加入"
+}

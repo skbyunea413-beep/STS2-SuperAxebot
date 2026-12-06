@@ -1,0 +1,8 @@
+{
+  "SUPERAXEBOT-MOLTEN_OIL_POTION.title": "고열 윤활유",
+  "SUPERAXEBOT-MOLTEN_OIL_POTION.description": "이번 전투 동안 [gold]대분화[/gold]의 피해량이 [blue]{Charge}[/blue] 증가합니다.",
+  "SUPERAXEBOT-ASSEMBLY_KIT_POTION.title": "조립 키트",
+  "SUPERAXEBOT-ASSEMBLY_KIT_POTION.description": "[gold]재고[/gold] [blue]{Stock}[/blue].",
+  "SUPERAXEBOT-AT_AMPOULE_POTION.title": "초전자 앰플",
+  "SUPERAXEBOT-AT_AMPOULE_POTION.description": "[gold]배리어[/gold] [blue]{Barrier}[/blue]."
+}

@@ -1,0 +1,6 @@
+{
+  "SUPERAXEBOT_STOCK.title": "库存",
+  "SUPERAXEBOT_STOCK.description": "召唤同伴巨斧机器人，或提高其最大生命值。",
+  "SUPERAXEBOT_STOCK_DYNAMIC.title": "库存 {Stock}",
+  "SUPERAXEBOT_STOCK_DYNAMIC.description": "召唤生命值为 [blue]{Stock}[/blue] 的同伴巨斧机器人。"
+}

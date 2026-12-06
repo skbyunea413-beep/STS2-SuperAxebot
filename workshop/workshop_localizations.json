@@ -1,0 +1,30 @@
+{
+  "appId": 2868840,
+  "itemId": 3851812626,
+  "localizations": [
+    {
+      "language": "english",
+      "title": "Super Axebot",
+      "descriptionFile": "workshop_description_en.md",
+      "changeNote": "v0.1.0 - Initial release."
+    },
+    {
+      "language": "koreana",
+      "title": "슈퍼 잘라봇 (Super Axebot)",
+      "descriptionFile": "workshop_description_ko.md",
+      "changeNote": "v0.1.0 - 초기 공개 버전."
+    },
+    {
+      "language": "schinese",
+      "title": "超级巨斧机器人 (Super Axebot)",
+      "descriptionFile": "workshop_description_zhs.md",
+      "changeNote": "v0.1.0 - 初始发布版本。"
+    },
+    {
+      "language": "japanese",
+      "title": "スーパーアックスボット (Super Axebot)",
+      "descriptionFile": "workshop_description_jpn.md",
+      "changeNote": "v0.1.0 - 初期公開バージョン。"
+    }
+  ]
+}

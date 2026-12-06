@@ -1,0 +1,6 @@
+{
+  "SUPERAXEBOT_STOCK.title": "Stock",
+  "SUPERAXEBOT_STOCK.description": "Summon a Reserve Axebot or raise its Max HP.",
+  "SUPERAXEBOT_STOCK_DYNAMIC.title": "Stock {Stock}",
+  "SUPERAXEBOT_STOCK_DYNAMIC.description": "Summon a Reserve Axebot with [blue]{Stock}[/blue] HP."
+}

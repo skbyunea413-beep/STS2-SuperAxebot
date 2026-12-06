@@ -1,0 +1,226 @@
+"""Cuts the heads out of generated sheets: the backdrop made see-through with no green left on the rim, and
+every head laid on a same-sized card with the middle of its collar's underside at the same spot, its collar
+the same width, so the game can seat any of them with one set of numbers.
+
+    python art/tools/cut_heads.py <sheet.png> name,name,...  [<sheet.png> name,name,...]
+
+Names go left to right, top to bottom; the grid is read from the file name (_3x2p1_), else 4 across, 3 down.
+Cards land in art/gen/heads/cut/<name>.png with cut.json beside them.
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+OUT = Path(__file__).resolve().parents[1] / "gen" / "heads" / "cut"
+# The card, the spot the collar's underside sits on, and how wide every collar is made.
+CARD = (960, 800)
+SEAT = (480, 770)
+COLLAR = 260
+
+
+def keyed(picture: Image.Image) -> np.ndarray:
+    """The sheet as RGBA numbers with its backdrop see-through. A green backdrop is taken out softly: the
+    rim keeps how much it covered, and the green that leaked into it is taken back out of its colour."""
+    data = np.asarray(picture.convert("RGBA")).astype(np.float32)
+    if (data[..., 3] < 250).mean() > 0.2:
+        return data
+    corners = np.concatenate([data[:16, :16, :3].reshape(-1, 3), data[:16, -16:, :3].reshape(-1, 3),
+                              data[-16:, :16, :3].reshape(-1, 3), data[-16:, -16:, :3].reshape(-1, 3)])
+    backdrop = np.median(corners, axis=0)
+    colour = data[..., :3]
+    greenness = colour[..., 1] - np.maximum(colour[..., 0], colour[..., 2])
+    full = backdrop[1] - max(backdrop[0], backdrop[2])
+    if full > 20:
+        cover = np.clip((0.8 * full - greenness) / (0.6 * full), 0.0, 1.0)
+    else:
+        cover = (np.abs(colour - backdrop).sum(axis=2) > 90).astype(np.float32)
+    # What the rim's own colour was before the backdrop mixed in.
+    mixed = cover[..., None]
+    own = np.where(mixed > 0.05, (colour - (1.0 - mixed) * backdrop) / np.maximum(mixed, 0.05), colour)
+    own = np.clip(own, 0, 255)
+    lit = np.zeros(cover.shape, dtype=bool)
+    if full > 20:
+        # Nothing on these robots is greener than it is red: any green still showing is backdrop.
+        own[..., 1] = np.minimum(own[..., 1], np.maximum(own[..., 0], own[..., 2]))
+        # Light from a glowing eye that fell on the backdrop: the backdrop's own green and blue with red added.
+        # It is kept as light, a faint orange haze, instead of a patch of lit-up backdrop.
+        added = colour[..., 0] - backdrop[0]
+        lit = ((np.abs(colour[..., 1] - backdrop[1]) < 12) & (np.abs(colour[..., 2] - backdrop[2]) < 12)
+               & (added > 6) & (added < 70))
+        own[lit] = (255.0, 140.0, 40.0)
+        cover = np.where(lit, np.minimum(cover, added / (255.0 - backdrop[0])), cover)
+    own = mend_rim(own, cover, keep=lit)
+    return np.dstack([own, cover * 255.0])
+
+
+def shifted(picture: np.ndarray, dy: int, dx: int) -> np.ndarray:
+    """The picture moved by whole pixels, its edge repeated (not wrapped round)."""
+    height, width = picture.shape[:2]
+    ys = np.clip(np.arange(height) - dy, 0, height - 1)
+    xs = np.clip(np.arange(width) - dx, 0, width - 1)
+    return picture[ys][:, xs]
+
+
+NEAR = [(dy, dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if (dy, dx) != (0, 0)]
+
+
+def mend_rim(own: np.ndarray, cover: np.ndarray, keep: np.ndarray | None, depth: int = 3) -> np.ndarray:
+    """Repaints the outermost few pixels of every shape with the colour just inside them. Enlarging a sheet
+    leaves a thin pale line along every edge, and the soft rim outside it is a guess at best; on a dark
+    stage both show as a whitish outline. The shape itself is not changed, only the rim's colour.
+
+    Thin things (whiskers, an aerial) have no inside to borrow from and keep their own colour."""
+    inside = cover > 0.6
+    for _ in range(depth):
+        shrunk = inside.copy()
+        for dy, dx in NEAR:
+            shrunk &= shifted(inside, dy, dx)
+        inside = shrunk
+    known = inside.copy()
+    colour = own.copy()
+    # Far enough to pass the pale line and the soft rim beyond it.
+    for _ in range(depth + 16):
+        total = np.zeros_like(colour)
+        count = np.zeros(known.shape, dtype=np.float32)
+        for dy, dx in NEAR:
+            near = shifted(known, dy, dx)
+            total += shifted(colour, dy, dx) * near[..., None]
+            count += near
+        fresh = ~known & (count > 0)
+        colour[fresh] = total[fresh] / count[fresh][:, None]
+        known |= fresh
+    mended = known & ~inside & (cover > 0)
+    if keep is not None:
+        mended &= ~keep
+    return np.where(mended[..., None], colour, own)
+
+
+def cells(picture: Image.Image, columns: int, rows: int = 3) -> list[list[Image.Image]]:
+    """Every head on the sheet, as rows of see-through cut-outs. A head belongs to the cell its middle is in,
+    so one that pokes over the line into its neighbour's cell still comes out whole."""
+    data = keyed(picture)
+    mask = data[..., 3] > 128
+    height, width = mask.shape
+    # Looked at in coarse blocks, which also joins steam and whiskers to their head.
+    block = max(4, width // 160)
+    coarse = np.zeros((height // block + 1, width // block + 1), dtype=bool)
+    ys, xs = np.where(mask)
+    coarse[ys // block, xs // block] = True
+    islands = np.zeros(coarse.shape, dtype=np.int32)
+    spans = []
+    for start in zip(*np.where(coarse)):
+        if islands[start]:
+            continue
+        number = len(spans) + 1
+        islands[start] = number
+        todo, seen = [start], [start]
+        while todo:
+            y, x = todo.pop()
+            for near in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1),
+                         (y + 1, x + 1), (y - 1, x - 1), (y + 1, x - 1), (y - 1, x + 1)):
+                if (0 <= near[0] < coarse.shape[0] and 0 <= near[1] < coarse.shape[1]
+                        and coarse[near] and not islands[near]):
+                    islands[near] = number
+                    todo.append(near)
+                    seen.append(near)
+        spans.append(np.array(seen))
+    owner: dict[tuple[int, int], list[int]] = {}
+    for number, seen in enumerate(spans, start=1):
+        if len(seen) * block * block < width * height * 0.001:
+            continue
+        middle_y = (seen[:, 0].min() + seen[:, 0].max() + 1) / 2 * block
+        middle_x = (seen[:, 1].min() + seen[:, 1].max() + 1) / 2 * block
+        at = (min(rows - 1, int(middle_y * rows / height)), min(columns - 1, int(middle_x * columns / width)))
+        owner.setdefault(at, []).append(number)
+    # One block wider all round, so the soft rim just outside the solid part comes along.
+    wide = np.zeros_like(islands)
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            moved = np.roll(np.roll(islands, dy, axis=0), dx, axis=1)
+            wide = np.where(wide == 0, moved, wide)
+    labels = np.repeat(np.repeat(wide, block, axis=0), block, axis=1)[:height, :width]
+
+    grid = []
+    for r in range(rows):
+        row = []
+        for c in range(columns):
+            mine = np.isin(labels, owner.get((r, c), []))
+            solid = mine & mask
+            if not solid.any():
+                row.append(Image.new("RGBA", (8, 8)))
+                continue
+            ys, xs = np.where(mine & (data[..., 3] > 8))
+            piece = data[ys.min():ys.max() + 1, xs.min():xs.max() + 1].copy()
+            piece[..., 3] *= mine[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+            row.append(Image.fromarray(piece.round().astype(np.uint8)))
+        grid.append(row)
+    return grid
+
+
+def grid_of(path: Path) -> tuple[int, int]:
+    size = re.search(r"_(\d)x(\d)p\d_", path.name)
+    return (int(size[1]), int(size[2])) if size else (4, 3)
+
+
+def collar(piece: Image.Image) -> tuple[float, float, float] | None:
+    """Middle, underside and width of the collar a head stands on, in the cut-out's own pixels; None when the
+    head has nothing wide at its foot to stand on."""
+    solid = np.asarray(piece)[..., 3] > 128
+    ys = np.where(solid.any(axis=1))[0]
+    top, bottom = ys[0], ys[-1]
+    tall = bottom - top + 1
+    widths, middles = [], []
+    for y in range(int(bottom - 0.12 * tall), int(bottom - 0.03 * tall)):
+        xs = np.where(solid[y])[0]
+        widths.append(xs[-1] - xs[0] + 1)
+        middles.append((xs[0] + xs[-1]) / 2)
+    width = float(np.median(widths))
+    across = np.where(solid.any(axis=0))[0]
+    if width < 0.3 * (across[-1] - across[0] + 1):
+        return None
+    return float(np.median(middles)), float(bottom + 1), width
+
+
+def card(piece: Image.Image) -> tuple[Image.Image, bool]:
+    found = collar(piece)
+    if found is None:
+        # No collar: sat by the middle of its underside, at a size that suits the others.
+        box = piece.getbbox()
+        found = ((box[0] + box[2]) / 2, float(box[3]), (box[2] - box[0]) * 0.55)
+    middle, underside, width = found
+    scale = COLLAR / width
+    small = piece.resize((max(1, round(piece.width * scale)), max(1, round(piece.height * scale))), Image.LANCZOS)
+    sheet = Image.new("RGBA", CARD)
+    sheet.alpha_composite(small, (round(SEAT[0] - middle * scale), round(SEAT[1] - underside * scale)))
+    return sheet, collar(piece) is not None
+
+
+def main() -> None:
+    arguments = sys.argv[1:]
+    if not arguments or len(arguments) % 2:
+        sys.exit(__doc__)
+    OUT.mkdir(parents=True, exist_ok=True)
+    notes = {}
+    for path, names in zip(arguments[::2], arguments[1::2]):
+        path = Path(path)
+        columns, rows = grid_of(path)
+        pieces = [piece for row in cells(Image.open(path), columns, rows) for piece in row]
+        for name, piece in zip(names.split(","), pieces):
+            picture, seated = card(piece)
+            picture.save(OUT / f"{name}.png")
+            notes[name] = {"from": path.name, "collar": seated}
+            print(name, "ok" if seated else "NO COLLAR: placed by guess")
+    listing = OUT / "cut.json"
+    known = json.loads(listing.read_text(encoding="utf-8")) if listing.exists() else {}
+    known.setdefault("card", {"size": CARD, "seat": SEAT, "collar": COLLAR})
+    known.setdefault("heads", {}).update(notes)
+    listing.write_text(json.dumps(known, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

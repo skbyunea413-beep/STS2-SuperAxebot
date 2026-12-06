@@ -1,0 +1,8 @@
+{
+  "SUPERAXEBOT-MOLTEN_OIL_POTION.title": "高温润滑油",
+  "SUPERAXEBOT-MOLTEN_OIL_POTION.description": "本场战斗中[gold]大喷发[/gold]的伤害提高 [blue]{Charge}[/blue] 点。",
+  "SUPERAXEBOT-ASSEMBLY_KIT_POTION.title": "组装工具包",
+  "SUPERAXEBOT-ASSEMBLY_KIT_POTION.description": "[gold]库存[/gold] [blue]{Stock}[/blue]。",
+  "SUPERAXEBOT-AT_AMPOULE_POTION.title": "超电磁安瓿",
+  "SUPERAXEBOT-AT_AMPOULE_POTION.description": "[gold]屏障[/gold] [blue]{Barrier}[/blue]。"
+}

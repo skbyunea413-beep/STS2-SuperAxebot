@@ -1,0 +1,11 @@
+{
+  "SUPERAXEBOT-ENABLED.title": "スーパーアックスボットを有効化",
+  "SUPERAXEBOT-ENABLED.hover.desc": "オフにするとゲームを再起動せずに本MODを無効化し、バニラのモデルハッシュへ戻して未導入のマルチプレイ部屋へ参加できます。（ラン進行中の場合はメインメニュー復帰時に適用されます。）",
+  "SUPERAXEBOT-SHOW_JOIN_PROMPT.title": "マルチ参加時に無効化を確認",
+  "SUPERAXEBOT-SHOW_JOIN_PROMPT.hover.desc": "本MODが有効な状態でフレンドのマルチプレイ部屋に参加する際、無効化して参加するか確認ダイアログを表示します。",
+  "SUPERAXEBOT-RUN_SAVED_WHILE_OFF.title": "スーパーアックスボットが無効です",
+  "SUPERAXEBOT-RUN_SAVED_WHILE_OFF.body": "アックスボットのセーブデータがあります。続きを遊ぶ前にMOD設定からスーパーアックスボットを再度有効にしてください。",
+  "SUPERAXEBOT-JOIN_PROMPT.body": "現在[gold]スーパーアックスボット[/gold]が有効です。\n未導入の部屋へ参加するためオフにしますか？（再起動不要）",
+  "SUPERAXEBOT-JOIN_PROMPT.keep_on": "有効のまま参加",
+  "SUPERAXEBOT-JOIN_PROMPT.turn_off": "オフにして参加"
+}

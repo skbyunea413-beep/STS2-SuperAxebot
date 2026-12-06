@@ -1,0 +1,16 @@
+{
+  "SUPERAXEBOT-AXEBOT_CHARACTER.title": "Axebot",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.titleObject": "Axebot",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.description": "A mass-produced guard robot from the road to Glory.\nOne day it realized it was the protagonist.\nWith enough spare parts, it can become anything.",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.pronounSubject": "it",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.pronounObject": "it",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.pronounPossessive": "its",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.possessiveAdjective": "its",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.aromaPrinciple": "[sine][gold]Machine oil, burnt wiring, and guts.[/gold][/sine]",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.banter.alive.endTurnPing": "Beep. Hurry.",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.banter.dead.endTurnPing": "...",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.eventDeathPrevention": "A spare unit is still in stock.",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.goldMonologue": "[sine]This could buy one more drill...[/sine]",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.cardsModifierTitle": "Axebot Cards",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.cardsModifierDescription": "Axebot cards will now appear in rewards and shops."
+}

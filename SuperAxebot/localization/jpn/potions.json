@@ -1,0 +1,8 @@
+{
+  "SUPERAXEBOT-MOLTEN_OIL_POTION.title": "高温オイル",
+  "SUPERAXEBOT-MOLTEN_OIL_POTION.description": "この戦闘中、[gold]大噴火[/gold]のダメージが[blue]{Charge}[/blue]増加する。",
+  "SUPERAXEBOT-ASSEMBLY_KIT_POTION.title": "組立キット",
+  "SUPERAXEBOT-ASSEMBLY_KIT_POTION.description": "[gold]在庫[/gold][blue]{Stock}[/blue]。",
+  "SUPERAXEBOT-AT_AMPOULE_POTION.title": "超電磁アンプル",
+  "SUPERAXEBOT-AT_AMPOULE_POTION.description": "[gold]バリア[/gold][blue]{Barrier}[/blue]。"
+}

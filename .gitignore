@@ -1,0 +1,38 @@
+.godot/
+bin/
+/android/
+.git/
+.idea/
+.vs/
+publish/
+Properties/
+packages/
+.editorconfig
+*.user
+Directory.Build.props
+dist/
+art/render/
+art/gen/
+workshop/content/
+workshop/previews/
+*.key
+.env
+
+# Runware API key for art/tools/runware_heads.py
+art/tools/.runware_key
+
+# Built from the game's own card pictures, to show an image model the style: not ours to ship.
+art/gen/cards/reference.png
+art/gen/cards/reference_ancient.png
+art/gen/cards/compare_*.png
+
+# Built from the game's own power icons, to show an image model the style: not ours to ship.
+art/gen/powers/reference.png
+art/gen/powers/compare_*.png
+
+# Built from the game's own relic and potion pictures, to show an image model the style: not ours to ship.
+art/gen/relics/reference.png
+art/gen/relics/compare_*.png
+
+# Built from the game's own event pictures, to show an image model the style: not ours to ship.
+art/gen/events/reference.png

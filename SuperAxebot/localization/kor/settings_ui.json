@@ -1,0 +1,11 @@
+{
+  "SUPERAXEBOT-ENABLED.title": "슈퍼 잘라봇 활성화",
+  "SUPERAXEBOT-ENABLED.hover.desc": "끄면 게임을 재시작하지 않고도 슈퍼 잘라봇을 비활성화하고 모델 해시를 바닐라로 복원해, 미설치 멀티플레이 방에 바로 참가할 수 있습니다. (진행 중인 런이 있으면 메인 메뉴로 돌아갈 때 적용됩니다.)",
+  "SUPERAXEBOT-SHOW_JOIN_PROMPT.title": "멀티 참가 시 비활성화 안내",
+  "SUPERAXEBOT-SHOW_JOIN_PROMPT.hover.desc": "슈퍼 잘라봇이 켜진 상태에서 친구의 멀티플레이 방에 참가할 때, 비활성화하고 입장할지 확인 창을 띄웁니다.",
+  "SUPERAXEBOT-RUN_SAVED_WHILE_OFF.title": "슈퍼 잘라봇이 비활성화되어 있습니다",
+  "SUPERAXEBOT-RUN_SAVED_WHILE_OFF.body": "저장된 잘라봇 런이 있습니다. 해당 런을 이어하려면 모드 설정에서 슈퍼 잘라봇을 다시 켜 주세요.",
+  "SUPERAXEBOT-JOIN_PROMPT.body": "현재 [gold]슈퍼 잘라봇[/gold] 모드가 켜져 있습니다.\n미설치 방에 참가하려면 끄고 입장하세요. (재시작 불필요)",
+  "SUPERAXEBOT-JOIN_PROMPT.keep_on": "켠 채로 참가",
+  "SUPERAXEBOT-JOIN_PROMPT.turn_off": "끄고 참가"
+}

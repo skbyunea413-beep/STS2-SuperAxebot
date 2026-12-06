@@ -1,0 +1,16 @@
+{
+  "SUPERAXEBOT-AXEBOT_CHARACTER.title": "잘라봇",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.titleObject": "잘라봇",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.description": "영광의 길목을 지키던 양산형 경비 로봇입니다.\n어느 날 자신이 주인공이라는 사실을 깨달았습니다.\n부품만 있으면 무엇이든 될 수 있습니다.",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.pronounSubject": "그",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.pronounObject": "그를",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.pronounPossessive": "그의 것",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.possessiveAdjective": "그의",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.aromaPrinciple": "[sine][gold]기름 냄새, 탄 전선, 그리고 근성.[/gold][/sine]",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.banter.alive.endTurnPing": "삐빅. 서둘러.",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.banter.dead.endTurnPing": "...",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.eventDeathPrevention": "예비 기체가 아직 남아 있다.",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.goldMonologue": "[sine]이 정도면 드릴을 하나 더 달 수 있겠군...[/sine]",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.cardsModifierTitle": "잘라봇 카드",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.cardsModifierDescription": "이제 잘라봇 카드가 보상과 상점에 등장합니다."
+}

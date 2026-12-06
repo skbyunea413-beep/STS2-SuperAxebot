@@ -1,0 +1,6 @@
+{
+  "SUPERAXEBOT_STOCK.title": "재고",
+  "SUPERAXEBOT_STOCK.description": "동료 잘라봇을 소환하거나 최대 체력을 늘립니다.",
+  "SUPERAXEBOT_STOCK_DYNAMIC.title": "재고 {Stock}",
+  "SUPERAXEBOT_STOCK_DYNAMIC.description": "동료 잘라봇을 [blue]{Stock}[/blue] 체력으로 소환합니다."
+}

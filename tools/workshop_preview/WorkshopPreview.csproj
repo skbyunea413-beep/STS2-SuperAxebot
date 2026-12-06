@@ -1,0 +1,18 @@
+<Project Sdk="Godot.NET.Sdk/4.5.1">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>true</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>WorkshopPreview</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The very files the mod ships: the screen is written against the engine only. -->
+    <Compile Include="..\..\SuperAxebotCode\Workshop\View\**\*.cs" LinkBase="View" />
+    <Compile Include="..\..\SuperAxebotCode\Moves\View\**\*.cs" LinkBase="Moves" />
+    <Compile Include="..\..\SuperAxebotCode\Select\View\**\*.cs" LinkBase="Select" />
+    <Compile Include="..\..\SuperAxebotCode\WeaponGet\View\**\*.cs" LinkBase="WeaponGet" />
+    <Compile Include="..\..\SuperAxebotCode\RestSite\View\**\*.cs" LinkBase="RestSite" />
+    <Compile Include="..\..\SuperAxebotCode\Shop\View\**\*.cs" LinkBase="Shop" />
+    <Compile Include="..\..\SuperAxebotCode\PartDraw\View\**\*.cs" LinkBase="PartDraw" />
+  </ItemGroup>
+</Project>

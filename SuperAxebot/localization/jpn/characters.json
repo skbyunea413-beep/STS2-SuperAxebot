@@ -1,0 +1,16 @@
+{
+  "SUPERAXEBOT-AXEBOT_CHARACTER.title": "アックスボット",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.titleObject": "アックスボット",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.description": "栄光の道を守っていた量産型警備ロボット。\nある日、自分こそが主人公だと気づいてしまった。\nパーツさえあれば、何にでもなれる。",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.pronounSubject": "それ",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.pronounObject": "それ",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.pronounPossessive": "それの",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.possessiveAdjective": "その",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.aromaPrinciple": "[sine][gold]オイルの匂い、焦げた配線、そして根性。[/gold][/sine]",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.banter.alive.endTurnPing": "ピピッ。急ゲ。",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.banter.dead.endTurnPing": "...",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.eventDeathPrevention": "予備機はまだ残っている。",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.goldMonologue": "[sine]これだけあればドリルをもう一本付けられるな……[/sine]",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.cardsModifierTitle": "アックスボットのカード",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.cardsModifierDescription": "報酬やショップにアックスボットのカードが出現するようになる。"
+}

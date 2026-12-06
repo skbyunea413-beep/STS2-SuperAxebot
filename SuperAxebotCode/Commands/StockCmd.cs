@@ -1,0 +1,274 @@
+using Godot;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Nodes.Combat;
+using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.ValueProps;
+using SuperAxebot.SuperAxebotCode.Cards.Rare;
+using SuperAxebot.SuperAxebotCode.Companions;
+using SuperAxebot.SuperAxebotCode.Moves.View;
+using SuperAxebot.SuperAxebotCode.Powers;
+using SuperAxebot.SuperAxebotCode.Relics;
+
+namespace SuperAxebot.SuperAxebotCode.Commands;
+
+/// <summary>
+/// Handles the Stock (재고) companion resource: summons or strengthens the Axebot's reserve buddy using the
+/// vanilla Axebot respawn animation and Osty's damage-interception mechanic (DieForYouPower).
+/// </summary>
+public static class StockCmd
+{
+    private static readonly Vector2 BuddyOffset = new(355f, 10f);
+    private static ICombatState? _trackedCombat;
+    private static int _trackedRound = -1;
+    private static int _buddyAttacksThisTurn;
+    private static ICombatState? _stockTrackedCombat;
+    private static int _totalStockThisCombat;
+
+    /// <summary>Total Stock amount accumulated during the current combat (used by Golden Hammer Strike).</summary>
+    public static int TotalStockThisCombat(ICombatState? combatState)
+    {
+        if (combatState == null || combatState != _stockTrackedCombat)
+        {
+            return 0;
+        }
+
+        return _totalStockThisCombat;
+    }
+
+    private static void RecordStockGain(Player summoner, int amount)
+    {
+        ICombatState? combatState = summoner.Creature.CombatState;
+        if (combatState == null || amount <= 0)
+        {
+            return;
+        }
+
+        if (combatState != _stockTrackedCombat)
+        {
+            _stockTrackedCombat = combatState;
+            _totalStockThisCombat = 0;
+        }
+
+        _totalStockThisCombat += amount;
+
+        if (summoner.PlayerCombatState != null)
+        {
+            foreach (GoldenHammerStrike hammer in summoner.PlayerCombatState.AllCards.OfType<GoldenHammerStrike>())
+            {
+                hammer.EnergyCost.AddThisCombat(-amount);
+            }
+        }
+    }
+
+    /// <summary>Number of companion attacks performed so far this turn.</summary>
+    public static int BuddyAttacksThisTurn(ICombatState? combatState)
+    {
+        if (combatState == null || combatState != _trackedCombat || combatState.RoundNumber != _trackedRound)
+        {
+            return 0;
+        }
+
+        return _buddyAttacksThisTurn;
+    }
+
+    private static void RecordBuddyAttack(ICombatState? combatState)
+    {
+        if (combatState == null)
+        {
+            return;
+        }
+
+        if (combatState != _trackedCombat || combatState.RoundNumber != _trackedRound)
+        {
+            _trackedCombat = combatState;
+            _trackedRound = combatState.RoundNumber;
+            _buddyAttacksThisTurn = 0;
+        }
+
+        _buddyAttacksThisTurn++;
+    }
+
+    /// <summary>Bonus damage added to companion attacks from companion-specific powers and relics.</summary>
+    public static decimal BuddyBonusDamage(Player? owner)
+    {
+        if (owner == null)
+        {
+            return 0m;
+        }
+
+        decimal powerBonus = owner.Creature.GetPowerAmount<SteelBondPower>();
+        decimal relicBonus = owner.Relics.OfType<IllegalModKit>().Sum(r => r.BuddyDamageBonus);
+        return powerBonus + relicBonus;
+    }
+
+    /// <summary>Static hover tip explaining the Stock (재고) keyword.</summary>
+    public static IHoverTip HoverTip()
+    {
+        return new HoverTip(
+            new LocString("static_hover_tips", "SUPERAXEBOT_STOCK.title"),
+            new LocString("static_hover_tips", "SUPERAXEBOT_STOCK.description"));
+    }
+
+    /// <summary>Dynamic hover tip showing the exact Stock (재고) HP amount for a card.</summary>
+    public static IHoverTip HoverTip(DynamicVar stockVar)
+    {
+        LocString title = new("static_hover_tips", "SUPERAXEBOT_STOCK_DYNAMIC.title");
+        LocString desc = new("static_hover_tips", "SUPERAXEBOT_STOCK_DYNAMIC.description");
+        title.Add("Stock", stockVar.IntValue);
+        desc.Add("Stock", stockVar.IntValue);
+        return new HoverTip(title, desc);
+    }
+
+    public static Creature? GetBuddy(Player player)
+    {
+        return player.Creature.CombatState?.Allies
+            .FirstOrDefault(creature => creature.Monster is AxebotBuddy && creature.PetOwner == player);
+    }
+
+    public static Creature? GetAliveBuddy(Player player)
+    {
+        return GetBuddy(player) is { IsAlive: true } buddy ? buddy : null;
+    }
+
+    public static bool IsBuddyAlive(Player player) => GetAliveBuddy(player) != null;
+
+    /// <summary>Summons the reserve Axebot with <paramref name="amount"/> HP, or increases its Max HP if alive.</summary>
+    public static async Task<Creature?> Stock(PlayerChoiceContext choiceContext, Player summoner, decimal amount,
+        AbstractModel? source = null)
+    {
+        if (amount <= 0m || summoner.Creature.CombatState == null)
+        {
+            return GetBuddy(summoner);
+        }
+
+        RecordStockGain(summoner, (int)amount);
+
+        if (CombatManager.Instance.IsInProgress)
+        {
+            SfxCmd.Play(AxebotBuddy.RespawnSfxPath);
+        }
+
+        Creature? buddy = GetBuddy(summoner);
+        if (buddy is { IsAlive: true })
+        {
+            await CreatureCmd.GainMaxHp(buddy, amount);
+            RestoreVisual(buddy);
+            return buddy;
+        }
+
+        bool isReviving = buddy != null;
+        if (isReviving)
+        {
+            summoner.PlayerCombatState?.AddPetInternal(buddy!);
+        }
+        else
+        {
+            buddy = await PlayerCmd.AddPet<AxebotBuddy>(summoner);
+            await PowerCmd.Apply<DieForYouPower>(choiceContext, buddy, 1m, null, null);
+            NCombatRoom.Instance?.GetCreatureNode(buddy)?.TrackBlockStatus(summoner.Creature);
+        }
+
+        PositionBuddy(summoner, buddy!);
+        RestoreVisual(buddy!);
+        await CreatureCmd.SetMaxHp(buddy!, amount);
+        await CreatureCmd.Heal(buddy!, amount, isReviving);
+        await CreatureCmd.TriggerAnim(buddy!, "Revive", 0f);
+        return buddy;
+    }
+
+    /// <summary>
+    /// Has the live companion strike a target (Shadow Partner / Bond attack).
+    /// Deals damage with the companion as the dealer (just like Osty), so it ignores the player's
+    /// Strength, Weak, and arm enchantments while still respecting target Vulnerable and companion powers.
+    /// </summary>
+    public static async Task BuddyAttack(PlayerChoiceContext choiceContext, Creature buddy, Creature target,
+        decimal damage, CardModel? cardSource = null, CardPlay? cardPlay = null)
+    {
+        if (!buddy.IsAlive || !target.IsAlive)
+        {
+            return;
+        }
+
+        RecordBuddyAttack(buddy.CombatState);
+        decimal total = damage + BuddyBonusDamage(buddy.PetOwner);
+        SfxCmd.Play(AxebotBuddy.AttackSfxPath);
+        await CreatureCmd.TriggerAnim(buddy, "Attack", 0.2f);
+        VfxCmd.PlayOnCreatureCenters([target], "vfx/vfx_attack_slash");
+        await CreatureCmd.Damage(choiceContext, target, total, ValueProp.Move, buddy, null, null);
+    }
+
+    /// <summary>Has the live companion strike ALL hittable enemies (unaffected by player Strength/Weak).</summary>
+    public static async Task BuddyAttackAll(PlayerChoiceContext choiceContext, Creature buddy,
+        IReadOnlyList<Creature> enemies, decimal damage)
+    {
+        if (!buddy.IsAlive || enemies.Count == 0)
+        {
+            return;
+        }
+
+        RecordBuddyAttack(buddy.CombatState);
+        decimal total = damage + BuddyBonusDamage(buddy.PetOwner);
+        SfxCmd.Play(AxebotBuddy.AttackSfxPath);
+        await CreatureCmd.TriggerAnim(buddy, "Attack", 0.2f);
+        VfxCmd.PlayOnCreatureCenters(enemies, "vfx/vfx_attack_slash");
+        await CompatCmd.DamageMany(choiceContext, enemies, total, ValueProp.Move, buddy, null, null);
+    }
+
+    /// <summary>Restores the companion's hidden sprite after Buddy Barrage dismantles it.</summary>
+    public static void RestoreVisual(Creature buddy)
+    {
+        if (NCombatRoom.Instance is not { } room)
+        {
+            return;
+        }
+
+        if (buddy.PetOwner != null
+            && room.GetCreatureNode(buddy.PetOwner.Creature)?.Body is { } ownerBody
+            && AxebotMoves.Of(ownerBody) is { } moves)
+        {
+            moves.BuddyBarrage.Rebuild();
+            moves.BuddyGulp.Rebuild();
+        }
+
+        if (room.GetCreatureNode(buddy) is { } node)
+        {
+            Node2D visual = node.Body ?? (Node2D)node.Visuals;
+            visual.Visible = true;
+        }
+    }
+
+    private static void PositionBuddy(Player summoner, Creature buddy)
+    {
+        if (NCombatRoom.Instance is not { } room)
+        {
+            return;
+        }
+
+        NCreature? playerNode = room.GetCreatureNode(summoner.Creature);
+        NCreature? buddyNode = room.GetCreatureNode(buddy);
+        if (playerNode != null && buddyNode != null)
+        {
+            buddyNode.Position = playerNode.Position + BuddyOffset;
+            if (buddyNode.Body is { } buddyBody
+                && summoner.Creature.GetPower<SurroundedPower>() is { } surrounded)
+            {
+                bool shouldFlip = (surrounded.Facing == SurroundedPower.Direction.Right && buddyBody.Scale.X > 0f)
+                    || (surrounded.Facing == SurroundedPower.Direction.Left && buddyBody.Scale.X < 0f);
+                if (shouldFlip)
+                {
+                    buddyBody.Scale *= new Vector2(-1f, 1f);
+                }
+            }
+        }
+    }
+}

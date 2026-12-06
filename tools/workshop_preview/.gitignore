@@ -1,0 +1,7 @@
+# Copied from the game by setup; not ours to commit.
+addons/
+animations/
+images/
+.godot/
+out/
+*.uid

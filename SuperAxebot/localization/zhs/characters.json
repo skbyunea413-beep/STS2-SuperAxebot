@@ -1,0 +1,16 @@
+{
+  "SUPERAXEBOT-AXEBOT_CHARACTER.title": "巨斧机器人",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.titleObject": "巨斧机器人",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.description": "曾守卫荣耀之路的量产警卫机器人。\n某一天，它突然觉醒了自己才是主角的事实。\n只要有零件，它就能成为任何存在。",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.pronounSubject": "它",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.pronounObject": "它",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.pronounPossessive": "它的",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.possessiveAdjective": "它的",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.aromaPrinciple": "[sine][gold]机油味、焦电线，以及满腔热血。[/gold][/sine]",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.banter.alive.endTurnPing": "哔哔。快点。",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.banter.dead.endTurnPing": "...",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.eventDeathPrevention": "备用机体还在待命。",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.goldMonologue": "[sine]这些钱足够再装一根钻头了……[/sine]",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.cardsModifierTitle": "巨斧机器人卡牌",
+  "SUPERAXEBOT-AXEBOT_CHARACTER.cardsModifierDescription": "巨斧机器人卡牌现在会出现在奖励与商店中。"
+}

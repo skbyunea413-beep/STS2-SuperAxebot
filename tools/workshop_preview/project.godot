@@ -1,0 +1,21 @@
+; Stand-alone preview of the workshop screen. See README.md in this folder.
+config_version=5
+
+[application]
+
+config/name="WorkshopPreview"
+run/main_scene="res://preview.tscn"
+config/features=PackedStringArray("4.5", "C#", "Mobile")
+
+[display]
+
+window/size/viewport_width=480
+window/size/viewport_height=270
+
+[dotnet]
+
+project/assembly_name="WorkshopPreview"
+
+[rendering]
+
+renderer/rendering_method="mobile"

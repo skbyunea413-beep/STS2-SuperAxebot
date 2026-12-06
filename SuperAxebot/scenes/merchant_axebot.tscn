@@ -1,0 +1,5 @@
+[gd_scene format=3]
+
+[node name="AxebotMerchant" type="Node2D"]
+
+[node name="AxebotStand" type="Node2D" parent="."]
