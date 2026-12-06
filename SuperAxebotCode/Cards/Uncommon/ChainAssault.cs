@@ -25,7 +25,7 @@ public sealed class ChainAssault() : SuperAxebotCard(1, CardType.Attack, CardRar
             return;
         }
 
-        int hits = 1 + StockCmd.BuddyAttacksThisTurn(CombatState);
+        int hits = 1 + StockCmd.BuddyAttacksThisTurn(CombatState, Owner);
         for (int i = 0; i < hits; i++)
         {
             if (!buddy.IsAlive || !cardPlay.Target.IsAlive)

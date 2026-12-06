@@ -1,6 +1,7 @@
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -30,19 +31,24 @@ public static class StockCmd
     private static readonly Vector2 BuddyOffset = new(355f, 10f);
     private static ICombatState? _trackedCombat;
     private static int _trackedRound = -1;
-    private static int _buddyAttacksThisTurn;
+    private static readonly Dictionary<Player, int> BuddyAttacksByPlayer = [];
     private static ICombatState? _stockTrackedCombat;
-    private static int _totalStockThisCombat;
+    private static readonly Dictionary<Player, int> TotalStockByPlayer = [];
 
-    /// <summary>Total Stock amount accumulated during the current combat (used by Golden Hammer Strike).</summary>
-    public static int TotalStockThisCombat(ICombatState? combatState)
+    /// <summary>Total Stock amount accumulated during the current combat for <paramref name="owner"/> (used by Golden Hammer Strike).</summary>
+    public static int TotalStockThisCombat(ICombatState? combatState, Player? owner = null)
     {
         if (combatState == null || combatState != _stockTrackedCombat)
         {
             return 0;
         }
 
-        return _totalStockThisCombat;
+        if (owner != null)
+        {
+            return TotalStockByPlayer.GetValueOrDefault(owner, 0);
+        }
+
+        return TotalStockByPlayer.Values.Sum();
     }
 
     private static void RecordStockGain(Player summoner, int amount)
@@ -56,10 +62,10 @@ public static class StockCmd
         if (combatState != _stockTrackedCombat)
         {
             _stockTrackedCombat = combatState;
-            _totalStockThisCombat = 0;
+            TotalStockByPlayer.Clear();
         }
 
-        _totalStockThisCombat += amount;
+        TotalStockByPlayer[summoner] = TotalStockByPlayer.GetValueOrDefault(summoner, 0) + amount;
 
         if (summoner.PlayerCombatState != null)
         {
@@ -70,20 +76,25 @@ public static class StockCmd
         }
     }
 
-    /// <summary>Number of companion attacks performed so far this turn.</summary>
-    public static int BuddyAttacksThisTurn(ICombatState? combatState)
+    /// <summary>Number of companion attacks performed so far this turn for <paramref name="owner"/>.</summary>
+    public static int BuddyAttacksThisTurn(ICombatState? combatState, Player? owner = null)
     {
         if (combatState == null || combatState != _trackedCombat || combatState.RoundNumber != _trackedRound)
         {
             return 0;
         }
 
-        return _buddyAttacksThisTurn;
+        if (owner != null)
+        {
+            return BuddyAttacksByPlayer.GetValueOrDefault(owner, 0);
+        }
+
+        return BuddyAttacksByPlayer.Values.Sum();
     }
 
-    private static void RecordBuddyAttack(ICombatState? combatState)
+    private static void RecordBuddyAttack(ICombatState? combatState, Player? owner)
     {
-        if (combatState == null)
+        if (combatState == null || owner == null)
         {
             return;
         }
@@ -92,10 +103,10 @@ public static class StockCmd
         {
             _trackedCombat = combatState;
             _trackedRound = combatState.RoundNumber;
-            _buddyAttacksThisTurn = 0;
+            BuddyAttacksByPlayer.Clear();
         }
 
-        _buddyAttacksThisTurn++;
+        BuddyAttacksByPlayer[owner] = BuddyAttacksByPlayer.GetValueOrDefault(owner, 0) + 1;
     }
 
     /// <summary>Bonus damage added to companion attacks from companion-specific powers and relics.</summary>
@@ -199,7 +210,7 @@ public static class StockCmd
             return;
         }
 
-        RecordBuddyAttack(buddy.CombatState);
+        RecordBuddyAttack(buddy.CombatState, buddy.PetOwner);
         decimal total = damage + BuddyBonusDamage(buddy.PetOwner);
         SfxCmd.Play(AxebotBuddy.AttackSfxPath);
         await CreatureCmd.TriggerAnim(buddy, "Attack", 0.2f);
@@ -216,7 +227,7 @@ public static class StockCmd
             return;
         }
 
-        RecordBuddyAttack(buddy.CombatState);
+        RecordBuddyAttack(buddy.CombatState, buddy.PetOwner);
         decimal total = damage + BuddyBonusDamage(buddy.PetOwner);
         SfxCmd.Play(AxebotBuddy.AttackSfxPath);
         await CreatureCmd.TriggerAnim(buddy, "Attack", 0.2f);
@@ -244,6 +255,10 @@ public static class StockCmd
         {
             Node2D visual = node.Body ?? (Node2D)node.Visuals;
             visual.Visible = true;
+            if (buddy.PetOwner != null && LocalContext.IsMe(buddy.PetOwner))
+            {
+                CompatCmd.SetCreatureInteractable(node, on: true, changeVisibilityImmediately: true);
+            }
         }
     }
 

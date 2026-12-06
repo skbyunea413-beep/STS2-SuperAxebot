@@ -647,7 +647,7 @@ public sealed class SynchroKick : IAxebotMove
             }
 
             Beat?.Invoke(beat);
-            if (beat == "hit")
+            if (beat == "hit" && _hero != null)
             {
                 _impact.Strike(_aim, _hero.Way);
             }

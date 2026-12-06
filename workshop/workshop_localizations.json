@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.2 - Live damage & active-enhancement previews on Great Eruption / Grand Eruption / Gamma-Ray Eruption / Drill Break and live 2x + Vulnerable damage preview on Synchro Kick; broad balance pass across 20 cards, Infinite Factory (once per turn), Illegal Mod Kit, and Toolbox."
+      "changeNote": "v0.1.3 - Fixed Backup Axebot health bar being hidden on Stable (0.111.x); fixed Dread Mode (Beta) character select background animation; fixed Hot Swap invincibility edge case; added Primordial Furnace arm effects to Gamma-Ray Eruption and Emergency Vent support; fixed Scrap Dredge selection prompt, res:// path slashes, multiplayer per-player Stock counters, and removed outdated Eternal text from descriptions."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.2 - 대분화 계열·드릴 돌파 실시간 강화/피해 미리보기 및 싱크로 킥 2배·취약 포함 실시간 피해 표시 추가; 무한 공장 턴당 1회 제한, 카드 20종 및 유물 2종(불법 개조 키트·공구함) 대규모 밸런스 조정."
+      "changeNote": "v0.1.3 - 정식버전(0.111.x) 동료 체력바 미표시 수정; 베타 공포 모드(Dread Mode) 캐릭터 선택 배경 연출 복구; 예비기 교체 무적 오발동 버그 수정; 감마선 대분화에 태초의 용광로 팔 효과 및 긴급 개방 지원 추가; 부품 인양 선택 안내문, res:// 경로 구분자, 멀티플레이 재고 카운터 분리 및 설명의 구버전 영원 문구 정리."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.2 - 为大喷发系列与钻头破击新增实时增伤及当前强化标签预览，为同步飞踢新增含双倍与易伤的实时伤害显示；限制无限工厂每回合触发 1 次，并调整 20 张卡牌与 2 件遗物（非法改造套件、工具箱）的数值平衡。"
+      "changeNote": "v0.1.3 - 修复正式版（0.111.x）伙伴血条不显示的问题；修复测试版恐惧模式（Dread Mode）选角背景动画缺失；修复备用机切换误触发无敌的漏洞；为伽马射线大喷发补全太初熔炉手臂效果与紧急释放支持；修复打捞零件选牌提示、res:// 路径斜杠、联机库存计数分离，并移除说明中过时的“永恒”描述。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.2 - 大噴火系・ドリルブレイクのリアルタイムダメージ＆強化効果プレビュー、シンクロキックの2倍・弱体込みリアルタイムダメージ表示を追加；無限工場を1ターン1回制限に調整し、カード20枚とレリック2種（違法改造キット・ツールボックス）をバランス調整。"
+      "changeNote": "v0.1.3 - 通常版（0.111.x）で相棒のHPバーが表示されない不具合を修正；ベータ版ドレッドモードのキャラ選択背景演出を修正；予備機交換の無敵誤発動を修正；ガンマ線大噴火に太初の溶鉱炉アーム効果と緊急解放対応を追加；パーツ引き揚げの選択プロンプト、res://パス区切り、マルチプレイ在庫カウント分離を修正し、説明文の古い永劫表記を削除。"
     }
   ]
 }

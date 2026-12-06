@@ -16,9 +16,9 @@ namespace SuperAxebot.SuperAxebotCode.Powers;
 /// 예비기 교체 (Hot Swap): Until your next turn, your companion intercepts ALL unblocked damage meant for you
 /// (including unpowered and multi-hit damage after it falls protecting you).
 /// </summary>
-public sealed class HotSwapPower : SuperAxebotPower, IAxebotAfterDeathListener
+public sealed class HotSwapPower : SuperAxebotPower
 {
-    private bool _interceptedIncomingDamage;
+    private bool _interceptedCurrentHit;
     private bool _buddyInterceptedDeath;
 
     public override PowerType Type => PowerType.Buff;
@@ -30,13 +30,30 @@ public sealed class HotSwapPower : SuperAxebotPower, IAxebotAfterDeathListener
     public override Creature ModifyUnblockedDamageTarget(Creature target, decimal amount, ValueProp props,
         Creature? dealer)
     {
-        if (target == Owner && Owner.Player != null && StockCmd.GetAliveBuddy(Owner.Player) is { } buddy)
+        if (target == Owner && amount > 0m && Owner.Player != null && StockCmd.GetAliveBuddy(Owner.Player) is { } buddy)
         {
-            _interceptedIncomingDamage = true;
+            _interceptedCurrentHit = true;
             return buddy;
         }
 
         return target;
+    }
+
+    public override Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result,
+        ValueProp props, Creature? dealer, CardModel? cardSource)
+    {
+        if (_interceptedCurrentHit)
+        {
+            if (target.Monster is AxebotBuddy && target.PetOwner == Owner.Player && result.WasTargetKilled)
+            {
+                _buddyInterceptedDeath = true;
+                Flash();
+            }
+
+            _interceptedCurrentHit = false;
+        }
+
+        return Task.CompletedTask;
     }
 
     public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer,
@@ -49,18 +66,6 @@ public sealed class HotSwapPower : SuperAxebotPower, IAxebotAfterDeathListener
         }
 
         return amount;
-    }
-
-    public Task OnCreatureDiedAsync(PlayerChoiceContext choiceContext, Creature creature,
-        bool wasRemovalPrevented, float deathAnimLength)
-    {
-        if (_interceptedIncomingDamage && creature.Monster is AxebotBuddy && creature.PetOwner == Owner.Player)
-        {
-            _buddyInterceptedDeath = true;
-            Flash();
-        }
-
-        return Task.CompletedTask;
     }
 
     public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants,

@@ -184,6 +184,7 @@
   "SUPERAXEBOT-EMP_JAM.description": "Enemy loses {StrengthLoss:diff()} [gold]Strength[/gold] this turn.\nIf your companion is alive, it deals {BuddyDamage:diff()} damage to the target.",
   "SUPERAXEBOT-SCRAP_DREDGE.title": "Scrap Dredge",
   "SUPERAXEBOT-SCRAP_DREDGE.description": "Return up to {Cards:diff()} [gold]Scrap[/gold] from your [gold]Exhaust Pile[/gold] into your [gold]Hand[/gold].",
+  "SUPERAXEBOT-SCRAP_DREDGE.selectionScreenPrompt": "Choose cards to return to your [gold]Hand[/gold].",
   "SUPERAXEBOT-BARRIER_SHATTER.title": "Barrier Shatter",
   "SUPERAXEBOT-BARRIER_SHATTER.description": "Remove your [gold]Barrier[/gold] and deal {Percent:diff()}% of its value as damage to ALL enemies.",
   "SUPERAXEBOT-ARM_CHECK.title": "Arm Check",

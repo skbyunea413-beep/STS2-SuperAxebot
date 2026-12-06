@@ -10,6 +10,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 using SuperAxebot.SuperAxebotCode.Commands;
 using SuperAxebot.SuperAxebotCode.Discs;
 using SuperAxebot.SuperAxebotCode.Moves;
+using SuperAxebot.SuperAxebotCode.Parts;
 using SuperAxebot.SuperAxebotCode.Powers;
 using SuperAxebot.SuperAxebotCode.Relics;
 
@@ -23,6 +24,9 @@ public sealed class GammaRayEruption() : SuperAxebotCard(2, CardType.Attack, Car
 {
     public override bool CanBeGeneratedInCombat => false;
     public override bool CanBeGeneratedByModifiers => false;
+    public override bool GainsBlock => FurnaceWallAmount > 0;
+
+    private int FurnaceWallAmount => IsMutable && Owner != null ? Owner.Creature.GetPowerAmount<FurnaceWallPower>() : 0;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -45,10 +49,12 @@ public sealed class GammaRayEruption() : SuperAxebotCard(2, CardType.Attack, Car
         int triggers = 1 + Owner.Creature.GetPowerAmount<DoubleEruptionPower>()
             + (furnace?.HasDisc(BossDiscId.EmperorCrab) == true ? 1 : 0);
 
+        bool applyArms = furnace?.AppliesArmsToEruption == true;
+        AxebotPart? strikeArm = applyArms ? PartInstaller.Docked(Owner, PartSlot.Strike) : null;
+        AxebotPart? defendArm = applyArms ? PartInstaller.Docked(Owner, PartSlot.Defend) : null;
+
         // Boss Disc, Primordial Furnace, and Furnace Charge damage boosts are applied via ModifyDamageAdditive.
         decimal baseDamage = DynamicVars.Damage.BaseValue;
-
-        int wallBlock = Owner.Creature.GetPowerAmount<FurnaceWallPower>();
 
         for (int t = 0; t < triggers; t++)
         {
@@ -91,8 +97,18 @@ public sealed class GammaRayEruption() : SuperAxebotCard(2, CardType.Attack, Car
             List<Creature> aliveVictims = victims.Where(v => v.IsAlive).ToList();
             if (aliveVictims.Count > 0)
             {
-                await PowerCmd.Apply<VulnerablePower>(choiceContext, aliveVictims,
-                    DynamicVars["VulnerablePower"].BaseValue, Owner.Creature, this);
+                decimal vuln = DynamicVars["VulnerablePower"].BaseValue + (strikeArm is SpikeArmPart ? 1m : 0m);
+                await PowerCmd.Apply<VulnerablePower>(choiceContext, aliveVictims, vuln, Owner.Creature, this);
+            }
+
+            if (defendArm is ShieldArmPart)
+            {
+                await CreatureCmd.GainBlock(Owner.Creature, ShieldArmPart.Bonus, ValueProp.Move, cardPlay);
+            }
+
+            if (defendArm is SpeakerArmPart && CombatState is { HittableEnemies.Count: > 0 })
+            {
+                await PowerCmd.Apply<WeakPower>(choiceContext, CombatState.HittableEnemies, 1m, Owner.Creature, this);
             }
 
             if (furnace != null)
@@ -126,9 +142,10 @@ public sealed class GammaRayEruption() : SuperAxebotCard(2, CardType.Attack, Car
                 }
             }
 
+            int wallBlock = FurnaceWallAmount;
             if (wallBlock > 0)
             {
-                await CreatureCmd.GainBlock(Owner.Creature, wallBlock, ValueProp.Unpowered, null);
+                await CreatureCmd.GainBlock(Owner.Creature, wallBlock, ValueProp.Move, cardPlay);
             }
         }
     }

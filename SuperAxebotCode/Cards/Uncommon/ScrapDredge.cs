@@ -33,7 +33,7 @@ public sealed class ScrapDredge() : SuperAxebotCard(1, CardType.Skill, CardRarit
             ? scraps
             : await CardSelectCmd.FromSimpleGrid(
                 choiceContext, scraps, Owner,
-                new CardSelectorPrefs(CardSelectorPrefs.DiscardSelectionPrompt, 0, maxCount));
+                new CardSelectorPrefs(SelectionScreenPrompt, 0, maxCount));
         await CardPileCmd.Add(picked, PileType.Hand);
     }
 

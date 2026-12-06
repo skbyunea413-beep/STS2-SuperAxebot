@@ -57,7 +57,9 @@ public sealed class GrandEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
 
     /// <summary>This card's own picture if the mod has one, 대분화's if not.</summary>
     private static string Picture(params string[] folders) =>
-        ResourceLoader.Exists(Path.Join([MainFile.ResPath, "images", .. folders, OwnPicture])) ? OwnPicture : BorrowedPicture;
+        ResourceLoader.Exists($"{MainFile.ResPath}/images/{string.Join("/", folders)}/{OwnPicture}")
+            ? OwnPicture
+            : BorrowedPicture;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

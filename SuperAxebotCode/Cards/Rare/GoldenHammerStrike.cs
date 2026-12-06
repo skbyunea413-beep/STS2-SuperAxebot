@@ -28,7 +28,7 @@ public sealed class GoldenHammerStrike() : SuperAxebotCard(20, CardType.Attack, 
             return Task.CompletedTask;
         }
 
-        int gained = StockCmd.TotalStockThisCombat(CombatState);
+        int gained = StockCmd.TotalStockThisCombat(CombatState, Owner);
         if (gained > 0)
         {
             EnergyCost.AddThisCombat(-gained);

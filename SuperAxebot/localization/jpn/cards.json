@@ -184,6 +184,7 @@
   "SUPERAXEBOT-EMP_JAM.description": "このターン、対象の敵の[gold]筋力[/gold]を{StrengthLoss:diff()}失わせる。\n相棒が生存していれば、相棒が対象に{BuddyDamage:diff()}ダメージを与える。",
   "SUPERAXEBOT-SCRAP_DREDGE.title": "パーツ引き揚げ",
   "SUPERAXEBOT-SCRAP_DREDGE.description": "[gold]廃棄札[/gold]から[gold]スクラップ[/gold]を最大{Cards:diff()}枚[gold]手札[/gold]に戻す。",
+  "SUPERAXEBOT-SCRAP_DREDGE.selectionScreenPrompt": "[gold]手札[/gold]に戻すカードを選択。",
   "SUPERAXEBOT-BARRIER_SHATTER.title": "力場崩壊",
   "SUPERAXEBOT-BARRIER_SHATTER.description": "自身の[gold]バリア[/gold]を解除し、その数値の{Percent:diff()}%のダメージをすべての敵に与える。",
   "SUPERAXEBOT-ARM_CHECK.title": "武装点検",

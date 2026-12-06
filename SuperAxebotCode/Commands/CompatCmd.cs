@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -37,6 +38,18 @@ public static class CompatCmd
             typeof(IRunState), typeof(ICombatState), typeof(Creature), typeof(decimal),
             typeof(ValueProp), typeof(Creature), typeof(CardModel)
         ],
+        modifiers: null);
+    private static readonly MethodInfo? SetIsInteractable2 = typeof(NCreature).GetMethod(
+        "SetIsInteractable",
+        BindingFlags.Public | BindingFlags.Instance,
+        binder: null,
+        [typeof(bool), typeof(bool)],
+        modifiers: null);
+    private static readonly MethodInfo? ToggleIsInteractable1 = typeof(NCreature).GetMethod(
+        "ToggleIsInteractable",
+        BindingFlags.Public | BindingFlags.Instance,
+        binder: null,
+        [typeof(bool)],
         modifiers: null);
 
     private static MethodInfo? FindDamageMany(int paramCount)
@@ -139,6 +152,23 @@ public static class CompatCmd
             ? target.CurrentHp
             : target.CurrentHp + target.Block;
         return amount >= effectiveThreshold;
+    }
+
+    /// <summary>
+    /// Toggles an <see cref="NCreature"/>'s interactability and health-bar visibility across both
+    /// Stable 0.111.0 (<c>ToggleIsInteractable(bool)</c>) and Beta 0.114.0+ (<c>SetIsInteractable(bool, bool)</c>).
+    /// Required on Stable because vanilla <c>NCombatRoom.AddCreature</c> disables non-Osty pets' health bars.
+    /// </summary>
+    public static void SetCreatureInteractable(NCreature creatureNode, bool on, bool changeVisibilityImmediately = true)
+    {
+        if (SetIsInteractable2 != null)
+        {
+            SetIsInteractable2.Invoke(creatureNode, [on, changeVisibilityImmediately]);
+        }
+        else if (ToggleIsInteractable1 != null)
+        {
+            ToggleIsInteractable1.Invoke(creatureNode, [on]);
+        }
     }
 }
 

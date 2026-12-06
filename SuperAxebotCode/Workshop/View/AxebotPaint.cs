@@ -424,7 +424,7 @@ public sealed class AxebotPainter
             material.SetShaderParameter(LampShade, shade);
             material.SetShaderParameter(LampReach, reach);
             material.SetShaderParameter(LampRange, range);
-            material.SetShaderParameter(LampFlicker, flicker);
+            material.SetShaderParameter(LampFlicker, flicker is not null ? Variant.From(flicker) : default);
         }
     }
 

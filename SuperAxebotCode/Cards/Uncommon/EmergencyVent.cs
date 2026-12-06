@@ -3,7 +3,9 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using SuperAxebot.SuperAxebotCode.Cards.Basic;
+using SuperAxebot.SuperAxebotCode.Cards.Token;
 using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
@@ -18,10 +20,13 @@ public sealed class EmergencyVent() : SuperAxebotCard(0, CardType.Skill, CardRar
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        IEnumerable<GreatEruptionCard> eruptions = (Owner.PlayerCombatState?.AllCards ?? [])
-            .OfType<GreatEruptionCard>()
-            .Where(c => c.Pile is not { Type: PileType.Hand });
-        await CardPileCmd.Add(eruptions, PileType.Hand);
+        List<CardModel> eruptions = (Owner.PlayerCombatState?.AllCards ?? [])
+            .Where(c => c is (GreatEruptionCard or GammaRayEruption) && c.Pile is not { Type: PileType.Hand })
+            .ToList();
+        if (eruptions.Count > 0)
+        {
+            await CardPileCmd.Add(eruptions, PileType.Hand);
+        }
         await PowerCmd.Apply<FurnaceChargePower>(choiceContext, Owner.Creature,
             DynamicVars["FurnaceChargePower"].BaseValue, Owner.Creature, this);
     }

@@ -1,3 +1,4 @@
+using System.Reflection;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Nodes.Screens.CharacterSelect;
@@ -75,18 +76,46 @@ public static class SelectBackground
         }
     }
 
+    private static void AttachTo(Node screen)
+    {
+        Control? backgrounds = screen.GetNodeOrNull<Control>("AnimatedBg")
+            ?? screen.GetNodeOrNull<Control>("%AnimatedBg")
+            ?? screen.FindChild("AnimatedBg", recursive: true, owned: false) as Control;
+        if (backgrounds == null)
+        {
+            return;
+        }
+
+        WarmUp();
+        backgrounds.ChildEnteredTree += Fill;
+        foreach (Node existing in backgrounds.GetChildren())
+        {
+            Fill(existing);
+        }
+    }
+
     [HarmonyPatch(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen._Ready))]
     private static class WhenTheScreenOpens
     {
-        private static void Postfix(NCharacterSelectScreen __instance)
-        {
-            if (__instance.GetNodeOrNull<Control>("AnimatedBg") is not { } backgrounds)
-            {
-                return;
-            }
+        private static void Postfix(NCharacterSelectScreen __instance) => AttachTo(__instance);
+    }
 
-            WarmUp();
-            backgrounds.ChildEnteredTree += Fill;
-        }
+    /// <summary>
+    /// Also hooks STS2 Beta 0.113.0+'s Dread Mode character select screen (<c>NDreadScreen</c>) via reflection
+    /// so the single DLL stays compatible with Stable 0.111.0 where <c>NDreadScreen</c> does not exist.
+    /// </summary>
+    [HarmonyPatch]
+    private static class WhenTheDreadScreenOpens
+    {
+        private static MethodBase? DreadReady =>
+            AccessTools.Method(
+                AccessTools.TypeByName("MegaCrit.Sts2.Core.Nodes.Screens.Dread.NDreadScreen"),
+                "_Ready");
+
+        public static bool Prepare() => DreadReady != null;
+
+        public static MethodBase TargetMethod() => DreadReady!;
+
+        private static void Postfix(Node __instance) => AttachTo(__instance);
     }
 }
