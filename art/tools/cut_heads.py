@@ -3,8 +3,12 @@ every head laid on a same-sized card with the middle of its collar's underside a
 the same width, so the game can seat any of them with one set of numbers.
 
     python art/tools/cut_heads.py <sheet.png> name,name,...  [<sheet.png> name,name,...]
+    python art/tools/cut_heads.py --stand <sheet.png> name,name,...
 
 Names go left to right, top to bottom; the grid is read from the file name (_3x2p1_), else 4 across, 3 down.
+A name of "-" skips that head. --stand is for heads drawn on a thin stub instead of a collar (plain things
+worn as they are: a pot, a cone): the stub is cut off and the thing is stood on the collar ring kept in
+art/tools/head_collar.png (the bucket head's), at the bucket's size.
 Cards land in art/gen/heads/cut/<name>.png with cut.json beside them.
 """
 
@@ -25,6 +29,9 @@ COLLAR = 260
 # made this much smaller about the seat, so that all heads are about one size on the body (their collars end
 # up a little narrower than the others').
 SMALLER = {"duck": 0.87, "hero": 0.86, "tv": 0.84, "toaster": 0.80, "kettle": 0.93, "shark": 0.93}
+# The other way for heads stood on the borrowed collar (--stand) whose handles or flange made them come out
+# small.
+SMALLER |= {"pot": 1.22, "funnel": 1.12, "cone": 0.94}
 
 
 def keyed(picture: Image.Image) -> np.ndarray:
@@ -133,6 +140,22 @@ def cells(picture: Image.Image, columns: int, rows: int = 3) -> list[list[Image.
                     todo.append(near)
                     seen.append(near)
         spans.append(np.array(seen))
+    # Two heads, one above the other, that touch (a tall head's top under its neighbour's foot) came out as
+    # one island: it is parted along its thinnest row of blocks near the line between the two cells.
+    for number in range(1, len(spans) + 1):
+        seen = spans[number - 1]
+        top, bottom = seen[:, 0].min(), seen[:, 0].max()
+        if (bottom - top + 1) * block < 1.15 * height / rows:
+            continue
+        line = round((top + bottom + 1) / 2 * block * rows / height) * height / rows / block
+        near = [y for y in range(top + 1, bottom) if abs(y - line) < 0.15 * height / rows / block]
+        if not near:
+            continue
+        cut = min(near, key=lambda y: (int((seen[:, 0] == y).sum()), abs(y - line)))
+        lower = seen[seen[:, 0] >= cut]
+        spans[number - 1] = seen[seen[:, 0] < cut]
+        spans.append(lower)
+        islands[lower[:, 0], lower[:, 1]] = len(spans)
     owner: dict[tuple[int, int], list[int]] = {}
     for number, seen in enumerate(spans, start=1):
         if len(seen) * block * block < width * height * 0.001:
@@ -204,6 +227,27 @@ def card(piece: Image.Image, name: str = "") -> tuple[Image.Image, bool]:
     return sheet, collar(piece) is not None
 
 
+def stood(piece: Image.Image, name: str = "") -> Image.Image:
+    """A thing drawn on a thin stub, with the stub cut off, stood on the borrowed collar ring."""
+    solid = np.asarray(piece)[..., 3] > 128
+    spans = [np.where(row)[0] for row in solid]
+    widths = np.array([span[-1] - span[0] + 1 if len(span) else 0 for span in spans])
+    # How wide the thing itself is: thin things on it (a sprout, a flag) do not count.
+    body = float(np.percentile(widths[widths > 0], 85))
+    # The stub: the run of narrow rows at the foot.
+    foot = len(widths)
+    while foot > 0 and widths[foot - 1] < 0.45 * body:
+        foot -= 1
+    piece = piece.crop((0, 0, piece.width, foot))
+    span = spans[foot - 1]
+    scale = STAND_WIDE / body * SMALLER.get(name, 1.0)
+    small = piece.resize((max(1, round(piece.width * scale)), max(1, round(piece.height * scale))), Image.LANCZOS)
+    sheet = Image.open(COLLAR_PICTURE).convert("RGBA")
+    middle = (span[0] + span[-1]) / 2
+    sheet.alpha_composite(small, (round(STAND_AT[0] - middle * scale), round(STAND_AT[1] - foot * scale)))
+    return sheet
+
+
 def lit_screen(card_picture: Image.Image) -> Image.Image:
     """The TV's grey screen made to glow in the furnace's orange (the colour the other heads' grates have, so
     the game's paint takes it for glow and turns it with the furnace), with its eyes and mouth white, and the
@@ -239,6 +283,12 @@ def lit_screen(card_picture: Image.Image) -> Image.Image:
     return Image.fromarray(data.round().astype(np.uint8))
 
 
+# For --stand: the collar ring on a card, the spot on it where the middle of a thing's foot goes, and how
+# wide the thing is made (the bucket is about this wide).
+COLLAR_PICTURE = Path(__file__).with_name("head_collar.png")
+STAND_AT = (478, 716)
+STAND_WIDE = 300
+
 # The screen's spill: (how far it is blurred in card pixels, how strong).
 SPILL = ((7, 0.55), (24, 0.5))
 # How solid the white of the eyes and mouth is over the screen's orange: at 1 they outshine the screen.
@@ -250,6 +300,8 @@ TOUCH = {"tv": lit_screen}
 
 def main() -> None:
     arguments = sys.argv[1:]
+    stand = "--stand" in arguments
+    arguments = [argument for argument in arguments if argument != "--stand"]
     if not arguments or len(arguments) % 2:
         sys.exit(__doc__)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -259,11 +311,13 @@ def main() -> None:
         columns, rows = grid_of(path)
         pieces = [piece for row in cells(Image.open(path), columns, rows) for piece in row]
         for name, piece in zip(names.split(","), pieces):
-            picture, seated = card(piece, name)
+            if name == "-":
+                continue
+            picture, seated = (stood(piece, name), True) if stand else card(piece, name)
             if name in TOUCH:
                 picture = TOUCH[name](picture)
             picture.save(OUT / f"{name}.png")
-            notes[name] = {"from": path.name, "collar": seated}
+            notes[name] = {"from": path.name, "collar": "borrowed" if stand else seated}
             print(name, "ok" if seated else "NO COLLAR: placed by guess")
     listing = OUT / "cut.json"
     known = json.loads(listing.read_text(encoding="utf-8")) if listing.exists() else {}

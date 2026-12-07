@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.7 - Arm Parts & Vanilla Enchantments now fully stack! Fixed Nutritious Soup (Tezcatara's Ember), Sharp, Nimble, Goopy, and other enchantments being blocked by docked arm parts; cards now keep vanilla enchantments permanently even when swapping/unequipping arms (including through Black Hole Form), continue receiving docked arm effects in combat, and display stacked enchantment badges, extra card text, and hover tips together."
+      "changeNote": "v0.1.8 - Custom Move Speed/Skip Sync & Cosmetic Move Fixes! Fixed Synchro Kick and other custom combat animations playing seconds behind damage in Instant mode or with external speed/skip mods: Instant mode now skips custom attack/skill animations so damage resolves immediately, Fast mode plays custom moves at 1.5x speed in sync with hit timing, external Cmd.Wait speed/skip mods are automatically detected to stop or accelerate moves to finish cleanly, and cut-in/golden-hammer textures are preloaded at combat start. Also fixed custom heads and grafted monster arms during multi-part moves (Buddy Barrage, Buddy Gulp, Sacrifice Cannon, Truck Rush) and hid overlapping grafted arms during Drill Break, Megaton Strike, and Golden Hammer Strike."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.7 - 개조 팔과 바닐라 인챈트 완전 중첩 지원! 팔을 장착한 상태에서 영양만점 수프(테즈카타라의 잉걸불), 예리함, 민첩함, 끈적함 등의 바닐라 인챈트가 막히던 버그를 수정했습니다. 이제 바닐라 인챈트가 정상 적용되어 팔을 교체·해제하거나 블랙홀 형상으로 변환해도 유지되며, 장착 중인 팔 효과도 함께 적용되고 카드 왼쪽 인챈트 배지·추가 문구·툴팁이 나란히 표시됩니다."
+      "changeNote": "v0.1.8 - 커스텀 모션 배속·스킵 동기화 및 커스텀 머리/팔 연출 수정! 인스턴트 모드나 외부 배속/스킵 모드 사용 시 싱크로 킥 등의 커스텀 애니메이션이 공격 시점보다 한참 뒤에 재생되던 문제를 수정했습니다. 이제 인스턴트 모드에서는 커스텀 공격/스킬 모션을 스킵해 대미지가 즉시 적용되며, 빠른 모드에서는 모션과 타격 타이밍이 함께 1.5배속으로 맞춰집니다. 외부 배속/스킵 모드가 대기 시간을 단축·스킵해도 자동으로 감지해 모션을 중단하거나 배속 마무리하며, 컷인·황금 망치 텍스처를 전투 시작 시 미리 로드합니다. 또한 동료 난타·동료 흡입·동료 희생포·변신 돌진에서 커스텀 머리와 개조 팔이 정상 반영되고, 드릴 돌파·메가톤 타격·황금 망치 타격 중 겹치는 개조 팔을 숨기도록 개선했습니다."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.7 - 改造手臂与原版附魔现已完全兼容叠加！修复装配手臂时营养汤（特兹卡塔拉余烬）、锋利、灵巧、黏滑等原版附魔被阻挡的BUG。现在原版附魔可正常生效，更换/卸下手臂或通过黑洞形态转变后均会保留，已装配的手臂效果也会同时生效，并在卡牌左侧堆叠显示附魔徽章、额外文本与悬停提示。"
+      "changeNote": "v0.1.8 - 自定义动作倍速/跳过同步及自定义头部/手臂演出修复！ 修复了在即时模式或使用外部倍速/跳过模组时，同步飞踢等自定义战斗动画在攻击结算很久之后才播放的问题。现在即时模式会跳过自定义攻击/技能动画并直接结算伤害，快速模式会将自定义动作与命中时机同步加速至1.5倍速；外部倍速/跳过模组缩短或跳过等待时间时也会自动检测并停止或加速收尾，同时在战斗开始时预加载切入图与黄金重锤贴图。此外还修复了同伴乱打、同伴吸入、同伴牺牲炮、变形突进中自定义头部与改造手臂的显示，并在钻头突破、百万吨重击与黄金重锤重击时隐藏重叠的改造手臂。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.7 - 改造アームとバニラエンチャントが完全共存・重複対応！アーム装着中に栄養満点スープ（テズカタラの残り火）、鋭利、俊敏、ねばねば等のバニラエンチャントが付与できなかった不具合を修正。アームの換装・解除やブラックホール形態への変換後もバニラエンチャントが維持され、装着中アームの効果も同時に発動し、カード左側のエンチャントバッジ・追加テキスト・ツールチップも縦に並んで表示されます。"
+      "changeNote": "v0.1.8 - カスタムモーションの倍速・スキップ同期＆カスタム頭・アーム演出修正！ インスタントモードや外部の倍速・スキップMOD使用時に、シンクロキック等のカスタム演出が攻撃タイミングより大きく遅れて再生される不具合を修正しました。インスタントモードではカスタム攻撃・スキル演出をスキップして即座にダメージが入り、高速モードでは演出とヒットタイミングを1.5倍速で同期します。外部MODによる待機短縮・スキップも自動検知して演出を中断・加速させ、カットインや黄金ハンマーのテクスチャも戦闘開始時に事前読み込みします。また仲間乱打・仲間吸引・仲間犠牲砲・変形突進でカスタム頭部と改造アームが正しく反映され、ドリル突破・メガトンストライク・黄金ハンマー打撃中に重なる改造アームを非表示にするよう修正しました。"
     }
   ]
 }

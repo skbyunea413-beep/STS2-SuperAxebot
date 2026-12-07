@@ -1,4 +1,5 @@
 using Godot;
+using SuperAxebot.SuperAxebotCode.Workshop.View;
 
 namespace SuperAxebot.SuperAxebotCode.Moves.View;
 
@@ -425,6 +426,7 @@ public sealed class GoldenHammerBlow : IAxebotMove
         if (_hid)
         {
             _hammerSlot?.Call(SetColor, Colors.White);
+            ArmGraftMount.Of(_sprite)?.SetAway(AxebotRig.HammerArm, false);
             _hid = false;
         }
 
@@ -531,12 +533,15 @@ public sealed class GoldenHammerBlow : IAxebotMove
         bool big = t >= Call && t < Small && _picture.Texture != null;
         if (big)
         {
+            // An arm grafted in the hammer's place makes way too.
             _hammerSlot?.Call(SetColor, Unseen);
+            ArmGraftMount.Of(_sprite)?.SetAway(AxebotRig.HammerArm, true);
             _hid = true;
         }
         else if (_hid)
         {
             _hammerSlot?.Call(SetColor, Colors.White);
+            ArmGraftMount.Of(_sprite)?.SetAway(AxebotRig.HammerArm, false);
             _hid = false;
         }
 

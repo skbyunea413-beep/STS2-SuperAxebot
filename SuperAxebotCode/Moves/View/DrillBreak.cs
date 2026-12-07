@@ -1,4 +1,5 @@
 using Godot;
+using SuperAxebot.SuperAxebotCode.Workshop.View;
 
 namespace SuperAxebot.SuperAxebotCode.Moves.View;
 
@@ -484,6 +485,7 @@ public sealed class DrillBreak : IAxebotMove
         if (_hidAxe)
         {
             _axeSlot?.Call(SetColor, Colors.White);
+            ArmGraftMount.Of(_sprite)?.SetAway(AxebotRig.AxeArm, false);
             _hidAxe = false;
         }
 
@@ -563,16 +565,18 @@ public sealed class DrillBreak : IAxebotMove
             _puppet.Add(_cog, BonePuppet.Channel.Y, Mathf.Sin(_clock * 97f) * 14f);
         }
 
-        // The axe makes way for the drill.
+        // The axe makes way for the drill, and so does an arm grafted in the axe's place.
         bool drilling = t >= Sprout && t < Shrunk;
         if (drilling)
         {
             _axeSlot?.Call(SetColor, new Color(1f, 1f, 1f, 0f));
+            ArmGraftMount.Of(_sprite)?.SetAway(AxebotRig.AxeArm, true);
             _hidAxe = true;
         }
         else if (_hidAxe)
         {
             _axeSlot?.Call(SetColor, Colors.White);
+            ArmGraftMount.Of(_sprite)?.SetAway(AxebotRig.AxeArm, false);
             _hidAxe = false;
         }
 

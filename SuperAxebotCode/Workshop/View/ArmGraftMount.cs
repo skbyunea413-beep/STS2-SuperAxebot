@@ -37,6 +37,7 @@ public sealed class ArmGraftMount
         public int MountFrames;
         public int DonorPasses;
         public bool DonorAnchored;
+        public bool Away;
     }
 
     private static readonly Dictionary<ulong, ArmGraftMount> Known = [];
@@ -104,7 +105,37 @@ public sealed class ArmGraftMount
         SetGraft(AxebotRig.HammerArm, hammerGraft);
     }
 
-    public void SetGraft(int limb, AxebotRig.Graft? graft)
+    /// <summary>True puts a limb's graft out of sight without taking it off: a move has put something else
+    /// in the hand's place for now (a drill, a hammer grown huge, a copy of the arm that flies off).</summary>
+    public void SetAway(int limb, bool away)
+    {
+        if (limb >= 0 && limb < _limbs.Length)
+        {
+            _limbs[limb].Away = away;
+        }
+    }
+
+    /// <summary>Puts the graft one sprite wears on a limb on a copy of that sprite too (a move that takes the
+    /// sprite apart makes such copies, and the arm that flies off must be the one that was worn). Null when
+    /// that limb has no graft.</summary>
+    public static ArmGraftMount? CopyTo(Node2D from, Node2D copy, int limb)
+    {
+        if (Of(from) is not { } worn || limb < 0 || limb >= worn._limbs.Length || worn._limbs[limb].Graft is not { } graft)
+        {
+            return null;
+        }
+
+        // The copy's arm takes the very paint the worn one has: the painter keeps every paint it hands out,
+        // and a move makes copies each time it plays.
+        Variant paint = worn._limbs[limb].Donor is { } donor && GodotObject.IsInstanceValid(donor) ? donor.Get("normal_material") : default;
+        ArmGraftMount? made = Attach(copy, worn._painter);
+        made?.SetGraft(limb, graft, paint.VariantType == Variant.Type.Object ? paint.AsGodotObject() as Material : null);
+        return made;
+    }
+
+    public void SetGraft(int limb, AxebotRig.Graft? graft) => SetGraft(limb, graft, null);
+
+    private void SetGraft(int limb, AxebotRig.Graft? graft, Material? paint)
     {
         if (limb < 0 || limb >= _limbs.Length)
         {
@@ -204,7 +235,15 @@ public sealed class ArmGraftMount
         Node2D mount = new() { Modulate = new Color(1f, 1f, 1f, 0f) };
         mount.AddChild(donor);
         (state.Seat ?? _sprite).AddChild(mount);
-        _painter?.PaintGuest(donor);
+        if (paint != null)
+        {
+            donor.Set("normal_material", paint);
+        }
+        else
+        {
+            _painter?.PaintGuest(donor);
+        }
+
         state.Mount = mount;
         state.Donor = donor;
     }
@@ -255,7 +294,7 @@ public sealed class ArmGraftMount
             mount.Transform = worn;
             state.MountFrames++;
             bool ready = state.MountFrames > 2 && state.DonorPasses >= 3 && state.DonorAnchored;
-            mount.Modulate = ready ? Colors.White : new Color(1f, 1f, 1f, 0f);
+            mount.Modulate = ready && !state.Away ? Colors.White : new Color(1f, 1f, 1f, 0f);
         }
     }
 }

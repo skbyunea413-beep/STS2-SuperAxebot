@@ -1,4 +1,5 @@
 using Godot;
+using SuperAxebot.SuperAxebotCode.Workshop.View;
 
 namespace SuperAxebot.SuperAxebotCode.Moves.View;
 
@@ -51,6 +52,7 @@ internal sealed class SpineParts
     private readonly int[] _shadows;
     private readonly GodotObject? _state;
     private readonly float _pace;
+    private int[] _head = []; // the head's pictures, when a head card is worn over them
 
     public List<Part> Parts { get; } = [];
 
@@ -133,14 +135,24 @@ internal sealed class SpineParts
         Color[] colours = new Color[count];
         List<int> usable = [];
         List<int> shadows = [];
+        // A head card worn over the head (HeadMount) keeps the head's own pictures see-through: they are a
+        // part all the same, and its copy wears the card.
+        bool card = HeadMount.WornOn(sprite);
+        List<int> head = [];
         for (int i = 0; i < count; i++)
         {
             GodotObject slot = slots[i];
             names[i] = slot.Call("get_data").AsGodotObject()?.Call("get_name").AsString() ?? "";
             colours[i] = slot.Call("get_color").AsColor();
-            if (slot.Call("get_attachment").AsGodotObject() == null || colours[i].A < 0.02f)
+            bool worn = card && HeadMount.Slots.Contains(names[i]);
+            if (slot.Call("get_attachment").AsGodotObject() == null || (colours[i].A < 0.02f && !worn))
             {
                 continue;
+            }
+
+            if (worn)
+            {
+                head.Add(i);
             }
 
             if (names[i].Contains("shadow", StringComparison.OrdinalIgnoreCase))
@@ -183,7 +195,7 @@ internal sealed class SpineParts
         }
 
         Vector2 middle = usable.Aggregate(Vector2.Zero, (sum, slot) => sum + places[slot]) / usable.Count;
-        SpineParts made = new(sprite, skeleton, slots, bones, colours, shadows.ToArray(), middle);
+        SpineParts made = new(sprite, skeleton, slots, bones, colours, shadows.ToArray(), middle) { _head = head.ToArray() };
 
         // The pose it is caught in: its animation and how far into it, held still from now on.
         string animation = "";
@@ -241,6 +253,11 @@ internal sealed class SpineParts
                 part.Mine[slot] = true;
             }
 
+            if (members.Any(head.Contains))
+            {
+                HeadMount.CopyTo(sprite, copy);
+            }
+
             // Out of sight until it comes off: the first frame it would show the whole of the original.
             copy.Modulate = Unseen;
             copy.Connect(BeforePose, Callable.From((GodotObject _) =>
@@ -287,6 +304,11 @@ internal sealed class SpineParts
         {
             _hidden[slot] = true;
         }
+
+        if (part.Members.Any(_head.Contains) && GodotObject.IsInstanceValid(_sprite) && HeadMount.Of(_sprite) is { } card)
+        {
+            card.Away = true;
+        }
     }
 
     /// <summary>Call each frame once the original's animation has posed it: keeps the parts that have come
@@ -314,6 +336,11 @@ internal sealed class SpineParts
         if (GodotObject.IsInstanceValid(_sprite))
         {
             _state?.Call("set_time_scale", _pace);
+            if (_head.Length > 0 && HeadMount.Of(_sprite) is { } card)
+            {
+                card.Away = false;
+            }
+
             for (int i = 0; i < _slots.Length; i++)
             {
                 if (_hidden[i] || _shadows.Contains(i))

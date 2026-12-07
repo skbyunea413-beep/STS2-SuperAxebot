@@ -81,6 +81,25 @@ public sealed class HeadMount
     /// <summary>The mount hung on this sprite by <see cref="Attach"/>, if any.</summary>
     public static HeadMount? Of(Node2D sprite) => Known.GetValueOrDefault(sprite.GetInstanceId());
 
+    /// <summary>True when this sprite wears a card: its own head pictures are see-through then, which is no
+    /// sign that it has no head.</summary>
+    public static bool WornOn(Node2D sprite) => Of(sprite) is { Worn: true };
+
+    /// <summary>Puts the card one sprite wears on a copy of that sprite too (a move that takes the sprite apart
+    /// makes such copies, and the head that flies off must be the one that was worn). Null when no card is
+    /// worn.</summary>
+    public static HeadMount? CopyTo(Node2D from, Node2D copy)
+    {
+        if (Of(from) is not { _picture.Texture: { } card } worn)
+        {
+            return null;
+        }
+
+        HeadMount? made = Attach(copy, worn._paint);
+        made?.Wear(card);
+        return made;
+    }
+
     /// <summary>True while a card is worn.</summary>
     public bool Worn => _picture != null;
 

@@ -19,6 +19,13 @@ public sealed class AxebotMoves
     private readonly Node2D _sprite;
     private readonly BonePuppet _puppet;
     private readonly FurnaceHatch _hatch;
+    private ulong _lastPoseFrame = ulong.MaxValue;
+
+    /// <summary>Playback speed multiplier applied to active moves (1.0 in Normal, 1.5 in Fast, higher when catching up).</summary>
+    public float SpeedScale { get; set; } = 1f;
+
+    /// <summary>Accumulated process delta time (already scaled by <see cref="Engine.TimeScale"/>) across Spine updates.</summary>
+    public float Elapsed { get; private set; }
 
     private readonly IAxebotMove[] _all;
 
@@ -315,14 +322,30 @@ public sealed class AxebotMoves
         {
             move.Stop();
         }
+
+        SpeedScale = 1f;
     }
 
     private void Pose()
     {
-        float delta = (float)_sprite.GetProcessDeltaTime();
-        foreach (IAxebotMove move in _all)
+        ulong frame = Engine.GetProcessFrames();
+        float rawDelta = frame == _lastPoseFrame ? 0f : (float)_sprite.GetProcessDeltaTime();
+        _lastPoseFrame = frame;
+        Elapsed += rawDelta;
+
+        float speed = Mathf.Max(SpeedScale, 0.1f);
+        float scaledDelta = rawDelta * speed;
+        foreach (IAxebotMove move in _acts)
         {
-            move.Pose(delta);
+            move.Pose(scaledDelta);
+        }
+
+        Barrier.Pose(rawDelta * Mathf.Min(speed, 2f));
+        BlackHoleLook.Pose(scaledDelta);
+
+        if (!Busy && SpeedScale > 2f)
+        {
+            SpeedScale = 1f;
         }
 
         _puppet.Push();

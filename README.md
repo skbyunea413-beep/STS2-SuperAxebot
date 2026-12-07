@@ -146,6 +146,23 @@ anvil under poured wax), the merchant's hood, a boar (the tusk arm), the Cubex b
 are cut (`art/gen/heads/cut`) and shown on the body in `art/render/head/new_heads_on_body.png`; the last
 four wait for the user's choice.
 
+The set `found` (2026-12-07) is in the taste of the bucket, the head players wear most: one plain thing worn
+as it is, no designed face, crude holes for eyes (pot, can, flowerpot, cone, funnel, mailbox). Recraft drew
+these on a dish wider than the thing (two sheets, not used), and with the note in `NOTES` on a thin stub
+instead (`found_small_...`). `cut_heads.py --stand` cuts the stub off and stands each on the bucket's collar
+ring (`art/tools/head_collar.png`) at the bucket's size. Cut and shown on the body in
+`art/render/head/found_heads_on_body.png`; none ships yet, they wait for the user's choice.
+
+**A worn head or grafted arm in a move.** A head card (`HeadMount`) and a grafted arm (`ArmGraftMount`) are
+nodes hung on the sprite, not pictures of the rig, so a move that copies the sprite part by part or hides a
+hand's picture has to carry them itself. Fixed 2026-12-07: the part copies of `SpineParts` (동료 흡입, 동료
+희생포) and of `BuddyBarrage` count the see-through head pictures as a part when a card is worn, and that
+copy wears the card (`HeadMount.CopyTo`); `TruckRush`'s copies of the two hands wear the grafts
+(`ArmGraftMount.CopyTo`) while the Axebot's own grafts step aside; `DrillBreak`, `MegatonStrike` and
+`GoldenHammerBlow` put the graft away (`SetAway`) while the drill or big hammer has the hand's place. The big
+hammers are still the rig's own hammer, whatever is grafted. `run.ps1 move <move> -Worn` films a move with a
+head card and two grafts put on the way a fight does it.
+
 **Moves** (`SuperAxebotCode/Moves`). Moves of the Axebot's own, beyond the clips its rig came with (attack,
 special, sharpen). A move is only the show: a card calls it, it returns when the blow should land, and the card
 then does its own damage or effect. Nothing is added to the Spine files. A move is played on the game's

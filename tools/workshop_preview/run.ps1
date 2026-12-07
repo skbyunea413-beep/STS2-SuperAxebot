@@ -31,6 +31,8 @@
 #                                               furnace already, so that their brews are mixed in.
 #   pwsh tools/workshop_preview/run.ps1 draw -Arm rare   films the show a new arm is come by with to art/render/part_draw/<arm>.mp4
 #                                               (common, uncommon or rare, or an arm: crossbow, lance, clam, globe, stinger, bomb, spike, shield)
+#   pwsh tools/workshop_preview/run.ps1 move truck_rush -Worn   the same film with a head card and two grafted arms worn
+#                                               the way a fight puts them on, companions too: to see that they go along
 #   pwsh tools/workshop_preview/run.ps1 move drill_break -Backdrop forge   the same film before the mod's forge picture
 #                                               (or any picture's path) instead of the bare stage: for films shown to people
 #   pwsh tools/workshop_preview/run.ps1 shop    films the Axebot at the merchant's, looking the wares over and scratching its
@@ -47,6 +49,7 @@ param(
     [ValidateSet('overgrowth', 'hive', 'glory', 'probe')][string]$Act = 'overgrowth',
     [switch]$Bare,
     [switch]$Close,
+    [switch]$Worn,
     [string]$Brews = '',
     [ValidateSet('Vantom', 'WaterfallGiant', 'TheKin', 'CeremonialBeast', 'LagavulinMatriarch', 'SoulFysh', 'EmperorCrab', 'KnowledgeDemon', 'TheInsatiable')][string]$Disc = 'Vantom',
     [string]$Owned = '',
@@ -64,7 +67,7 @@ if ($Mode -eq 'move') {
     # Films before a backdrop are for showing to people: they are kept apart from the plain ones.
     $out = Join-Path (Resolve-Path "$here\..\..") $(if ($Backdrop) { 'art/render/steam/raw' } else { 'art/render/moves' })
     New-Item -ItemType Directory -Force $out | Out-Null
-    & $godot --path $here --resolution 1280x720 --write-movie "$out\$Move.avi" --fixed-fps 60 '--' "--move=$Move" "--brews=$Brews" "--backdrop=$Backdrop"
+    & $godot --path $here --resolution 1280x720 --write-movie "$out\$Move.avi" --fixed-fps 60 '--' "--move=$Move" "--brews=$Brews" "--backdrop=$Backdrop" $(if ($Worn) { '--worn' })
     ffmpeg -y -loglevel error -i "$out\$Move.avi" -an -c:v libx264 -pix_fmt yuv420p -crf 16 "$out\$Move.mp4"
     Remove-Item "$out\$Move.avi"
 }

@@ -1,4 +1,5 @@
 using Godot;
+using SuperAxebot.SuperAxebotCode.Workshop.View;
 
 namespace SuperAxebot.SuperAxebotCode.Moves.View;
 
@@ -550,13 +551,23 @@ public sealed class BuddyBarrage : IAxebotMove
         string[] names = new string[count];
         Vector2[] places = new Vector2[count];
         List<int> usable = [];
+        // A head card worn over the head (HeadMount) keeps the head's own pictures see-through: they are a
+        // part all the same, and its copy wears the card.
+        bool card = HeadMount.WornOn(buddy);
+        List<int> head = [];
         for (int i = 0; i < count; i++)
         {
             GodotObject slot = slots[i];
             names[i] = slot.Call("get_data").AsGodotObject()?.Call("get_name").AsString() ?? "";
-            if (slot.Call("get_attachment").AsGodotObject() == null || slot.Call("get_color").AsColor().A < 0.02f)
+            bool worn = card && HeadMount.Slots.Contains(names[i]);
+            if (slot.Call("get_attachment").AsGodotObject() == null || (slot.Call("get_color").AsColor().A < 0.02f && !worn))
             {
                 continue;
+            }
+
+            if (worn)
+            {
+                head.Add(i);
             }
 
             if (names[i].Contains("shadow", StringComparison.OrdinalIgnoreCase))
@@ -650,6 +661,11 @@ public sealed class BuddyBarrage : IAxebotMove
             foreach (int slot in part)
             {
                 piece.Mine[slot] = true;
+            }
+
+            if (part.Any(head.Contains))
+            {
+                HeadMount.CopyTo(buddy, copy);
             }
 
             // Out of sight until the uppercut: the first frame it would show the whole companion.

@@ -1,4 +1,5 @@
 using Godot;
+using SuperAxebot.SuperAxebotCode.Workshop.View;
 
 namespace SuperAxebot.SuperAxebotCode.Moves.View;
 
@@ -450,6 +451,12 @@ public sealed class TruckRush : IAxebotMove
                 Mine = slots.Select(slot => spec.Slots.Contains(slot.Call("get_data").AsGodotObject()?.Call("get_name").AsString() ?? "")).ToArray(),
                 At = spec.Pivot
             };
+            // A hand with another arm grafted in its place (ArmGraftMount): the copy wears that arm.
+            if (spec.Name is "axe" or "hammer")
+            {
+                ArmGraftMount.CopyTo(_sprite, copy, spec.Name == "axe" ? AxebotRig.AxeArm : AxebotRig.HammerArm);
+            }
+
             copy.Modulate = Unseen;
             copy.Connect(BeforePose, Callable.From((GodotObject _) => ShowOnlyMine(part)));
             (spec.Front ? _front : _rear).AddChild(copy);
@@ -489,6 +496,13 @@ public sealed class TruckRush : IAxebotMove
         foreach (GodotObject? slot in _hidden)
         {
             slot?.Call(SetColor, shown ? Colors.White : Unseen);
+        }
+
+        // Grafted arms are no pictures of the rig: they are put out of sight by themselves.
+        if (ArmGraftMount.Of(_sprite) is { } grafts)
+        {
+            grafts.SetAway(AxebotRig.AxeArm, !shown);
+            grafts.SetAway(AxebotRig.HammerArm, !shown);
         }
     }
 

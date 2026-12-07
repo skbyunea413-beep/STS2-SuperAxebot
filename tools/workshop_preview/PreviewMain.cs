@@ -769,6 +769,27 @@ public partial class PreviewMain : Control
 
         stage.AddChild(dummy.Node);
         stage.AddChild(hero.Node);
+        // "--worn": the Axebot and its companions wear a head card, and the Axebot two grafted arms, put on the
+        // way the game puts them on in a fight (HeadMount.Attach, ArmGraftMount) and not the workshop's way,
+        // to see that a move which takes a body apart takes the worn head and arms along.
+        Texture2D? wornCard = OS.GetCmdlineUserArgs().Contains("--worn")
+            ? ImageTexture.CreateFromImage(Image.LoadFromFile(Path.Combine(_repo, "art", "gen", "heads", "cut", "bucket.png")))
+            : null;
+        void Dress(AxebotRig rig, bool arms)
+        {
+            if (wornCard == null)
+            {
+                return;
+            }
+
+            HeadMount.Attach(rig.Node, rig.Painter.HeadMaterial)?.Wear(wornCard);
+            if (arms)
+            {
+                ArmGraftMount.Attach(rig.Node, rig.Painter)?.Wear(WorkshopGrafts.KnightFlail, WorkshopGrafts.AmalgamLantern);
+            }
+        }
+
+        Dress(hero, arms: true);
         string door = Path.Combine(_repo, "SuperAxebot", "images", "moves", "hatch_door.png");
         AxebotMoves? moves = AxebotMoves.Attach(hero.Node,
             File.Exists(door) ? ImageTexture.CreateFromImage(Image.LoadFromFile(door)) : null, hero.BodyPaint);
@@ -1026,6 +1047,7 @@ public partial class PreviewMain : Control
                 }
 
                 buddy.SetPaint(paint);
+                Dress(buddy, arms: false);
                 buddy.Node.Scale = new Vector2(-size, size);
                 buddy.Node.Position = new Vector2(screen.X * buddyAt, ground + 10f);
                 stage.AddChild(buddy.Node);
@@ -1799,6 +1821,7 @@ public partial class PreviewMain : Control
                 }
 
                 buddy.SetPaint(paint);
+                Dress(buddy, arms: false);
                 buddy.Node.Scale = new Vector2(-size, size);
                 buddy.Node.Position = new Vector2(screen.X * buddyAt, ground + 10f);
                 stage.AddChild(buddy.Node);
@@ -1821,6 +1844,11 @@ public partial class PreviewMain : Control
                 Vector2[] targets = foes.Select(foe => foe.Node.GlobalPosition + new Vector2(0f, -1300f * size)).ToArray();
                 int[]? plan = blows == BuddyBarrage.DefaultBlows ? null : Enumerable.Range(0, blows).Select(i => i % foes.Count).ToArray();
                 moves.PlayBuddyBarrage(buddy.Node, targets, foes.Select(foe => (Node2D?)foe.Node).ToArray(), plan, front);
+                if (wornCard != null)
+                {
+                    // The blows are too quick to see it in the film: said in so many words.
+                    GD.Print($"buddy_barrage: {front.GetChildren().Count(child => child is Node2D piece && HeadMount.WornOn(piece))} piece(s) wear the head card");
+                }
                 await Wait(BuddyBarrage.LengthFor(blows) + 0.9);
                 buddy.Node.QueueFree();
             }

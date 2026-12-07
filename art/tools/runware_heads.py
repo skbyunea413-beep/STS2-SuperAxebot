@@ -148,6 +148,35 @@ SETS = {
         "a black hole as a head: a flat pure-black ball with a thick tilted ring round it like a planet's "
         "ring, the ring glowing orange on one side and violet on the other, no face at all",
     ],
+    # In the taste of the bucket, the head players wear most (2026-12-07): one plain found thing put on as
+    # it is, a little askew, with no designed face, only crude holes for the glow to show through. Each sits
+    # straight on the collar plate with no neck (a thin neck makes cut_heads.py blow the head up).
+    "found": [
+        "a dented old cooking pot worn upside down as a head: its flat closed bottom is on top and its open "
+        "rim is at the bottom, its two small side handles stick out low down like ears, it sits a little "
+        "askew, two crude round holes cut in its side for glowing eyes, nothing else",
+        "a big rusty tin can as a head, its jagged cut-open lid bent up at the front like the peak of a cap, "
+        "two crude round holes punched for glowing eyes, nothing else",
+        "a clay flowerpot turned upside down as a head, chipped at the rim, one small green sprout with two "
+        "leaves growing out of the drain hole on top, two crude round holes for glowing eyes, nothing else",
+        "a battered traffic cone as a head, its tip bent over a little, one pale band round it, two crude "
+        "round holes cut for glowing eyes, nothing else",
+        "a wide tin funnel turned upside down as a head like a tin woodman's hat, its spout pointing up and "
+        "bent a little, the wide rim resting on the collar, two crude round holes for glowing eyes, nothing "
+        "else",
+        "a small dented iron mailbox as a head, a round-topped box with its little flag raised at the side, "
+        "its letter slot glowing orange as the eyes, nothing else",
+    ],
+}
+
+
+# Said after the list of heads, per set. Without this one the model drew every found thing standing on a
+# dish wider than itself, like a hat's brim.
+NOTES = {
+    "found": "IMPORTANT, for every one of these: the collar plate is SMALL, a short stubby ring clearly "
+             "narrower than the thing sitting on it and mostly hidden under it. Never a wide dish, saucer "
+             "or hat brim: nothing sticks out sideways past the thing itself at its foot. The things are "
+             "big and fill their cells.",
 }
 
 
@@ -179,10 +208,11 @@ def prompt_for(name: str, flat_background: bool, grid: tuple[int, int] = GRID, p
         if flat_background
         else " Transparent background, no ground and no cast shadows."
     )
+    note = NOTES.get(name.split("_")[0])
     return SHARED.format(
         count=len(heads), columns=columns, rows=rows, background=background,
         heads="\n".join(f"{index + 1}. {text}" for index, text in enumerate(heads)),
-    )
+    ) + (f"\n{note}" if note else "")
 
 
 def api_key() -> str:

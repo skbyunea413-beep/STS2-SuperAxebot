@@ -1,11 +1,15 @@
 using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
+using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Settings;
 using SuperAxebot.SuperAxebotCode.Discs;
 using SuperAxebot.SuperAxebotCode.Extensions;
 using SuperAxebot.SuperAxebotCode.Moves.View;
@@ -43,6 +47,84 @@ public static class AxebotMoveCmd
     private const string BarrierHitSfx = "event:/sfx/block_hit";
     private const string BarrierBreakSfx = "event:/sfx/block_break";
 
+    private const float FastModeSpeed = 1.5f;
+    private const float MaxCatchUpSpeed = 6f;
+
+    // Last AxebotMoves instance that started an act move, used by parameterless follow-up waits
+    // (RocketPunchSmash, DrillBreakBlast, TruckRushHome, BuddyGulpDone) to stay speed-synced.
+    private static AxebotMoves? _activeMoves;
+
+    /// <summary>
+    /// True when the game's Fast Mode is Instant (or non-interactive): <see cref="Cmd.Wait"/> returns immediately,
+    /// so custom attack/skill animations are skipped rather than playing seconds behind damage.
+    /// </summary>
+    private static bool IsInstantMode =>
+        NonInteractiveMode.IsActive
+        || SaveManager.Instance?.PrefsSave?.FastMode == FastModeType.Instant;
+
+    /// <summary>
+    /// Base playback speed for custom moves: 1.0x in Normal mode, 1.5x in Fast mode.
+    /// Engine.TimeScale multipliers already scale both <see cref="Cmd.Wait"/> and Spine process delta equally.
+    /// </summary>
+    private static float BaseMoveSpeed() =>
+        SaveManager.Instance?.PrefsSave?.FastMode == FastModeType.Fast ? FastModeSpeed : 1f;
+
+    /// <summary>
+    /// Waits <paramref name="moveSeconds"/> of move time scaled by <see cref="AxebotMoves.SpeedScale"/>.
+    /// If an external speed/skip mod cuts <see cref="Cmd.Wait"/> short or skips it while combat is still active,
+    /// stops or accelerates the running move so animations never lag behind damage.
+    /// </summary>
+    private static async Task WaitMove(AxebotMoves? moves, float moveSeconds, bool allowSkipStop = true)
+    {
+        if (moveSeconds <= 0f)
+        {
+            return;
+        }
+
+        if (IsInstantMode)
+        {
+            if (allowSkipStop)
+            {
+                moves?.StopAll();
+            }
+
+            return;
+        }
+
+        float speed = moves != null ? Mathf.Max(moves.SpeedScale, BaseMoveSpeed()) : BaseMoveSpeed();
+        if (moves != null)
+        {
+            moves.SpeedScale = speed;
+            _activeMoves = moves;
+        }
+
+        float before = moves?.Elapsed ?? 0f;
+        await Cmd.Wait(moveSeconds / speed);
+
+        if (moves == null || (!moves.Busy && !moves.BlackHoleLook.On) || CombatManager.Instance.IsEnding)
+        {
+            return;
+        }
+
+        float progressed = (moves.Elapsed - before) * speed;
+        if (moveSeconds >= 0.2f && progressed < moveSeconds * 0.15f)
+        {
+            if (allowSkipStop)
+            {
+                moves.StopAll();
+            }
+            else
+            {
+                moves.SpeedScale = MaxCatchUpSpeed;
+            }
+        }
+        else if (moveSeconds >= 0.2f && progressed < moveSeconds * 0.72f)
+        {
+            float ratio = moveSeconds / Mathf.Max(progressed, 0.05f);
+            moves.SpeedScale = Mathf.Clamp(speed * ratio, speed, MaxCatchUpSpeed);
+        }
+    }
+
     /// <summary>Gives the Axebot's body its moves. Called once, when the body is made.</summary>
     /// <param name="sprite">The SpineSprite showing the Axebot.</param>
     /// <param name="bodyPaint">The body's paint, from <see cref="PaintStore.Paint"/>.</param>
@@ -56,6 +138,10 @@ public static class AxebotMoveCmd
             {
                 return;
             }
+
+            // Preload cut-in and golden-hammer textures at combat start to avoid first-use disk hitching.
+            moves.SynchroKick.CutIn.SetPictures(Picture(SynchroFacesPicture), Picture(SynchroKickPicture));
+            moves.GoldenHammerStrike.SetPicture(Picture(GoldenHammerPicture));
 
             moves.RocketPunch.Beat += beat =>
             {
@@ -516,6 +602,12 @@ public static class AxebotMoveCmd
             return;
         }
 
+        if (IsInstantMode)
+        {
+            moves.StopAll();
+            return;
+        }
+
         moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
         Vector2? aim = target == null ? null : room.GetCreatureNode(target)?.VfxSpawnPosition;
         SfxCmd.Play(BuildUpSfx);
@@ -527,7 +619,7 @@ public static class AxebotMoveCmd
         if (again && moves.GreatEruption.Clock < View.GreatEruption.DryTime)
         {
             // ...once the first has run dry.
-            await Cmd.Wait(View.GreatEruption.DryTime - moves.GreatEruption.Clock);
+            await WaitMove(moves, View.GreatEruption.DryTime - moves.GreatEruption.Clock);
             again = moves.GreatEruption.Playing;
         }
 
@@ -537,11 +629,11 @@ public static class AxebotMoveCmd
         moves.PlayGreatEruption(aim, brews, along, again: again);
         if (again)
         {
-            await Cmd.Wait(View.GreatEruption.HitTime - View.GreatEruption.AgainFrom);
+            await WaitMove(moves, View.GreatEruption.HitTime - View.GreatEruption.AgainFrom);
             return;
         }
 
-        await Cmd.Wait(View.GreatEruption.HitTime);
+        await WaitMove(moves, View.GreatEruption.HitTime);
     }
 
     /// <summary>
@@ -590,6 +682,12 @@ public static class AxebotMoveCmd
             return;
         }
 
+        if (IsInstantMode)
+        {
+            moves.StopAll();
+            return;
+        }
+
         moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
         SfxCmd.Play(BuildUpSfx);
         // The card plays the move once for each time it fires: another straight after one comes sooner...
@@ -597,7 +695,7 @@ public static class AxebotMoveCmd
         if (again && moves.GrandEruption.Clock < View.GrandEruption.GoneTime)
         {
             // ...once the beam before it is gone.
-            await Cmd.Wait(View.GrandEruption.GoneTime - moves.GrandEruption.Clock);
+            await WaitMove(moves, View.GrandEruption.GoneTime - moves.GrandEruption.Clock);
             again = moves.GrandEruption.Playing;
         }
 
@@ -605,7 +703,7 @@ public static class AxebotMoveCmd
         List<NCreature> enemies = targets.Select(room.GetCreatureNode).OfType<NCreature>().ToList();
         moves.PlayGrandEruption(enemies.Select(enemy => enemy.VfxSpawnPosition).ToList(),
             enemies.Select(VictimBody).ToList(), again);
-        await Cmd.Wait(again ? View.GrandEruption.HitTime - View.GrandEruption.AgainFrom : View.GrandEruption.HitTime);
+        await WaitMove(moves, again ? View.GrandEruption.HitTime - View.GrandEruption.AgainFrom : View.GrandEruption.HitTime);
     }
 
     /// <summary>
@@ -632,19 +730,31 @@ public static class AxebotMoveCmd
             return;
         }
 
+        if (IsInstantMode)
+        {
+            moves.StopAll();
+            return;
+        }
+
         moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
         NCreature? enemy = target == null ? null : room.GetCreatureNode(target);
         moves.PlayRocketPunch(enemy?.VfxSpawnPosition, VictimBody(enemy));
-        await Cmd.Wait(View.RocketPunch.PunchTime);
+        await WaitMove(moves, View.RocketPunch.PunchTime);
     }
 
     /// <summary>The second half of <see cref="RocketPunch"/>: returns when the spinning arm lands. Call it
     /// straight after the first hit has been dealt.</summary>
-    public static Task RocketPunchSmash() => Cmd.Wait(View.RocketPunch.SmashTime - View.RocketPunch.PunchTime);
+    public static Task RocketPunchSmash() =>
+        _activeMoves is { RocketPunch.Playing: true } moves
+            ? WaitMove(moves, View.RocketPunch.SmashTime - View.RocketPunch.PunchTime)
+            : Task.CompletedTask;
 
     /// <summary>After <see cref="RocketPunchSmash"/>: returns when the enemy, knocked into the sky, comes
     /// down on its spot again. Only for a card that wants something to happen at the thud.</summary>
-    public static Task RocketPunchLanding() => Cmd.Wait(View.RocketPunch.LandTime - View.RocketPunch.SmashTime);
+    public static Task RocketPunchLanding() =>
+        _activeMoves is { RocketPunch.Playing: true } moves
+            ? WaitMove(moves, View.RocketPunch.LandTime - View.RocketPunch.SmashTime)
+            : Task.CompletedTask;
 
     /// <summary>
     /// 드릴 돌파 (Drill Break), the big finish: drills burst out of the Axebot, it grows one bigger than itself
@@ -671,15 +781,24 @@ public static class AxebotMoveCmd
             return;
         }
 
+        if (IsInstantMode)
+        {
+            moves.StopAll();
+            return;
+        }
+
         moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
         PlaceBackdrop(room, moves.DrillBreak.Backdrop.Node);
         NCreature? enemy = target == null ? null : room.GetCreatureNode(target);
         moves.PlayDrillBreak(enemy?.VfxSpawnPosition, VictimBody(enemy));
-        await Cmd.Wait(View.DrillBreak.PierceTime);
+        await WaitMove(moves, View.DrillBreak.PierceTime);
     }
 
     /// <summary>The second half of <see cref="DrillBreak"/>: returns at the blast.</summary>
-    public static Task DrillBreakBlast() => Cmd.Wait(View.DrillBreak.BlastTime - View.DrillBreak.PierceTime);
+    public static Task DrillBreakBlast() =>
+        _activeMoves is { DrillBreak.Playing: true } moves
+            ? WaitMove(moves, View.DrillBreak.BlastTime - View.DrillBreak.PierceTime)
+            : Task.CompletedTask;
 
     /// <summary>
     /// 변신 돌진 (working name): the Axebot comes apart, crackling with lightning, as if for some grand combination,
@@ -705,14 +824,23 @@ public static class AxebotMoveCmd
             return;
         }
 
+        if (IsInstantMode)
+        {
+            moves.StopAll();
+            return;
+        }
+
         moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
         NCreature? enemy = target == null ? null : room.GetCreatureNode(target);
         moves.PlayTruckRush(enemy?.VfxSpawnPosition, VictimBody(enemy));
-        await Cmd.Wait(View.TruckRush.ContactTime);
+        await WaitMove(moves, View.TruckRush.ContactTime);
     }
 
     /// <summary>After <see cref="TruckRush"/>: returns when the Axebot has put itself together again.</summary>
-    public static Task TruckRushHome() => Cmd.Wait(View.TruckRush.Length - View.TruckRush.ContactTime);
+    public static Task TruckRushHome() =>
+        _activeMoves is { TruckRush.Playing: true } moves
+            ? WaitMove(moves, View.TruckRush.Length - View.TruckRush.ContactTime)
+            : Task.CompletedTask;
 
     private static Action<int, int, bool>? _barrageHits;
     private static BuddyBarrage? _barrageInPlay; // the move whose pieces set the pace of the card's hits
@@ -758,6 +886,12 @@ public static class AxebotMoveCmd
             return;
         }
 
+        if (IsInstantMode)
+        {
+            moves.StopAll();
+            return;
+        }
+
         // An enemy with no picture on screen is aimed at where the companion stands: nothing better is known.
         NCreature?[] nodes = enemies.Select(room.GetCreatureNode).ToArray();
         Vector2[] targets = nodes.Select(node => node?.VfxSpawnPosition ?? buddy.VfxSpawnPosition).ToArray();
@@ -783,7 +917,7 @@ public static class AxebotMoveCmd
         await Settle(buddy.Body ?? (Node2D)buddy.Visuals);
         _barrageInPlay = moves.BuddyBarrage;
         moves.PlayBuddyBarrage(buddy.Body ?? (Node2D)buddy.Visuals, targets, victims, plan, room.CombatVfxContainer, buddy.VfxSpawnPosition);
-        await Cmd.Wait(View.BuddyBarrage.UpperTime);
+        await WaitMove(moves, View.BuddyBarrage.UpperTime);
     }
 
     /// <summary>
@@ -840,7 +974,7 @@ public static class AxebotMoveCmd
     /// </summary>
     public static async Task BuddyBarrageHit(Creature owner, int index, int blows)
     {
-        if (MovesOf(owner)?.BuddyBarrage is not { Playing: true } barrage || _barrageLanded > index)
+        if (IsInstantMode || MovesOf(owner) is not { BuddyBarrage: { Playing: true } barrage } moves || _barrageLanded > index)
         {
             return;
         }
@@ -848,7 +982,8 @@ public static class AxebotMoveCmd
         // The continuation must not run inside the move's own frame, where the piece lands.
         TaskCompletionSource landed = new(TaskCreationOptions.RunContinuationsAsynchronously);
         _barrageNext = landed;
-        float latest = View.BuddyBarrage.StrikeTimeFor(index, blows) + 0.3f - barrage.Clock;
+        float speed = Mathf.Max(moves.SpeedScale, BaseMoveSpeed());
+        float latest = (View.BuddyBarrage.StrikeTimeFor(index, blows) + 0.3f - barrage.Clock) / speed;
         await Task.WhenAny(landed.Task, Cmd.Wait(latest));
         if (_barrageNext == landed)
         {
@@ -880,14 +1015,23 @@ public static class AxebotMoveCmd
             return;
         }
 
+        if (IsInstantMode)
+        {
+            moves.StopAll();
+            return;
+        }
+
         moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
         await Settle(buddy.Body ?? (Node2D)buddy.Visuals);
         moves.PlayBuddyGulp(buddy.Body ?? (Node2D)buddy.Visuals, room.CombatVfxContainer);
-        await Cmd.Wait(View.BuddyGulp.SwallowTime);
+        await WaitMove(moves, View.BuddyGulp.SwallowTime);
     }
 
     /// <summary>After <see cref="BuddyGulp"/>: returns when the belly has been rubbed.</summary>
-    public static Task BuddyGulpDone() => Cmd.Wait(View.BuddyGulp.Length - View.BuddyGulp.SwallowTime);
+    public static Task BuddyGulpDone() =>
+        _activeMoves is { BuddyGulp.Playing: true } moves
+            ? WaitMove(moves, View.BuddyGulp.Length - View.BuddyGulp.SwallowTime)
+            : Task.CompletedTask;
 
     /// <summary>
     /// 메가톤 타격: the hammer goes up and grows in three jolts to several times the Axebot's size, tips it
@@ -912,11 +1056,17 @@ public static class AxebotMoveCmd
             return;
         }
 
+        if (IsInstantMode)
+        {
+            moves.StopAll();
+            return;
+        }
+
         moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
         NCreature? enemy = target == null ? null : room.GetCreatureNode(target);
         Node2D?[] others = (everyone ?? []).Where(other => other != target).Select(other => VictimBody(room.GetCreatureNode(other))).ToArray();
         moves.PlayMegatonStrike(enemy?.VfxSpawnPosition, VictimBody(enemy), others, room.CombatVfxContainer);
-        await Cmd.Wait(View.MegatonStrike.HitTime);
+        await WaitMove(moves, View.MegatonStrike.HitTime);
     }
 
     /// <summary>
@@ -942,6 +1092,12 @@ public static class AxebotMoveCmd
             return;
         }
 
+        if (IsInstantMode)
+        {
+            moves.StopAll();
+            return;
+        }
+
         if (!moves.GoldenHammerStrike.HasPicture)
         {
             moves.GoldenHammerStrike.SetPicture(Picture(GoldenHammerPicture));
@@ -951,7 +1107,7 @@ public static class AxebotMoveCmd
         Vector2[] targets = nodes.Where(node => node != null).Select(node => node!.VfxSpawnPosition).ToArray();
         Node2D?[] victims = nodes.Where(node => node != null).Select(VictimBody).ToArray();
         moves.PlayGoldenHammerStrike(targets, victims, room.CombatVfxContainer);
-        await Cmd.Wait(View.GoldenHammerBlow.HitTime);
+        await WaitMove(moves, View.GoldenHammerBlow.HitTime);
     }
 
     /// <summary>
@@ -977,13 +1133,19 @@ public static class AxebotMoveCmd
             return;
         }
 
+        if (IsInstantMode)
+        {
+            moves.StopAll();
+            return;
+        }
+
         NCreature?[] nodes = enemies.Select(room.GetCreatureNode).ToArray();
         Vector2[] targets = nodes.Where(node => node != null).Select(node => node!.VfxSpawnPosition).ToArray();
         Node2D?[] victims = nodes.Where(node => node != null).Select(VictimBody).ToArray();
         moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
         await Settle(buddy.Body ?? (Node2D)buddy.Visuals);
         moves.PlaySacrificeCannon(buddy.Body ?? (Node2D)buddy.Visuals, targets, victims, room.CombatVfxContainer);
-        await Cmd.Wait(View.SacrificeCannon.HitTime);
+        await WaitMove(moves, View.SacrificeCannon.HitTime);
     }
 
     /// <summary>
@@ -1022,6 +1184,12 @@ public static class AxebotMoveCmd
             return;
         }
 
+        if (IsInstantMode)
+        {
+            moves.StopAll();
+            return;
+        }
+
         moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
         NCreature? buddy = companion == null ? null : room.GetCreatureNode(companion);
         NCreature? enemy = target == null ? null : room.GetCreatureNode(target);
@@ -1032,7 +1200,10 @@ public static class AxebotMoveCmd
         if (finish && buddy != null)
         {
             SynchroCutIn cutIn = moves.SynchroKick.CutIn;
-            cutIn.SetPictures(Picture(SynchroFacesPicture), Picture(SynchroKickPicture));
+            if (!cutIn.Ready)
+            {
+                cutIn.SetPictures(Picture(SynchroFacesPicture), Picture(SynchroKickPicture));
+            }
             cutIn.SetPaint(PaintStore.Current.Outer, PaintStore.Current.Inner);
             PlaceCutIn(room, cutIn.Node);
         }
@@ -1044,13 +1215,15 @@ public static class AxebotMoveCmd
 
         moves.PlaySynchroKick(enemy?.VfxSpawnPosition, VictimBody(enemy),
             buddy == null ? null : buddy.Body ?? (Node2D)buddy.Visuals, room.CombatVfxContainer, finish);
-        await Cmd.Wait(moves.SynchroKick.HitTime);
+        await WaitMove(moves, moves.SynchroKick.HitTime);
     }
 
     /// <summary>After <see cref="SynchroKick"/>: returns when the Axebot (and its companion) have landed
     /// where they stood.</summary>
     public static Task SynchroKickHome(Creature owner) =>
-        MovesOf(owner)?.SynchroKick is { } kick ? Cmd.Wait(kick.Length - kick.HitTime) : Task.CompletedTask;
+        MovesOf(owner) is { SynchroKick: { Playing: true } kick } moves
+            ? WaitMove(moves, kick.Length - kick.HitTime)
+            : Task.CompletedTask;
 
     private static Texture2D? Picture(string name)
     {
@@ -1124,7 +1297,12 @@ public static class AxebotMoveCmd
 
         moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
         moves.Barrier.Raise();
-        await Cmd.Wait(View.Barrier.OpenTime);
+        if (IsInstantMode)
+        {
+            return;
+        }
+
+        await WaitMove(moves, View.Barrier.OpenTime, allowSkipStop: false);
     }
 
     /// <summary>See <see cref="BarrierUp"/>.</summary>
@@ -1157,16 +1335,22 @@ public static class AxebotMoveCmd
             return;
         }
 
+        if (IsInstantMode)
+        {
+            moves.StopAll();
+            return;
+        }
+
         moves.PlayAlloyAwakening();
-        await Cmd.Wait(View.AlloyAwakening.FlashTime);
+        await WaitMove(moves, View.AlloyAwakening.FlashTime);
     }
 
     /// <summary>Waits until the pose after the flash has been held and let go. See <see cref="AlloyAwakening"/>.</summary>
     public static async Task AlloyAwakeningDone(Creature owner)
     {
-        if (MovesOf(owner) is { AlloyAwakening.Playing: true })
+        if (MovesOf(owner) is { AlloyAwakening.Playing: true } moves)
         {
-            await Cmd.Wait(View.AlloyAwakening.Rest - View.AlloyAwakening.FlashTime);
+            await WaitMove(moves, View.AlloyAwakening.Rest - View.AlloyAwakening.FlashTime);
         }
     }
 
@@ -1186,8 +1370,14 @@ public static class AxebotMoveCmd
         }
 
         moves.StopAll();
+        if (IsInstantMode)
+        {
+            moves.BlackHoleLook.Enter(change: false);
+            return false;
+        }
+
         moves.BlackHoleLook.Enter();
-        await Cmd.Wait(View.BlackHoleLook.RiseTime);
+        await WaitMove(moves, View.BlackHoleLook.RiseTime, allowSkipStop: false);
         return true;
     }
 
@@ -1195,9 +1385,9 @@ public static class AxebotMoveCmd
     /// hands open.</summary>
     public static async Task BlackHoleFormDone(Creature owner)
     {
-        if (MovesOf(owner) is { BlackHoleLook.On: true })
+        if (MovesOf(owner) is { BlackHoleLook.On: true } moves)
         {
-            await Cmd.Wait(View.BlackHoleLook.ArmsTime + 0.75f - View.BlackHoleLook.RiseTime);
+            await WaitMove(moves, View.BlackHoleLook.ArmsTime + 0.75f - View.BlackHoleLook.RiseTime, allowSkipStop: false);
         }
     }
 
@@ -1219,10 +1409,21 @@ public static class AxebotMoveCmd
             return;
         }
 
+        if (IsInstantMode)
+        {
+            if (!moves.BlackHoleLook.On)
+            {
+                moves.BlackHoleLook.Enter(change: false);
+            }
+
+            moves.StopAll();
+            return;
+        }
+
         if (!moves.BlackHoleLook.On)
         {
             moves.BlackHoleLook.Enter(change: false);
-            await Cmd.Wait(View.BlackHoleLook.Length - View.BlackHoleLook.RiseTime - 0.35f);
+            await WaitMove(moves, View.BlackHoleLook.Length - View.BlackHoleLook.RiseTime - 0.35f, allowSkipStop: false);
         }
 
         // Asked for after the wait: who stands where may have changed.
@@ -1234,7 +1435,7 @@ public static class AxebotMoveCmd
 
         moves.PlayBlackHoleStrike(enemies.Select(enemy => enemy.VfxSpawnPosition).ToList(),
             enemies.Select(VictimBody).ToList(), room.CombatVfxContainer);
-        await Cmd.Wait(View.BlackHoleLook.StrikeHoleTime);
+        await WaitMove(moves, View.BlackHoleLook.StrikeHoleTime, allowSkipStop: false);
     }
 
     /// <summary>
@@ -1255,10 +1456,21 @@ public static class AxebotMoveCmd
             return;
         }
 
+        if (IsInstantMode)
+        {
+            if (!moves.BlackHoleLook.On)
+            {
+                moves.BlackHoleLook.Enter(change: false);
+            }
+
+            moves.StopAll();
+            return;
+        }
+
         if (!moves.BlackHoleLook.On)
         {
             moves.BlackHoleLook.Enter(change: false);
-            await Cmd.Wait(View.BlackHoleLook.Length - View.BlackHoleLook.RiseTime - 0.35f);
+            await WaitMove(moves, View.BlackHoleLook.Length - View.BlackHoleLook.RiseTime - 0.35f, allowSkipStop: false);
         }
 
         // Asked for after the wait: who stands where may have changed.
@@ -1266,7 +1478,7 @@ public static class AxebotMoveCmd
         if (moves.PlayGammaRay(enemies.Select(enemy => enemy.VfxSpawnPosition).ToList(),
                 enemies.Select(VictimBody).ToList(), room.CombatVfxContainer))
         {
-            await Cmd.Wait(View.GammaRay.HitTime - Mathf.Max(moves.BlackHoleLook.GammaClock, 0f));
+            await WaitMove(moves, View.GammaRay.HitTime - Mathf.Max(moves.BlackHoleLook.GammaClock, 0f), allowSkipStop: false);
         }
     }
 
@@ -1318,7 +1530,7 @@ public static class AxebotMoveCmd
     /// </summary>
     public static void Buff(Creature owner)
     {
-        if (MovesOf(owner) is { Busy: true })
+        if (IsInstantMode || MovesOf(owner) is { Busy: true })
         {
             return;
         }
@@ -1335,6 +1547,10 @@ public static class AxebotMoveCmd
     /// <param name="at">For <see cref="View.QuickFlourish.Kind.Blast"/>: who goes up.</param>
     public static void Flourish(Creature owner, View.QuickFlourish.Kind kind, Creature? at = null)
     {
+        if (IsInstantMode)
+        {
+            return;
+        }
         NCombatRoom? room = NCombatRoom.Instance;
         if (room?.GetCreatureNode(owner)?.Body is not { } body || AxebotMoves.Of(body) is not { } moves)
         {

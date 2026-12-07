@@ -1,4 +1,5 @@
 using Godot;
+using SuperAxebot.SuperAxebotCode.Workshop.View;
 
 namespace SuperAxebot.SuperAxebotCode.Moves.View;
 
@@ -290,6 +291,7 @@ public sealed class MegatonStrike : IAxebotMove
         if (_hid)
         {
             _hammerSlot?.Call(SetColor, Colors.White);
+            ArmGraftMount.Of(_sprite)?.SetAway(AxebotRig.HammerArm, false);
             _hid = false;
         }
 
@@ -390,12 +392,15 @@ public sealed class MegatonStrike : IAxebotMove
         bool big = t >= Swell1 && t < Small;
         if (big)
         {
+            // An arm grafted in the hammer's place makes way too.
             _hammerSlot?.Call(SetColor, Unseen);
+            ArmGraftMount.Of(_sprite)?.SetAway(AxebotRig.HammerArm, true);
             _hid = true;
         }
         else if (_hid)
         {
             _hammerSlot?.Call(SetColor, Colors.White);
+            ArmGraftMount.Of(_sprite)?.SetAway(AxebotRig.HammerArm, false);
             _hid = false;
         }
 
