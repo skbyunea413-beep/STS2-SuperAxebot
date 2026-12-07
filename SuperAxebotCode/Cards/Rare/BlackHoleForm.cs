@@ -70,6 +70,12 @@ public sealed class BlackHoleForm() : SuperAxebotCard(3, CardType.Power, CardRar
             CardCmd.Upgrade(replacement, CardPreviewStyle.None);
         }
 
+        if (card.Enchantment is { } vanillaEnchantment and not AxebotPart
+            && vanillaEnchantment.CanonicalInstance.CanEnchant(replacement))
+        {
+            CardCmd.Enchant(vanillaEnchantment.CanonicalInstance.ToMutable(), replacement, vanillaEnchantment.Amount);
+        }
+
         PartInstaller.ApplyDockedPart(owner, replacement);
         await CardCmd.Transform(card, replacement, CardPreviewStyle.None);
     }

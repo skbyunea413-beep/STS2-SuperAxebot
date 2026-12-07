@@ -360,18 +360,13 @@ public class SuperheatedFurnace : SuperAxebotRelic, IAxebotAfterDeathListener
             }
         }
 
-        if (PartInstaller.IsDualTagged(cardSource))
+        if (cardSource.Tags.Contains(CardTag.Strike))
         {
             AxebotPart? strikeArm = PartInstaller.Docked(Owner, PartSlot.Strike);
-            if (strikeArm != null && cardSource.Enchantment?.Id != strikeArm.Id)
+            if (strikeArm != null && cardSource.Enchantment?.Id != strikeArm.Id
+                && !IsUnattachedOnceSpent(cardSource, strikeArm))
             {
-                ICombatState? cs = Owner.Creature.CombatState;
-                bool spent = strikeArm.OncePerCard && cs != null && cs == _dualTagOnceCombat
-                    && _dualTagOnceUsed.Contains((cardSource, strikeArm.Id));
-                if (!spent)
-                {
-                    bonus += strikeArm.EnchantDamageAdditive(amount, props);
-                }
+                bonus += strikeArm.EnchantDamageAdditive(amount, props);
             }
         }
 
@@ -381,7 +376,7 @@ public class SuperheatedFurnace : SuperAxebotRelic, IAxebotAfterDeathListener
     public override decimal ModifyBlockAdditive(Creature target, decimal block, ValueProp props, CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        if (target != Owner.Creature || cardSource == null || !PartInstaller.IsDualTagged(cardSource)
+        if (target != Owner.Creature || cardSource == null || !cardSource.Tags.Contains(CardTag.Defend)
             || !props.IsPoweredCardOrMonsterMoveBlock())
         {
             return 0m;
@@ -424,13 +419,31 @@ public class SuperheatedFurnace : SuperAxebotRelic, IAxebotAfterDeathListener
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         CardModel card = cardPlay.Card;
-        if (card.Owner != Owner || !PartInstaller.IsDualTagged(card))
+        if (card.Owner != Owner)
         {
             return;
         }
 
-        await TriggerUnattachedPartAsync(choiceContext, cardPlay, PartInstaller.Docked(Owner, PartSlot.Strike));
-        await TriggerUnattachedPartAsync(choiceContext, cardPlay, PartInstaller.Docked(Owner, PartSlot.Defend));
+        if (card.Tags.Contains(CardTag.Strike))
+        {
+            await TriggerUnattachedPartAsync(choiceContext, cardPlay, PartInstaller.Docked(Owner, PartSlot.Strike));
+        }
+
+        if (card.Tags.Contains(CardTag.Defend))
+        {
+            await TriggerUnattachedPartAsync(choiceContext, cardPlay, PartInstaller.Docked(Owner, PartSlot.Defend));
+        }
+    }
+
+    internal bool IsUnattachedOnceSpent(CardModel card, AxebotPart arm)
+    {
+        if (!arm.OncePerCard)
+        {
+            return false;
+        }
+
+        ICombatState? cs = Owner.Creature.CombatState;
+        return cs != null && cs == _dualTagOnceCombat && _dualTagOnceUsed.Contains((card, arm.Id));
     }
 
     private async Task TriggerUnattachedPartAsync(PlayerChoiceContext choiceContext, CardPlay cardPlay,

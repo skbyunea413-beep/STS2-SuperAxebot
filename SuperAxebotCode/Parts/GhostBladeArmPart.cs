@@ -93,7 +93,7 @@ internal static class GhostBladeUnblockablePatch
 
         if (cardSource.Owner is { } owner
             && PartInstaller.Docked(owner, PartSlot.Strike) is GhostBladeArmPart
-            && (PartInstaller.IsDualTagged(cardSource)
+            && (cardSource.Tags.Contains(CardTag.Strike)
                 || (cardSource.Tags.Contains(CardTag.Defend) && owner.Creature.HasPower<DualResonancePower>())))
         {
             props |= ValueProp.Unblockable;

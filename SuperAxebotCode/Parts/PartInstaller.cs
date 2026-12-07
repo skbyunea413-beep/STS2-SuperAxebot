@@ -1,7 +1,15 @@
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using Godot;
+using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes.Cards;
 using SuperAxebot.SuperAxebotCode.Cards.Parts;
 using SuperAxebot.SuperAxebotCode.Character;
 using SuperAxebot.SuperAxebotCode.Relics;
@@ -123,5 +131,292 @@ public static class PartInstaller
         return player.Deck.Cards.Where(card => slot == PartSlot.Strike
             ? card.Tags.Contains(CardTag.Strike)
             : card.Tags.Contains(CardTag.Defend));
+    }
+}
+
+/// <summary>
+/// Allows vanilla and other non-arm enchantments (e.g. Tezcatara's Ember from Nutritious Soup, Sharp, Nimble, Goopy)
+/// to enchant Strike/Defend cards even while an <see cref="AxebotPart"/> is docked in the card's enchantment slot.
+/// When a non-arm enchantment is applied, the visual arm enchantment steps aside cleanly so the card keeps the real
+/// enchantment permanently, while <see cref="SuperheatedFurnace"/> continues applying the docked arm's effect in combat.
+/// </summary>
+internal static class ArmEnchantmentCoexistencePatches
+{
+    private static readonly MethodInfo? CardEnchantmentSetter =
+        AccessTools.PropertySetter(typeof(CardModel), nameof(CardModel.Enchantment));
+
+    [HarmonyPatch(typeof(EnchantmentModel), nameof(EnchantmentModel.CanEnchant))]
+    private static class AllowVanillaEnchantOverArmPart
+    {
+        [HarmonyPrefix]
+        private static void Prefix(EnchantmentModel __instance, CardModel? card, out EnchantmentModel? __state)
+        {
+            if (__instance is not AxebotPart && card?.Enchantment is AxebotPart part && CardEnchantmentSetter != null)
+            {
+                __state = part;
+                CardEnchantmentSetter.Invoke(card, [null]);
+            }
+            else
+            {
+                __state = null;
+            }
+        }
+
+        [HarmonyFinalizer]
+        private static void Finalizer(CardModel? card, EnchantmentModel? __state)
+        {
+            if (card != null && __state != null)
+            {
+                CardEnchantmentSetter?.Invoke(card, [__state]);
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(CardCmd), nameof(CardCmd.Enchant), typeof(EnchantmentModel), typeof(CardModel), typeof(decimal))]
+    private static class DetachArmPartBeforeVanillaEnchant
+    {
+        [HarmonyPrefix]
+        private static void Prefix(EnchantmentModel? enchantment, CardModel? card)
+        {
+            if (enchantment is not null and not AxebotPart && card?.Enchantment is AxebotPart oldPart)
+            {
+                oldPart.OnDetach();
+                CardCmd.ClearEnchantment(card);
+            }
+        }
+    }
+
+    private static List<AxebotPart> GetUnattachedDockedArms(CardModel card, out SuperheatedFurnace? furnace)
+    {
+        furnace = null;
+        if (!card.IsMutable || card.Owner is not { } owner)
+        {
+            return [];
+        }
+
+        bool isStrike = card.Tags.Contains(CardTag.Strike);
+        bool isDefend = card.Tags.Contains(CardTag.Defend);
+        if (!isStrike && !isDefend)
+        {
+            return [];
+        }
+
+        furnace = owner.Relics.OfType<SuperheatedFurnace>().FirstOrDefault();
+        if (furnace == null)
+        {
+            return [];
+        }
+
+        List<AxebotPart> extra = [];
+        if (isStrike && PartInstaller.Docked(owner, PartSlot.Strike) is { } strikeArm
+            && card.Enchantment?.Id != strikeArm.Id)
+        {
+            extra.Add(strikeArm);
+        }
+
+        if (isDefend && PartInstaller.Docked(owner, PartSlot.Defend) is { } defendArm
+            && card.Enchantment?.Id != defendArm.Id)
+        {
+            extra.Add(defendArm);
+        }
+
+        return extra;
+    }
+
+    [HarmonyPatch(typeof(CardModel), nameof(CardModel.HoverTips), MethodType.Getter)]
+    private static class ShowDockedArmHoverTips
+    {
+        [HarmonyPostfix]
+        private static void Postfix(CardModel __instance, ref IEnumerable<IHoverTip> __result)
+        {
+            List<AxebotPart> extra = GetUnattachedDockedArms(__instance, out _);
+            if (extra.Count == 0)
+            {
+                return;
+            }
+
+            List<IHoverTip> merged = __result.ToList();
+            foreach (AxebotPart arm in extra)
+            {
+                merged.AddRange(arm.HoverTips);
+            }
+
+            __result = merged;
+        }
+    }
+
+    [HarmonyPatch]
+    private static class ShowDockedArmExtraCardText
+    {
+        private static MethodBase? Target => typeof(CardModel)
+            .GetMethods(BindingFlags.NonPublic | BindingFlags.Instance)
+            .FirstOrDefault(m => m.Name == "GetDescriptionForPile" && m.GetParameters().Length == 3);
+
+        private static bool Prepare() => Target != null;
+
+        private static MethodBase TargetMethod() => Target!;
+
+        [HarmonyPostfix]
+        private static void Postfix(CardModel __instance, ref string __result)
+        {
+            List<AxebotPart> extra = GetUnattachedDockedArms(__instance, out SuperheatedFurnace? furnace);
+            if (extra.Count == 0)
+            {
+                return;
+            }
+
+            foreach (AxebotPart arm in extra)
+            {
+                if (furnace != null && furnace.IsUnattachedOnceSpent(__instance, arm))
+                {
+                    continue;
+                }
+
+                if (arm.DynamicExtraCardText is { } loc)
+                {
+                    string line = "[purple]" + loc.GetFormattedText() + "[/purple]";
+                    __result = string.IsNullOrEmpty(__result) ? line : __result + "\n" + line;
+                }
+            }
+        }
+    }
+
+    private static readonly ConditionalWeakTable<NCard, List<Control>> ExtraTabs = new();
+
+    private static void HideExtraTabs(NCard card)
+    {
+        if (!ExtraTabs.TryGetValue(card, out List<Control>? tabs))
+        {
+            return;
+        }
+
+        foreach (Control tab in tabs)
+        {
+            if (GodotObject.IsInstanceValid(tab))
+            {
+                tab.Visible = false;
+            }
+        }
+    }
+
+    private static Control? CreateExtraTab(Control baseTab, int index)
+    {
+        Node? parent = baseTab.GetParent();
+        if (parent == null)
+        {
+            return null;
+        }
+
+        if (baseTab.Duplicate(0) is not Control clone)
+        {
+            return null;
+        }
+
+        clone.UniqueNameInOwner = false;
+        clone.Name = $"SuperAxebotExtraEnchant_{index}";
+        clone.MouseFilter = Control.MouseFilterEnum.Ignore;
+        if (clone.Material is Material mat)
+        {
+            clone.Material = (Material)mat.Duplicate();
+        }
+
+        parent.AddChild(clone);
+        // Place right beside the vanilla enchantment tab so z-order matches.
+        int baseIndex = baseTab.GetIndex();
+        parent.MoveChild(clone, Math.Min(baseIndex + 1 + index, parent.GetChildCount() - 1));
+        return clone;
+    }
+
+    [HarmonyPatch(typeof(NCard), "UpdateEnchantmentVisuals")]
+    private static class StackExtraEnchantmentTabs
+    {
+        [HarmonyPostfix]
+        private static void Postfix(NCard __instance)
+        {
+            try
+            {
+                CardModel? model = __instance.Model;
+                Control? baseTab = __instance.EnchantmentTab;
+                if (model == null || baseTab == null || !GodotObject.IsInstanceValid(baseTab))
+                {
+                    HideExtraTabs(__instance);
+                    return;
+                }
+
+                List<AxebotPart> extra = GetUnattachedDockedArms(model, out SuperheatedFurnace? furnace);
+                if (extra.Count == 0)
+                {
+                    HideExtraTabs(__instance);
+                    return;
+                }
+
+                List<Control> tabs = ExtraTabs.GetOrCreateValue(__instance);
+                tabs.RemoveAll(t => !GodotObject.IsInstanceValid(t));
+
+                while (tabs.Count < extra.Count)
+                {
+                    Control? created = CreateExtraTab(baseTab, tabs.Count);
+                    if (created == null)
+                    {
+                        break;
+                    }
+
+                    tabs.Add(created);
+                }
+
+                float tabHeight = baseTab.Size.Y * MathF.Abs(baseTab.Scale.Y);
+                float stepY = MathF.Max(tabHeight > 1f ? tabHeight + 2f : 46f, 44f);
+                int startSlot = baseTab.Visible ? 1 : 0;
+
+                for (int i = 0; i < tabs.Count; i++)
+                {
+                    Control tab = tabs[i];
+                    if (i >= extra.Count)
+                    {
+                        tab.Visible = false;
+                        continue;
+                    }
+
+                    AxebotPart arm = extra[i];
+                    tab.Visible = true;
+                    tab.Position = baseTab.Position + Vector2.Down * (stepY * (startSlot + i));
+
+                    if (tab.GetNodeOrNull<TextureRect>("Icon") is { } icon)
+                    {
+                        icon.Texture = arm.Icon;
+                        bool spent = furnace != null && furnace.IsUnattachedOnceSpent(model, arm);
+                        icon.UseParentMaterial = spent;
+                        tab.Modulate = spent ? new Color(1f, 1f, 1f, 0.9f) : Colors.White;
+                        if (tab.Material is ShaderMaterial shader)
+                        {
+                            shader.SetShaderParameter("s", spent ? 0.1f : 0.4f);
+                        }
+                    }
+
+                    if (tab.GetNodeOrNull<Control>("Label") is { } label)
+                    {
+                        label.Visible = false;
+                    }
+                }
+            }
+            catch (Exception exception)
+            {
+                MainFile.Logger.Warn($"Could not stack extra enchantment tabs on card: {exception.Message}");
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(NCard), nameof(NCard.OnFreedToPool))]
+    private static class ClearExtraTabsOnFree
+    {
+        [HarmonyPostfix]
+        private static void Postfix(NCard __instance) => HideExtraTabs(__instance);
+    }
+
+    [HarmonyPatch(typeof(NCard), nameof(NCard.OnReturnedFromPool))]
+    private static class ClearExtraTabsOnReturn
+    {
+        [HarmonyPostfix]
+        private static void Postfix(NCard __instance) => HideExtraTabs(__instance);
     }
 }
