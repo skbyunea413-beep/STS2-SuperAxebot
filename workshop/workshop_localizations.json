@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.4 - Added 6 new Batch 4 Monster Arms (Tusk, Ghost Blade, Raider Axe, Living Shield, Cube, Crusher — 22 arms total); added Robed Axebot Merchant & Weapon Pack shop stock (dual Stable/Beta compatible); added Act 2 Hive event Honeycomb Furnace, Honeypot relic, Hive head, and Salvaged Arm relic icon; fixed Supernova Defend reflection stacking multiple times; rebalanced Sacrifice Cannon (2/1 cost, 2x current HP), Combine Protocol (half companion HP), Mass Deploy (3/5x Stock), and Final Output (5/7x dmg, +3/4x Eruption)."
+      "changeNote": "v0.1.5 - Card balance & Scrap archetype polish: Mass Deploy gains Exhaust; Armored Charge uses companion current HP + 4(8); Heavy Armor also adds 1 Scrap into Hand on play; Arm Check pulls 2 random Strikes/Defends from Draw Pile (cost 1->0); Purge Defend grants 7(9) Block & shuffles 1 Scrap into Draw Pile; Scrap Toss deals 8(11) & shuffles 1 Scrap into Draw Pile; Infinite Factory adds 1 Scrap into Hand instead of drawing; Absolute Barrier raises active Barrier by full 14(18); Truck Rush moved to Common; Boot Up moved to Uncommon and shuffles 3(5) Scrap into Draw Pile."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.4 - 신규 4차 배치 몬스터 팔 6종 추가(엄니·유령검·습격자 도끼·산 방패·큐브·압축, 총 22종); 상인 잘라봇 및 상점 무기 카드팩 추가(정식/베타 양쪽 호환); 2막 벌집 전용 이벤트 '벌집이 된 용광로', '꿀단지' 유물, 벌집 머리 및 '쓸만한 팔' 전용 아이콘 추가; 초신성 수비 중첩 시 2~3배 반사 버그 수정; 동료 희생포(2→1코, 현재 체력 2배)·합체 프로토콜(절반 방어도)·일제 출격(재고 3/5X)·최종 출력(5/7X, 대분화 +3/4X) 밸런스 조정."
+      "changeNote": "v0.1.5 - 카드 밸런스 및 고철 시너지 개편: 일제 출격 소멸 추가; 철벽 돌격 동료 현재 체력+4(8) 기준 조정; 중량 장갑 발동 시 손에 고철 1장 추가; 무장 점검 뽑을 더미 무작위 타격/수비 2장(비용 1→0); 소각 수비 방어도 7(9)+뽑을 더미 고철 1장; 고철 투척 피해 8(11)+뽑을 더미 고철 1장; 무한 공장 드로우→손에 고철 1장; 절대 방벽 기존 배리어 시 +14(18) 그대로 추가; 변신 돌진 일반 등급 하향; 시동 고급 등급 상향 및 뽑을 더미 고철 3(5)장."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.4 - 新增第 4 批 6 种怪物手臂（獠牙臂、幽灵剑臂、劫掠者斧臂、活体盾臂、方柱臂、碾碎爪臂，共 22 种）；新增披袍巨斧机器人商人及商店武器卡包（兼容正式版与测试版）；新增第 2 阶段蜂巢专属事件“化作蜂巢的熔炉”、遗物“蜜罐”、蜂巢头部及“可用之臂”专属图标；修复超新星防御多次叠加导致多倍反弹的漏洞；平衡调整同伴献祭炮（2/1 费、当前生命值 2 倍）、合体协议（同伴生命值一半格挡）、全员出击（库存 3/5X）与最终输出（5/7X 伤害、大喷发 +3/4X）。"
+      "changeNote": "v0.1.5 - 卡牌平衡与废铁体系调整：全员出击新增消耗；铁壁冲锋改为同伴当前生命值+4(8)；重型装甲打出时额外将1张废铁加入手牌；武装点检改为从抽牌堆随机将2张打击/防御放入手牌（费用1→0）；焚毁防御改为7(9)格挡+将1张废铁洗入抽牌堆；废铁投掷改为8(11)伤害+将1张废铁洗入抽牌堆；无限工厂改为将1张废铁加入手牌；绝对壁垒已有屏障时改为提高等量14(18)；变形冲锋降为普通；启动升为罕见并改为将3(5)张废铁洗入抽牌堆。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.4 - 第4弾モンスターアーム6種追加（タスク・ゴーストブレード・レイダーアックス・リビングシールド・キューブ・クラッシャー、計22種）；商人アックスボット＆武器カードパック追加（通常版・ベータ版両対応）；第2章ハイブ専用イベント「蜂の巣になった溶鉱炉」、レリック「ハニーポット」、蜂の巣頭部、「使えそうな腕」専用アイコン追加；超新星防御の重複多倍反射バグ修正；相棒犠牲砲（2/1コスト・現在HPの2倍）・合体プロトコル（HP半分ブロック）・一斉出撃（在庫3/5X）・最終出力（5/7X、大噴火+3/4X）のバランス調整。"
+      "changeNote": "v0.1.5 - カードバランス＆スクラップ軸調整：一斉出撃に廃棄追加；鉄壁突撃を相棒現在HP+4(8)に変更；重量装甲発動時に手札へスクラップ1枚追加；武装点検を山札からランダムなストライク/防御2枚獲得（コスト1→0）に変更；焼却防御をブロック7(9)＋山札にスクラップ1枚に変更；スクラップ投擲をダメージ8(11)＋山札にスクラップ1枚に変更；無限工場のドローを手札へスクラップ1枚追加に変更；絶対防壁は既存バリア時に同量+14(18)；変形突進をコモンへ；起動をアンコモンへ変更し山札にスクラップ3(5)枚を混ぜる。"
     }
   ]
 }

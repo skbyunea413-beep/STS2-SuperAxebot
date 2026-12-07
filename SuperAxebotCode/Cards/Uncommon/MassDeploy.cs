@@ -8,10 +8,12 @@ using SuperAxebot.SuperAxebotCode.Commands;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>일제 출격 (Mass Deploy): X-cost Skill — Stock 3 (5+) X times, and apply 1 Weak to ALL enemies X times.</summary>
+/// <summary>일제 출격 (Mass Deploy): X-cost Exhaust Skill — Stock 3 (5+) X times, and apply 1 Weak to ALL enemies X times.</summary>
 public sealed class MassDeploy() : SuperAxebotCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.AllEnemies)
 {
     private const string StockKey = "Stock";
+
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
     protected override bool HasEnergyCostX => true;
 

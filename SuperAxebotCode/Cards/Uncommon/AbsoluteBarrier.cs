@@ -7,14 +7,12 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>절대 방벽 (Absolute Barrier): Deploy Barrier 16 (22+) for 1 turn, or raise an active Barrier by +6 (+9).</summary>
+/// <summary>절대 방벽 (Absolute Barrier): Deploy Barrier 14 (18+) for 1 turn, or raise an active Barrier by the same amount.</summary>
 public sealed class AbsoluteBarrier() : SuperAxebotCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     private const string BarrierKey = "Barrier";
-    private const string BoostKey = "Boost";
 
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new IntVar(BarrierKey, 14m), new IntVar(BoostKey, 5m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar(BarrierKey, 14m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BarrierPower>()];
 
@@ -22,19 +20,11 @@ public sealed class AbsoluteBarrier() : SuperAxebotCard(2, CardType.Skill, CardR
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (Owner.Creature.HasPower<BarrierPower>())
-        {
-            await BarrierCmd.Raise(choiceContext, Owner.Creature, DynamicVars[BoostKey].IntValue, Owner.Creature, this);
-        }
-        else
-        {
-            await BarrierCmd.Apply(choiceContext, Owner.Creature, DynamicVars[BarrierKey].IntValue, Owner.Creature, this);
-        }
+        await BarrierCmd.Raise(choiceContext, Owner.Creature, DynamicVars[BarrierKey].IntValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
         DynamicVars[BarrierKey].UpgradeValueBy(4m);
-        DynamicVars[BoostKey].UpgradeValueBy(2m);
     }
 }

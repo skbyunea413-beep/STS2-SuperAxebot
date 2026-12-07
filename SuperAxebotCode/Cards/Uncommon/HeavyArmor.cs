@@ -8,7 +8,7 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>중량 장갑 (Heavy Armor): Power — Scrap cards grant +2 (+3) additional Block.</summary>
+/// <summary>중량 장갑 (Heavy Armor): Power — Scrap cards grant +2 (+3) additional Block. Add 1 Scrap into your Hand.</summary>
 public sealed class HeavyArmor() : SuperAxebotCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<HeavyArmorPower>(2m)];
@@ -18,6 +18,12 @@ public sealed class HeavyArmor() : SuperAxebotCard(1, CardType.Power, CardRarity
     {
         await PowerCmd.Apply<HeavyArmorPower>(choiceContext, Owner.Creature,
             DynamicVars["HeavyArmorPower"].BaseValue, Owner.Creature, this);
+
+        if (CombatState != null)
+        {
+            await CardPileCmd.AddGeneratedCardToCombat(
+                CombatState.CreateCard<Scrap>(Owner), PileType.Hand, Owner);
+        }
     }
 
     protected override void OnUpgrade()

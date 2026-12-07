@@ -11,7 +11,7 @@ namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 /// <summary>
 /// 변신 돌진 (Truck Rush): 3-cost AoE Attack dealing 20 (26+) damage to ALL enemies using the Truck Rush animation.
 /// </summary>
-public sealed class TruckRushCard() : SuperAxebotCard(3, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
+public sealed class TruckRushCard() : SuperAxebotCard(3, CardType.Attack, CardRarity.Common, TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(20m, ValueProp.Move)];
 
