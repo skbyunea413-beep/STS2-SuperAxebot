@@ -42,5 +42,22 @@
   "SUPERAXEBOT-GLOBE_ARM_PART.extraCardText": "[gold]活力[/gold]2を得る。",
   "SUPERAXEBOT-CLAM_ARM_PART.title": "シェルアーム",
   "SUPERAXEBOT-CLAM_ARM_PART.description": "[gold]プレート[/gold][blue]1[/blue]を得る。",
-  "SUPERAXEBOT-CLAM_ARM_PART.extraCardText": "[gold]プレート[/gold]1を得る。"
+  "SUPERAXEBOT-CLAM_ARM_PART.extraCardText": "[gold]プレート[/gold]1を得る。",
+  "SUPERAXEBOT-TUSK_ARM_PART.title": "タスクアーム",
+  "SUPERAXEBOT-TUSK_ARM_PART.description": "相棒が生存中なら、相棒も対象に[blue]2[/blue]ダメージを与える。",
+  "SUPERAXEBOT-TUSK_ARM_PART.extraCardText": "相棒が生存中なら、相棒も対象に2ダメージを与える。",
+  "SUPERAXEBOT-GHOST_BLADE_ARM_PART.title": "ゴーストブレードアーム",
+  "SUPERAXEBOT-GHOST_BLADE_ARM_PART.description": "[gold]ブロック[/gold]を無視する。",
+  "SUPERAXEBOT-GHOST_BLADE_ARM_PART.extraCardText": "[gold]ブロック[/gold]を無視する。",
+  "SUPERAXEBOT-AXE_ARM_PART.title": "レイダーアックスアーム",
+  "SUPERAXEBOT-AXE_ARM_PART.description": "各戦闘で初めてプレイした時、[blue]8[/blue]の追加ダメージを与える。",
+  "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.title": "リビングシールドアーム",
+  "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.description": "[gold]在庫[/gold][blue]2[/blue]。",
+  "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.extraCardText": "[gold]在庫[/gold]2。",
+  "SUPERAXEBOT-CUBE_ARM_PART.title": "キューブアーム",
+  "SUPERAXEBOT-CUBE_ARM_PART.description": "[gold]バリア[/gold][blue]2[/blue]。\nすでに[gold]バリア[/gold]がある場合、代わりに数値を[blue]2[/blue]増加させる。",
+  "SUPERAXEBOT-CUBE_ARM_PART.extraCardText": "[gold]バリア[/gold]2。\nすでに[gold]バリア[/gold]がある場合、代わりに数値を2増加させる。",
+  "SUPERAXEBOT-CRUSHER_ARM_PART.title": "クラッシャーアーム",
+  "SUPERAXEBOT-CRUSHER_ARM_PART.description": "各戦闘で初めてプレイした時、[gold]スクラップ[/gold]を[blue]1[/blue]枚[gold]手札[/gold]に加える。",
+  "SUPERAXEBOT-CRUSHER_ARM_PART.extraCardText": "各戦闘で初めてプレイした時、[gold]スクラップ[/gold]を1枚[gold]手札[/gold]に加える。"
 }

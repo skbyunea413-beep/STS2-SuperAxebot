@@ -49,5 +49,19 @@
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.title": "깊숙이 파헤치기",
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.description": "체력을 [red]{HpLoss}[/red] 잃습니다. [gold]쓸만한 팔[/gold] 유물과 추가 [gold]개조 파츠[/gold] [blue]1[/blue]개를 더 얻습니다.",
   "SUPERAXEBOT-DEAD_STOCK.pages.DIG_GRAVE.description": "고철 더미 사이에서 멀쩡한 [gold]{PartName}[/gold]을 건져 올렸습니다! 휴식 장소의 [gold]개조[/gold] 창에서 언제든 팔을 바꿔 달 수 있습니다.",
-  "SUPERAXEBOT-DEAD_STOCK.pages.DIG_DEEP.description": "날카로운 잔해에 긁혔지만, 무덤 깊은 곳에서 [gold]{PartName}[/gold]과 [gold]{SecondPartName}[/gold]을 모두 챙겨 나왔습니다!"
+  "SUPERAXEBOT-DEAD_STOCK.pages.DIG_DEEP.description": "날카로운 잔해에 긁혔지만, 무덤 깊은 곳에서 [gold]{PartName}[/gold]과 [gold]{SecondPartName}[/gold]을 모두 챙겨 나왔습니다!",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.title": "벌집이 된 용광로",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.description": "밀랍에 반쯤 파묻힌 [gold]양산형 잘라봇[/gold] 한 대가 바위에 기대앉아 있습니다. 벌집의 주인들은 떠난 지 오래입니다.\n\n식은 줄 알았던 용광로가 호박색으로 빛납니다. 배 창살 사이로 흘러내리는 것은 쇳물이 아니라 [gold]꿀[/gold]입니다.",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.DRINK_HONEY.title": "꿀을 퍼 마신다",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.DRINK_HONEY.description": "체력을 [green]{Heal}[/green] 회복합니다.",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.HAUL_AWAY.title": "통째로 뜯어 간다",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.HAUL_AWAY.description": "체력을 [red]{HpLoss}[/red] 잃습니다. [gold]꿀단지[/gold] 유물을 얻습니다.",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.TAKE_HEAD.title": "머리만 챙긴다",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.TAKE_HEAD.description": "[gold]{Gold}[/gold] 골드와 [gold]벌집[/gold] 머리를 얻습니다.",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.SCRAPE_WAX.title": "밀랍을 긁어 간다",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.SCRAPE_WAX.description": "[gold]{WaxGold}[/gold] 골드를 얻습니다.",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.DRINK_HONEY.description": "창살에 입을 대고 실컷 들이켰습니다. 윤활유보다 훨씬 답니다. 관절이 조금 끈적해졌지만 기분은 좋습니다.",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.HAUL_AWAY.description": "밀랍을 뜯어내다 외장이 여기저기 긁혔습니다. 꿀이 가득 찬 동체를 통째로 짊어지고 길을 나섭니다. 예비기들이 벌써 줄을 섭니다.",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.TAKE_HEAD.description": "밀랍으로 굳은 머리를 비틀어 뽑았습니다. 틈새에 낀 꿀도 값을 잘 쳐줍니다. [gold]벌집[/gold] 머리를 얻었습니다!",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.SCRAPE_WAX.description": "벌집 머리는 이미 있습니다. 대신 질 좋은 밀랍을 긁어모아 주머니를 채웠습니다."
 }

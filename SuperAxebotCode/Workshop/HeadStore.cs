@@ -16,10 +16,15 @@ public static class HeadStore
     /// (images/heads/&lt;id&gt;.png) and a small picture (images/heads/icons/&lt;id&gt;.png), both put there by
     /// art/tools/pack_heads.py, and a name in rest_site_ui (SUPERAXEBOT_WORKSHOP.head_&lt;id&gt;).</summary>
     public static readonly string[] Ids =
-        ["duck", "hero", "tv", "toaster", "kettle", "shark", "cat", "rooster", "bucket", "traffic_light", "skull"];
+        ["duck", "hero", "tv", "toaster", "kettle", "shark", "cat", "rooster", "bucket", "traffic_light", "skull",
+            "hive"];
 
     /// <summary>Starter heads unlocked by default alongside the Axebot's own Anvil head.</summary>
     public static readonly string[] DefaultUnlocked = ["duck", "hero"];
+
+    /// <summary>Heads only their own event gives (the Hive head: Honeycomb Furnace); the Scrap Head Dealer
+    /// never has them.</summary>
+    public static readonly string[] EventOnly = ["hive"];
 
     private const string FilePath = "user://superaxebot_head.cfg";
     private const string Section = "head";
@@ -59,6 +64,9 @@ public static class HeadStore
             return Ids.Where(id => !_unlocked.Contains(id)).ToList();
         }
     }
+
+    /// <summary>Head IDs not yet collected that the Scrap Head Dealer may sell.</summary>
+    public static IReadOnlyList<string> DealerLockedIds => LockedIds.Where(id => !EventOnly.Contains(id)).ToList();
 
     public static bool IsUnlocked(string id)
     {

@@ -30,7 +30,11 @@ public sealed class AxebotRig
     /// <param name="Scale">Donor size relative to the Axebot's rig units.</param>
     /// <param name="Rotation">Degrees, relative to the head bone.</param>
     /// <param name="Offset">Shift along the head bone's own axes, in Axebot rig units.</param>
-    public sealed record Graft(string Rig, string DataFile, string[] Slots, string AnchorBone, float Scale, float Rotation, Vector2 Offset);
+    /// <param name="Skins">The donor's skins to wear, put together, when its pieces are a skin's (the Cubex
+    /// Construct's moss and eye); null for a donor drawn the same in every skin.</param>
+    /// <param name="Flip">Worn mirrored, for a piece that would otherwise hang upside down (the boar's head).</param>
+    public sealed record Graft(string Rig, string DataFile, string[] Slots, string AnchorBone, float Scale, float Rotation, Vector2 Offset,
+        string[]? Skins = null, bool Flip = false);
 
     public const int AxeArm = 0;
     public const int HammerArm = 1;
@@ -279,6 +283,21 @@ public sealed class AxebotRig
             return;
         }
 
+        if (graft.Skins is { Length: > 0 } skins && skeleton.Call("get_data").AsGodotObject() is { } data
+            && donor.Call("new_skin", "graft").AsGodotObject() is { } worn)
+        {
+            foreach (string skin in skins)
+            {
+                if (data.Call("find_skin", skin).AsGodotObject() is { } part)
+                {
+                    worn.Call("add_skin", part);
+                }
+            }
+
+            skeleton.Call("set_skin", worn);
+            skeleton.Call("set_slots_to_setup_pose");
+        }
+
         GodotObject[] slots = skeleton.Call(Method.GetSlots).AsGodotArray().Select(slot => slot.AsGodotObject()).ToArray();
         (string Slot, string? Drawing)[] wanted = graft.Slots
             .Select(name => name.Split('=') is [var slot, var drawing] ? (slot, drawing) : (name, (string?)null)).ToArray();
@@ -498,7 +517,7 @@ public sealed class AxebotRig
             {
                 Vector2 along = new(state.HeadBone.Call(Method.GetA).AsSingle(), state.HeadBone.Call(Method.GetC).AsSingle());
                 Vector2 across = new(state.HeadBone.Call(Method.GetB).AsSingle(), state.HeadBone.Call(Method.GetD).AsSingle());
-                Transform2D worn = new(Mathf.DegToRad(graft.Rotation), new Vector2(graft.Scale, graft.Scale), 0f, graft.Offset);
+                Transform2D worn = new(Mathf.DegToRad(graft.Rotation), new Vector2(graft.Scale, graft.Flip ? -graft.Scale : graft.Scale), 0f, graft.Offset);
                 if (mount.GetParent() == Node)
                 {
                     // No seat: the piece is put on the head's bone by hand.

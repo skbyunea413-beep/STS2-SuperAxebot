@@ -1,0 +1,15 @@
+{
+  "SUPERAXEBOT_KEEPER.talk.welcome.0": "*哐啷*",
+  "SUPERAXEBOT_KEEPER.talk.welcome.1": "*哐啷哐啷*",
+  "SUPERAXEBOT_KEEPER.talk.openInventory.0": "*哐啷*",
+  "SUPERAXEBOT_KEEPER.talk.openInventory.1": "*哐啷哐啷*",
+  "SUPERAXEBOT_KEEPER.talk.openInventory.2": "*哔哔*……*哐啷*",
+  "SUPERAXEBOT_KEEPER.talk.foulPotion.0": "*哐啷哐啷哐啷！！*",
+  "SUPERAXEBOT_KEEPER.talk.playerDead.0": "*哐啷……？*",
+  "SUPERAXEBOT_KEEPER.talk.purchaseSuccess.0": "*哐啷！*",
+  "SUPERAXEBOT_KEEPER.talk.purchaseSuccess.1": "*吱呀*  *哐啷*",
+  "SUPERAXEBOT_KEEPER.talk.purchaseFailureGold.0": "*哐啷……*",
+  "SUPERAXEBOT_KEEPER.talk.purchaseFailureGold.1": "*摇头*  *哐啷*",
+  "SUPERAXEBOT_KEEPER.talk.purchaseFailureSpace.0": "*哐啷？*",
+  "SUPERAXEBOT_KEEPER.talk.purchaseFailureForbidden.0": "*哐啷。*"
+}

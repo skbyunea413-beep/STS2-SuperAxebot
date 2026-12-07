@@ -14,6 +14,8 @@ namespace SuperAxebot.SuperAxebotCode.Powers;
 /// </summary>
 public sealed class DualResonancePower : SuperAxebotPower
 {
+    private readonly HashSet<(CardModel, ModelId)> _usedOncePerCard = [];
+
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
 
@@ -30,6 +32,11 @@ public sealed class DualResonancePower : SuperAxebotPower
             AxebotPart? strikeArm = PartInstaller.Docked(Owner.Player, PartSlot.Strike);
             if (strikeArm != null && cardSource.Enchantment?.Id != strikeArm.Id)
             {
+                if (strikeArm.OncePerCard && _usedOncePerCard.Contains((cardSource, strikeArm.Id)))
+                {
+                    return 0m;
+                }
+
                 return strikeArm.EnchantDamageAdditive(amount, props);
             }
         }
@@ -76,6 +83,11 @@ public sealed class DualResonancePower : SuperAxebotPower
         }
 
         if (extraArm == null || cardPlay.Card.Enchantment?.Id == extraArm.Id)
+        {
+            return;
+        }
+
+        if (extraArm.OncePerCard && !_usedOncePerCard.Add((cardPlay.Card, extraArm.Id)))
         {
             return;
         }

@@ -42,5 +42,22 @@
   "SUPERAXEBOT-GLOBE_ARM_PART.extraCardText": "获得 2 层 [gold]活力[/gold]。",
   "SUPERAXEBOT-CLAM_ARM_PART.title": "贝壳臂",
   "SUPERAXEBOT-CLAM_ARM_PART.description": "获得 [blue]1[/blue] 层 [gold]覆甲[/gold]。",
-  "SUPERAXEBOT-CLAM_ARM_PART.extraCardText": "获得 1 层 [gold]覆甲[/gold]。"
+  "SUPERAXEBOT-CLAM_ARM_PART.extraCardText": "获得 1 层 [gold]覆甲[/gold]。",
+  "SUPERAXEBOT-TUSK_ARM_PART.title": "獠牙臂",
+  "SUPERAXEBOT-TUSK_ARM_PART.description": "若同伴存活，同伴也对目标造成 [blue]2[/blue] 点伤害。",
+  "SUPERAXEBOT-TUSK_ARM_PART.extraCardText": "若同伴存活，同伴也对目标造成 2 点伤害。",
+  "SUPERAXEBOT-GHOST_BLADE_ARM_PART.title": "幽灵剑臂",
+  "SUPERAXEBOT-GHOST_BLADE_ARM_PART.description": "无视[gold]格挡[/gold]。",
+  "SUPERAXEBOT-GHOST_BLADE_ARM_PART.extraCardText": "无视[gold]格挡[/gold]。",
+  "SUPERAXEBOT-AXE_ARM_PART.title": "劫掠者斧臂",
+  "SUPERAXEBOT-AXE_ARM_PART.description": "第一次打出这张牌时，造成[blue]8[/blue]点额外伤害。",
+  "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.title": "活体盾臂",
+  "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.description": "[gold]库存[/gold] [blue]2[/blue]。",
+  "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.extraCardText": "[gold]库存[/gold] 2。",
+  "SUPERAXEBOT-CUBE_ARM_PART.title": "方柱臂",
+  "SUPERAXEBOT-CUBE_ARM_PART.description": "[gold]屏障[/gold] [blue]2[/blue]。\n如果你已拥有[gold]屏障[/gold]，改为使其数值提高[blue]2[/blue]。",
+  "SUPERAXEBOT-CUBE_ARM_PART.extraCardText": "[gold]屏障[/gold] 2。\n如果你已拥有[gold]屏障[/gold]，改为使其数值提高2。",
+  "SUPERAXEBOT-CRUSHER_ARM_PART.title": "碾碎爪臂",
+  "SUPERAXEBOT-CRUSHER_ARM_PART.description": "第一次打出这张牌时，将[blue]1[/blue]张[gold]废铁[/gold]加入你的[gold]手牌[/gold]。",
+  "SUPERAXEBOT-CRUSHER_ARM_PART.extraCardText": "第一次打出这张牌时，将1张[gold]废铁[/gold]加入你的[gold]手牌[/gold]。"
 }

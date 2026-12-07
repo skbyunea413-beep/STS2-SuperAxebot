@@ -42,5 +42,22 @@
   "SUPERAXEBOT-GLOBE_ARM_PART.extraCardText": "Gain 2 [gold]Vigor[/gold].",
   "SUPERAXEBOT-CLAM_ARM_PART.title": "Clam Arm",
   "SUPERAXEBOT-CLAM_ARM_PART.description": "Gain [blue]1[/blue] [gold]Plating[/gold].",
-  "SUPERAXEBOT-CLAM_ARM_PART.extraCardText": "Gain 1 [gold]Plating[/gold]."
+  "SUPERAXEBOT-CLAM_ARM_PART.extraCardText": "Gain 1 [gold]Plating[/gold].",
+  "SUPERAXEBOT-TUSK_ARM_PART.title": "Tusk Arm",
+  "SUPERAXEBOT-TUSK_ARM_PART.description": "If your companion is alive, it also deals [blue]2[/blue] damage to the target.",
+  "SUPERAXEBOT-TUSK_ARM_PART.extraCardText": "If your companion is alive, it also deals 2 damage to the target.",
+  "SUPERAXEBOT-GHOST_BLADE_ARM_PART.title": "Ghost Blade Arm",
+  "SUPERAXEBOT-GHOST_BLADE_ARM_PART.description": "Ignores [gold]Block[/gold].",
+  "SUPERAXEBOT-GHOST_BLADE_ARM_PART.extraCardText": "Ignores [gold]Block[/gold].",
+  "SUPERAXEBOT-AXE_ARM_PART.title": "Raider Axe Arm",
+  "SUPERAXEBOT-AXE_ARM_PART.description": "The first time this card is played, it deals [blue]8[/blue] additional damage.",
+  "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.title": "Living Shield Arm",
+  "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.description": "[gold]Stock[/gold] [blue]2[/blue].",
+  "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.extraCardText": "[gold]Stock[/gold] 2.",
+  "SUPERAXEBOT-CUBE_ARM_PART.title": "Cube Arm",
+  "SUPERAXEBOT-CUBE_ARM_PART.description": "[gold]Barrier[/gold] [blue]2[/blue].\nIf you already have a [gold]Barrier[/gold], raise its threshold by [blue]2[/blue] instead.",
+  "SUPERAXEBOT-CUBE_ARM_PART.extraCardText": "[gold]Barrier[/gold] 2.\nIf you already have a [gold]Barrier[/gold], raise its threshold by 2 instead.",
+  "SUPERAXEBOT-CRUSHER_ARM_PART.title": "Crusher Arm",
+  "SUPERAXEBOT-CRUSHER_ARM_PART.description": "The first time this card is played, add [blue]1[/blue] [gold]Scrap[/gold] into your [gold]Hand[/gold].",
+  "SUPERAXEBOT-CRUSHER_ARM_PART.extraCardText": "The first time this card is played, add 1 [gold]Scrap[/gold] into your [gold]Hand[/gold]."
 }

@@ -69,5 +69,6 @@
   "SUPERAXEBOT_PART_DRAW.rarity1": "罕见部件",
   "SUPERAXEBOT_PART_DRAW.rarity2": "稀有部件",
   "SUPERAXEBOT_PART_DRAW.applies0": "作用于所有打击牌。",
-  "SUPERAXEBOT_PART_DRAW.applies1": "作用于所有防御牌。"
+  "SUPERAXEBOT_PART_DRAW.applies1": "作用于所有防御牌。",
+  "SUPERAXEBOT_WORKSHOP.head_hive": "蜂巢"
 }

@@ -8,6 +8,7 @@ event's text, drawn the way the game's own event pictures are drawn.
     python art/tools/runware_events.py screen <picture.png>   # what a 16:9 screen shows of it
     python art/tools/runware_events.py shift <picture.png> 240   # the whole scene 240 pixels to the right
     python art/tools/runware_events.py shift <picture.png> 340 --scale 0.75 --down 170   # and smaller
+    python art/tools/runware_events.py shift <picture.png> 440 --scale 0.7 --down 200 --stretch   # edges drawn out
     python art/tools/runware_events.py place <picture.png> <event>   # into the mod
 
 SIZE MATTERS HERE. The game's event pictures are 3440x1616 and its layout shows them about 2660 pixels wide
@@ -161,6 +162,37 @@ SCENES = {
                  "mound, and far behind it more mounds and rows of weapon markers on bare hills, a dead "
                  "tree and a sagging iron fence, all in flat silhouette.",
     },
+    # 벌집이 된 용광로: the Hive's own event (act 2). A hive without its makers: nagis asked for no insects
+    # at all, and for nothing that sets off a fear of clustered holes, so the wax is smooth and the comb is a
+    # few big sealed plates.
+    "honeycomb_furnace": {
+        "more": ROBOT_NOTE,
+        "extra": "robot",
+        "scene": "an abandoned robot that a wild hive has grown over and filled with honey. The subject is ONE "
+                 "robot, the robot of the second reference picture, dead and long forgotten: it sits slumped "
+                 "on the cave floor with its back against a rock, its cone legs stretched out in front of it, "
+                 "its anvil head with the long horn sunk forward, its eye slits dark. Golden-ochre beeswax has "
+                 "grown over it like melted candle wax: thick SMOOTH rounded lobes and folds of wax flow down "
+                 "over one shoulder, swallow the whole arm on that side and pool around its hips, fastening it "
+                 "to the rock. The other arm lies free, its grey axe resting on the floor. Its round ball body "
+                 "is full of honey: the belly grate glows warm amber from inside like a lantern, and thick "
+                 "slow honey oozes out between the grate's bars, hangs from them in two or three long heavy "
+                 "drops and gathers in a small shining puddle between its legs. One big drop hangs from the "
+                 "tip of the horn. The honey's amber glow is the only light in the picture: it lights the "
+                 "robot's chest and lap and the wax from below; the rest of the robot is dark rusty iron lost "
+                 "in shadow.\n"
+                 "How the wax is drawn matters. It is smooth and solid, like poured candle wax or thick icing: "
+                 "a few big simple shapes with ink outlines and flat shadow shapes. Where it shows comb, that "
+                 "is no more than THREE OR FOUR LARGE flat six-sided plates, each as big as the robot's hand, "
+                 "sealed flush with the wax and glowing faintly amber like small window panes, set well apart "
+                 "from each other. There are NO open cells, no clusters of holes, no pits, no pores, no dots, "
+                 "no dense honeycomb pattern anywhere, and no repeated small round shapes. There are NO "
+                 "insects of any kind: no bees, no bugs, no larvae, no eggs, no wings, nothing crawling or "
+                 "flying. The hive is empty and still.\n"
+                 "The dark hue of the background is a deep murky olive-green; the cave is big hanging "
+                 "curtains and long drips of wax like stalactites, and two or three tall six-sided rock "
+                 "columns, all in flat silhouette with nothing drawn on them.",
+    },
 }
 
 
@@ -197,14 +229,17 @@ def screen(picture: Path) -> Path:
     return path
 
 
-def shift(picture: Path, by: int, scale: float = 1.0, down: int = 0) -> Path:
+def shift(picture: Path, by: int, scale: float = 1.0, down: int = 0, stretch: bool = False) -> Path:
     """The scene moved `by` pixels to the right (and `down` pixels down), for a subject that stands too far
     left for a 16:9 screen. What moves off the right edge is cut (dark, under the text); the room at the left
     and the top is filled with the scene's own edge strip mirrored and darkened toward the picture's edge. A
     16:9 screen shows little or nothing of those strips; an ultrawide one shows dark background shapes there.
     With a scale below 1 the scene is first made that much smaller, for a subject too wide to stand left of
     the text: the room this leaves at the right and the bottom is black, which is what those edges are
-    anyway (the brightness printed says how true that is; the scene's end is faded to black besides)."""
+    anyway (the brightness printed says how true that is; the scene's end is faded to black besides).
+    With `stretch` the room at the left and the top is filled with the scene's outermost pixels drawn out to
+    the picture's edge instead of a mirrored strip: for a scene whose subject begins at its left edge (the
+    mirror showed a second wax heap) or has things hanging from the top (mirrored drips point upward)."""
     image = Image.open(picture).convert("RGB")
     size = image.size
     edges = [image.crop((size[0] - 40, 0, size[0], size[1])), image.crop((0, size[1] - 40, size[0], size[1]))]
@@ -231,11 +266,15 @@ def shift(picture: Path, by: int, scale: float = 1.0, down: int = 0) -> Path:
     moved = Image.new("RGB", size)
     moved.paste(image, (by, down))
     if down:
-        moved.paste(faded(image.crop((0, 0, image.width, down)).transpose(Image.FLIP_TOP_BOTTOM), 0), (by, 0))
+        strip = (image.crop((0, 0, image.width, 4)).resize((image.width, 1), Image.BOX).resize((image.width, down))
+                 if stretch else image.crop((0, 0, image.width, down)).transpose(Image.FLIP_TOP_BOTTOM))
+        moved.paste(faded(strip, 0), (by, 0))
     if by:
-        strip = moved.crop((by, 0, 2 * by, size[1])).transpose(Image.FLIP_LEFT_RIGHT)
+        strip = (moved.crop((by, 0, by + 4, size[1])).resize((1, size[1]), Image.BOX).resize((by, size[1]))
+                 if stretch else moved.crop((by, 0, 2 * by, size[1])).transpose(Image.FLIP_LEFT_RIGHT))
         moved.paste(faded(strip, 90), (0, 0))
-    name = f"{picture.stem}_shift{by}" + (f"_x{round(scale * 100)}" if scale != 1.0 else "") + (f"_down{down}" if down else "")
+    name = (f"{picture.stem}_shift{by}" + (f"_x{round(scale * 100)}" if scale != 1.0 else "")
+            + (f"_down{down}" if down else "") + ("_stretch" if stretch else ""))
     path = picture.with_name(name + ".png")
     moved.save(path)
     return path
@@ -272,6 +311,7 @@ def main() -> None:
     shifter.add_argument("by", type=int, help="pixels to the right")
     shifter.add_argument("--scale", type=float, default=1.0, help="make the scene this much smaller first (0.75)")
     shifter.add_argument("--down", type=int, default=0, help="pixels down")
+    shifter.add_argument("--stretch", action="store_true", help="fill the room with the scene's edge drawn out, not mirrored")
     placer = commands.add_parser("place")
     placer.add_argument("picture", type=Path)
     placer.add_argument("event", help="the event's id without the mod's prefix, in small letters")
@@ -285,7 +325,7 @@ def main() -> None:
         print("screen:", screen(arguments.picture))
         return
     if arguments.command == "shift":
-        print("shifted:", shift(arguments.picture, arguments.by, arguments.scale, arguments.down))
+        print("shifted:", shift(arguments.picture, arguments.by, arguments.scale, arguments.down, arguments.stretch))
         return
     if arguments.command == "place":
         place(arguments.picture, arguments.event)

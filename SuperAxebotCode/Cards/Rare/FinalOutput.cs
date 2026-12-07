@@ -9,13 +9,13 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>최종 출력 (Final Output): X-cost AoE Attack dealing 7 (10+) damage X times and empowering Great Eruption by 4 (6+) per X.</summary>
+/// <summary>최종 출력 (Final Output): X-cost AoE Attack dealing 5 (7+) damage X times and empowering Great Eruption by 3 (4+) per X.</summary>
 public sealed class FinalOutput() : SuperAxebotCard(0, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
 {
     protected override bool HasEnergyCostX => true;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(7m, ValueProp.Move), new PowerVar<FurnaceChargePower>(4m)];
+        [new DamageVar(5m, ValueProp.Move), new PowerVar<FurnaceChargePower>(3m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<GreatEruptionCard>()];
 
@@ -40,7 +40,7 @@ public sealed class FinalOutput() : SuperAxebotCard(0, CardType.Attack, CardRari
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3m);
-        DynamicVars["FurnaceChargePower"].UpgradeValueBy(2m);
+        DynamicVars.Damage.UpgradeValueBy(2m);
+        DynamicVars["FurnaceChargePower"].UpgradeValueBy(1m);
     }
 }

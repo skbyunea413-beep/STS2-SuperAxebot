@@ -1,0 +1,15 @@
+{
+  "SUPERAXEBOT_KEEPER.talk.welcome.0": "*덜그럭*",
+  "SUPERAXEBOT_KEEPER.talk.welcome.1": "*덜그럭덜그럭*",
+  "SUPERAXEBOT_KEEPER.talk.openInventory.0": "*덜그럭*",
+  "SUPERAXEBOT_KEEPER.talk.openInventory.1": "*덜그럭덜그럭*",
+  "SUPERAXEBOT_KEEPER.talk.openInventory.2": "*삐빅*... *덜그럭*",
+  "SUPERAXEBOT_KEEPER.talk.foulPotion.0": "*덜그럭덜그럭덜그럭!!*",
+  "SUPERAXEBOT_KEEPER.talk.playerDead.0": "*덜그럭...?*",
+  "SUPERAXEBOT_KEEPER.talk.purchaseSuccess.0": "*덜그럭!*",
+  "SUPERAXEBOT_KEEPER.talk.purchaseSuccess.1": "*끼익*  *덜그럭*",
+  "SUPERAXEBOT_KEEPER.talk.purchaseFailureGold.0": "*덜그럭...*",
+  "SUPERAXEBOT_KEEPER.talk.purchaseFailureGold.1": "*절레절레*  *덜그럭*",
+  "SUPERAXEBOT_KEEPER.talk.purchaseFailureSpace.0": "*덜그럭?*",
+  "SUPERAXEBOT_KEEPER.talk.purchaseFailureForbidden.0": "*덜그럭.*"
+}

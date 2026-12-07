@@ -4,6 +4,8 @@ pays for all of them.
 
     python art/tools/runware_relics.py reference --game <unpacked game folder>   # builds the reference (free)
     python art/tools/runware_relics.py sheet a                # one sheet from GPT Image (about $0.09)
+    python art/tools/runware_relics.py sheet c                # twelve relics more (see MORE): two that had no
+                                                              # picture, each drawn a few ways, and spares
     python art/tools/runware_relics.py sheet a --dry-run      # print the request, send nothing
     python art/tools/runware_relics.py cut <sheet.png>        # the twelve icons, each 256x256
     python art/tools/runware_relics.py show <sheet.png> ... --game <folder>   # a board to choose from
@@ -59,6 +61,29 @@ ITEMS = [
     ("at_ampoule_potion", "초전자 앰플", True),
 ]
 
+# Set "c" (2026-12-07): the two event relics that had no picture of their own (쓸만한 팔 borrowed the mod's
+# plain relic.png), each drawn more than one way to choose from, and relics nothing uses yet, kept for later.
+MORE = [
+    ("salvaged_arm", "쓸만한 팔 1", False),
+    ("salvaged_arm", "쓸만한 팔 2", False),
+    ("salvaged_arm", "쓸만한 팔 3", False),
+    ("honeypot", "꿀단지 1", False),
+    ("honeypot", "꿀단지 2", False),
+    ("spare_scrap_cube", "여분: 고철 덩이", False),
+    ("spare_gauge", "여분: 압력계", False),
+    ("spare_fan", "여분: 냉각 팬", False),
+    ("spare_mask", "여분: 용접 마스크", False),
+    ("spare_projector", "여분: 역장 발생기", False),
+    ("spare_head", "여분: 예비 머리", False),
+    ("spare_bolts", "여분: 볼트 주머니", False),
+]
+
+
+def items_of(sheet: Path) -> list[tuple[str, str, bool]]:
+    """Which twelve a sheet holds, by the set its file name starts with."""
+    return MORE if sheet.name.startswith("c_") else ITEMS
+
+
 # The game's pictures the style is taken from, and a few to stand beside ours on the board.
 STYLE_RELICS = ["anchor", "lantern", "bellows", "power_cell", "runic_capacitor", "cracked_core", "hand_drill",
                 "sturdy_clamp", "miniature_cannon", "cauldron", "whetstone", "mercury_hourglass"]
@@ -85,15 +110,16 @@ SHARED = (
     "no drop shadow, no ground under it, no badge, circle or square behind it, no tiny fiddly details, no "
     "rows of rivets, no cloud of sparkles or particles round it. Every icon fills about four fifths of its "
     "cell and all are about the same size.\n"
-    "The first nine icons are RELICS, drawn like the relics of the reference. The last three are POTIONS, "
-    "drawn like the potions of the reference: a glass bottle whose very SHAPE tells what it does, stopped "
+    "Each icon in the list below is marked RELIC or POTION. A RELIC is drawn like the relics of the "
+    "reference. A POTION is drawn like the potions of the reference: a glass bottle whose very SHAPE tells what it does, stopped "
     "with a cork unless said otherwise, tilted, filled most of the way with one bright flat-coloured liquid "
     "with a few bubbles or specks in it; the glass is drawn as a flat pale opaque colour, not see-through, "
     "and the bottle has a thin pale rim just outside its dark outline, as the reference potions have.\n"
     "All twelve belong to one character: a rusty iron robot with a furnace in its belly, an axe for one arm "
     "and a stone hammer for the other, which fights by erupting molten metal from the furnace, calls small "
-    "spare robots to its side and guards itself with a force field. Its colours are rust-red iron, grey "
-    "steel, and orange and yellow fire. Molten metal and fire are orange with a yellow middle, never white.\n"
+    "spare robots to its side and guards itself with a force field (a tall eight-sided pane of amber-orange "
+    "light). Its colours are rust-red iron, grey steel, and orange and yellow fire. Molten metal and fire "
+    "are orange with a yellow middle, never white.\n"
     "The icons, left to right, top to bottom:\n{icons}"
 )
 
@@ -155,6 +181,41 @@ SETS = {
         "POTION. A glass bottle shaped like a flat six-sided shield plate with a short corked neck on top, "
         "filled with amber-orange liquid marked with a few lighter hexagon cells like a honeycomb",
     ],
+    # In the order of MORE.
+    "c": [
+        "RELIC. A robot's arm pulled off at the shoulder, lying tilted: a round grey ball joint at the "
+        "shoulder end, a short rust-red iron upper arm, an elbow ring, a rust-red forearm, and at its end a "
+        "big grey double-bladed axe head. Two short loose wires hang from the ball joint",
+        "RELIC. A robot's arm sticking straight up out of a small heap of dirt and scrap, like a hand raised "
+        "from a grave: rust-red iron forearm with a grey double-bladed axe head on top, the ring of its "
+        "shoulder socket at the bottom glowing orange",
+        "RELIC. A robot's arm with a grey stone hammer head at its end, a rust-red iron tube bent at the "
+        "elbow, a grey ball joint at the shoulder, with a rag tied round the upper arm in a knot and a blank "
+        "paper price tag hanging from it on a string",
+        "RELIC. A honey pot made from a robot's belly furnace: a squat round drum of rust-red iron seen from "
+        "the front, brim-full of amber honey that runs over its rim and down its front in three thick drops, "
+        "warm amber glowing behind the vertical slits of its round hatch, a wooden honey dipper stuck in the "
+        "top. The honey is smooth: no honeycomb, no cells, no holes, no insects",
+        "RELIC. A small spare robot's round ball body of rust-red iron without head or limbs, used as a jar: "
+        "a cork lid of golden beeswax on its neck hole, amber honey glowing behind the bars of its belly "
+        "grate and oozing out of it in two thick drops. The honey is smooth: no honeycomb, no cells, no "
+        "holes, no insects",
+        "RELIC. A cube of scrap metal pressed by a crusher: crumpled grey steel and rust-red iron plates "
+        "squashed into one neat block, one bent pipe and one gear showing on its faces",
+        "RELIC. A round brass pressure gauge on a short pipe stub, its thick needle swung far over into a red "
+        "zone, its glass face pale blue-grey, one small puff of steam at the pipe",
+        "RELIC. A small round cooling fan in a rust-red iron frame, four fat grey steel blades, two short "
+        "curved motion lines beside it",
+        "RELIC. A welder's mask of dark blue-grey steel with a headband, seen from the front and a little "
+        "from the side, its one narrow window glowing orange",
+        "RELIC. A small projector: a squat rust-red iron box on three short legs with a grey steel dish on "
+        "top, and floating above the dish one small tall eight-sided pane of amber-orange light made of two "
+        "concentric rings",
+        "RELIC. A spare robot head on a short iron stand: an anvil-shaped head of rust-red iron with a long "
+        "horn pointing to the right and dark eye slits, sitting on a round collar plate on top of the stand",
+        "RELIC. A small patched brown cloth pouch tied with a cord, open at the top, heaped with grey steel "
+        "bolts, nuts and one small gear, two bolts lying beside it",
+    ],
 }
 
 
@@ -209,7 +270,7 @@ def show(sheets: list[Path], game: Path | None) -> Path:
     board = Image.new("RGBA", (left + column * len(ITEMS) + pad, head + row * len(sheets) + (100 if game else 10)),
                       (58, 62, 70, 255))
     draw = ImageDraw.Draw(board)
-    for i, (_, name, _) in enumerate(ITEMS):
+    for i, (_, name, _) in enumerate(items_of(sheets[0])):
         draw.text((left + i * column + big // 2, head // 2), name, font=label, fill=(236, 226, 200), anchor="mm")
     for r, sheet in enumerate(sheets):
         top = head + r * row
@@ -251,7 +312,7 @@ def outline(picture: Image.Image, fatter: int) -> Image.Image:
 
 
 def place(icon: Path, name: str) -> None:
-    kinds = {item: potion for item, _, potion in ITEMS}
+    kinds = {item: potion for item, _, potion in ITEMS + MORE if not item.startswith("spare_")}
     if name not in kinds:
         sys.exit(f"{name} is not one of the mod's relics or potions")
     picture = Image.open(icon).convert("RGBA")

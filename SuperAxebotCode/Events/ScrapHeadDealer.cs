@@ -69,7 +69,7 @@ public sealed class ScrapHeadDealer : SuperAxebotEvent
             return false;
         }
 
-        uint chance = HeadStore.LockedIds.Count > 0 ? 70u : 35u;
+        uint chance = HeadStore.DealerLockedIds.Count > 0 ? 70u : 35u;
         uint roll = StableHash((runState.Rng?.StringSeed ?? "") + ":head_dealer") % 100u;
         if (roll >= chance)
         {
@@ -106,7 +106,7 @@ public sealed class ScrapHeadDealer : SuperAxebotEvent
 
     public override void CalculateVars()
     {
-        List<string> locked = HeadStore.LockedIds.ToList();
+        List<string> locked = HeadStore.DealerLockedIds.ToList();
         List<string> pool = [];
 
         while (pool.Count < 2 && locked.Count > 0)
@@ -116,7 +116,7 @@ public sealed class ScrapHeadDealer : SuperAxebotEvent
             locked.RemoveAt(idx);
         }
 
-        List<string> fallback = HeadStore.Ids.Where(id => !pool.Contains(id)).ToList();
+        List<string> fallback = HeadStore.Ids.Where(id => !pool.Contains(id) && !HeadStore.EventOnly.Contains(id)).ToList();
         while (pool.Count < 2 && fallback.Count > 0)
         {
             int idx = Rng.NextInt(fallback.Count);

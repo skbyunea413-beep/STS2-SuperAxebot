@@ -52,6 +52,12 @@ effects and numbers of the second and third batches are a first proposal, not ye
 | Bomb 폭탄 | hammer | Uncommon | Magi Knight's bomb | Flame Barrier 3 (hurts back whoever attacks this turn) |
 | Globe 전구 | hammer | Uncommon | Globe Head's globe | 2 Vigor |
 | Clam 조개 | hammer | Common | Sewer Clam's shell | 1 Plating |
+| Tusk 엄니 | axe | Uncommon | Tracker Raider's boar head | If companion is alive, companion also deals 2 damage to the target |
+| Ghost Blade 유령검 | axe | Rare | Spectral Knight's sword | Ignores Block (`ValueProp.Unblockable`) |
+| Raider Axe 습격자 도끼 | axe | Common | Axe Raider's axe | +8 damage the first time this card is played each combat |
+| Living Shield 산 방패 | hammer | Uncommon | Living Shield's shield | Stock 2 |
+| Cube 큐브 | hammer | Uncommon | Cubex Construct | Barrier 2 (or raise Barrier by 2 if already active) |
+| Crusher 압축 | hammer | Uncommon | Kaiser Crab's crushing claw | First time this card is played each combat, add 1 Scrap to Hand |
 
 The flail's, the gun's and the crossbow's damage is dealt apart from the Strike (unpowered, no card as its
 source), so nothing adds to it; the lance's Block is unpowered in the same way. The third batch's other four
@@ -74,7 +80,9 @@ and a card picture, and for the preview its donor's files copied into
 `tools/workshop_preview/animations/monsters`. `python art/tools/make_icons.py arms2` (or `arms3`) makes a
 batch's icons and its card pictures, which are stand-ins (the real arm on red) until painted like the first
 four. All three batches' cards are painted now (third batch: 2026-12-05), so do not run `arms2`/`arms3` again
-without need: it writes the stand-ins over the paintings. `run.ps1 arms` also saves the whole Axebot wearing each
+without need: it writes the stand-ins over the paintings. All four batches (22 arms total; fourth batch of six
+documented in `docs/arms_batch4.md` with painted cards from `parts5`/`parts6`) are now implemented in the game.
+`run.ps1 arms` also saves the whole Axebot wearing each
 pair (`art/render/arms/worn_*.png`). `DualBurst` names the
 first four arms by type and knows nothing of the others.
 
@@ -125,8 +133,14 @@ The pictures are drawn by an image model. The pipeline, each step one script in 
    wearing every card in `art/gen/heads/cut`: `art/render/head/heads_on_body.png`. `compare_heads.py` lines
    sheets up at game size.
 
-Eleven joke heads ship (duck, hero, tv, toaster, kettle, shark, cat, rooster, bucket, traffic_light, skull).
-A drill was drawn too but has no collar and needs redrawing. The tiles show factory colours whatever the paint.
+Eleven joke heads ship (duck, hero, tv, toaster, kettle, shark, cat, rooster, bucket, traffic_light, skull),
+and one the Scrap Head Dealer never sells: `hive` (벌집), given only by the Honeycomb Furnace event
+(`HeadStore.EventOnly`). A drill was drawn too but has no collar and needs redrawing. The tiles show factory
+colours whatever the paint. The set `pairs` of `runware_heads.py` (2026-12-07, one 3x2 recraft sheet, $0.04)
+holds heads that pair with things in the mod: the hive two ways (a dome of wax rings, which ships, and the
+anvil under poured wax), the merchant's hood, a boar (the tusk arm), the Cubex block and a black hole. All six
+are cut (`art/gen/heads/cut`) and shown on the body in `art/render/head/new_heads_on_body.png`; the last
+four wait for the user's choice.
 
 **Moves** (`SuperAxebotCode/Moves`). Moves of the Axebot's own, beyond the clips its rig came with (attack,
 special, sharpen). A move is only the show: a card calls it, it returns when the blow should land, and the card
@@ -665,6 +679,29 @@ Image, one drawing, $0.078, refitted with `shift 350 --scale 0.75 --down 100` (`
 a screen cuts at the top: what it fills in there is the top strip mirrored, and mirrored branches looked like
 a lattice). `shift` with a scale now also fades the smaller scene's end to black at the right and the bottom:
 the night sky was not quite black there and the cut showed. Installed; not seen in the game, nor by the user.
+The fifth, 벌집이 된 용광로 (`honeycomb_furnace`, the Hive's own event, act 2 only; asked for 2026-12-07): a
+mass-produced Axebot slumped against a rock under smooth wax, its belly grate glowing amber, honey running out
+of it. The user asked for no insects and nothing that sets off a fear of clustered holes, so the prompt asks
+for wax like poured candle wax and no more than three or four big sealed six-sided plates, set apart; one
+drawing, $0.079, and it kept to that. Refitted with `shift 440 --scale 0.7 --down 200 --stretch`: `--stretch`
+fills the room at the left and top with the scene's outermost pixels drawn out instead of a mirrored strip
+(the mirror showed a second wax heap at the left and drips pointing upward at the top); only an ultrawide
+screen sees the left strip, as dark horizontal bars. The event (`Events/HoneycombFurnace.cs`): drink the
+honey (heal a quarter of Max HP), haul the unit away (lose 10 HP, the relic 꿀단지 `Honeypot`: heal 2 whenever
+your companion is destroyed, no cap), or take only the head (50 Gold and the `hive` head; 75 Gold once that
+head is owned). It is not offered again to a run that holds the relic. Builds; not installed, not seen in the
+game.
+
+**Relic and power pictures added 2026-12-07.** 쓸만한 팔 (`salvaged_arm`) had no picture and showed the mod's
+plain `relic.png`; it and 꿀단지 (`honeypot`) come from set `c` of `runware_relics.py` ($0.074), which draws
+the arm three ways and the pot two (in the mod: the first of each) and seven relics nothing uses yet (scrap
+cube, pressure gauge, cooling fan, welder's mask, barrier projector, spare head, pouch of bolts). The 배리어
+power icon was a teal hexagon while the barrier the game shows is a tall eight-sided pane of orange rings
+(`Moves/View/Barrier.cs`, the furnace's glow colour): set `d` of `runware_powers.py` ($0.070) draws the
+barrier three ways in orange (in the mod: the first, concentric rings), 역장 반사, 절대영역 and 역장 변환기
+again in orange (not placed: the user asked about the barrier only) and six spare icons (scrap, stock, heat,
+oil, companions, exhaust). The old teal icon is kept as `art/gen/powers/before_barrier_power_teal.png`. The
+boards: `art/gen/relics/compare_20261207_153720.png`, `art/gen/powers/compare_20261207_153721.png`.
 
 **Rest site.** At a rest site the Axebot sits on the ground by the log with its legs out towards the fire and
 its weapons in its lap, nods off and jerks awake, and wiggles its toes (asked for by the user 2026-12-05,
@@ -710,6 +747,40 @@ the same order. `tools/workshop_preview/run.ps1 shop [-Close]` films it on the r
 local copy of the game) to `art/render/shop/`; `--shopprobe` prints where the rig's bones are, which is where
 the measures in `BrowsingAxebot` come from. Installed but not seen in the game: the size (`StandSize`) is an
 estimate, the room is lit differently there, and no sound goes with the scratching.
+
+**The Axebot's own merchant** (asked for by the user 2026-12-07; single-player only, by the user's wish: with
+anyone else in the run the shop is the game's own). When an Axebot plays alone, the merchant is another
+Axebot, sat in the merchant's place in the merchant's robe and hood as if nobody would notice, and it sells
+a **weapon card pack** in place of one of the two colourless cards.
+
+- *The pack* (`Shop/WeaponPackStock.cs`, `Cards/Token/WeaponPack.cs`). Of the two colourless cards the
+  first gives its place to a `WeaponPack` card at a fixed 100 gold and the second stays (the game's own
+  slots, price tags and discounts through `Hook.ModifyMerchantPrice`; a postfix on the private
+  `MerchantInventory.PopulateColorlessCardEntries`, which leaves the game's stock alone if anything throws).
+  The card says only "Unplayable" and "What could be inside?". A pack is bought like any card: the game puts
+  it in the deck, and the furnace relic (`Relics/SuperheatedFurnace.cs`, `AfterCardChangedPiles`) takes it out
+  again at once and gives a random arm not yet owned (`SalvagedArm.GrantRandomPart`, the same show as any
+  new arm). It is done this way because stopping the card from entering the deck makes the game call the
+  purchase failed. The pack is stocked only while there is an arm left to find; with none left both
+  colourless cards are sold. The picture is a fan of the arms' own card pictures
+  (`art/tools/make_weapon_pack.py`).
+- *The figure* (`Shop/View/RobedAxebot.cs`, `Shop/AxebotShopkeeper.cs`). Nothing is drawn for it. The game's
+  merchant sprite stays, with its arms, legs and hood hidden every frame (the game resets the slots when the
+  pointer changes its skin) and its robe widened (`RobeSize`). The Axebot is the combat rig sat down from
+  code in two copies: one whole behind the robe, one in front showing only the legs, the axe arm and the
+  head. A second copy of the merchant sprite shows the hood alone, on top, let down over the anvil so the
+  horn pokes out under the mask. It rattles (a quick shake of body, robe and hood) every few seconds and
+  whenever it "speaks".
+- *The rattle* (`localization/*/merchant_room.json`, keys `SUPERAXEBOT_KEEPER.talk.<kind>.<n>`). The room's
+  private `_dialogue` is replaced after `NMerchantRoom.Create`, so every line is "*덜그럭*" and its like. The
+  merchant's voice (`event:/sfx/npcs/merchant/...`) is swapped for the Axebot's buff sound while this
+  merchant is in the room.
+- `tools/workshop_preview/run.ps1 keeper` takes stills to `art/render/shop/keeper/` (the merchant's rig files
+  must be copied into the preview first; see the script's header).
+- **Not seen in the game.** Checked only in the preview (figure) and by building (packs, lines, sound). To
+  check in the game: that the packs appear and open, that a pack bought with no arm left cannot happen, how
+  the swapped sound sounds, the outline under the pointer (it goes round the robe only), and the size and
+  place of the figure against the rug.
 
 **Relic contest hands.** When players of a multiplayer run want the same relic, the game shows each one's
 arm pointing at it and then throwing rock, paper or scissors (`CustomArmPointing/Rock/Paper/ScissorsTexturePath`,

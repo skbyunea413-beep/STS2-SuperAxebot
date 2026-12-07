@@ -6,6 +6,7 @@ mod's powers, so one request pays for all of them.
     python art/tools/runware_powers.py sheet a                # one sheet from GPT Image (about $0.07)
     python art/tools/runware_powers.py sheet b --model seedream
     python art/tools/runware_powers.py sheet c                # the second twelve (see MORE)
+    python art/tools/runware_powers.py sheet d                # the barrier in its true colour, and spares (see SPARE)
     python art/tools/runware_powers.py sheet a --dry-run      # print the request, send nothing
     python art/tools/runware_powers.py cut <sheet.png>        # the twelve icons, each 256x256
     python art/tools/runware_powers.py show <sheet.png> ... --game <folder>   # a board to choose from
@@ -74,9 +75,30 @@ MORE = [
 ]
 
 
+# Set "d" (2026-12-07). The barrier the game shows is not teal: it is a tall eight-sided pane of concentric
+# rings in the furnace's own glow colour, orange from the factory (Moves/View/Barrier.cs), and the first
+# sheets drew every force field as a teal hexagon. So: the force-field icons again in orange (three tries at
+# the barrier itself), and six icons no power uses yet, kept for powers to come. Only single icons of this
+# sheet are placed (`place <icon.png> <power>`), never the whole sheet.
+SPARE = [
+    ("barrier_power", "배리어 1"),
+    ("barrier_power", "배리어 2"),
+    ("barrier_power", "배리어 3"),
+    ("barrier_feedback_power", "역장 반사"),
+    ("absolute_domain_power", "절대영역"),
+    ("field_converter_power", "역장 변환기"),
+    ("spare_scrap", "여분: 고철"),
+    ("spare_stock", "여분: 재고"),
+    ("spare_heat", "여분: 과열"),
+    ("spare_oil", "여분: 기름"),
+    ("spare_buddies", "여분: 동료"),
+    ("spare_vent", "여분: 배기"),
+]
+
+
 def powers_of(sheet: Path) -> list[tuple[str, str]]:
     """Which twelve a sheet holds, by the set its file name starts with."""
-    return MORE if sheet.name.startswith("c_") else POWERS
+    return MORE if sheet.name.startswith("c_") else SPARE if sheet.name.startswith("d_") else POWERS
 
 # The game's icons the style is taken from.
 STYLE = ["strength", "vulnerable", "weak", "plating", "thorns", "flame_barrier", "furnace", "the_bomb",
@@ -105,8 +127,9 @@ SHARED = (
     "The icons belong to one character: a rusty iron robot with a furnace in its belly, an axe for one arm "
     "and a stone hammer for the other, which fights by erupting molten metal from the furnace. Wherever its "
     "furnace appears it is a round rust-red iron hatch with a few vertical slits glowing orange. Its colours "
-    "are rust-red iron, grey steel, and orange and yellow fire; its force field is teal. Molten metal and fire "
-    "are orange with a yellow middle, never white.\n"
+    "are rust-red iron, grey steel, and orange and yellow fire. Its force field is a wall of light in that "
+    "same warm amber-orange (never teal, never blue): a tall eight-sided pane made of concentric eight-sided "
+    "rings, flat and hard-edged. Molten metal and fire are orange with a yellow middle, never white.\n"
     "The icons, left to right, top to bottom:\n{icons}"
 )
 
@@ -181,6 +204,33 @@ SETS = {
         "two thick chain links locked together, one rust-red and one blue-grey",
         "a spiky eight-pointed star burst, orange with a yellow middle, with one thick teal U-turn arrow "
         "curving round in front of it",
+    ],
+    # The force field in its true colour, and six spares, in the order of SPARE. (Sets a to c above still
+    # say teal in their own lines: they are what was drawn then.)
+    "d": [
+        "a force-field wall seen from the front: a tall eight-sided pane (an octagon stretched upward) of "
+        "amber-orange light, built of three concentric eight-sided rings, lighter yellow-orange rings and "
+        "darker orange rings by turns, a small eight-sided spot in the very middle",
+        "the same force-field wall seen a little from the side, so the tall eight-sided pane looks narrow: "
+        "two concentric eight-sided rings of amber-orange light with a pale yellow rim",
+        "one single flat tall eight-sided plate of amber-orange light with a lighter yellow rim just inside "
+        "its outline and one darker orange hard-edged shadow shape across its lower corner, nothing else",
+        "a tall eight-sided force-field pane of amber-orange concentric rings with a thick steel-blue arrow "
+        "bouncing off it in a sharp V",
+        "a big dome of amber-orange force field built from a few flat eight-sided facets with lighter rims, "
+        "standing over one tiny rust-red iron anvil",
+        "a kite shield split down its middle: the left half amber-orange concentric force-field rings, the "
+        "right half grey steel, one thick steel-blue arrow curving across it from left to right",
+        "a jagged lump of scrap metal: a crumpled grey steel plate, a bent rust-red pipe and one fat bolt "
+        "squashed together into one chunky clump",
+        "an open wooden crate with one small round rust-red robot with an anvil-shaped head sitting in it, "
+        "looking out over the edge, two orange slit eyes",
+        "a fat thermometer of grey steel, its bulb and column filled orange right up to the top, two short "
+        "heat squiggles beside it",
+        "one fat drop of dark amber oil with a small grey gear inside it",
+        "two small round rust-red robots with anvil-shaped heads standing shoulder to shoulder, the one "
+        "behind a little darker, both with orange slit eyes",
+        "a short bent rust-red iron exhaust pipe blowing out one big puffy pale grey cloud of steam",
     ],
 }
 
@@ -341,6 +391,8 @@ def main() -> None:
         if arguments.power:
             place(arguments.icon, arguments.power)
             return
+        if powers_of(arguments.icon) is SPARE:
+            sys.exit("a sheet of set d holds tries and spares: place its icons one by one, with the power's name")
         cut(arguments.icon)
         for number, (power, _) in enumerate(powers_of(arguments.icon), 1):
             place(arguments.icon.with_name(f"{arguments.icon.stem}_{number:02d}.png"), power)

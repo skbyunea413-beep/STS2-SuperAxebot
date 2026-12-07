@@ -28,5 +28,8 @@
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.flavor": "喊出必杀技之后，真正的引擎才算点火！",
   "SUPERAXEBOT-ILLEGAL_MOD_KIT.title": "非法改装套件",
   "SUPERAXEBOT-ILLEGAL_MOD_KIT.description": "你每拥有1个改造部件，[gold]大喷发[/gold]的伤害提高[blue]2[/blue]点，同伴的攻击伤害提高[blue]1[/blue]点。",
-  "SUPERAXEBOT-ILLEGAL_MOD_KIT.flavor": "安全标准？出力曲线上可没写那玩意。"
+  "SUPERAXEBOT-ILLEGAL_MOD_KIT.flavor": "安全标准？出力曲线上可没写那玩意。",
+  "SUPERAXEBOT-HONEYPOT.title": "蜜罐",
+  "SUPERAXEBOT-HONEYPOT.description": "每当同伴被摧毁时，回复 [green]2[/green] 点生命。",
+  "SUPERAXEBOT-HONEYPOT.flavor": "熔炉里灌满蜂蜜的备用机。每次炸开都会溅出甜甜的东西。"
 }

@@ -238,7 +238,7 @@ public sealed class ArmGraftMount
                 continue;
             }
 
-            Transform2D worn = new(Mathf.DegToRad(graft.Rotation), new Vector2(graft.Scale, graft.Scale), 0f, graft.Offset);
+            Transform2D worn = new(Mathf.DegToRad(graft.Rotation), new Vector2(graft.Scale, graft.Flip ? -graft.Scale : graft.Scale), 0f, graft.Offset);
             if (mount.GetParent() == _sprite)
             {
                 Vector2 headLocal = new(

@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.3 - Fixed Backup Axebot health bar being hidden on Stable (0.111.x); fixed Dread Mode (Beta) character select background animation; fixed Hot Swap invincibility edge case; added Primordial Furnace arm effects to Gamma-Ray Eruption and Emergency Vent support; fixed Scrap Dredge selection prompt, res:// path slashes, multiplayer per-player Stock counters, and removed outdated Eternal text from descriptions."
+      "changeNote": "v0.1.4 - Added 6 new Batch 4 Monster Arms (Tusk, Ghost Blade, Raider Axe, Living Shield, Cube, Crusher — 22 arms total); added Robed Axebot Merchant & Weapon Pack shop stock (dual Stable/Beta compatible); added Act 2 Hive event Honeycomb Furnace, Honeypot relic, Hive head, and Salvaged Arm relic icon; fixed Supernova Defend reflection stacking multiple times; rebalanced Sacrifice Cannon (2/1 cost, 2x current HP), Combine Protocol (half companion HP), Mass Deploy (3/5x Stock), and Final Output (5/7x dmg, +3/4x Eruption)."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.3 - 정식버전(0.111.x) 동료 체력바 미표시 수정; 베타 공포 모드(Dread Mode) 캐릭터 선택 배경 연출 복구; 예비기 교체 무적 오발동 버그 수정; 감마선 대분화에 태초의 용광로 팔 효과 및 긴급 개방 지원 추가; 부품 인양 선택 안내문, res:// 경로 구분자, 멀티플레이 재고 카운터 분리 및 설명의 구버전 영원 문구 정리."
+      "changeNote": "v0.1.4 - 신규 4차 배치 몬스터 팔 6종 추가(엄니·유령검·습격자 도끼·산 방패·큐브·압축, 총 22종); 상인 잘라봇 및 상점 무기 카드팩 추가(정식/베타 양쪽 호환); 2막 벌집 전용 이벤트 '벌집이 된 용광로', '꿀단지' 유물, 벌집 머리 및 '쓸만한 팔' 전용 아이콘 추가; 초신성 수비 중첩 시 2~3배 반사 버그 수정; 동료 희생포(2→1코, 현재 체력 2배)·합체 프로토콜(절반 방어도)·일제 출격(재고 3/5X)·최종 출력(5/7X, 대분화 +3/4X) 밸런스 조정."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.3 - 修复正式版（0.111.x）伙伴血条不显示的问题；修复测试版恐惧模式（Dread Mode）选角背景动画缺失；修复备用机切换误触发无敌的漏洞；为伽马射线大喷发补全太初熔炉手臂效果与紧急释放支持；修复打捞零件选牌提示、res:// 路径斜杠、联机库存计数分离，并移除说明中过时的“永恒”描述。"
+      "changeNote": "v0.1.4 - 新增第 4 批 6 种怪物手臂（獠牙臂、幽灵剑臂、劫掠者斧臂、活体盾臂、方柱臂、碾碎爪臂，共 22 种）；新增披袍巨斧机器人商人及商店武器卡包（兼容正式版与测试版）；新增第 2 阶段蜂巢专属事件“化作蜂巢的熔炉”、遗物“蜜罐”、蜂巢头部及“可用之臂”专属图标；修复超新星防御多次叠加导致多倍反弹的漏洞；平衡调整同伴献祭炮（2/1 费、当前生命值 2 倍）、合体协议（同伴生命值一半格挡）、全员出击（库存 3/5X）与最终输出（5/7X 伤害、大喷发 +3/4X）。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.3 - 通常版（0.111.x）で相棒のHPバーが表示されない不具合を修正；ベータ版ドレッドモードのキャラ選択背景演出を修正；予備機交換の無敵誤発動を修正；ガンマ線大噴火に太初の溶鉱炉アーム効果と緊急解放対応を追加；パーツ引き揚げの選択プロンプト、res://パス区切り、マルチプレイ在庫カウント分離を修正し、説明文の古い永劫表記を削除。"
+      "changeNote": "v0.1.4 - 第4弾モンスターアーム6種追加（タスク・ゴーストブレード・レイダーアックス・リビングシールド・キューブ・クラッシャー、計22種）；商人アックスボット＆武器カードパック追加（通常版・ベータ版両対応）；第2章ハイブ専用イベント「蜂の巣になった溶鉱炉」、レリック「ハニーポット」、蜂の巣頭部、「使えそうな腕」専用アイコン追加；超新星防御の重複多倍反射バグ修正；相棒犠牲砲（2/1コスト・現在HPの2倍）・合体プロトコル（HP半分ブロック）・一斉出撃（在庫3/5X）・最終出力（5/7X、大噴火+3/4X）のバランス調整。"
     }
   ]
 }

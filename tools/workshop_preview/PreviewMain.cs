@@ -113,8 +113,40 @@ public partial class PreviewMain : Control
             Id = "clam", Name = "조개 팔", Slot = AxebotRig.HammerArm, Graft = WorkshopGrafts.ClamShell,
             Description = "[color=#efc851]판금[/color]을 [color=#87ceeb]1[/color] 얻습니다."
         };
+        // The fourth batch.
+        WorkshopPart tusk = new()
+        {
+            Id = "tusk", Name = "엄니 팔", Slot = AxebotRig.AxeArm, Graft = WorkshopGrafts.BoarTusk,
+            Description = "동료가 살아있다면 동료도 대상에게 피해를 [color=#87ceeb]2[/color] 줍니다."
+        };
+        WorkshopPart ghostBlade = new()
+        {
+            Id = "ghostblade", Name = "유령검 팔", Slot = AxebotRig.AxeArm, Graft = WorkshopGrafts.GhostSword,
+            Description = "[color=#efc851]방어도[/color]를 무시합니다."
+        };
+        WorkshopPart raiderAxe = new()
+        {
+            Id = "axe2", Name = "습격자 도끼 팔", Slot = AxebotRig.AxeArm, Graft = WorkshopGrafts.RaiderAxe,
+            Description = "이 카드를 처음 사용 시, 추가로 피해를 [color=#87ceeb]8[/color] 줍니다."
+        };
+        WorkshopPart livingShield = new()
+        {
+            Id = "livingshield", Name = "산 방패 팔", Slot = AxebotRig.HammerArm, Graft = WorkshopGrafts.LivingShield,
+            Description = "[color=#efc851]재고[/color] [color=#87ceeb]2[/color]."
+        };
+        WorkshopPart cube = new()
+        {
+            Id = "cube", Name = "큐브 팔", Slot = AxebotRig.HammerArm, Graft = WorkshopGrafts.CubexCube,
+            Description = "[color=#efc851]배리어[/color] 수치를 [color=#87ceeb]2[/color] 높입니다."
+        };
+        WorkshopPart crusher = new()
+        {
+            Id = "crusher", Name = "압축 팔", Slot = AxebotRig.HammerArm, Graft = WorkshopGrafts.CrabClaw,
+            Description = "이 카드를 처음 사용 시, [color=#efc851]손[/color]에 [color=#efc851]고철[/color]을 [color=#87ceeb]1[/color]장 추가합니다."
+        };
         WorkshopState state = new() { Installed = [axe, hammer], Basics = [axe, hammer] };
-        state.Inventory.AddRange([spike, prong, shield, speaker, sword, flail, gun, fist, gripper, lantern, crossbow, lance, stinger, bomb, globe, clam]);
+        state.Inventory.AddRange([spike, prong, shield, speaker, sword, flail, gun, fist, gripper, lantern, crossbow, lance, stinger, bomb, globe, clam,
+            tusk, ghostBlade, raiderAxe, livingShield, cube, crusher]);
         AddHeads(state);
 
         WorkshopTexts texts = new()
@@ -170,6 +202,15 @@ public partial class PreviewMain : Control
             return;
         }
 
+        if (OS.GetCmdlineUserArgs().Contains("--shopkeeper"))
+        {
+            await StillKeeper();
+            // The merchant's Spine data is still held here, and the engine hangs on its way out with it:
+            // the pictures are saved, so the program is simply ended.
+            System.Environment.Exit(0);
+            return;
+        }
+
         if (OS.GetCmdlineUserArgs().Contains("--shopprobe"))
         {
             await ProbeShop();
@@ -203,7 +244,8 @@ public partial class PreviewMain : Control
 
         if (OS.GetCmdlineUserArgs().Contains("--arms"))
         {
-            await RenderArms([axe, hammer, spike, prong, shield, speaker, sword, flail, gun, fist, gripper, lantern, crossbow, lance, stinger, bomb, globe, clam]);
+            await RenderArms([axe, hammer, spike, prong, shield, speaker, sword, flail, gun, fist, gripper, lantern, crossbow, lance, stinger, bomb, globe, clam,
+            tusk, ghostBlade, raiderAxe, livingShield, cube, crusher]);
             AxebotRig.ReleaseSharedData();
             GetTree().Quit();
             return;
@@ -455,7 +497,8 @@ public partial class PreviewMain : Control
         };
         AddChild(viewport);
         string[] names = ["axe", "hammer", "spike", "prong", "shield", "speaker", "sword", "flail", "gun", "fist", "gripper", "lantern",
-            "crossbow", "lance", "stinger", "bomb", "globe", "clam"];
+            "crossbow", "lance", "stinger", "bomb", "globe", "clam",
+            "tusk", "ghostblade", "raideraxe", "livingshield", "cube", "crusher"];
         for (int i = 0; i < parts.Length; i++)
         {
             if (AxebotRig.Create(moving: false) is not { } rig)
@@ -1950,6 +1993,96 @@ public partial class PreviewMain : Control
         await Wait(16.5);
     }
 
+    /// <summary>"-- --shopkeeper": the Axebot that keeps shop, in the merchant's robe, where the game's room
+    /// has its merchant, with the Axebot that came to buy before it: stills to art/render/shop/keeper (the
+    /// whole room and the merchant from near; sat still, rattling, and with the outline the pointer gives it).
+    /// The merchant's rig is the copy in animations/backgrounds/merchant_room/top.</summary>
+    private async Task StillKeeper()
+    {
+        string folder = Path.Combine(_repo, "art", "render", "shop", "keeper");
+        Directory.CreateDirectory(folder);
+        SubViewport viewport = new() { Size = ScreenSize, TransparentBg = false, RenderTargetUpdateMode = SubViewport.UpdateMode.Always };
+        AddChild(viewport);
+        viewport.AddChild(new ColorRect { Color = new Color(0.12f, 0.06f, 0.08f), Size = ScreenSize });
+        Node2D room = new();
+        viewport.AddChild(room);
+        string game = OS.GetCmdlineUserArgs().FirstOrDefault(argument => argument.StartsWith("--game-files="))?["--game-files=".Length..] ?? "";
+        string sheet = Path.Combine(game, "animations", "backgrounds", "merchant_room", "bottom", "shop_merchant_bottom.png");
+        if (game != "" && File.Exists(sheet))
+        {
+            Image painting = Image.LoadFromFile(sheet).GetRegion(new Rect2I(3, 2122, 5120, 2400));
+            room.AddChild(new Sprite2D
+            {
+                Texture = ImageTexture.CreateFromImage(painting), Centered = false, Position = new Vector2(-10f, 20f), Scale = Vector2.One * 0.505f
+            });
+        }
+
+        const string rigPath = "res://animations/backgrounds/merchant_room/top/shop_merchant_top";
+        GodotObject atlas = ClassDB.Instantiate("SpineAtlasResource").AsGodotObject()!;
+        GodotObject file = ClassDB.Instantiate("SpineSkeletonFileResource").AsGodotObject()!;
+        GodotObject data = ClassDB.Instantiate("SpineSkeletonDataResource").AsGodotObject()!;
+        atlas.Call("load_from_atlas_file", rigPath + ".atlas");
+        file.Call("load_from_file", rigPath + ".skel");
+        data.Set("atlas_res", atlas);
+        data.Set("skeleton_file_res", file);
+        Node2D merchant = (Node2D)ClassDB.Instantiate("SpineSprite").AsGodotObject()!;
+        merchant.Call("set_skeleton_data_res", data);
+        // The game's button is 246 right of the screen's middle and 72 above it; the merchant is in it here.
+        Node2D button = new() { Position = new Vector2(960f + 246f, 540f - 72f) };
+        room.AddChild(button);
+        merchant.Position = new Vector2(-1122.7f, -396.68f);
+        merchant.Scale = Vector2.One * 0.470095f;
+        button.AddChild(merchant);
+        merchant.Call("get_animation_state").AsGodotObject()!.Call("set_animation", "idle_loop", true, 0);
+
+        bool bare = OS.GetCmdlineUserArgs().Contains("--bare");
+        RobedAxebot? robed = null;
+        if (!bare)
+        {
+            if (AxebotRig.Create() is not { } behind || AxebotRig.Create() is not { } front)
+            {
+                GD.PrintErr("No Axebot rig: is the Spine add-on copied in?");
+                return;
+            }
+
+            robed = new RobedAxebot(merchant, behind, front);
+        }
+
+        if (AxebotRig.Create() is { } rig)
+        {
+            BrowsingAxebot browsing = new(rig, BrowsingAxebot.StandSize) { Root = { Position = new Vector2(564f, 766f) } };
+            room.AddChild(browsing.Root);
+            browsing.Seek(0f);
+        }
+
+        async Task Shot(string name)
+        {
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            await ToSignal(RenderingServer.Singleton, RenderingServerInstance.SignalName.FramePostDraw);
+            Image image = viewport.GetTexture().GetImage();
+            image.SavePng(Path.Combine(folder, name + ".png"));
+            Image near = image.GetRegion(new Rect2I(1040, 330, 640, 560));
+            near.Resize(1280, 1120, Image.Interpolation.Lanczos);
+            near.SavePng(Path.Combine(folder, name + "_near.png"));
+        }
+
+        await Wait(1.0);
+        await Shot(bare ? "bare" : "sat");
+        if (robed == null)
+        {
+            return;
+        }
+
+        robed.Rattle();
+        await Wait(0.08);
+        await Shot("rattle");
+        GodotObject skeleton = merchant.Call("get_skeleton").AsGodotObject()!;
+        skeleton.Call("set_skin_by_name", "outline");
+        skeleton.Call("set_slots_to_setup_pose");
+        await Wait(0.8);
+        await Shot("outline");
+    }
+
     /// <summary>"-- --shopprobe": where the Axebot's bones are, and which way each turns: one still per
     /// test to art/render/shop/probe, with the bones marked, and their places printed (the sprite's own
     /// space, y down). What a pose made from code has to be worked out from.</summary>
@@ -2325,7 +2458,7 @@ public partial class PreviewMain : Control
                  {
                      ("duck", "오리"), ("hero", "용사"), ("tv", "텔레비전"), ("toaster", "토스터"), ("kettle", "주전자"),
                      ("shark", "상어"), ("cat", "고양이"), ("rooster", "수탉"), ("bucket", "양동이"),
-                     ("traffic_light", "신호등"), ("skull", "해골")
+                     ("traffic_light", "신호등"), ("skull", "해골"), ("hive", "벌집")
                  })
         {
             state.Heads.Add(new WorkshopHead

@@ -44,6 +44,9 @@ public abstract class AxebotPart : CustomEnchantmentModel
 
     public virtual PartRarity Rarity => PartRarity.Common;
 
+    /// <summary>True for "first time played per combat" arms so resonance / dual-tagged triggers fire at most once per card.</summary>
+    public virtual bool OncePerCard => false;
+
     /// <summary>The arm's share of the draw when arms are offered: a Common arm is six times as likely to come
     /// up as a Rare one, an Uncommon arm three times.</summary>
     public int OfferWeight => Rarity switch

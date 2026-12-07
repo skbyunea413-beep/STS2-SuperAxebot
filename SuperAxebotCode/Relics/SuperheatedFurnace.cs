@@ -31,6 +31,8 @@ namespace SuperAxebot.SuperAxebotCode.Relics;
 public class SuperheatedFurnace : SuperAxebotRelic, IAxebotAfterDeathListener
 {
     private const char Separator = ',';
+    private ICombatState? _dualTagOnceCombat;
+    private readonly HashSet<(CardModel, ModelId)> _dualTagOnceUsed = [];
 
     public override RelicRarity Rarity => RelicRarity.Starter;
 
@@ -159,6 +161,24 @@ public class SuperheatedFurnace : SuperAxebotRelic, IAxebotAfterDeathListener
         }
 
         return false;
+    }
+
+    /// <summary>A weapon card pack bought at the merchant's arrives in the deck like any card (so the shop's
+    /// own purchase, and its sync between players, carry it). It does not stay: it is taken out again here, on
+    /// every machine alike, and a random arm comes out of it.</summary>
+    public override Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? source)
+    {
+        if (card is WeaponPack && card.Owner == Owner && card.Pile?.Type == PileType.Deck)
+        {
+            card.RemoveFromCurrentPile();
+            card.RemoveFromState();
+            if (SalvagedArm.GrantRandomPart(Owner, this) != null)
+            {
+                Flash();
+            }
+        }
+
+        return Task.CompletedTask;
     }
 
     public override Task AfterCardGeneratedForCombat(CardModel card, Player? creator)
@@ -345,7 +365,13 @@ public class SuperheatedFurnace : SuperAxebotRelic, IAxebotAfterDeathListener
             AxebotPart? strikeArm = PartInstaller.Docked(Owner, PartSlot.Strike);
             if (strikeArm != null && cardSource.Enchantment?.Id != strikeArm.Id)
             {
-                bonus += strikeArm.EnchantDamageAdditive(amount, props);
+                ICombatState? cs = Owner.Creature.CombatState;
+                bool spent = strikeArm.OncePerCard && cs != null && cs == _dualTagOnceCombat
+                    && _dualTagOnceUsed.Contains((cardSource, strikeArm.Id));
+                if (!spent)
+                {
+                    bonus += strikeArm.EnchantDamageAdditive(amount, props);
+                }
             }
         }
 
@@ -382,12 +408,27 @@ public class SuperheatedFurnace : SuperAxebotRelic, IAxebotAfterDeathListener
         await TriggerUnattachedPartAsync(choiceContext, cardPlay, PartInstaller.Docked(Owner, PartSlot.Defend));
     }
 
-    private static async Task TriggerUnattachedPartAsync(PlayerChoiceContext choiceContext, CardPlay cardPlay,
+    private async Task TriggerUnattachedPartAsync(PlayerChoiceContext choiceContext, CardPlay cardPlay,
         AxebotPart? arm)
     {
         if (arm == null || cardPlay.Card.Enchantment?.Id == arm.Id)
         {
             return;
+        }
+
+        if (arm.OncePerCard)
+        {
+            ICombatState? cs = Owner.Creature.CombatState;
+            if (cs != _dualTagOnceCombat)
+            {
+                _dualTagOnceCombat = cs;
+                _dualTagOnceUsed.Clear();
+            }
+
+            if (!_dualTagOnceUsed.Add((cardPlay.Card, arm.Id)))
+            {
+                return;
+            }
         }
 
         AxebotPart temp = (AxebotPart)arm.ToMutable();

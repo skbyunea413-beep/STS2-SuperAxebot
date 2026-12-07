@@ -5,6 +5,7 @@ Usage: python art/tools/make_icons.py          (run from the repo root; makes al
        python art/tools/make_icons.py toolbox  the old shape-drawn Toolbox, over the generated one
        python art/tools/make_icons.py arms2    only the second batch of arms: their icons and stand-in cards
        python art/tools/make_icons.py arms3    only the third batch of arms: their icons and stand-in cards
+       python art/tools/make_icons.py arms4    only the fourth batch of arms: their icons and stand-in cards
 
 The arm icons and the Modify picture are cut from pictures of the real Spine arms. Those come from the
 workshop preview, so run it first whenever an arm changes:
@@ -153,6 +154,17 @@ def third_batch():
         arm_card(arm, arm + "_arm_part_card")
 
 
+def fourth_batch():
+    """The arms of the fourth batch (docs/arms_batch4.md): their icons and stand-in cards. Not part of a plain
+    run. The cards are painted since 2026-12-07 (runware_cards.py, sets parts5 and parts6): running this
+    again writes the stand-ins over the paintings, which then have to be put back with "install"/"place"."""
+    for arm, icon, card, head in [("tusk", "tusk", "tusk", 0.62), ("ghostblade", "ghostblade", "ghost_blade", 0.72),
+                                  ("raideraxe", "axe", "axe", 0.6), ("livingshield", "livingshield", "living_shield", 0.55),
+                                  ("cube", "cube", "cube", 0.5), ("crusher", "crusher", "crusher", 0.6)]:
+        arm_icon(arm, icon + "armpart", head)
+        arm_card(arm, card + "_arm_part_card")
+
+
 def bolt_points(x0, y0, x1, y1, rng):
     """A jagged path from one point to another."""
     steps = 6
@@ -239,6 +251,9 @@ def main():
         return
     if sys.argv[1:] == ["arms3"]:
         third_batch()
+        return
+    if sys.argv[1:] == ["arms4"]:
+        fourth_batch()
         return
     if sys.argv[1:] == ["toolbox"]:
         rel = "SuperAxebot/images/relics/"

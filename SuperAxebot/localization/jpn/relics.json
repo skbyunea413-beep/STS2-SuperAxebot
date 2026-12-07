@@ -28,5 +28,8 @@
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.flavor": "必殺技を叫んだ直後にこそ、本当のエンジンに火が入るのだ！",
   "SUPERAXEBOT-ILLEGAL_MOD_KIT.title": "違法改造キット",
   "SUPERAXEBOT-ILLEGAL_MOD_KIT.description": "所持している改造パーツ1個につき、[gold]大噴火[/gold]のダメージが[blue]2[/blue]、相棒の攻撃ダメージが[blue]1[/blue]増加する。",
-  "SUPERAXEBOT-ILLEGAL_MOD_KIT.flavor": "安全規格？出力グラフのどこにも載っていないな。"
+  "SUPERAXEBOT-ILLEGAL_MOD_KIT.flavor": "安全規格？出力グラフのどこにも載っていないな。",
+  "SUPERAXEBOT-HONEYPOT.title": "ハニーポット",
+  "SUPERAXEBOT-HONEYPOT.description": "相棒が破壊されるたび、HPを[green]2[/green]回復する。",
+  "SUPERAXEBOT-HONEYPOT.flavor": "溶鉱炉にハチミツを詰めた予備機。弾けるたびに甘いものが飛び散る。"
 }

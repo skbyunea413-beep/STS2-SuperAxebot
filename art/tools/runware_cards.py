@@ -5,7 +5,8 @@ game's own card pictures are drawn. Four pictures in one sheet, so one request p
     python art/tools/runware_cards.py sheet moves                # one sheet from GPT Image (about $0.07)
     python art/tools/runware_cards.py sheet attacks1             # sets: moves, attacks1, attacks2, synchro, drill,
                                                                  #   defends, furnace, furnace2, stock, buddy, tune, barrier, parts,
-                                                                 #   new1 ... new7, parts2 (the second round of cards), parts3, parts4 (the third batch of arms)
+                                                                 #   new1 ... new7, parts2 (the second round of cards), parts3, parts4 (the third batch of arms),
+                                                                 #   parts5, parts6 (the fourth batch of arms)
     python art/tools/runware_cards.py sheet moves --model recraft
     python art/tools/runware_cards.py sheet moves --dry-run      # print the request, send nothing
     python art/tools/runware_cards.py cut <sheet.png>            # the four pictures, each 1000x760 and 250x190
@@ -794,6 +795,52 @@ SETS = {
         "one foot braced against the shell, leaning right back. SEEN EXACTLY FROM THE SIDE, the whole "
         "robot in view, the shell low at the right. Background: teal",
     ],
+    # The fourth batch of arms (docs/arms_batch4.md): Tusk Arm, Ghost Blade Arm, Axe Arm, Living Shield Arm.
+    "parts5": [
+        "(attack) the tusk arm, with a mind of its own: the black boar's head on the end of the arm has "
+        "smelled something in the forest floor and roots for it, snout down in the earth, tusk ploughing a "
+        "furrow, hauling the robot along behind it by its own arm; the robot leans back with both heels "
+        "dug in, to no effect. SEEN FROM LOW IN FRONT: the snout, the tusk and the flying clods of earth "
+        "big in the foreground, the robot small behind, dragged. Background: dark forest green",
+        "(attack) the ghost blade arm: a tall wooden tower shield stands planted in the ground, and the "
+        "pale see-through sword has gone clean through it without leaving a mark, as if the shield were "
+        "not there; its point comes out of the back and rests on the nose of an empty helmet that had "
+        "been hiding behind the shield. SEEN EXACTLY FROM THE SIDE, in profile: the robot at the left at "
+        "full lunge, the shield upright in the middle, the helmet at the right. Background: deep red",
+        "(attack) the axe arm, an axe in place of its axe: the robot holds its new axe up beside its own "
+        "old axe head, which it has taken off and stood on a workbench, and looks from one to the other "
+        "with enormous seriousness; the two axes are all but the same. SEEN FROM THE FRONT AND CLOSE: the "
+        "two axe heads side by side filling the lower half of the picture, the robot's anvil head above "
+        "and behind them, bent over them. Background: maroon",
+        "(skill) the living shield arm: the robot has hidden behind the tall wooden shield, all of it, "
+        "but for its feet under the shield's lower edge and the long horn of its anvil head sticking out "
+        "to one side; a dozen arrows stand in the shield, and one arrow stands in the horn. SEEN FROM THE "
+        "FRONT, at eye level: the shield upright and filling the middle of the picture, more arrows "
+        "flying in from the viewer's side. Background: dark teal",
+    ],
+    # The rest of the fourth batch: Cube Arm and Crusher Arm, two takes of each to choose from.
+    "parts6": [
+        "(skill) the cube arm, held up as an umbrella: rain comes down in sheets, the robot stands in it "
+        "with the tall narrow stone block held straight up over its head, far too narrow to keep "
+        "anything dry, the water running off the block onto its anvil head, a puddle round its feet; the "
+        "block's one round eye looks up at the rain. SEEN FROM THE FRONT, the whole robot in view, a "
+        "little from below. Background: dark slate blue with flat slanting rain",
+        "(skill) the crusher arm at a fine dinner: the robot sits at a small table with a white cloth, a "
+        "napkin tied round its neck, and with the enormous lumpy crab claw cracks one small walnut, bits "
+        "of shell flying; a bowl of walnuts waits beside it. SEEN CLOSE, FROM THE CLAW'S SIDE: the big "
+        "dark blue claw and the tiny walnut in it huge at the right of the picture, the robot behind it "
+        "at the left, solemn. Background: dark teal",
+        "(skill) the cube arm in a staring contest: the robot has brought the stone block up before its "
+        "own face and stares into the block's one round orange eye, which stares back; neither moves. "
+        "SEEN EXACTLY FROM THE SIDE, in profile, close: the robot's anvil head at the left, the block "
+        "with its eye at the right, almost touching, the small teal ball hanging between the two stone "
+        "blocks. Background: dark violet",
+        "(skill) the crusher arm, proud of its work: the robot holds up, pinched in the tip of the "
+        "enormous crab claw, one small tin can crushed flat, like a trophy; behind it rises a neat heap "
+        "of scrap metal, every piece of it crushed flat the same way. SEEN FROM LOW IN FRONT: the claw and "
+        "the flat can big at the top of the picture against the sky, the heap and the robot below. "
+        "Background: dark navy lit orange from below",
+    ],
     # Overload Injection again, four takes of one picture. The user sent a frame of an animation for the
     # composition ("구도를 이거로": a body seen from below its belly, leaning back, two things driven into its
     # chest) and asked for two syringes stuck in a suffering Axebot. The frame itself is not sent to the
@@ -1009,7 +1056,7 @@ SETS = {
 
 # The sets drawn as jokes.
 JOKES = {"attacks1", "attacks2", "synchro", "defends", "furnace", "furnace2", "stock", "buddy", "tune", "barrier", "parts",
-         "new1", "new2", "new3", "new4", "new5", "new6", "new7", "parts2", "parts3", "parts4",
+         "new1", "new2", "new3", "new4", "new5", "new6", "new7", "parts2", "parts3", "parts4", "parts5", "parts6",
          "new8", "new9", "new10", "new11", "new12", "new13"}
 # "inject" is not one of them: its picture is pain, drawn straight. Nor is "cosmos": the form is no joke.
 
@@ -1035,6 +1082,9 @@ CARDS = {
     "parts3": ["crossbow_arm_part_card", "lance_arm_part_card", "stinger_arm_part_card", "bomb_arm_part_card"],
     # Two takes of each: the better one is put in by hand with "place".
     "parts4": [None, None, None, None],
+    "parts5": ["tusk_arm_part_card", "ghost_blade_arm_part_card", "axe_arm_part_card", "living_shield_arm_part_card"],
+    # Two takes of each (cube_arm_part_card, crusher_arm_part_card): the better one is put in by hand with "place".
+    "parts6": [None, None, None, None],
     "cosmos": ["black_hole_form", "black_hole_strike", "gamma_ray_eruption", "supernova_defend"],
     "new8": ["armored_charge", "combine_protocol", "sacrifice_cannon", "infinite_factory"],
     "new9": ["chain_ignition", "meltdown", "emergency_output", "emergency_recall"],
@@ -1049,9 +1099,11 @@ CARDS = {
 # A picture more for a set that needs one: the arm parts its pictures show, as the workshop preview draws
 # them (art/render/arms/<name>.png), side by side.
 EXTRA = {"parts": OUT / "arm_parts.png", "parts2": OUT / "arm_parts2.png", "new7": OUT / "arm_parts3.png",
-         "parts3": OUT / "arm_parts4.png", "parts4": OUT / "arm_parts5.png", "cosmos": FORM}
+         "parts3": OUT / "arm_parts4.png", "parts4": OUT / "arm_parts5.png", "parts5": OUT / "arm_parts6.png",
+         "parts6": OUT / "arm_parts7.png", "cosmos": FORM}
 ARMS = {"parts": ("spike", "prong", "shield", "speaker"), "parts2": ("sword", "flail", "gun", "fist"),
-        "new7": ("gripper", "lantern"), "parts3": ("crossbow", "lance", "stinger", "bomb"), "parts4": ("globe", "clam")}
+        "new7": ("gripper", "lantern"), "parts3": ("crossbow", "lance", "stinger", "bomb"), "parts4": ("globe", "clam"),
+        "parts5": ("tusk", "ghostblade", "raideraxe", "livingshield"), "parts6": ("cube", "crusher")}
 
 # What a set needs said on top of the rest.
 NOTES = {
@@ -1082,6 +1134,22 @@ NOTES = {
               "the robot's cone forearm. Illustrations 1 and 3 show the globe arm, 2 and 4 the clam arm: ONE "
               "of the robot's arms carries the part named in place of its hammer; draw the part as the third "
               "reference shows it.\n",
+    "parts5": "The third reference picture shows four arm parts, left to right: the tusk (the whole head of "
+              "a black boar, shaggy, with one pale curved tusk, a yellow eye and pointed ears, its neck on the "
+              "forearm and its snout pointing away from it), the ghost blade (a short broad sword of pale "
+              "see-through blue-green glass, drawn in bright cyan lines, notched along its edges), the axe (a "
+              "round double-bladed axe head of pale grey-green steel with a riveted band and a short spear "
+              "point, on a long thin dark teal handle), the living shield (a tall narrow curved shield of "
+              "golden-brown wood, with two arrows standing in it), each on the robot's cone forearm. In each "
+              "of these four illustrations ONE of the robot's arms carries the part named in place of its axe "
+              "or its hammer; draw the part as the third reference shows it.\n",
+    "parts6": "The third reference picture shows two arm parts, left to right: the cube (two blocks of pale "
+              "sand-yellow stone with patches of green moss, a tall narrow one standing over a short one, a "
+              "small teal glass ball hanging between them, and one round orange eye on the tall block) and "
+              "the crusher (one enormous crab claw, dark blue-grey, lumpy, its two jaws lined with jagged "
+              "teeth, on a short jointed stalk), each on the robot's cone forearm. Illustrations 1 and 3 show "
+              "the cube arm, 2 and 4 the crusher arm: ONE of the robot's arms carries the part named in "
+              "place of its hammer; draw the part as the third reference shows it.\n",
     "scrap": "EXCEPTION: these four illustrations show NO whole robot. Each shows only loose, broken parts "
              "of a robot of this make, in its colours (dark rust-red iron, grey stone and steel), drawn the "
              "same way. They are four takes of one plain little picture for a small, cheap card: few things, "

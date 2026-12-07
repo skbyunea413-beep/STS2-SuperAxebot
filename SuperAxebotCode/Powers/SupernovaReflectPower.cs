@@ -12,7 +12,7 @@ namespace SuperAxebot.SuperAxebotCode.Powers;
 public sealed class SupernovaReflectPower : SuperAxebotPower
 {
     public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Counter;
+    public override PowerStackType StackType => PowerStackType.Single;
 
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target,
         DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
@@ -25,7 +25,7 @@ public sealed class SupernovaReflectPower : SuperAxebotPower
         if (dealer is { IsAlive: true } && dealer != Owner)
         {
             Flash();
-            await CreatureCmd.Damage(choiceContext, dealer, result.BlockedDamage * Amount, ValueProp.Unpowered, Owner);
+            await CreatureCmd.Damage(choiceContext, dealer, result.BlockedDamage, ValueProp.Unpowered, Owner);
         }
     }
 

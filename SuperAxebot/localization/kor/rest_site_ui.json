@@ -69,5 +69,6 @@
   "SUPERAXEBOT_PART_DRAW.rarity1": "고급 부품",
   "SUPERAXEBOT_PART_DRAW.rarity2": "희귀 부품",
   "SUPERAXEBOT_PART_DRAW.applies0": "모든 타격에 적용됩니다.",
-  "SUPERAXEBOT_PART_DRAW.applies1": "모든 수비에 적용됩니다."
+  "SUPERAXEBOT_PART_DRAW.applies1": "모든 수비에 적용됩니다.",
+  "SUPERAXEBOT_WORKSHOP.head_hive": "벌집"
 }

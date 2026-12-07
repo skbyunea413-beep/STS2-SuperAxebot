@@ -69,5 +69,6 @@
   "SUPERAXEBOT_PART_DRAW.rarity1": "Uncommon Part",
   "SUPERAXEBOT_PART_DRAW.rarity2": "Rare Part",
   "SUPERAXEBOT_PART_DRAW.applies0": "Applies to every Strike.",
-  "SUPERAXEBOT_PART_DRAW.applies1": "Applies to every Defend."
+  "SUPERAXEBOT_PART_DRAW.applies1": "Applies to every Defend.",
+  "SUPERAXEBOT_WORKSHOP.head_hive": "Hive"
 }

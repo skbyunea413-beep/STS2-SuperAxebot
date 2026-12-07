@@ -49,5 +49,19 @@
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.title": "奥まで掘り返す",
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.description": "HPを[red]{HpLoss}[/red]失う。レリック[gold]使える腕[/gold]と追加の[gold]改造パーツ[/gold][blue]1[/blue]個を得る。",
   "SUPERAXEBOT-DEAD_STOCK.pages.DIG_GRAVE.description": "残骸の山から無傷の[gold]{PartName}[/gold]を掘り出した！休憩所の[gold]改造[/gold]画面でいつでも付け替えられる。",
-  "SUPERAXEBOT-DEAD_STOCK.pages.DIG_DEEP.description": "鋭い破片で傷を負ったが、山の奥底から[gold]{PartName}[/gold]と[gold]{SecondPartName}[/gold]の両方を手に入れた！"
+  "SUPERAXEBOT-DEAD_STOCK.pages.DIG_DEEP.description": "鋭い破片で傷を負ったが、山の奥底から[gold]{PartName}[/gold]と[gold]{SecondPartName}[/gold]の両方を手に入れた！",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.title": "蜂の巣になった溶鉱炉",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.description": "蜜蝋に半ば埋もれた[gold]量産型アックスボット[/gold]が一体、岩にもたれて座り込んでいる。巣の主たちはとうに去った後だ。\n\n冷えきったはずの溶鉱炉が琥珀色に光っている。腹の格子から垂れているのは溶けた鉄ではない。[gold]ハチミツ[/gold]だ。",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.DRINK_HONEY.title": "ハチミツを飲む",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.DRINK_HONEY.description": "HPを[green]{Heal}[/green]回復する。",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.HAUL_AWAY.title": "丸ごと持ち去る",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.HAUL_AWAY.description": "HPを[red]{HpLoss}[/red]失う。レリック[gold]ハニーポット[/gold]を得る。",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.TAKE_HEAD.title": "頭だけ持っていく",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.TAKE_HEAD.description": "[gold]{Gold}[/gold]ゴールドと[gold]蜂の巣[/gold]の頭を獲得する。",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.SCRAPE_WAX.title": "蜜蝋を削り取る",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.SCRAPE_WAX.description": "[gold]{WaxGold}[/gold]ゴールドを得る。",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.DRINK_HONEY.description": "格子に口をつけて思う存分飲んだ。オイルよりずっと甘い。関節が少しべたつくが、気分は上々だ。",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.HAUL_AWAY.description": "蜜蝋から引きはがすうちに外装があちこち傷ついた。ハチミツの詰まった胴体を丸ごと担いで歩き出す。予備機たちがもう列を作っている。",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.TAKE_HEAD.description": "蜜蝋で固まった頭をねじって引き抜いた。隙間に詰まったハチミツもいい値で売れた。[gold]蜂の巣[/gold]の頭を獲得した！",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.SCRAPE_WAX.description": "蜂の巣の頭はもう持っている。代わりに上質な蜜蝋を削り集めて懐に入れた。"
 }

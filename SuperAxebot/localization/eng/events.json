@@ -49,5 +49,19 @@
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.title": "Dig Deeper",
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.description": "Lose [red]{HpLoss}[/red] HP. Obtain [gold]Salvaged Arm[/gold] plus [blue]1[/blue] extra random [gold]modification part[/gold].",
   "SUPERAXEBOT-DEAD_STOCK.pages.DIG_GRAVE.description": "You pull an intact [gold]{PartName}[/gold] out of the rubble! You can freely swap collected arms at any Rest Site.",
-  "SUPERAXEBOT-DEAD_STOCK.pages.DIG_DEEP.description": "Jagged scrap slices your chassis, yet you walk away with both [gold]{PartName}[/gold] and [gold]{SecondPartName}[/gold]!"
+  "SUPERAXEBOT-DEAD_STOCK.pages.DIG_DEEP.description": "Jagged scrap slices your chassis, yet you walk away with both [gold]{PartName}[/gold] and [gold]{SecondPartName}[/gold]!",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.title": "Honeycomb Furnace",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.description": "A [gold]mass-produced Axebot[/gold] sits slumped against a rock, half buried in wax. Whatever built this hive left long ago.\n\nIts furnace should be cold, yet it glows amber. What drips through the belly grate is not molten iron. It is [gold]honey[/gold].",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.DRINK_HONEY.title": "Drink the Honey",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.DRINK_HONEY.description": "Heal [green]{Heal}[/green] HP.",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.HAUL_AWAY.title": "Haul It Away",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.HAUL_AWAY.description": "Lose [red]{HpLoss}[/red] HP. Obtain the [gold]Honeypot[/gold] relic.",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.TAKE_HEAD.title": "Take Only the Head",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.TAKE_HEAD.description": "Gain [gold]{Gold}[/gold] Gold and unlock the [gold]Hive[/gold] head.",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.SCRAPE_WAX.title": "Scrape the Wax",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.SCRAPE_WAX.description": "Gain [gold]{WaxGold}[/gold] Gold.",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.DRINK_HONEY.description": "You put your mouth to the grate and drink your fill. Far sweeter than oil. Your joints are a little sticky, but you feel great.",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.HAUL_AWAY.description": "Prying it out of the wax scratches your plating all over. You shoulder the honey-filled body and set off. Your reserve units are already lining up.",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.TAKE_HEAD.description": "You twist the wax-caked head off its collar. The honey stuck in its seams fetches a good price, too. You unlocked the [gold]Hive[/gold] head!",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.SCRAPE_WAX.description": "You already have the Hive head. You scrape off the good wax instead and fill your pockets."
 }

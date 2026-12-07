@@ -69,5 +69,6 @@
   "SUPERAXEBOT_PART_DRAW.rarity1": "アンコモンパーツ",
   "SUPERAXEBOT_PART_DRAW.rarity2": "レアパーツ",
   "SUPERAXEBOT_PART_DRAW.applies0": "すべてのストライクに適用。",
-  "SUPERAXEBOT_PART_DRAW.applies1": "すべての防御に適用。"
+  "SUPERAXEBOT_PART_DRAW.applies1": "すべての防御に適用。",
+  "SUPERAXEBOT_WORKSHOP.head_hive": "蜂の巣"
 }

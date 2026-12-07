@@ -209,4 +209,33 @@ public static class WorkshopGrafts
     public static readonly AxebotRig.Graft ClamShell =
         new("sewer_clam/sewer_clam", "sewer_clam_skel_data.tres",
             ["mouth back", "bottom", "bottom_lips", "top", "top_lips"], "cog", 0.9f, 0f, Vector2.Zero);
+
+    // The fourth batch.
+
+    /// <summary>The Tracker Raider's boar's head, tusk first, on the axe arm.</summary>
+    public static readonly AxebotRig.Graft BoarTusk =
+        new("tracker_ruby_raider/ruby_raider_tracker", "tracker_ruby_raider.tres",
+            ["boar_ear_back", "boar_head", "boar_ear_front", "boar_tusk", "boar_eye"], "b_head", 2.6f, 160f, new Vector2(330f, 0f), Flip: true);
+
+    /// <summary>The Spectral Knight's sword, on the axe arm.</summary>
+    public static readonly AxebotRig.Graft GhostSword =
+        new("spectral_knight/spectral_knight", "spectral_knight_skel_data.tres", ["sword"], "sword", 1.3f, -60f, new Vector2(30f, 0f));
+
+    /// <summary>The Axe Raider's axe, on the axe arm: an axe for an axe.</summary>
+    public static readonly AxebotRig.Graft RaiderAxe =
+        new("axe_ruby_raider/axe_ruby_raider", "axe_ruby_raider_skel_data.tres", ["axe"], "hand_l", 1.5f, 135f, new Vector2(390f, 200f));
+
+    /// <summary>The Living Shield's shield, on the hammer arm.</summary>
+    public static readonly AxebotRig.Graft LivingShield =
+        new("living_shield/living_shield", "living_shield_skel_data.tres", ["shield bottom", "shield"], "shield_adjust", 0.65f, 0f, new Vector2(50f, 500f));
+
+    /// <summary>The Cubex Construct, all of it, on the hammer arm.</summary>
+    public static readonly AxebotRig.Graft CubexCube =
+        new("cubex_construct/cubex_construct", "cubex_construct_skel_data.tres",
+            ["bottom", "orb glow 3", "orb", "top", "eye"], "orb", 1.4f, 180f, new Vector2(80f, -170f), ["moss1", "circleeye"]);
+
+    /// <summary>The Kaiser Crab's crushing claw (the Crusher), on the hammer arm.</summary>
+    public static readonly AxebotRig.Graft CrabClaw =
+        new("kaiser_crab/kaiser_crab", "kaiser_crab_skeleton_data.tres",
+            ["arm_l_top", "claw_l_2", "claw_l_1"], "arm_lower", 0.6f, 180f, new Vector2(220f, 0f));
 }

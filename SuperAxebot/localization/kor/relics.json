@@ -28,5 +28,8 @@
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.flavor": "필살기를 외친 직후에야 진짜 엔진이 점화되는 법입니다!",
   "SUPERAXEBOT-ILLEGAL_MOD_KIT.title": "불법 개조 키트",
   "SUPERAXEBOT-ILLEGAL_MOD_KIT.description": "보유한 개조 파츠 1개마다 [gold]대분화[/gold]의 피해량이 [blue]2[/blue], 동료의 공격 피해가 [blue]1[/blue] 증가합니다.",
-  "SUPERAXEBOT-ILLEGAL_MOD_KIT.flavor": "안전 규격? 그런 건 출력 그래프에 없습니다."
+  "SUPERAXEBOT-ILLEGAL_MOD_KIT.flavor": "안전 규격? 그런 건 출력 그래프에 없습니다.",
+  "SUPERAXEBOT-HONEYPOT.title": "꿀단지",
+  "SUPERAXEBOT-HONEYPOT.description": "동료가 파괴될 때마다 체력을 [green]2[/green] 회복합니다.",
+  "SUPERAXEBOT-HONEYPOT.flavor": "용광로에 꿀을 가득 채운 예비기입니다. 터질 때마다 달콤한 것이 튑니다."
 }

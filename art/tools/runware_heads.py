@@ -124,6 +124,30 @@ SETS = {
         "a traffic light as a head, the three lamps glowing orange",
         "a skull forged from iron, glowing orange eye sockets, a riveted jaw",
     ],
+    # Heads that pair with things in the mod (2026-12-07): six, for one 3x2 sheet. The first two are the
+    # Hive head the Honeycomb Furnace event gives, two ways. nagis asked for no insects and nothing that
+    # sets off a fear of clustered holes: smooth wax, at most one big sealed plate.
+    "pairs": [
+        "the robot's anvil head buried under smooth golden beeswax like a melted candle: thick rounded lobes "
+        "of wax flow over its top and down its sides so only the tip of the horn and the front of the face "
+        "show, ONE single big flat six-sided plate of glowing amber set in the wax on its side like a "
+        "window, one thick drop of honey hanging from the horn's tip, the eye slits glowing amber. The wax "
+        "is smooth and solid: no honeycomb pattern, no open cells, no holes, no dots, no insects",
+        "an old dome-shaped beehive as a head: four fat smooth rounded rings of golden-ochre wax stacked one "
+        "on another, each smaller than the one below, like a soft cone, banded with two thin rusty iron "
+        "hoops; one small arched doorway at its front glowing amber as its single eye, a thick run of honey "
+        "dripping down one side. Smooth and solid: no honeycomb pattern, no open cells, no holes, no dots, "
+        "no insects",
+        "the robot's anvil head wearing the hood of a patched, faded cloth cloak pulled up over it, the long "
+        "horn poking out under the hood's edge, the face lost in the hood's shadow but for two glowing "
+        "orange eye slits, one big clumsy stitched patch on the hood",
+        "a boar's head hammered out of rusty iron plates: a flat round snout, two curved grey steel tusks "
+        "pointing up, small pointed ears, small glowing orange eyes, grumpy",
+        "two rough grey stone blocks stacked a little askew, moss on their top edges, the upper block with "
+        "ONE big round eye in the middle of its front face glowing orange",
+        "a black hole as a head: a flat pure-black ball with a thick tilted ring round it like a planet's "
+        "ring, the ring glowing orange on one side and violet on the other, no face at all",
+    ],
 }
 
 

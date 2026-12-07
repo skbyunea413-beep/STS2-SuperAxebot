@@ -49,5 +49,19 @@
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.title": "往深处挖掘",
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.description": "失去 [red]{HpLoss}[/red] 点生命。获得遗物[gold]可用机械臂[/gold]，并额外获得 [blue]1[/blue] 个[gold]改装部件[/gold]。",
   "SUPERAXEBOT-DEAD_STOCK.pages.DIG_GRAVE.description": "你从废铁堆里翻出了一根完好的[gold]{PartName}[/gold]！随时可以在休息处的[gold]改装[/gold]界面更换手臂。",
-  "SUPERAXEBOT-DEAD_STOCK.pages.DIG_DEEP.description": "虽然被尖锐残骸划伤，但你从最深处一举翻出了[gold]{PartName}[/gold]与[gold]{SecondPartName}[/gold]！"
+  "SUPERAXEBOT-DEAD_STOCK.pages.DIG_DEEP.description": "虽然被尖锐残骸划伤，但你从最深处一举翻出了[gold]{PartName}[/gold]与[gold]{SecondPartName}[/gold]！",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.title": "变成蜂巢的熔炉",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.description": "一台[gold]量产型巨斧机器人[/gold]靠着岩石瘫坐，半个身子埋在蜂蜡里。筑巢的主人早已离去。\n\n本该冷却的熔炉却泛着琥珀色的光。从腹部格栅间淌下的不是铁水，而是[gold]蜂蜜[/gold]。",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.DRINK_HONEY.title": "痛饮蜂蜜",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.DRINK_HONEY.description": "回复 [green]{Heal}[/green] 点生命。",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.HAUL_AWAY.title": "整台拆走",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.HAUL_AWAY.description": "失去 [red]{HpLoss}[/red] 点生命。获得遗物[gold]蜜罐[/gold]。",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.TAKE_HEAD.title": "只拿走脑袋",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.TAKE_HEAD.description": "获得 [gold]{Gold}[/gold] 金币并解锁[gold]蜂巢[/gold]头部。",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.SCRAPE_WAX.title": "刮走蜂蜡",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.INITIAL.options.SCRAPE_WAX.description": "获得 [gold]{WaxGold}[/gold] 金币。",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.DRINK_HONEY.description": "你把嘴凑到格栅上喝了个痛快。比机油甜多了。关节有点发黏，但心情很好。",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.HAUL_AWAY.description": "把它从蜂蜡里撬出来时，外壳被刮得到处是痕。你扛起灌满蜂蜜的机身上路了。备用机们已经排起了队。",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.TAKE_HEAD.description": "你把被蜂蜡裹住的脑袋拧了下来。缝隙里的蜂蜜也卖了个好价钱。你解锁了[gold]蜂巢[/gold]头部！",
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.SCRAPE_WAX.description": "蜂巢头部你已经有了。于是你刮下上好的蜂蜡，装满了口袋。"
 }

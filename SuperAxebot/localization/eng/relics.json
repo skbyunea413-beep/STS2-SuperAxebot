@@ -28,5 +28,8 @@
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.flavor": "The real engine only ignites AFTER you shout your finisher!",
   "SUPERAXEBOT-ILLEGAL_MOD_KIT.title": "Illegal Mod Kit",
   "SUPERAXEBOT-ILLEGAL_MOD_KIT.description": "For each modification part you own, [gold]Great Eruption[/gold] deals [blue]2[/blue] more damage and your companion deals [blue]1[/blue] more damage.",
-  "SUPERAXEBOT-ILLEGAL_MOD_KIT.flavor": "Safety regulations? Not on this output chart."
+  "SUPERAXEBOT-ILLEGAL_MOD_KIT.flavor": "Safety regulations? Not on this output chart.",
+  "SUPERAXEBOT-HONEYPOT.title": "Honeypot",
+  "SUPERAXEBOT-HONEYPOT.description": "Whenever your companion is destroyed, heal [green]2[/green] HP.",
+  "SUPERAXEBOT-HONEYPOT.flavor": "A reserve unit with its furnace full of honey. Something sweet splashes every time it bursts."
 }

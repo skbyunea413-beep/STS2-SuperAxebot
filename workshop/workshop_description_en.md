@@ -6,21 +6,21 @@ Adds the Act 3 mass-produced guard robot [b]Axebot[/b] as a full playable charac
 
 [h1]Core Mechanics[/h1]
 [list]
-[*][b]Strike & Defend + Arm Modification[/b] - Visit a Rest Site to open the [b]Modify[/b] workshop and graft [b]16 monster arms[/b] (8 Axe arms, 8 Hammer arms) directly onto your shoulders, upgrading every Strike or Defend and physically swapping the parts on your Spine rig.
+[*][b]Strike & Defend + Arm Modification[/b] - Visit a Rest Site to open the [b]Modify[/b] workshop and graft [b]22 monster arms[/b] (11 Axe arms, 11 Hammer arms) directly onto your shoulders, upgrading every Strike or Defend and physically swapping the parts on your Spine rig.
 [*][b]Great Eruption & 9 Boss Discs[/b] - Build heat with your starting Furnace relic to unleash [b]Great Eruption[/b]. Defeating any Act 1 or Act 2 boss triggers a classic [b]"WEAPON GET!"[/b] staging and loads a [b]Boss Disc[/b] that transforms your Great Eruption with boss-themed mechanics and custom animations.
 [*][b]Stock & Backup Buddies[/b] - Deploy mass-produced [b]Backup Axebots[/b] alongside you, perform [b]Synchro[/b] combination moves, or recycle and launch them for massive payoffs.
 [*][b]Barrier & Super-Robot Moves[/b] - Protect yourself with damage-absorbing [b]Barrier[/b] and trigger full-screen custom animations and cut-ins (Megaton Strike, Golden Hammer Strike, Rocket Punch, Drill Break, Synchro Kick, Sacrifice Cannon, Truck Rush, Black Hole Form, and more).
-[*][b]Heads & Paint Workshop[/b] - Customize Axebot's appearance freely at the Rest Site Workshop with [b]12 interchangeable heads[/b] (Anvil + Duck + Hero unlocked from the start; 9 more unlockable in-run) and full armor/glow/per-part paint sliders saved across runs.
+[*][b]Heads & Paint Workshop[/b] - Customize Axebot's appearance freely at the Rest Site Workshop with [b]13 interchangeable heads[/b] (Anvil + Duck + Hero unlocked from the start; 10 more unlockable in-run) and full armor/glow/per-part paint sliders saved across runs.
 [/list]
 
 [h1]Included Content[/h1]
 [list]
 [*][b]95 Cards[/b] (Basic, Common, Uncommon, Rare, Ancient, and Token cards)
-[*][b]16 Swappable Monster Arms[/b] (8 Axe-shoulder + 8 Hammer-shoulder parts with visual rig grafts)
+[*][b]22 Swappable Monster Arms[/b] (11 Axe-shoulder + 11 Hammer-shoulder parts with visual rig grafts)
 [*][b]9 Boss Discs[/b] (for all Act 1 & Act 2 bosses, each with its own Weapon Get and attack staging)
-[*][b]10 Relics[/b] & [b]3 Potions[/b]
-[*][b]4 Custom Events[/b] (Assembly Graveyard, Bootleg Disc Machine, Dead Stock, Scrap Head Dealer)
-[*][b]12 Heads & Paint Customization[/b] (persistent across runs)
+[*][b]11 Relics[/b] & [b]3 Potions[/b]
+[*][b]5 Custom Events[/b] (Assembly Graveyard, Bootleg Disc Machine, Dead Stock, Scrap Head Dealer, Honeycomb Furnace)
+[*][b]13 Heads & Paint Customization[/b] (persistent across runs)
 [*][b]Custom Animations[/b] across combat moves, Character Select, Campfire Workshop, and Merchant Room
 [/list]
 
@@ -39,7 +39,7 @@ Adds the Act 3 mass-produced guard robot [b]Axebot[/b] as a full playable charac
 
 [h1]Current Notes[/h1]
 [list]
-[*]This is the initial [b]v0.1.3[/b] release. Balance tuning, visual polish, and bug fixes are ongoing — feedback and bug reports are always welcome.
+[*]This is the initial [b]v0.1.4[/b] release. Balance tuning, visual polish, and bug fixes are ongoing — feedback and bug reports are always welcome.
 [/list]
 
 [h1]Dependencies[/h1]

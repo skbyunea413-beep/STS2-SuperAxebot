@@ -36,10 +36,13 @@
 #   pwsh tools/workshop_preview/run.ps1 shop    films the Axebot at the merchant's, looking the wares over and scratching its
 #                                               head, to art/render/shop/shop.mp4 (-Close: seen from near, shop_close.mp4;
 #                                               the room's painting comes from $GameFiles)
+#   pwsh tools/workshop_preview/run.ps1 keeper  stills of the Axebot that keeps shop, in the merchant's robe, to art/render/shop/keeper
+#                                               (the merchant's rig must be copied to animations/backgrounds/merchant_room/top:
+#                                               shop_merchant_top.atlas, .png and .skel from $GameFiles)
 #   pwsh tools/workshop_preview/run.ps1 thumb   big stills of the golden hammer coming down, for the Workshop picture, to
 #                                               art/render/thumbnail/shots (-Backdrop <png> puts a picture behind; see-through without)
 param(
-    [ValidateSet('', 'play', 'perf', 'bench', 'arms', 'head', 'heads', 'move', 'select', 'weapon', 'rest', 'draw', 'thumb', 'shop')][string]$Mode = '',
+    [ValidateSet('', 'play', 'perf', 'bench', 'arms', 'head', 'heads', 'move', 'select', 'weapon', 'rest', 'draw', 'thumb', 'shop', 'keeper')][string]$Mode = '',
     [ValidateSet('great_eruption', 'rocket_punch', 'barrier', 'drill_break', 'buddy_barrage', 'truck_rush', 'buddy_gulp', 'synchro_kick', 'synchro_finish', 'ink_eruption', 'mix_eruption', 'grand_eruption', 'alloy_awakening', 'black_hole', 'black_hole_strike', 'gamma_ray', 'supernova_defend', 'supernova_reflect', 'sacrifice_cannon', 'megaton_strike', 'golden_hammer_strike', 'flourish')][string]$Move = 'great_eruption',
     [ValidateSet('overgrowth', 'hive', 'glory', 'probe')][string]$Act = 'overgrowth',
     [switch]$Bare,
@@ -100,6 +103,11 @@ elseif ($Mode -eq 'shop') {
     & $godot --path $here --resolution 1280x720 --write-movie "$out\$name.avi" --fixed-fps 60 '--' $what $files
     ffmpeg -y -loglevel error -i "$out\$name.avi" -an -c:v libx264 -pix_fmt yuv420p -crf 16 "$out\$name.mp4"
     Remove-Item "$out\$name.avi"
+}
+elseif ($Mode -eq 'keeper') {
+    $files = if (Test-Path $GameFiles) { "--game-files=$GameFiles" } else { '--game-files=' }
+    & $godot --headless --path $here --import | Out-Null
+    & $godot --path $here --resolution 1280x720 '--' '--shopkeeper' $files
 }
 elseif ($Mode -eq 'draw') {
     $out = Join-Path (Resolve-Path "$here\..\..") 'art/render/part_draw'
