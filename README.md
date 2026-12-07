@@ -126,7 +126,11 @@ The pictures are drawn by an image model. The pipeline, each step one script in 
    repainted the texture.)
 3. `cut_heads.py` takes the green backdrop out, repaints the pale rim that enlarging leaves with the colour
    just inside it, and lays each head on a same-sized card with the middle of its collar's underside at one
-   spot and its collar one width: `art/gen/heads/cut/`.
+   spot and its collar one width: `art/gen/heads/cut/`. A head drawn on a thin neck comes out too big that
+   way; its name goes in `SMALLER` with how much smaller to make it (duck, hero, tv, toaster, kettle, shark).
+   `TOUCH` holds what is done to one head after cutting: the TV's grey screen is repainted in the grates'
+   orange with white eyes and mouth and its light spilt onto the casing (`lit_screen`, `SPILL`), so the
+   paint shader takes the screen for glow.
 4. `pack_heads.py` copies the cards the mod ships into `SuperAxebot/images/heads` and makes the small pictures
    for the tiles. Its list, `HeadStore.Ids` and the names in `rest_site_ui.json` (`head_<id>`) go together.
 5. `pwsh tools/workshop_preview/run.ps1 heads`, then `python art/tools/heads_on_body_sheet.py`, shows the robot

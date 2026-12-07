@@ -396,6 +396,31 @@ public class SuperheatedFurnace : SuperAxebotRelic, IAxebotAfterDeathListener
         return 0m;
     }
 
+    public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target,
+        DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
+    {
+        if (target != Owner.Creature
+            || result.UnblockedDamage >= 1
+            || dealer == null
+            || dealer.Side == Owner.Creature.Side)
+        {
+            return;
+        }
+
+        if (!props.IsPoweredAttack() && result.WasFullyBlocked)
+        {
+            return;
+        }
+
+        // Vanilla SlipperyPower only decrements when UnblockedDamage >= 1, which turns Slippery + Tungsten Rod
+        // (1 -> 0 HP lost) into permanent invincibility. Consume Axebot's Slippery on any enemy attack/hit even
+        // when damage is blocked, nullified, or reduced to 0.
+        if (Owner.Creature.GetPower<SlipperyPower>() is { Amount: > 0 } slippery)
+        {
+            await PowerCmd.Decrement(slippery);
+        }
+    }
+
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         CardModel card = cardPlay.Card;

@@ -17,7 +17,7 @@ public abstract class SuperAxebotPotion : CustomPotionModel
     {
         get
         {
-            string local = Path.Join("potions", $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png").ImagePath();
+            string local = $"potions/{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".ImagePath();
             return ResourceLoader.Exists(local)
                 ? local
                 : ImageHelper.GetImagePath($"atlases/potion_atlas.sprites/{FallbackVanillaSprite}.tres");
@@ -28,7 +28,7 @@ public abstract class SuperAxebotPotion : CustomPotionModel
     {
         get
         {
-            string local = Path.Join("potions", $"{Id.Entry.RemovePrefix().ToLowerInvariant()}_outline.png").ImagePath();
+            string local = $"potions/{Id.Entry.RemovePrefix().ToLowerInvariant()}_outline.png".ImagePath();
             return ResourceLoader.Exists(local)
                 ? local
                 : ImageHelper.GetImagePath($"atlases/potion_outline_atlas.sprites/{FallbackVanillaSprite}.tres");

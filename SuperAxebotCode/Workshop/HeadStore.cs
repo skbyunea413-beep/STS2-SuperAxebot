@@ -155,28 +155,36 @@ public static class HeadStore
 
         _loaded = true;
         _unlocked = [.. DefaultUnlocked];
-        ConfigFile file = new();
-        if (file.Load(FilePath) == Error.Ok)
+        try
         {
-            string rawUnlocked = file.GetValue(Section, UnlockedKey, "").AsString();
-            foreach (string entry in rawUnlocked.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            ConfigFile file = new();
+            if (file.Load(FilePath) == Error.Ok)
             {
-                if (Ids.Contains(entry))
+                string rawUnlocked = file.GetValue(Section, UnlockedKey, "").AsString();
+                foreach (string entry in rawUnlocked.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
                 {
-                    _unlocked.Add(entry);
+                    if (Ids.Contains(entry))
+                    {
+                        _unlocked.Add(entry);
+                    }
+                }
+
+                string id = file.GetValue(Section, Key, "").AsString();
+                if (Ids.Contains(id))
+                {
+                    _current = id;
+                    _unlocked.Add(id);
+                }
+                else
+                {
+                    _current = "";
                 }
             }
-
-            string id = file.GetValue(Section, Key, "").AsString();
-            if (Ids.Contains(id))
-            {
-                _current = id;
-                _unlocked.Add(id);
-            }
-            else
-            {
-                _current = "";
-            }
+        }
+        catch (Exception exception)
+        {
+            _current = "";
+            MainFile.Logger.Warn($"Could not load head state from {FilePath}: {exception.Message}");
         }
     }
 

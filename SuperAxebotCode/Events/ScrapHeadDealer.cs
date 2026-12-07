@@ -111,7 +111,7 @@ public sealed class ScrapHeadDealer : SuperAxebotEvent
 
         while (pool.Count < 2 && locked.Count > 0)
         {
-            int idx = Rng.NextInt(locked.Count);
+            int idx = Rng != null ? Rng.NextInt(locked.Count) : 0;
             pool.Add(locked[idx]);
             locked.RemoveAt(idx);
         }
@@ -119,7 +119,7 @@ public sealed class ScrapHeadDealer : SuperAxebotEvent
         List<string> fallback = HeadStore.Ids.Where(id => !pool.Contains(id) && !HeadStore.EventOnly.Contains(id)).ToList();
         while (pool.Count < 2 && fallback.Count > 0)
         {
-            int idx = Rng.NextInt(fallback.Count);
+            int idx = Rng != null ? Rng.NextInt(fallback.Count) : 0;
             pool.Add(fallback[idx]);
             fallback.RemoveAt(idx);
         }

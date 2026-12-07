@@ -132,13 +132,21 @@ public static class DeadStockFirstUnknownPatches
     public static class ForceFirstUnknownToEvent
     {
         [HarmonyPrefix]
-        public static bool Prefix(IEnumerable<RoomType> blacklist, IRunState runState, ref RoomType __result)
+        public static bool Prefix(IEnumerable<RoomType>? blacklist, IRunState? runState, ref RoomType __result)
         {
-            if ((DeadStock.ShouldForceNow(runState) || ScrapHeadDealer.ShouldForceNow(runState))
-                && !blacklist.Contains(RoomType.Event))
+            try
             {
-                __result = RoomType.Event;
-                return false;
+                if (runState != null
+                    && (DeadStock.ShouldForceNow(runState) || ScrapHeadDealer.ShouldForceNow(runState))
+                    && (blacklist == null || !blacklist.Contains(RoomType.Event)))
+                {
+                    __result = RoomType.Event;
+                    return false;
+                }
+            }
+            catch (Exception exception)
+            {
+                MainFile.Logger.Warn($"ForceFirstUnknownToEvent skipped due to error: {exception.Message}");
             }
 
             return true;
@@ -149,22 +157,34 @@ public static class DeadStockFirstUnknownPatches
     public static class ForceFirstEventToDeadStock
     {
         [HarmonyPrefix]
-        public static bool Prefix(RunState runState, ref EventModel __result)
+        public static bool Prefix(RunState? runState, ref EventModel __result)
         {
-            if (DeadStock.ShouldForceNow(runState))
+            try
             {
-                EventModel deadStock = ModelDb.Event<DeadStock>();
-                runState.AddVisitedEvent(deadStock);
-                __result = deadStock;
-                return false;
-            }
+                if (runState == null)
+                {
+                    return true;
+                }
 
-            if (ScrapHeadDealer.ShouldForceNow(runState))
+                if (DeadStock.ShouldForceNow(runState))
+                {
+                    EventModel deadStock = ModelDb.Event<DeadStock>();
+                    runState.AddVisitedEvent(deadStock);
+                    __result = deadStock;
+                    return false;
+                }
+
+                if (ScrapHeadDealer.ShouldForceNow(runState))
+                {
+                    EventModel dealer = ModelDb.Event<ScrapHeadDealer>();
+                    runState.AddVisitedEvent(dealer);
+                    __result = dealer;
+                    return false;
+                }
+            }
+            catch (Exception exception)
             {
-                EventModel dealer = ModelDb.Event<ScrapHeadDealer>();
-                runState.AddVisitedEvent(dealer);
-                __result = dealer;
-                return false;
+                MainFile.Logger.Warn($"ForceFirstEventToDeadStock skipped due to error: {exception.Message}");
             }
 
             return true;

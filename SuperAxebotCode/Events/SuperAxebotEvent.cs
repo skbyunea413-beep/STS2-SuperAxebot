@@ -22,7 +22,7 @@ public abstract class SuperAxebotEvent : CustomEventModel
     {
         get
         {
-            string local = Path.Join("events", $"{Id.Entry.RemovePrefix().ToLowerInvariant()}.png").ImagePath();
+            string local = $"events/{Id.Entry.RemovePrefix().ToLowerInvariant()}.png".ImagePath();
             return ResourceLoader.Exists(local)
                 ? local
                 : ImageHelper.GetImagePath($"events/{FallbackVanillaPortrait}.png");

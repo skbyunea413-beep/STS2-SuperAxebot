@@ -14,13 +14,17 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 OUT = Path(__file__).resolve().parents[1] / "gen" / "heads" / "cut"
 # The card, the spot the collar's underside sits on, and how wide every collar is made.
 CARD = (960, 800)
 SEAT = (480, 770)
 COLLAR = 260
+# Heads drawn on a thin neck come out much bigger than the rest once every collar is the same width. These are
+# made this much smaller about the seat, so that all heads are about one size on the body (their collars end
+# up a little narrower than the others').
+SMALLER = {"duck": 0.87, "hero": 0.86, "tv": 0.84, "toaster": 0.80, "kettle": 0.93, "shark": 0.93}
 
 
 def keyed(picture: Image.Image) -> np.ndarray:
@@ -186,18 +190,62 @@ def collar(piece: Image.Image) -> tuple[float, float, float] | None:
     return float(np.median(middles)), float(bottom + 1), width
 
 
-def card(piece: Image.Image) -> tuple[Image.Image, bool]:
+def card(piece: Image.Image, name: str = "") -> tuple[Image.Image, bool]:
     found = collar(piece)
     if found is None:
         # No collar: sat by the middle of its underside, at a size that suits the others.
         box = piece.getbbox()
         found = ((box[0] + box[2]) / 2, float(box[3]), (box[2] - box[0]) * 0.55)
     middle, underside, width = found
-    scale = COLLAR / width
+    scale = COLLAR / width * SMALLER.get(name, 1.0)
     small = piece.resize((max(1, round(piece.width * scale)), max(1, round(piece.height * scale))), Image.LANCZOS)
     sheet = Image.new("RGBA", CARD)
     sheet.alpha_composite(small, (round(SEAT[0] - middle * scale), round(SEAT[1] - underside * scale)))
     return sheet, collar(piece) is not None
+
+
+def lit_screen(card_picture: Image.Image) -> Image.Image:
+    """The TV's grey screen made to glow in the furnace's orange (the colour the other heads' grates have, so
+    the game's paint takes it for glow and turns it with the furnace), with its eyes and mouth white, and the
+    screen's light spilt softly onto the casing round it."""
+    data = np.asarray(card_picture).astype(np.float32)
+    colour, cover = data[..., :3], data[..., 3]
+    high, low = colour.max(axis=2), colour.min(axis=2)
+    grey = 1.0 - np.clip(((high - low) / np.maximum(high, 1.0) - 0.2) / 0.18, 0.0, 1.0)
+    grey = grey * grey * (3.0 - 2.0 * grey) * (cover > 0)
+    ys, xs = np.where(grey > 0.5)
+    if not len(ys):
+        return card_picture
+    # How far out from the middle of the screen, 0 to 1: brightest in the middle, as a tube is.
+    y, x = np.mgrid[:data.shape[0], :data.shape[1]]
+    out = np.hypot((x - (xs.min() + xs.max()) / 2) / ((xs.max() - xs.min()) / 2),
+                   (y - (ys.min() + ys.max()) / 2) / ((ys.max() - ys.min()) / 2))
+    out = np.clip(out / 1.3, 0.0, 1.0)[..., None]
+    light = colour @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
+    plain = float(np.median(light[grey > 0.5]))
+    glass = (np.array([255.0, 150.0, 70.0]) * (1.0 - out) + np.array([232.0, 96.0, 46.0]) * out)
+    glass = glass * np.clip(light / plain, 0.95, 1.03)[..., None]
+    face = FACE * np.clip((light - (plain + 10.0)) / 22.0, 0.0, 1.0)[..., None]
+    lit = glass * (1.0 - face) + np.array([255.0, 250.0, 238.0]) * face
+    data[..., :3] = np.clip(colour * (1.0 - grey[..., None]) + lit * grey[..., None], 0, 255)
+
+    # The spill: the screen's shape blurred, tight and strong plus wide and faint, laid as light (never
+    # darker) on what is round the screen. The screen itself is left as painted.
+    shape = Image.fromarray((grey * 255.0).round().astype(np.uint8))
+    spill = sum(share * np.asarray(shape.filter(ImageFilter.GaussianBlur(radius)), dtype=np.float32) / 255.0
+                for radius, share in SPILL)
+    spill = (np.clip(spill, 0.0, 1.0) * (1.0 - grey))[..., None] * (np.array([255.0, 118.0, 48.0]) / 255.0)
+    data[..., :3] = 255.0 - (255.0 - data[..., :3]) * (1.0 - spill)
+    return Image.fromarray(data.round().astype(np.uint8))
+
+
+# The screen's spill: (how far it is blurred in card pixels, how strong).
+SPILL = ((7, 0.55), (24, 0.5))
+# How solid the white of the eyes and mouth is over the screen's orange: at 1 they outshine the screen.
+FACE = 0.68
+
+# What is done to one head's card after it is cut.
+TOUCH = {"tv": lit_screen}
 
 
 def main() -> None:
@@ -211,7 +259,9 @@ def main() -> None:
         columns, rows = grid_of(path)
         pieces = [piece for row in cells(Image.open(path), columns, rows) for piece in row]
         for name, piece in zip(names.split(","), pieces):
-            picture, seated = card(piece)
+            picture, seated = card(piece, name)
+            if name in TOUCH:
+                picture = TOUCH[name](picture)
             picture.save(OUT / f"{name}.png")
             notes[name] = {"from": path.name, "collar": seated}
             print(name, "ok" if seated else "NO COLLAR: placed by guess")

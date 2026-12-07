@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.5 - Card balance & Scrap archetype polish: Mass Deploy gains Exhaust; Armored Charge uses companion current HP + 4(8); Heavy Armor also adds 1 Scrap into Hand on play; Arm Check pulls 2 random Strikes/Defends from Draw Pile (cost 1->0); Purge Defend grants 7(9) Block & shuffles 1 Scrap into Draw Pile; Scrap Toss deals 8(11) & shuffles 1 Scrap into Draw Pile; Infinite Factory adds 1 Scrap into Hand instead of drawing; Absolute Barrier raises active Barrier by full 14(18); Truck Rush moved to Common; Boot Up moved to Uncommon and shuffles 3(5) Scrap into Draw Pile."
+      "changeNote": "v0.1.6 - Hotfix: Fixed Slippery (from Vantom disc) + Tungsten Rod granting permanent invincibility (Axebot's Slippery is now always consumed on any enemy attack/hit even if blocked, nullified, or reduced to 0 damage); fixed Windows backslash res:// paths in custom event and potion portraits and hardened Scrap Head Dealer / forced event loading against softlocks; polished head sizing and glowing TV head art."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.5 - 카드 밸런스 및 고철 시너지 개편: 일제 출격 소멸 추가; 철벽 돌격 동료 현재 체력+4(8) 기준 조정; 중량 장갑 발동 시 손에 고철 1장 추가; 무장 점검 뽑을 더미 무작위 타격/수비 2장(비용 1→0); 소각 수비 방어도 7(9)+뽑을 더미 고철 1장; 고철 투척 피해 8(11)+뽑을 더미 고철 1장; 무한 공장 드로우→손에 고철 1장; 절대 방벽 기존 배리어 시 +14(18) 그대로 추가; 변신 돌진 일반 등급 하향; 시동 고급 등급 상향 및 뽑을 더미 고철 3(5)장."
+      "changeNote": "v0.1.6 - 핫픽스: 벤텀 디스크의 미끈거림 + 텅스텐 막대 조합으로 체력 피해가 0이 되어 미끈거림이 소모되지 않고 영구 무적이 되던 버그 수정(방어도·배리어·버퍼·텅스텐 등으로 무효화되어도 적의 공격을 1회 받으면 미끈거림이 소모됨); 커스텀 이벤트/포션 이미지 경로 백슬래시(\\) 수정 및 수상한 고물상·강제 이벤트 로딩 예외 방어 보강; 일부 머리 코스메틱 크기 및 TV 머리 발광 다듬기."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.5 - 卡牌平衡与废铁体系调整：全员出击新增消耗；铁壁冲锋改为同伴当前生命值+4(8)；重型装甲打出时额外将1张废铁加入手牌；武装点检改为从抽牌堆随机将2张打击/防御放入手牌（费用1→0）；焚毁防御改为7(9)格挡+将1张废铁洗入抽牌堆；废铁投掷改为8(11)伤害+将1张废铁洗入抽牌堆；无限工厂改为将1张废铁加入手牌；绝对壁垒已有屏障时改为提高等量14(18)；变形冲锋降为普通；启动升为罕见并改为将3(5)张废铁洗入抽牌堆。"
+      "changeNote": "v0.1.6 - 热修复：修复范托姆光盘提供的滑溜配合钨合金棍使生命损失降至0导致滑溜永不消耗（永久无敌）的BUG（现在只要受到敌人一次攻击，无论是否被格挡、屏障、缓冲或钨合金棍减免至0都会消耗滑溜）；修复自定义事件与药水贴图路径中的Windows反斜杠并加固可疑废品商/强制事件加载防护；优化部分头部饰品比例与电视头发光效果。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.5 - カードバランス＆スクラップ軸調整：一斉出撃に廃棄追加；鉄壁突撃を相棒現在HP+4(8)に変更；重量装甲発動時に手札へスクラップ1枚追加；武装点検を山札からランダムなストライク/防御2枚獲得（コスト1→0）に変更；焼却防御をブロック7(9)＋山札にスクラップ1枚に変更；スクラップ投擲をダメージ8(11)＋山札にスクラップ1枚に変更；無限工場のドローを手札へスクラップ1枚追加に変更；絶対防壁は既存バリア時に同量+14(18)；変形突進をコモンへ；起動をアンコモンへ変更し山札にスクラップ3(5)枚を混ぜる。"
+      "changeNote": "v0.1.6 - ホットフィックス：ヴァントムディスクのスリップ＋タングステン棒でHP損失が0になりスリップが消費されず永久無敵になる不具合を修正（ブロック・バリア・バッファ・タングステン等で0ダメージになっても敵の攻撃を1回受ければスリップが消費されます）；カスタムイベント／ポーション画像パスのバックスラッシュ修正と怪しいガラクタ屋・強制イベント読み込みの例外対策を強化；一部ヘッドのサイズおよびTVヘッド発光を調整。"
     }
   ]
 }
