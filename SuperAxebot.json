@@ -3,7 +3,7 @@
   "name": "Super Axebot",
   "author": "nagis",
   "description": "Playable Axebot: a mass-produced guard robot that decided to be the protagonist.",
-  "version": "v0.1.15",
+  "version": "v0.1.16",
   "has_pck": true,
   "has_dll": true,
   "min_game_version": "0.111.0",

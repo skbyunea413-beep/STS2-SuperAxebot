@@ -56,11 +56,6 @@ public sealed class BarrierPower : SuperAxebotPower
     {
         if (side == Owner.Side)
         {
-            if (Amount > 0 && Owner.GetPower<PhaseLeapPower>() is { } phaseLeap)
-            {
-                phaseLeap.MarkBarrierSurvived();
-            }
-
             await PowerCmd.Remove(this);
         }
     }

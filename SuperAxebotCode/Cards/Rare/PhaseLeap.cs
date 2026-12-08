@@ -8,7 +8,7 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>위상 도약 (Phase Leap): Deploy Barrier 10 (14+). If your Barrier survives until your next turn, draw 2 cards and gain 1 Energy.</summary>
+/// <summary>위상 도약 (Phase Leap): Deploy Barrier 10 (14+). At the start of your next turn, draw 2 cards and gain 1 Energy.</summary>
 public sealed class PhaseLeap() : SuperAxebotCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     private const string BarrierKey = "Barrier";

@@ -78,6 +78,6 @@
   "SUPERAXEBOT-HOT_SWAP_POWER.description": "このターン自分が受けるダメージをすべて相棒が代わりに受ける。",
   "SUPERAXEBOT-HOT_SWAP_POWER.smartDescription": "このターン自分が受けるダメージをすべて相棒が代わりに受ける。",
   "SUPERAXEBOT-PHASE_LEAP_POWER.title": "位相跳躍",
-  "SUPERAXEBOT-PHASE_LEAP_POWER.description": "次のターンまでバリアが残っていればカードとエナジーを得る。",
-  "SUPERAXEBOT-PHASE_LEAP_POWER.smartDescription": "次のターンまで[gold]バリア[/gold]が残っていればカードを2枚引き、エナジーを1得る（[blue]{Amount}[/blue]スタック）。"
+  "SUPERAXEBOT-PHASE_LEAP_POWER.description": "次のターン開始時にカードとエナジーを得る。",
+  "SUPERAXEBOT-PHASE_LEAP_POWER.smartDescription": "次のターン開始時、カードを2枚引き、エナジーを1得る（[blue]{Amount}[/blue]スタック）。"
 }

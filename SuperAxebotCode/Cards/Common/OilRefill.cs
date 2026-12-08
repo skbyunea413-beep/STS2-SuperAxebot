@@ -12,7 +12,7 @@ public sealed class OilRefill() : SuperAxebotCard(1, CardType.Skill, CardRarity.
 {
     protected override bool ShouldGlowGoldInternal => HasPlayedStrikeOrDefendThisTurn;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1), new EnergyVar(1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2), new EnergyVar(1)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [EnergyHoverTip];
 

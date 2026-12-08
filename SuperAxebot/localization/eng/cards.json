@@ -217,7 +217,7 @@
   "SUPERAXEBOT-ARMORED_CHARGE.title": "Armored Charge",
   "SUPERAXEBOT-ARMORED_CHARGE.description": "If your companion is alive, it deals damage equal to its current HP + {Bonus:diff()}.",
   "SUPERAXEBOT-PHASE_LEAP.title": "Phase Leap",
-  "SUPERAXEBOT-PHASE_LEAP.description": "[gold]Barrier[/gold] {Barrier:diff()}.\nIf your [gold]Barrier[/gold] survives until your next turn, draw {Cards:diff()} cards and gain {Energy:energyIcons()}.",
+  "SUPERAXEBOT-PHASE_LEAP.description": "[gold]Barrier[/gold] {Barrier:diff()}.\nNext turn, draw {Cards:diff()} cards and gain {Energy:energyIcons()}.",
   "SUPERAXEBOT-MELTDOWN.title": "Meltdown",
   "SUPERAXEBOT-MELTDOWN.description": "[gold]Great Eruption[/gold] costs 0 this turn and gains +{FurnaceChargePower:diff()} damage this combat.\nAdd 2 [gold]Burns[/gold] into your Discard Pile.",
   "SUPERAXEBOT-CHAIN_IGNITION.title": "Chain Ignition",

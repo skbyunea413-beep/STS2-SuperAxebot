@@ -14,7 +14,7 @@ namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 /// 부품 재활용 (Scrap Recycle): Swallows your companion into the furnace (Buddy Gulp animation) to empower
 /// Great Eruption and gain 2 Energy.
 /// </summary>
-public sealed class ScrapRecycle() : SuperAxebotCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public sealed class ScrapRecycle() : SuperAxebotCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new PowerVar<FurnaceChargePower>(8m), new EnergyVar(2)];

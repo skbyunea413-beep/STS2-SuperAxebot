@@ -217,7 +217,7 @@
   "SUPERAXEBOT-ARMORED_CHARGE.title": "鉄壁突撃",
   "SUPERAXEBOT-ARMORED_CHARGE.description": "相棒が生存中の場合、相棒が自身の現在HP+{Bonus:diff()}ダメージを対象に与える。",
   "SUPERAXEBOT-PHASE_LEAP.title": "位相跳躍",
-  "SUPERAXEBOT-PHASE_LEAP.description": "[gold]バリア[/gold]{Barrier:diff()}。\n次のターンまで[gold]バリア[/gold]が残っていればカードを{Cards:diff()}枚引き、{Energy:energyIcons()}を得る。",
+  "SUPERAXEBOT-PHASE_LEAP.description": "[gold]バリア[/gold]{Barrier:diff()}。\n次のターン開始時、カードを{Cards:diff()}枚引き、{Energy:energyIcons()}を得る。",
   "SUPERAXEBOT-MELTDOWN.title": "炉心暴走",
   "SUPERAXEBOT-MELTDOWN.description": "このターン[gold]大噴火[/gold]のコストが0になり、この戦闘中ダメージが{FurnaceChargePower:diff()}増加する。\n[gold]捨て札[/gold]に[gold]火傷[/gold]を2枚加える。",
   "SUPERAXEBOT-CHAIN_IGNITION.title": "連鎖点火",

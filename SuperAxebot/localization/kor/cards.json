@@ -217,7 +217,7 @@
   "SUPERAXEBOT-ARMORED_CHARGE.title": "철벽 돌격",
   "SUPERAXEBOT-ARMORED_CHARGE.description": "동료가 살아있다면 동료가 자신의 현재 체력 + {Bonus:diff()}만큼 대상에게 피해를 줍니다.",
   "SUPERAXEBOT-PHASE_LEAP.title": "위상 도약",
-  "SUPERAXEBOT-PHASE_LEAP.description": "[gold]배리어[/gold] {Barrier:diff()}.\n다음 턴까지 [gold]배리어[/gold]가 남아있다면 카드를 {Cards:diff()}장 뽑고 {Energy:energyIcons()}를 얻습니다.",
+  "SUPERAXEBOT-PHASE_LEAP.description": "[gold]배리어[/gold] {Barrier:diff()}.\n다음 턴에 카드를 {Cards:diff()}장 뽑고 {Energy:energyIcons()}를 얻습니다.",
   "SUPERAXEBOT-MELTDOWN.title": "용광로 폭주",
   "SUPERAXEBOT-MELTDOWN.description": "이번 턴 [gold]대분화[/gold]의 비용이 0이 되고, 이번 전투 동안 피해가 {FurnaceChargePower:diff()} 증가합니다.\n버린 카드 더미에 [gold]화상[/gold]을 2장 추가합니다.",
   "SUPERAXEBOT-CHAIN_IGNITION.title": "연쇄 점화",

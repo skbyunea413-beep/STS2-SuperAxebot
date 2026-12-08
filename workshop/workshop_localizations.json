@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.15 - Scrap Pocket Update (New Art & Custom Staging)! Renamed Scrap Dredge to Scrap Pocket across all 4 languages with brand-new artwork and a full custom combat animation: Axebot pops open its belly furnace grate and windmills both arms, hurling glowing gears, bolts, wrenches, and pipes at the enemy in sync with every multi-hit!"
+      "changeNote": "v0.1.16 - Community Feedback Balance Pass (4 Card Buffs)! Oil Refill: Draw 1 (2+) -> 2 (3+) cards (keeps conditional +1 Energy if a Strike or Defend was played this turn). Scrap Recycle: Cost 1 -> 0 (swallowing your companion now nets a full +2 Energy + Great Eruption +8/+12). Overdrive Engine: Cost 2 (1+) -> 1, and Upgrade now grants Innate. Phase Leap: Removed the Barrier-survival condition — now always draws 2 cards and gains 1 Energy at the start of your next turn (plus Barrier 10/14+)."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.15 - 고철 주머니 업데이트 (신규 일러스트 & 전용 연출)! 기존 '부품 인양'을 4개 언어 모두 '고철 주머니'로 리뉴얼하고 새 카드 일러스트와 전용 전투 연출을 추가했습니다: 배 화덕 뚜껑을 쾅 열고 양팔을 풍차처럼 휘두르며 톱니바퀴·볼트·스패너·파이프 등 고철을 타수만큼 마구 던져 공격합니다!"
+      "changeNote": "v0.1.16 - 피드백 반영 밸런스 패치 (카드 4종 상향)! 윤활유 보충: 드로우 1(2+) → 2(3+)장 (타격/수비 사용 시 +1 에너지 유지). 부품 재활용: 비용 1 → 0 (동료 파괴 시 순수 +2 에너지 & 대분화 +8/+12). 폭주 엔진: 비용 2(1+) → 1, 강화 시 선천성(Innate) 부여. 위상 도약: 배리어 생존 조건 제거 — 배리어 10(14+) 전개 후 무조건 다음 턴 시작 시 2드로우 & +1 에너지."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.15 - 废铁口袋更新（全新卡图与专属演出）！ 将原「打捞零件」在 4 种语言中全面更名为「废铁口袋」，换上全新卡图并实装专属战斗动画： 巨斧机器人猛然打开腹部熔炉盖，双臂如风车般挥舞，配合每次连击向敌人狂甩滚烫的齿轮、螺栓、扳手与管道！"
+      "changeNote": "v0.1.16 - 玩家反馈平衡调整（4 张卡牌加强）！ 润滑油补充：抽牌 1(2+) → 2(3+) 张（本回合打出过打击/防御时仍返还 1 点能量）。 零件回收：费用 1 → 0（摧毁同伴现在净赚 2 点能量并使大喷发伤害 +8/+12）。 过载引擎：费用 2(1+) → 1，升级改为获得「固有」。 相位跃迁：移除屏障存活条件——获得 10(14+) 屏障，并无条件在下回合开始时抽 2 张牌并获得 1 点能量。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.15 - スクラップポケット更新（新規イラスト＆専用演出）！ 旧『パーツ引き揚げ』を4言語すべてで『スクラップポケット』にリニューアルし、新規カードイラストと専用戦闘アニメーションを追加しました：腹部の炉扉を勢いよく開けて両腕を風車のように回し、ヒット数に合わせて熱々の歯車・ボルト・レンチ・パイプを敵へ次々投げつけます！"
+      "changeNote": "v0.1.16 - フィードバック反映バランス調整（カード4種強化）！ オイル補充：ドロー 1(2+) → 2(3+)枚（ストライク/防御使用時のエナジー+1は維持）。 パーツ再利用：コスト 1 → 0（相棒を破壊した際に純増+2エナジー＆大噴火+8/+12）。 暴走エンジン：コスト 2(1+) → 1、アップグレードで「天賦」を付与。 位相跳躍：バリア生存条件を撤廃——バリア 10(14+) を張りつつ、無条件で次のターン開始時に2ドロー＆+1エナジー。"
     }
   ]
 }

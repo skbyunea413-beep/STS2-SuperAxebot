@@ -78,6 +78,6 @@
   "SUPERAXEBOT-HOT_SWAP_POWER.description": "Your companion takes all damage you would take this turn.",
   "SUPERAXEBOT-HOT_SWAP_POWER.smartDescription": "Your companion takes all damage you would take this turn.",
   "SUPERAXEBOT-PHASE_LEAP_POWER.title": "Phase Leap",
-  "SUPERAXEBOT-PHASE_LEAP_POWER.description": "If your Barrier survives until next turn, draw cards and gain Energy.",
-  "SUPERAXEBOT-PHASE_LEAP_POWER.smartDescription": "If [gold]Barrier[/gold] survives until next turn, draw 2 cards and gain 1 Energy ([blue]{Amount}[/blue] stack(s))."
+  "SUPERAXEBOT-PHASE_LEAP_POWER.description": "At the start of your next turn, draw cards and gain Energy.",
+  "SUPERAXEBOT-PHASE_LEAP_POWER.smartDescription": "Next turn, draw 2 cards and gain 1 Energy ([blue]{Amount}[/blue] stack(s))."
 }

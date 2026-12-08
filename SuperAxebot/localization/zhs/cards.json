@@ -217,7 +217,7 @@
   "SUPERAXEBOT-ARMORED_CHARGE.title": "铁壁突击",
   "SUPERAXEBOT-ARMORED_CHARGE.description": "如果同伴存活，同伴对目标造成等同于其当前生命值+{Bonus:diff()}的伤害。",
   "SUPERAXEBOT-PHASE_LEAP.title": "相位跃迁",
-  "SUPERAXEBOT-PHASE_LEAP.description": "[gold]屏障[/gold]{Barrier:diff()}。\n如果下回合开始时[gold]屏障[/gold]仍然存在，抽{Cards:diff()}张牌并获得{Energy:energyIcons()}。",
+  "SUPERAXEBOT-PHASE_LEAP.description": "[gold]屏障[/gold]{Barrier:diff()}。\n下回合开始时，抽{Cards:diff()}张牌并获得{Energy:energyIcons()}。",
   "SUPERAXEBOT-MELTDOWN.title": "熔炉失控",
   "SUPERAXEBOT-MELTDOWN.description": "本回合[gold]大喷发[/gold]耗能变为0，本场战斗中伤害提高{FurnaceChargePower:diff()}点。\n将2张[gold]灼伤[/gold]放入你的[gold]弃牌堆[/gold]。",
   "SUPERAXEBOT-CHAIN_IGNITION.title": "连锁点火",

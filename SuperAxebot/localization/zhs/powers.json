@@ -78,6 +78,6 @@
   "SUPERAXEBOT-HOT_SWAP_POWER.description": "本回合你将受到的所有伤害均由同伴代为承受。",
   "SUPERAXEBOT-HOT_SWAP_POWER.smartDescription": "本回合你将受到的所有伤害均由同伴代为承受。",
   "SUPERAXEBOT-PHASE_LEAP_POWER.title": "相位跃迁",
-  "SUPERAXEBOT-PHASE_LEAP_POWER.description": "如果下回合开始时屏障仍然存在，抽牌并获得能量。",
-  "SUPERAXEBOT-PHASE_LEAP_POWER.smartDescription": "如果下回合开始时[gold]屏障[/gold]仍然存在，抽2张牌并获得1点能量（[blue]{Amount}[/blue]层）。"
+  "SUPERAXEBOT-PHASE_LEAP_POWER.description": "下回合开始时抽牌并获得能量。",
+  "SUPERAXEBOT-PHASE_LEAP_POWER.smartDescription": "下回合开始时抽2张牌并获得1点能量（[blue]{Amount}[/blue]层）。"
 }
