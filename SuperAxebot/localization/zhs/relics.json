@@ -1,6 +1,6 @@
 {
   "SUPERAXEBOT-SUPERHEATED_FURNACE.title": "超高温熔炉",
-  "SUPERAXEBOT-SUPERHEATED_FURNACE.description": "每场战斗开始时获得 [blue]2[/blue] 层 [gold]活力[/gold]。",
+  "SUPERAXEBOT-SUPERHEATED_FURNACE.description": "每场战斗开始时获得 [blue]3[/blue] 层 [gold]活力[/gold]。",
   "SUPERAXEBOT-SUPERHEATED_FURNACE.flavor": "胸膛正中沸腾着铁水与热血。",
   "SUPERAXEBOT-PRIMORDIAL_FURNACE.title": "太初熔炉",
   "SUPERAXEBOT-PRIMORDIAL_FURNACE.description": "替换 [gold]超高温熔炉[/gold]。\n每回合开始时获得 [blue]3[/blue] 层 [gold]活力[/gold]。\n已装备的双臂改装部件效果也会作用于 [gold]大喷发[/gold]。",

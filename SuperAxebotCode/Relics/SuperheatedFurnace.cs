@@ -28,7 +28,7 @@ namespace SuperAxebot.SuperAxebotCode.Relics;
 /// - Automatically applies docked arm parts to newly acquired Strike/Defend cards.
 /// - Defeating Act 1–2 Bosses grants their Boss Disc, empowering Great Eruption and adding combat passives.
 /// </summary>
-public class SuperheatedFurnace : SuperAxebotRelic, IAxebotAfterDeathListener
+public class SuperheatedFurnace : SuperAxebotRelic
 {
     private const char Separator = ',';
     private ICombatState? _dualTagOnceCombat;
@@ -36,8 +36,8 @@ public class SuperheatedFurnace : SuperAxebotRelic, IAxebotAfterDeathListener
 
     public override RelicRarity Rarity => RelicRarity.Starter;
 
-    /// <summary>Vigor granted by the furnace (2 on Turn 1 for Superheated, 3 every turn for Primordial).</summary>
-    protected virtual int VigorAmount => 2;
+    /// <summary>Vigor granted by the furnace (3 on Turn 1 for Superheated, 3 every turn for Primordial).</summary>
+    protected virtual int VigorAmount => 3;
 
     /// <summary>When true (Primordial Furnace), Vigor triggers at the start of every player turn.</summary>
     protected virtual bool VigorPerTurn => false;
@@ -237,33 +237,9 @@ public class SuperheatedFurnace : SuperAxebotRelic, IAxebotAfterDeathListener
                 triggered = true;
             }
 
-            if (HasDisc(BossDiscId.WaterfallGiant))
-            {
-                await CreatureCmd.Heal(Owner.Creature, 6m);
-                triggered = true;
-            }
-
             if (HasDisc(BossDiscId.TheKin))
             {
                 await StockCmd.Stock(choiceContext, Owner, 5m, this);
-                triggered = true;
-            }
-
-            if (HasDisc(BossDiscId.CeremonialBeast))
-            {
-                await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, 2m, Owner.Creature, null);
-                triggered = true;
-            }
-
-            if (HasDisc(BossDiscId.LagavulinMatriarch))
-            {
-                await PowerCmd.Apply<PlatingPower>(choiceContext, Owner.Creature, 4m, Owner.Creature, null);
-                triggered = true;
-            }
-
-            if (HasDisc(BossDiscId.SoulFysh))
-            {
-                await BarrierCmd.Apply(choiceContext, Owner.Creature, 10m, Owner.Creature, null);
                 triggered = true;
             }
 
@@ -271,50 +247,6 @@ public class SuperheatedFurnace : SuperAxebotRelic, IAxebotAfterDeathListener
             {
                 Flash();
             }
-        }
-
-        if (HasDisc(BossDiscId.EmperorCrab))
-        {
-            IReadOnlyList<Creature> enemies = combatState.HittableEnemies;
-            if (enemies.Count > 0)
-            {
-                Flash();
-                Creature target = enemies[Owner.RunState.Rng.CombatTargets.NextInt(enemies.Count)];
-                await CreatureCmd.Damage(choiceContext, target, 4m, ValueProp.Unpowered, Owner.Creature);
-            }
-        }
-    }
-
-    public override Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
-    {
-        if (player != Owner || player.Creature.CombatState?.RoundNumber != 1)
-        {
-            return Task.CompletedTask;
-        }
-
-        if (HasDisc(BossDiscId.KnowledgeDemon) && player.PlayerCombatState != null)
-        {
-            List<CardModel> hand = player.PlayerCombatState.Hand.Cards
-                .Where(c => c.EnergyCost.GetWithModifiers(CostModifiers.All) > 0)
-                .ToList();
-            if (hand.Count > 0)
-            {
-                Flash();
-                CardModel chosen = hand[player.RunState.Rng.CombatCardSelection.NextInt(hand.Count)];
-                chosen.SetToFreeThisTurn();
-            }
-        }
-
-        return Task.CompletedTask;
-    }
-
-    public async Task OnCreatureDiedAsync(PlayerChoiceContext choiceContext, Creature creature,
-        bool wasRemovalPrevented, float deathAnimLength)
-    {
-        if (HasDisc(BossDiscId.TheInsatiable) && creature.Side == CombatSide.Enemy && Owner.Creature.IsAlive)
-        {
-            Flash();
-            await CreatureCmd.Heal(Owner.Creature, 3m);
         }
     }
 
@@ -352,11 +284,7 @@ public class SuperheatedFurnace : SuperAxebotRelic, IAxebotAfterDeathListener
 
             if (HasDisc(BossDiscId.CeremonialBeast))
             {
-                int str = Owner.Creature.GetPowerAmount<StrengthPower>();
-                if (str > 0)
-                {
-                    bonus += str;
-                }
+                bonus += 4m;
             }
         }
 

@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.8 - Custom Move Speed/Skip Sync & Cosmetic Move Fixes! Fixed Synchro Kick and other custom combat animations playing seconds behind damage in Instant mode or with external speed/skip mods: Instant mode now skips custom attack/skill animations so damage resolves immediately, Fast mode plays custom moves at 1.5x speed in sync with hit timing, external Cmd.Wait speed/skip mods are automatically detected to stop or accelerate moves to finish cleanly, and cut-in/golden-hammer textures are preloaded at combat start. Also fixed custom heads and grafted monster arms during multi-part moves (Buddy Barrage, Buddy Gulp, Sacrifice Cannon, Truck Rush) and hid overlapping grafted arms during Drill Break, Megaton Strike, and Golden Hammer Strike."
+      "changeNote": "v0.1.9 - Blitz Mode Character Select Fix, Act 1/Boss Disc Rebalance & 4 New Heads! Fixed Axebot's character select art/animation not appearing on the Beta 0.114.0 Blitz Mode select screen (NBlitzScreen). Smoothed early-vs-late balance: Starting HP 70 -> 75, Superheated Furnace turn-1 Vigor 2 -> 3, Reserve Deploy Stock 5 (7+) -> 6 (8+). Trimmed overly free combat-start/passive buffs from 7 Boss Discs (keeping Vantom's Slippery 1 and The Kin's Stock 5); reworked Ceremonial Beast disc to Great Eruption +4 damage & +1 Strength on play, and Knowledge Demon disc to draw 2 cards & gain 1 Energy on Great Eruption. Also added 4 new unlockable found-object heads: Pot, Can, Traffic Cone, and Flowerpot!"
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.8 - 커스텀 모션 배속·스킵 동기화 및 커스텀 머리/팔 연출 수정! 인스턴트 모드나 외부 배속/스킵 모드 사용 시 싱크로 킥 등의 커스텀 애니메이션이 공격 시점보다 한참 뒤에 재생되던 문제를 수정했습니다. 이제 인스턴트 모드에서는 커스텀 공격/스킬 모션을 스킵해 대미지가 즉시 적용되며, 빠른 모드에서는 모션과 타격 타이밍이 함께 1.5배속으로 맞춰집니다. 외부 배속/스킵 모드가 대기 시간을 단축·스킵해도 자동으로 감지해 모션을 중단하거나 배속 마무리하며, 컷인·황금 망치 텍스처를 전투 시작 시 미리 로드합니다. 또한 동료 난타·동료 흡입·동료 희생포·변신 돌진에서 커스텀 머리와 개조 팔이 정상 반영되고, 드릴 돌파·메가톤 타격·황금 망치 타격 중 겹치는 개조 팔을 숨기도록 개선했습니다."
+      "changeNote": "v0.1.9 - 블리츠 모드 선택 화면 수정, 1막·보스 디스크 밸런스 개편 & 신규 머리 4종 추가! 베타 0.114.0 블리츠 모드 캐릭터 선택 화면(NBlitzScreen)에서 잘라봇 일러스트/애니메이션이 표시되지 않던 문제를 수정했습니다. 초반 생존력을 보강했습니다: 시작 체력 70 → 75, 초고열 용광로 첫 턴 활력 2 → 3, 예비 출고 재고 5(7+) → 6(8+). 후반 과잉 난이도 하락을 잡기 위해 밴텀(미끈거림 1)·혈족(재고 5)을 제외한 7개 보스 디스크의 공짜 시작/상시 패시브를 제거하고, 의식 대분화는 '피해 +4, 사용 시 힘 +1'로, 지식 대분화는 '카드 2장 뽑기 + 에너지 1 획득'으로 개편했습니다. 신규 수집 머리 4종(냄비, 깡통, 라바콘, 화분)도 추가되었습니다!"
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.8 - 自定义动作倍速/跳过同步及自定义头部/手臂演出修复！ 修复了在即时模式或使用外部倍速/跳过模组时，同步飞踢等自定义战斗动画在攻击结算很久之后才播放的问题。现在即时模式会跳过自定义攻击/技能动画并直接结算伤害，快速模式会将自定义动作与命中时机同步加速至1.5倍速；外部倍速/跳过模组缩短或跳过等待时间时也会自动检测并停止或加速收尾，同时在战斗开始时预加载切入图与黄金重锤贴图。此外还修复了同伴乱打、同伴吸入、同伴牺牲炮、变形突进中自定义头部与改造手臂的显示，并在钻头突破、百万吨重击与黄金重锤重击时隐藏重叠的改造手臂。"
+      "changeNote": "v0.1.9 - 闪电模式选人画面修复、第一幕与Boss光盘平衡调整及4款新头部！ 修复了测试版 0.114.0 闪电模式选人界面（NBlitzScreen）不显示巨斧机器人角色立绘/动画的问题。 优化前期生存能力：初始生命 70 → 75，超高温熔炉首回合活力 2 → 3，备用出库库存 5(7+) → 6(8+)。 移除除墨影（滑溜1）与同族（库存5）外其余7个Boss光盘过强的开局/常驻被动，防止后期过于简单；仪式大喷发重做为大喷发伤害+4且打出时获得1点力量，知识大喷发重做为打出大喷发时抽2张牌并获得1点能量。 同时新增4款可收集头部：锅、罐头、路锥、花盆！"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.8 - カスタムモーションの倍速・スキップ同期＆カスタム頭・アーム演出修正！ インスタントモードや外部の倍速・スキップMOD使用時に、シンクロキック等のカスタム演出が攻撃タイミングより大きく遅れて再生される不具合を修正しました。インスタントモードではカスタム攻撃・スキル演出をスキップして即座にダメージが入り、高速モードでは演出とヒットタイミングを1.5倍速で同期します。外部MODによる待機短縮・スキップも自動検知して演出を中断・加速させ、カットインや黄金ハンマーのテクスチャも戦闘開始時に事前読み込みします。また仲間乱打・仲間吸引・仲間犠牲砲・変形突進でカスタム頭部と改造アームが正しく反映され、ドリル突破・メガトンストライク・黄金ハンマー打撃中に重なる改造アームを非表示にするよう修正しました。"
+      "changeNote": "v0.1.9 - ブリッツ選択画面修正、1幕・ボスディスク調整＆新規ヘッド4種追加！ ベータ 0.114.0 のブリッツモード選択画面（NBlitzScreen）でアックスボットのイラスト・演出が表示されなかった不具合を修正しました。 序盤の安定性を強化：初期HP 70 → 75、超高温溶鉱炉の戦闘開始時活力 2 → 3、予備出庫の在庫 5(7+) → 6(8+)。 後半の過剰な有利を抑えるため、ヴァントム（スリップ1）と血族（在庫5）以外の7種のボスディスクから開幕・常駐パッシブを削除し、儀式大噴火を『ダメージ+4、プレイ時筋力+1』、知識大噴火を『2枚ドロー＋エナジー+1』にリワークしました。 さらに新ヘッド4種（鍋・空き缶・三角コーン・植木鉢）を追加！"
     }
   ]
 }

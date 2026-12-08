@@ -6,12 +6,12 @@ using SuperAxebot.SuperAxebotCode.Commands;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Basic;
 
-/// <summary>예비 출고 (Reserve Deploy): Basic companion starter card (Stock 5 / 7+).</summary>
+/// <summary>예비 출고 (Reserve Deploy): Basic companion starter card (Stock 6 / 8+).</summary>
 public sealed class ReserveDeploy() : SuperAxebotCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
 {
     private const string StockKey = "Stock";
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar(StockKey, 5m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar(StockKey, 6m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [StockCmd.HoverTip(DynamicVars[StockKey])];
 

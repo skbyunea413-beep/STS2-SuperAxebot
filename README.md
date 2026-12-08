@@ -137,8 +137,8 @@ The pictures are drawn by an image model. The pipeline, each step one script in 
    wearing every card in `art/gen/heads/cut`: `art/render/head/heads_on_body.png`. `compare_heads.py` lines
    sheets up at game size.
 
-Eleven joke heads ship (duck, hero, tv, toaster, kettle, shark, cat, rooster, bucket, traffic_light, skull),
-and one the Scrap Head Dealer never sells: `hive` (벌집), given only by the Honeycomb Furnace event
+Fifteen joke heads ship (duck, hero, tv, toaster, kettle, shark, cat, rooster, bucket, traffic_light, skull,
+pot, can, cone, flowerpot), and one the Scrap Head Dealer never sells: `hive` (벌집), given only by the Honeycomb Furnace event
 (`HeadStore.EventOnly`). A drill was drawn too but has no collar and needs redrawing. The tiles show factory
 colours whatever the paint. The set `pairs` of `runware_heads.py` (2026-12-07, one 3x2 recraft sheet, $0.04)
 holds heads that pair with things in the mod: the hive two ways (a dome of wax rings, which ships, and the
@@ -151,7 +151,8 @@ as it is, no designed face, crude holes for eyes (pot, can, flowerpot, cone, fun
 these on a dish wider than the thing (two sheets, not used), and with the note in `NOTES` on a thin stub
 instead (`found_small_...`). `cut_heads.py --stand` cuts the stub off and stands each on the bucket's collar
 ring (`art/tools/head_collar.png`) at the bucket's size. Cut and shown on the body in
-`art/render/head/found_heads_on_body.png`; none ships yet, they wait for the user's choice.
+`art/render/head/found_heads_on_body.png`. Four ship (2026-12-08: pot 냄비, can 깡통, cone 라바콘, flowerpot
+화분), sold by the Scrap Head Dealer like the rest; the funnel and the mailbox do not.
 
 **A worn head or grafted arm in a move.** A head card (`HeadMount`) and a grafted arm (`ArmGraftMount`) are
 nodes hung on the sprite, not pictures of the rig, so a move that copies the sprite part by part or hides a

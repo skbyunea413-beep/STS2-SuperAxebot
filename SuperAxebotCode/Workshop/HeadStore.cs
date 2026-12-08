@@ -17,7 +17,7 @@ public static class HeadStore
     /// art/tools/pack_heads.py, and a name in rest_site_ui (SUPERAXEBOT_WORKSHOP.head_&lt;id&gt;).</summary>
     public static readonly string[] Ids =
         ["duck", "hero", "tv", "toaster", "kettle", "shark", "cat", "rooster", "bucket", "traffic_light", "skull",
-            "hive"];
+            "pot", "can", "cone", "flowerpot", "hive"];
 
     /// <summary>Starter heads unlocked by default alongside the Axebot's own Anvil head.</summary>
     public static readonly string[] DefaultUnlocked = ["duck", "hero"];

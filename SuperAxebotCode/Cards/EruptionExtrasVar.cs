@@ -42,6 +42,11 @@ public sealed class EruptionExtrasVar() : StringVar("EruptionExtras", "")
                 flatDmg += ProngArmPart.Bonus;
             }
 
+            if (furnace.HasDisc(BossDiscId.CeremonialBeast))
+            {
+                flatDmg += 4;
+            }
+
             if (furnace.HasDisc(BossDiscId.SoulFysh))
             {
                 flatDmg += 6;
@@ -106,9 +111,9 @@ public sealed class EruptionExtrasVar() : StringVar("EruptionExtras", "")
                 tags.Add(Tag("BLOCK_DMG"));
             }
 
-            if (!runGlobalHooks && furnace.HasDisc(BossDiscId.CeremonialBeast))
+            if (furnace.HasDisc(BossDiscId.CeremonialBeast))
             {
-                tags.Add(Tag("DOUBLE_STR"));
+                tags.Add(Tag("STR_GAIN", 1));
             }
 
             if (furnace.HasDisc(BossDiscId.Vantom))
@@ -129,6 +134,7 @@ public sealed class EruptionExtrasVar() : StringVar("EruptionExtras", "")
             if (furnace.HasDisc(BossDiscId.KnowledgeDemon))
             {
                 tags.Add(Tag("DRAW", 2));
+                tags.Add(Tag("ENERGY", 1));
             }
 
             if (furnace.HasDisc(BossDiscId.TheInsatiable))

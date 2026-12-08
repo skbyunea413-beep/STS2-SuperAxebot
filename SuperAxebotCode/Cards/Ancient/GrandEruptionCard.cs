@@ -138,9 +138,15 @@ public sealed class GrandEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
                     await StockCmd.BuddyAttack(choiceContext, buddy, buddyTarget, 6m, this, cardPlay);
                 }
 
+                if (furnace.HasDisc(BossDiscId.CeremonialBeast))
+                {
+                    await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);
+                }
+
                 if (furnace.HasDisc(BossDiscId.KnowledgeDemon))
                 {
                     await CardPileCmd.Draw(choiceContext, 2m, Owner);
+                    await PlayerCmd.GainEnergy(1, Owner);
                 }
 
                 if (furnace.HasDisc(BossDiscId.TheInsatiable) && damageResults.Any(result => result.WasTargetKilled))

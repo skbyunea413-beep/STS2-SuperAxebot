@@ -1,6 +1,6 @@
 {
   "SUPERAXEBOT-SUPERHEATED_FURNACE.title": "Superheated Furnace",
-  "SUPERAXEBOT-SUPERHEATED_FURNACE.description": "At the start of each combat, gain [blue]2[/blue] [gold]Vigor[/gold].",
+  "SUPERAXEBOT-SUPERHEATED_FURNACE.description": "At the start of each combat, gain [blue]3[/blue] [gold]Vigor[/gold].",
   "SUPERAXEBOT-SUPERHEATED_FURNACE.flavor": "Molten metal and pure fighting spirit boil behind the belly grate.",
   "SUPERAXEBOT-PRIMORDIAL_FURNACE.title": "Primordial Furnace",
   "SUPERAXEBOT-PRIMORDIAL_FURNACE.description": "Replaces [gold]Superheated Furnace[/gold].\nAt the start of each turn, gain [blue]3[/blue] [gold]Vigor[/gold].\nYour docked arm parts' effects also apply to [gold]Great Eruption[/gold].",

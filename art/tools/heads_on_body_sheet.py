@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 
 FOLDER = Path(__file__).resolve().parents[1] / "render" / "head" / "on_body"
-ORDER = "_own duck hero tv toaster kettle drill shark cat rooster bucket traffic_light skull".split()
+ORDER = "_own duck hero tv toaster kettle drill shark cat rooster bucket traffic_light skull pot can cone flowerpot".split()
 BACK = (52, 46, 44)
 # The part of each 1024 picture worth showing, and how many go in a row.
 CROP = (130, 0, 900, 1010)

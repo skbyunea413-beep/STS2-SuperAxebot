@@ -2486,7 +2486,8 @@ public partial class PreviewMain : Control
                  {
                      ("duck", "오리"), ("hero", "용사"), ("tv", "텔레비전"), ("toaster", "토스터"), ("kettle", "주전자"),
                      ("shark", "상어"), ("cat", "고양이"), ("rooster", "수탉"), ("bucket", "양동이"),
-                     ("traffic_light", "신호등"), ("skull", "해골"), ("hive", "벌집")
+                     ("traffic_light", "신호등"), ("skull", "해골"), ("pot", "냄비"), ("can", "깡통"), ("cone", "라바콘"),
+                     ("flowerpot", "화분"), ("hive", "벌집")
                  })
         {
             state.Heads.Add(new WorkshopHead

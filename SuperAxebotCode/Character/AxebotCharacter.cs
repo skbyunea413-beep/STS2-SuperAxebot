@@ -41,7 +41,7 @@ public class AxebotCharacter : PlaceholderCharacterModel
 
     public override Color NameColor => Color;
     public override CharacterGender Gender => CharacterGender.Neutral;
-    public override int StartingHp => 70;
+    public override int StartingHp => 75;
     public override Color EnergyLabelOutlineColor => new("5a3410ff");
     public override Color DialogueColor => new("4a2c0c");
     public override VfxColor SpeechBubbleColor => VfxColor.Orange;

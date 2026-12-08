@@ -101,20 +101,31 @@ public static class SelectBackground
     }
 
     /// <summary>
-    /// Also hooks STS2 Beta 0.113.0+'s Dread Mode character select screen (<c>NDreadScreen</c>) via reflection
-    /// so the single DLL stays compatible with Stable 0.111.0 where <c>NDreadScreen</c> does not exist.
+    /// Also hooks STS2 Beta 0.113.0+'s Dread Mode (<c>NDreadScreen</c>) and Beta 0.114.0+'s Blitz Mode
+    /// (<c>NBlitzScreen</c>) character select screens via reflection so the single DLL stays compatible
+    /// with Stable 0.111.0 where those screen types do not exist.
     /// </summary>
     [HarmonyPatch]
-    private static class WhenTheDreadScreenOpens
+    private static class WhenExtraSelectScreensOpen
     {
-        private static MethodBase? DreadReady =>
-            AccessTools.Method(
-                AccessTools.TypeByName("MegaCrit.Sts2.Core.Nodes.Screens.Dread.NDreadScreen"),
-                "_Ready");
+        private static IEnumerable<MethodBase> ExtraReadyMethods()
+        {
+            foreach (string typeName in new[]
+            {
+                "MegaCrit.Sts2.Core.Nodes.Screens.Dread.NDreadScreen",
+                "MegaCrit.Sts2.Core.Nodes.Screens.Blitz.NBlitzScreen"
+            })
+            {
+                if (AccessTools.Method(AccessTools.TypeByName(typeName), "_Ready") is { } method)
+                {
+                    yield return method;
+                }
+            }
+        }
 
-        public static bool Prepare() => DreadReady != null;
+        public static bool Prepare() => ExtraReadyMethods().Any();
 
-        public static MethodBase TargetMethod() => DreadReady!;
+        public static IEnumerable<MethodBase> TargetMethods() => ExtraReadyMethods();
 
         private static void Postfix(Node __instance) => AttachTo(__instance);
     }

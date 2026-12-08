@@ -1,6 +1,6 @@
 {
   "SUPERAXEBOT-SUPERHEATED_FURNACE.title": "超高温溶鉱炉",
-  "SUPERAXEBOT-SUPERHEATED_FURNACE.description": "戦闘開始時、[gold]活力[/gold][blue]2[/blue]を得る。",
+  "SUPERAXEBOT-SUPERHEATED_FURNACE.description": "戦闘開始時、[gold]活力[/gold][blue]3[/blue]を得る。",
   "SUPERAXEBOT-SUPERHEATED_FURNACE.flavor": "胸のど真ん中で溶けた鉄と根性が滾っている。",
   "SUPERAXEBOT-PRIMORDIAL_FURNACE.title": "太初の溶鉱炉",
   "SUPERAXEBOT-PRIMORDIAL_FURNACE.description": "[gold]超高温溶鉱炉[/gold]と入れ替わる。\n毎ターン開始時、[gold]活力[/gold][blue]3[/blue]を得る。\n装着中の両腕改造パーツの効果が[gold]大噴火[/gold]にも適用される。",

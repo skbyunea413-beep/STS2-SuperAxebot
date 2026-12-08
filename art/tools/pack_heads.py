@@ -14,7 +14,7 @@ CUT = REPO / "art" / "gen" / "heads" / "cut"
 OWN = REPO / "art" / "render" / "head" / "head.png"
 OUT = REPO / "SuperAxebot" / "images" / "heads"
 # The heads in the mod, in the order the screen lists them. Keep in step with HeadStore.Ids.
-HEADS = "duck hero tv toaster kettle shark cat rooster bucket traffic_light skull hive".split()
+HEADS = "duck hero tv toaster kettle shark cat rooster bucket traffic_light skull pot can cone flowerpot hive".split()
 ICON = 256
 
 
