@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.9 - Blitz Mode Character Select Fix, Act 1/Boss Disc Rebalance & 4 New Heads! Fixed Axebot's character select art/animation not appearing on the Beta 0.114.0 Blitz Mode select screen (NBlitzScreen). Smoothed early-vs-late balance: Starting HP 70 -> 75, Superheated Furnace turn-1 Vigor 2 -> 3, Reserve Deploy Stock 5 (7+) -> 6 (8+). Trimmed overly free combat-start/passive buffs from 7 Boss Discs (keeping Vantom's Slippery 1 and The Kin's Stock 5); reworked Ceremonial Beast disc to Great Eruption +4 damage & +1 Strength on play, and Knowledge Demon disc to draw 2 cards & gain 1 Energy on Great Eruption. Also added 4 new unlockable found-object heads: Pot, Can, Traffic Cone, and Flowerpot!"
+      "changeNote": "v0.1.10 - Hotfix: Beta 0.114.0 Load Crash & Shop Weapon Pack Fix! Fixed a Harmony patch target error (MerchantInventory.PopulateColorlessCardEntries removed in Beta 0.114.0) that prevented Super Axebot from loading on the Public Beta branch when CrossVersionCompat was not installed. WeaponPackStock now hooks MerchantInventory.CreateForNormalMerchant and updates the first colorless card slot in place, restoring both clean Beta 0.114.0 loading and the Axebot shop Weapon Card Pack while staying fully compatible with Stable 0.111.0+. Verified all 56 Harmony patches and IL references across both Beta 0.114.0 and Stable 0.111.0."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.9 - 블리츠 모드 선택 화면 수정, 1막·보스 디스크 밸런스 개편 & 신규 머리 4종 추가! 베타 0.114.0 블리츠 모드 캐릭터 선택 화면(NBlitzScreen)에서 잘라봇 일러스트/애니메이션이 표시되지 않던 문제를 수정했습니다. 초반 생존력을 보강했습니다: 시작 체력 70 → 75, 초고열 용광로 첫 턴 활력 2 → 3, 예비 출고 재고 5(7+) → 6(8+). 후반 과잉 난이도 하락을 잡기 위해 밴텀(미끈거림 1)·혈족(재고 5)을 제외한 7개 보스 디스크의 공짜 시작/상시 패시브를 제거하고, 의식 대분화는 '피해 +4, 사용 시 힘 +1'로, 지식 대분화는 '카드 2장 뽑기 + 에너지 1 획득'으로 개편했습니다. 신규 수집 머리 4종(냄비, 깡통, 라바콘, 화분)도 추가되었습니다!"
+      "changeNote": "v0.1.10 - 긴급 핫픽스: 베타 0.114.0 로드 실패 및 상점 무기팩 수정! 베타 0.114.0에서 제거된 MerchantInventory.PopulateColorlessCardEntries를 Harmony 패치하려다 CrossVersionCompat 미설치 환경에서 모드 로드가 실패하던 치명적 버그를 수정했습니다. 이제 스테이블 0.111.0과 베타 0.114.0 양쪽에 공통으로 존재하는 MerchantInventory.CreateForNormalMerchant를 패치하여 베타에서도 모드가 정상 로드되고 상점 무기 카드팩이 올바르게 진열됩니다. 전체 56개 Harmony 패치와 IL 참조를 베타 0.114.0 / 스테이블 0.111.0 양쪽에서 전수 검증했습니다."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.9 - 闪电模式选人画面修复、第一幕与Boss光盘平衡调整及4款新头部！ 修复了测试版 0.114.0 闪电模式选人界面（NBlitzScreen）不显示巨斧机器人角色立绘/动画的问题。 优化前期生存能力：初始生命 70 → 75，超高温熔炉首回合活力 2 → 3，备用出库库存 5(7+) → 6(8+)。 移除除墨影（滑溜1）与同族（库存5）外其余7个Boss光盘过强的开局/常驻被动，防止后期过于简单；仪式大喷发重做为大喷发伤害+4且打出时获得1点力量，知识大喷发重做为打出大喷发时抽2张牌并获得1点能量。 同时新增4款可收集头部：锅、罐头、路锥、花盆！"
+      "changeNote": "v0.1.10 - 紧急热修：修复测试版 0.114.0 加载失败与商店武器包问题！ 修复了因 Harmony 补丁目标 MerchantInventory.PopulateColorlessCardEntries 在测试版 0.114.0 中被移除，导致未安装 CrossVersionCompat 时模组无法加载的问题。 现改为挂钩正式版 0.111.0 与测试版 0.114.0 共有的 MerchantInventory.CreateForNormalMerchant 并原地替换首个无色卡槽，同时恢复测试版正常加载与商店武器卡包功能，并已对全部 56 个 Harmony 补丁与 IL 引用完成双版本全量校验。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.9 - ブリッツ選択画面修正、1幕・ボスディスク調整＆新規ヘッド4種追加！ ベータ 0.114.0 のブリッツモード選択画面（NBlitzScreen）でアックスボットのイラスト・演出が表示されなかった不具合を修正しました。 序盤の安定性を強化：初期HP 70 → 75、超高温溶鉱炉の戦闘開始時活力 2 → 3、予備出庫の在庫 5(7+) → 6(8+)。 後半の過剰な有利を抑えるため、ヴァントム（スリップ1）と血族（在庫5）以外の7種のボスディスクから開幕・常駐パッシブを削除し、儀式大噴火を『ダメージ+4、プレイ時筋力+1』、知識大噴火を『2枚ドロー＋エナジー+1』にリワークしました。 さらに新ヘッド4種（鍋・空き缶・三角コーン・植木鉢）を追加！"
+      "changeNote": "v0.1.10 - 緊急ホットフィックス：ベータ 0.114.0 読み込み失敗＆ショップ武器パック修正！ ベータ 0.114.0 で削除された MerchantInventory.PopulateColorlessCardEntries を Harmony パッチしようとして、CrossVersionCompat 未導入環境でMODの読み込みに失敗していた不具合を修正しました。 安定版 0.111.0・ベータ 0.114.0 共通の MerchantInventory.CreateForNormalMerchant をフックする方式に変更し、ベータでの正常読み込みとショップの武器カードパック陳列の両方を復旧しています。全56個のHarmonyパッチとIL参照を両バージョンで全数検証済みです。"
     }
   ]
 }

@@ -38,25 +38,6 @@ public static class WeaponPackStock
     private static readonly FieldInfo? ColorlessEntries = AccessTools.Field(typeof(MerchantInventory), "_colorlessCardEntries");
     private static readonly FieldInfo? Cost = AccessTools.Field(typeof(MerchantEntry), "_cost");
     private static readonly MethodInfo? SetResult = AccessTools.PropertySetter(typeof(MerchantCardEntry), nameof(MerchantCardEntry.CreationResult));
-    private static readonly ConstructorInfo? CardEntryCtor3 = typeof(MerchantCardEntry).GetConstructor(
-        [typeof(Player), typeof(IEnumerable<CardModel>), typeof(CardRarity)]);
-    private static readonly ConstructorInfo? CardEntryCtor4 = typeof(MerchantCardEntry).GetConstructor(
-        [typeof(Player), typeof(MerchantInventory), typeof(IEnumerable<CardModel>), typeof(CardRarity)]);
-
-    private static MerchantCardEntry? CreatePackEntry(Player player, MerchantInventory inventory)
-    {
-        if (CardEntryCtor3 != null)
-        {
-            return (MerchantCardEntry)CardEntryCtor3.Invoke([player, Array.Empty<CardModel>(), CardRarity.Token]);
-        }
-
-        if (CardEntryCtor4 != null)
-        {
-            return (MerchantCardEntry)CardEntryCtor4.Invoke([player, inventory, Array.Empty<CardModel>(), CardRarity.Token]);
-        }
-
-        return null;
-    }
 
     /// <summary>True where the Axebot has the merchant to itself: its own run, nobody else in it.</summary>
     public static bool IsAxebotsShop(Player? player) =>
@@ -95,37 +76,37 @@ public static class WeaponPackStock
     }
 
     /// <summary>The game has put its two colorless cards on the rug: the first gives its place to a pack, the
-    /// second stays. With no arm left to find, both stay.</summary>
-    [HarmonyPatch(typeof(MerchantInventory), "PopulateColorlessCardEntries")]
+    /// second stays. With no arm left to find, both stay. Patches <see cref="MerchantInventory.CreateForNormalMerchant"/>
+    /// (present on both Stable 0.111.0 and Beta 0.114.0+) and reuses the existing slot entry in place so entry IDs
+    /// and <c>PurchaseCompleted</c> subscriptions set up by <c>Setup()</c> remain intact.</summary>
+    [HarmonyPatch(typeof(MerchantInventory), nameof(MerchantInventory.CreateForNormalMerchant))]
     private static class InPlaceOfOneColorlessCard
     {
-        private static void Postfix(MerchantInventory __instance)
+        private static void Postfix(MerchantInventory __result)
         {
-            Player player = __instance.Player;
+            Player player = __result.Player;
             if (!IsAxebotsShop(player) || ArmsLeft(player) == 0
                 || Cost == null || SetResult == null
-                || ColorlessEntries?.GetValue(__instance) is not List<MerchantCardEntry> { Count: > PackSlot } entries)
+                || ColorlessEntries?.GetValue(__result) is not List<MerchantCardEntry> { Count: > PackSlot } entries)
             {
                 return;
             }
 
-            MerchantCardEntry card = entries[PackSlot];
+            MerchantCardEntry entry = entries[PackSlot];
+            CardCreationResult? previousResult = entry.CreationResult;
+            object? previousCost = Cost.GetValue(entry);
             try
             {
-                if (CreatePackEntry(player, __instance) is not { } entry)
-                {
-                    return;
-                }
-
-                Packs.Add(entry, __instance);
-                entries[PackSlot] = entry;
-                Fill(entry, __instance);
+                Packs.AddOrUpdate(entry, __result);
+                Fill(entry, __result);
             }
             catch (Exception exception)
             {
                 // The game's own colorless card is better than a shop that will not open.
                 MainFile.Logger.Error($"The weapon pack could not be put on sale: {exception}");
-                entries[PackSlot] = card;
+                Packs.Remove(entry);
+                SetResult.Invoke(entry, [previousResult]);
+                Cost.SetValue(entry, previousCost);
             }
         }
     }
