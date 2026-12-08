@@ -182,7 +182,7 @@
   "SUPERAXEBOT-HEAVY_ARMOR.description": "[gold]고철[/gold]로 얻는 [gold]방어도[/gold]가 {HeavyArmorPower:diff()} 증가합니다.\n[gold]손[/gold]에 [gold]고철[/gold]을 1장 추가합니다.",
   "SUPERAXEBOT-EMP_JAM.title": "전자기 교란",
   "SUPERAXEBOT-EMP_JAM.description": "이번 턴 동안 대상 적의 [gold]힘[/gold]이 {StrengthLoss:diff()} 감소합니다.\n동료가 살아있다면 동료가 대상에게 피해를 {BuddyDamage:diff()} 줍니다.",
-  "SUPERAXEBOT-SCRAP_DREDGE.title": "부품 인양",
+  "SUPERAXEBOT-SCRAP_DREDGE.title": "고철 주머니",
   "SUPERAXEBOT-SCRAP_DREDGE.description": "[gold]소멸된 카드 더미[/gold]의 모든 [gold]고철[/gold]을 [gold]버린 카드 더미[/gold]로 보내고, 그 수만큼 피해를 {Damage:diff()} 줍니다.{InCombat:\n({CalculatedHits:diff()}회)|}",
   "SUPERAXEBOT-BARRIER_SHATTER.title": "역장 붕괴",
   "SUPERAXEBOT-BARRIER_SHATTER.description": "내 [gold]배리어[/gold]를 해제하고, 그 수치의 {Percent:diff()}%만큼 모든 적에게 피해를 줍니다.",

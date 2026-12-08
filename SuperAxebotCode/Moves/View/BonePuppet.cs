@@ -131,6 +131,11 @@ public sealed class BonePuppet
         ? Vector2.Zero
         : new Vector2(_entries[bone].Bone.Call(GetWorldX).AsSingle(), _entries[bone].Bone.Call(GetWorldY).AsSingle());
 
+    /// <summary>Which way a bone points in the sprite's own space, as long as the bone is scaled.</summary>
+    public Vector2 Along(int bone) => bone < 0
+        ? Vector2.Right
+        : new Vector2(_entries[bone].Bone.Call(GetA).AsSingle(), _entries[bone].Bone.Call(GetC).AsSingle());
+
     /// <summary>Back to the animation's own values (takes effect at the next <see cref="Push"/>).</summary>
     public void Clear()
     {

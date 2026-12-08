@@ -173,7 +173,7 @@ file with `View/MoveCurve.cs`), and effects built from plain engine nodes with e
 `pwsh tools/workshop_preview/run.ps1 move rocket_punch` writes `art/render/moves/rocket_punch.mp4`
 (`great_eruption`, `rocket_punch`, `barrier`, `drill_break`, `buddy_barrage`, `truck_rush`, `buddy_gulp`,
 `alloy_awakening`, `black_hole`, `black_hole_strike`, `supernova_defend`, `supernova_reflect`, `gamma_ray`,
-`sacrifice_cannon`, `megaton_strike`, `golden_hammer_strike` or `flourish`).
+`sacrifice_cannon`, `megaton_strike`, `golden_hammer_strike`, `scrap_pouch` or `flourish`).
 
 An effect that reads the screen (the shockwave of `Select/View/SelectImpact.cs`, the hot air of 대분화) needs a
 `BackBufferCopy` of its own right before it. The engine copies the screen for such a shader only if nothing
@@ -455,6 +455,35 @@ effect that forgets its copy shows green there. The fix is seen in the preview f
   destroys the companion and deals the damage), to be deleted once the card calls it itself. Cost
   (`run.ps1 bench`): 0.42 ms a frame against 0.41 ms with a companion standing by. Seen only in the
   preview film, not in the game; the sounds are borrowed and unheard.
+- 고철 주머니 / Scrap Pocket (`Moves/View/ScrapPouch.cs`, `run.ps1 move scrap_pouch`; the card is
+  `Cards/Uncommon/ScrapDredge.cs`, 부품 인양 / Scrap Dredge until 2026-12-08: renamed in the four languages
+  only, its class and id are kept for the sake of saves). Asked for by the user when the card became the
+  Scrap finisher: "도라에몽마냥 용광로 속에서 고철을 마구 꺼내는듯한 동작 ... 팔을 마구 휘두르며 마구마구
+  고철을 던지는 것". The belly grate bangs open (0.1 s) and both arms go round like windmills, the hammer arm
+  half a turn behind the axe arm, each turn passing the furnace mouth (where the idle stance has the tools
+  anyway: the Axebot has no hands, the tools do the scooping) and letting a piece go 70 degrees on, ahead
+  and up. The first piece leaves at 0.3 s and lands 0.2 s later; the gaps run from 0.12 s down to 0.07 s.
+  One piece for each of the card's hits flies at the enemy, clangs off it and drops; with each, one or two
+  more fly anywhere at all, and all of them lie on the floor a moment before they go. Eight kinds, drawn in
+  code (gear, nut, bolt, torn plate, pipe elbow, spring, can, wrench), out of the furnace glowing in the
+  paint's inner colour and cold by the time they land. The body leans back and hops with every throw, the
+  feet stamp, the head goes every which way; after the last piece the arms run on to the end of their turn
+  and the grate slams. About 1.5 s for eight hits, 2 s for sixteen.
+  The card is still one attack of that many hits (`WithHitCount`), so the game's hooks before and after an
+  attack run once as before; each hit's damage waits for its piece through the game's `BeforeDamage` hook
+  (`AxebotMoveCmd.ScrapPouchHit`), and the game's rest after each hit is left out while they do, as for
+  동료 난타. The card looks for that hook before using it, in case a game version lacks it: then the hits
+  come at the game's pace and the pieces at their own. `AxebotMoveCmd.ScrapPouchEnough` after the attack
+  stops the throwing if the enemy went down early. Seen in the preview film only (three, eight and sixteen
+  pieces, eight in slow motion, and an enemy that goes down after the second), not in the game.
+  The card's picture is take 2 (the user's pick: seen from the side, the axe hooking a cogwheel out, the
+  hammer arm throwing a kettle over its shoulder) of the second `python art/tools/runware_cards.py sheet pouch` ($0.084; four
+  takes of the one picture, `art/gen/cards/pouch_gpt_20261208_231026_<n>.png`), put in with `place`. The
+  first sheet (`..._230632`, $0.083: red, the whole robot, drawn deadpan like the other jokes) was not it;
+  the user asked for "파란 배경에 클로즈업 느낌으로 땀을 뻘뻘흘리며 진짜 마구 꺼내는 느낌", so the set is
+  blue, close, sweating and crowded with junk, and is not one of `JOKES` (its `NOTES` say how). The fishing
+  picture it replaces is `new13`'s fourth.
+
 - 메가톤 타격 / Megaton Strike (`Moves/View/MegatonStrike.cs`, `run.ps1 move megaton_strike`; the second
   of the rare cards' shows, 2026-12-06: "응, 메가톤 타격"). The hammer arm goes up and the hammer grows in
   three jolts (a ring and sparks off the head, dust and hopping pebbles at the feet each time), driving the

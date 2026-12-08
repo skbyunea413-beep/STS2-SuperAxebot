@@ -1052,6 +1052,36 @@ SETS = {
         "three-toed cone foot, turning as they fly, short flat streaks behind them. SEEN FROM BELOW, the "
         "pieces big and overlapping across the picture's diagonal. Background: dark teal",
     ],
+    # 고철 주머니 (Scrap Pocket; was 부품 인양, the fishing picture of new13): four takes of one picture, one to
+    # be put in by hand with "place <take.png> scrap_dredge". The user, 2026-12-08: the furnace as a
+    # bottomless pocket, the robot in a panic pulling scrap out of it and throwing it, arms flailing. The
+    # first sheet (red, the whole robot, calm) was not it: "파란 배경에 클로즈업 느낌으로 땀을 뻘뻘흘리며 진짜
+    # 마구 꺼내는 느낌". So: blue, close, sweating, and not drawn deadpan (see NOTES; not one of JOKES).
+    "pouch": [
+        "(attack) CLOSE-UP, seen from the front: the robot's round belly hatch has swung wide open and the "
+        "glowing furnace mouth fills the lower middle of the picture; both tool arms are plunged into it "
+        "and whirling, each drawn four times over along curved streaks, and junk is spraying out of the "
+        "mouth to every edge of the picture: a cogwheel, a coiled spring, a wrench, a dented kettle, an old "
+        "boot, bolts, a tin can. Above, cut off by the top edge, the anvil head bent down over the belly, "
+        "big drops of sweat flying off it. Background: deep blue",
+        "(attack) CLOSE-UP, seen from the side and a little in front: the robot hunched right over its own "
+        "wide-open belly, its anvil head bent down to peer into the glowing mouth, sweat pouring off the "
+        "head in big drops; the axe arm is elbow-deep in the belly, hooking out a cogwheel, while the "
+        "hammer arm flings a kettle back over its shoulder without looking; behind it the air is thick "
+        "with junk already thrown: springs, wrenches, a boot, a pipe elbow, bolts. The robot's upper half "
+        "fills the picture, cut off at the legs. Background: deep blue",
+        "(attack) EXTREME CLOSE-UP of the digging, like a dog digging a hole: only the wide-open glowing "
+        "belly mouth, the round hatch door hanging open beside it, and the axe and the hammer scooping in "
+        "it one after the other so fast that each is a fan of four or five overlapping shapes; junk shoots "
+        "out between them straight at the viewer and off to both sides: a big cogwheel, a spring, a "
+        "wrench, a tin can, a boot, nuts and bolts; fat drops of sweat rain down from above the picture's "
+        "top edge. Background: deep blue",
+        "(attack) CLOSE-UP, seen from low in front: the robot's head and upper body lean over the viewer, "
+        "the anvil head shaking, sweat flying off it in an arc of big drops, a jet of steam whistling out "
+        "of its slits; its two tool arms are a blur of curved streaks, and out of the wide-open glowing "
+        "belly at the bottom edge a fountain of junk goes up over its head in all directions: cogwheels, "
+        "a kettle, a boot, a spring, a wrench, a small anvil, bolts. Background: deep blue",
+    ],
 }
 
 # The sets drawn as jokes.
@@ -1094,6 +1124,7 @@ CARDS = {
     "new13": ["incinerate", "purge_defend", "scrap_cleanse", "scrap_dredge"],
     # Four takes of the one token: the one chosen is put in by hand, "place <take.png> scrap".
     "scrap": [None, None, None, None],
+    "pouch": [None, None, None, None],
 }
 
 # A picture more for a set that needs one: the arm parts its pictures show, as the workshop preview draws
@@ -1107,6 +1138,14 @@ ARMS = {"parts": ("spike", "prong", "shield", "speaker"), "parts2": ("sword", "f
 
 # What a set needs said on top of the rest.
 NOTES = {
+    "pouch": "These four are takes of ONE joke, and it is drawn as PANIC, not calm: the robot is rummaging in "
+             "its own belly as in a bottomless pocket, desperately, pulling out everything but the thing it "
+             "wants and throwing it all away. It has no face, so the panic shows in big pale-blue drops of "
+             "sweat flying off its head and body, in the head bent to look into the belly, in the arms drawn "
+             "many times over, and in the sheer amount of junk in the air: the picture must be crowded with "
+             "it. The background of all four is BLUE (deep blue to night blue, a few big flat lighter-blue "
+             "shapes), not red and not teal, so that the orange glow of the belly and the hot junk stand out "
+             "against it. Each is a close-up: the robot is cut off by the picture's edges.\n",
     "synchro": "EXCEPTION to the rule against text: each of these four illustrations carries the countdown "
                "62:00 as described, spelled exactly so, and no other text.\n",
     "parts": "The third reference picture shows four arm parts, left to right: the spike, the electrode, the "

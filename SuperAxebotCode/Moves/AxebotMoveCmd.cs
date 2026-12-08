@@ -358,6 +358,26 @@ public static class AxebotMoveCmd
                 }
             };
 
+            moves.ScrapPouch.Beat += beat =>
+            {
+                switch (beat)
+                {
+                    case "open":
+                        SfxCmd.Play(BurstSfx);
+                        NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
+                        break;
+                    case "spin":
+                        SfxCmd.Play(SpinSfx);
+                        break;
+                    case "hit":
+                        NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
+                        break;
+                    case "slam":
+                        SfxCmd.Play(BarrierHitSfx);
+                        break;
+                }
+            };
+
             moves.MegatonStrike.Beat += beat =>
             {
                 switch (beat)
@@ -921,6 +941,7 @@ public static class AxebotMoveCmd
     }
 
     /// <summary>
+    /// (The same goes for 고철 주머니, whose pieces land as close together: <see cref="ScrapPouchHit"/>.)
     /// The game rests after every hit it deals (0.2 s, 0.1 s in fast mode). The barrage's pieces land a few
     /// hundredths of a second apart, and a card that deals each one's damage as it lands
     /// (<see cref="BuddyBarrageHit"/>) was two seconds behind them by the tenth, still handing out damage
@@ -931,7 +952,7 @@ public static class AxebotMoveCmd
     {
         private static bool Prefix(float fastSeconds, float standardSeconds, ref Task __result)
         {
-            if (_barrageInPlay is not { Playing: true } || !Mathf.IsEqualApprox(fastSeconds, 0.1f) || !Mathf.IsEqualApprox(standardSeconds, 0.2f))
+            if ((_barrageInPlay is not { Playing: true } && _pouchInPlay is not { Playing: true }) || !Mathf.IsEqualApprox(fastSeconds, 0.1f) || !Mathf.IsEqualApprox(standardSeconds, 0.2f))
             {
                 return true;
             }
@@ -1068,6 +1089,98 @@ public static class AxebotMoveCmd
         moves.PlayMegatonStrike(enemy?.VfxSpawnPosition, VictimBody(enemy), others, room.CombatVfxContainer);
         await WaitMove(moves, View.MegatonStrike.HitTime);
     }
+
+    private static Action<int, bool>? _pouchHits;
+    private static ScrapPouch? _pouchInPlay; // the move whose pieces set the pace of the card's hits
+    private static int _pouchLanded; // how many of its pieces have reached the enemy
+    private static TaskCompletionSource? _pouchNext; // a card waiting for the next one
+
+    /// <summary>
+    /// 고철 주머니: the belly grate bangs open and the Axebot digs scrap out of its furnace with both arms going
+    /// round like windmills, flinging piece after piece at the enemy (and as many again anywhere at all).
+    /// Returns at once: each blow's damage belongs to the moment its piece reaches the enemy, which the
+    /// card's attack waits for before every hit with <see cref="ScrapPouchHit"/>:
+    /// <code>
+    /// await AxebotMoveCmd.ScrapPouch(Owner.Creature, cardPlay.Target, hits);
+    /// int blow = 0;
+    /// await DamageCmd.Attack(...).WithHitCount(hits).WithNoAttackerAnim()
+    ///     .BeforeDamage(() => AxebotMoveCmd.ScrapPouchHit(Owner.Creature, blow++)).Execute(choiceContext);
+    /// AxebotMoveCmd.ScrapPouchEnough(Owner.Creature);
+    /// </code>
+    /// The first piece lands <see cref="View.ScrapPouch.StrikeTimeFor"/>(0) seconds in, the rest a tenth of a
+    /// second apart and quickening; the grate is shut and the Axebot back in its stance
+    /// <see cref="View.ScrapPouch.LengthFor"/> seconds in, which nothing need wait for.
+    /// </summary>
+    /// <param name="count">How many pieces hit: the card's blows.</param>
+    public static async Task ScrapPouch(Creature owner, Creature? target, int count)
+    {
+        NCombatRoom? room = NCombatRoom.Instance;
+        if (room?.GetCreatureNode(owner)?.Body is not { } body || AxebotMoves.Of(body) is not { } moves)
+        {
+            await CreatureCmd.TriggerAnim(owner, "Attack", 0.25f);
+            return;
+        }
+
+        if (IsInstantMode || count <= 0)
+        {
+            moves.StopAll();
+            return;
+        }
+
+        if (_pouchHits != null)
+        {
+            moves.ScrapPouch.Struck -= _pouchHits;
+        }
+
+        _pouchLanded = 0;
+        _pouchNext = null;
+        _pouchHits = (_, _) =>
+        {
+            _pouchLanded++;
+            TaskCompletionSource? waiting = _pouchNext;
+            _pouchNext = null;
+            waiting?.TrySetResult();
+        };
+        moves.ScrapPouch.Struck += _pouchHits;
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        _pouchInPlay = null;
+        moves.PlayScrapPouch(target == null ? null : room.GetCreatureNode(target)?.VfxSpawnPosition, count, room.CombatVfxContainer);
+        // No wait here to set the move's speed by, so it is set here: faster in the game's fast mode.
+        moves.SpeedScale = Mathf.Max(moves.SpeedScale, BaseMoveSpeed());
+        _activeMoves = moves;
+    }
+
+    /// <summary>
+    /// After <see cref="ScrapPouch"/>: returns when the piece of blow number <paramref name="index"/> (0 the
+    /// first) has reached the enemy, which is when its damage is due. At once if it already has, or if the
+    /// move is not playing (nothing to wait for); and never much later than the blow is due, whatever becomes
+    /// of the move, so a card cannot be left hanging on it.
+    /// </summary>
+    public static async Task ScrapPouchHit(Creature owner, int index)
+    {
+        // From the first blow that is waited for here, the pieces set the pace: the game's own rest after each
+        // hit is left out (NoRestBetweenBarrageHits). A card that never asks keeps the game's pace.
+        _pouchInPlay = MovesOf(owner)?.ScrapPouch;
+        if (IsInstantMode || MovesOf(owner) is not { ScrapPouch: { Playing: true } pouch } moves || _pouchLanded > index)
+        {
+            return;
+        }
+
+        // The continuation must not run inside the move's own frame, where the piece lands.
+        TaskCompletionSource landed = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        _pouchNext = landed;
+        float speed = Mathf.Max(moves.SpeedScale, BaseMoveSpeed());
+        float latest = (View.ScrapPouch.StrikeTimeFor(index) + 0.3f - pouch.Clock) / speed;
+        await Task.WhenAny(landed.Task, Cmd.Wait(Mathf.Max(latest, 0.01f)));
+        if (_pouchNext == landed)
+        {
+            _pouchNext = null;
+        }
+    }
+
+    /// <summary>After the last of the card's blows (or when the enemy went down before the last): nothing
+    /// more is thrown, and the Axebot shuts its grate. See <see cref="ScrapPouch"/>.</summary>
+    public static void ScrapPouchEnough(Creature owner) => MovesOf(owner)?.ScrapPouch.Enough();
 
     /// <summary>
     /// 황금 망치 타격: the hammer in the Axebot's raised hand is a golden one, a machine bigger than the

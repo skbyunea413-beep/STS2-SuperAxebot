@@ -15,6 +15,7 @@
 #   pwsh tools/workshop_preview/run.ps1 move black_hole_strike  블랙홀 타격: the form's fists clench, holes on the enemies
 #   pwsh tools/workshop_preview/run.ps1 move golden_hammer_strike  황금 망치 타격: a golden rocket hammer brought down on the whole row
 #   pwsh tools/workshop_preview/run.ps1 move flourish           the buff motion, 리미터 해제's steam and 동료 폭파's blast
+#   pwsh tools/workshop_preview/run.ps1 move scrap_pouch        고철 주머니: scrap dug out of the furnace with both arms going round, a piece thrown for every hit
 #   pwsh tools/workshop_preview/run.ps1 move megaton_strike     메가톤 타격: the hammer grown to several times the Axebot and brought down on one enemy
 #   pwsh tools/workshop_preview/run.ps1 move sacrifice_cannon   동료 희생포: the companion loaded into the furnace and fired through the enemies
 #   pwsh tools/workshop_preview/run.ps1 move gamma_ray          감마선 대분화: a black ball between the form's hands, a beam with space in it
@@ -46,7 +47,7 @@
 #   pwsh tools/workshop_preview/run.ps1 thumb -Move alloy_awakening   the same for 초합금 장갑: the gems, the burst, the gold (alloy_<frame>.png)
 param(
     [ValidateSet('', 'play', 'perf', 'bench', 'arms', 'head', 'heads', 'move', 'select', 'weapon', 'rest', 'draw', 'thumb', 'shop', 'keeper')][string]$Mode = '',
-    [ValidateSet('great_eruption', 'rocket_punch', 'barrier', 'drill_break', 'buddy_barrage', 'truck_rush', 'buddy_gulp', 'synchro_kick', 'synchro_finish', 'ink_eruption', 'mix_eruption', 'grand_eruption', 'alloy_awakening', 'black_hole', 'black_hole_strike', 'gamma_ray', 'supernova_defend', 'supernova_reflect', 'sacrifice_cannon', 'megaton_strike', 'golden_hammer_strike', 'flourish')][string]$Move = 'great_eruption',
+    [ValidateSet('great_eruption', 'rocket_punch', 'barrier', 'drill_break', 'buddy_barrage', 'truck_rush', 'buddy_gulp', 'synchro_kick', 'synchro_finish', 'ink_eruption', 'mix_eruption', 'grand_eruption', 'alloy_awakening', 'black_hole', 'black_hole_strike', 'gamma_ray', 'supernova_defend', 'supernova_reflect', 'sacrifice_cannon', 'megaton_strike', 'golden_hammer_strike', 'scrap_pouch', 'flourish')][string]$Move = 'great_eruption',
     [ValidateSet('overgrowth', 'hive', 'glory', 'probe')][string]$Act = 'overgrowth',
     [switch]$Bare,
     [switch]$Close,

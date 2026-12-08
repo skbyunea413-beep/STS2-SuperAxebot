@@ -182,7 +182,7 @@
   "SUPERAXEBOT-HEAVY_ARMOR.description": "[gold]スクラップ[/gold]で得る[gold]ブロック[/gold]が{HeavyArmorPower:diff()}増加する。\n[gold]手札[/gold]に[gold]スクラップ[/gold]を1枚加える。",
   "SUPERAXEBOT-EMP_JAM.title": "電磁ジャミング",
   "SUPERAXEBOT-EMP_JAM.description": "このターン、対象の敵の[gold]筋力[/gold]を{StrengthLoss:diff()}失わせる。\n相棒が生存していれば、相棒が対象に{BuddyDamage:diff()}ダメージを与える。",
-  "SUPERAXEBOT-SCRAP_DREDGE.title": "パーツ引き揚げ",
+  "SUPERAXEBOT-SCRAP_DREDGE.title": "スクラップポケット",
   "SUPERAXEBOT-SCRAP_DREDGE.description": "[gold]廃棄札[/gold]のすべての[gold]スクラップ[/gold]を[gold]捨て札[/gold]に移し、その枚数分{Damage:diff()}ダメージを与える。{InCombat:\n（{CalculatedHits:diff()}回）|}",
   "SUPERAXEBOT-BARRIER_SHATTER.title": "力場崩壊",
   "SUPERAXEBOT-BARRIER_SHATTER.description": "自身の[gold]バリア[/gold]を解除し、その数値の{Percent:diff()}%のダメージをすべての敵に与える。",

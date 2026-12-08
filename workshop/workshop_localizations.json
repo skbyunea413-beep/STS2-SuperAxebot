@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.14 - Visual Bugfix: Black Hole Form Arm Stability at High Speed! Fixed an animation spring instability in BlackHoleLook where using Gamma Ray Eruption at 2x+ game speed (or during low-FPS spikes) could cause the Black Hole Form's arms to blow up and stretch across the screen. Replaced the explicit Euler spring step with a sub-stepped unconditionally stable implicit Euler integrator while preserving the exact same floating arm motion at 1x speed."
+      "changeNote": "v0.1.15 - Scrap Pocket Update (New Art & Custom Staging)! Renamed Scrap Dredge to Scrap Pocket across all 4 languages with brand-new artwork and a full custom combat animation: Axebot pops open its belly furnace grate and windmills both arms, hurling glowing gears, bolts, wrenches, and pipes at the enemy in sync with every multi-hit!"
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.14 - 비주얼 버그 수정: 고배속 블랙홀 형상 팔 깨짐 수정! 2배속 이상(또는 프레임 드랍) 상태에서 감마선 대분화 사용 후 블랙홀 형상의 팔이 화면 전체로 길게 찢어지던 물리 스프링 발산 버그를 수정했습니다. 서브스텝 암시적 오일러 적분으로 교체해 1배속에서의 하늘거리는 움직임은 그대로 유지하면서 2~5배속에서도 절대 깨지지 않습니다."
+      "changeNote": "v0.1.15 - 고철 주머니 업데이트 (신규 일러스트 & 전용 연출)! 기존 '부품 인양'을 4개 언어 모두 '고철 주머니'로 리뉴얼하고 새 카드 일러스트와 전용 전투 연출을 추가했습니다: 배 화덕 뚜껑을 쾅 열고 양팔을 풍차처럼 휘두르며 톱니바퀴·볼트·스패너·파이프 등 고철을 타수만큼 마구 던져 공격합니다!"
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.14 - 视觉修复：高倍速下黑洞形态手臂错乱修复！ 修复了在 2 倍速以上（或低帧率波动）释放伽马射线大喷发后，黑洞形态手臂因弹簧数值发散而拉伸错乱铺满屏幕的问题。 改用无条件稳定的子步长隐式欧拉积分，在保持 1 倍速原有飘逸手感的同时彻底避免高倍速崩坏。"
+      "changeNote": "v0.1.15 - 废铁口袋更新（全新卡图与专属演出）！ 将原「打捞零件」在 4 种语言中全面更名为「废铁口袋」，换上全新卡图并实装专属战斗动画： 巨斧机器人猛然打开腹部熔炉盖，双臂如风车般挥舞，配合每次连击向敌人狂甩滚烫的齿轮、螺栓、扳手与管道！"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.14 - 演出バグ修正：高倍速時のブラックホール形態の腕崩れを修正！ 2倍速以上（またはフレーム低下時）にガンマ線大噴火を使用した後、ブラックホール形態の腕がスプリング計算の発散によって画面全体に引き伸ばされて崩れる不具合を修正しました。 サブステップ陰的オイラー積分へ置き換え、1倍速時の浮遊感をそのまま保ちつつ2〜5倍速でも安定して動作します。"
+      "changeNote": "v0.1.15 - スクラップポケット更新（新規イラスト＆専用演出）！ 旧『パーツ引き揚げ』を4言語すべてで『スクラップポケット』にリニューアルし、新規カードイラストと専用戦闘アニメーションを追加しました：腹部の炉扉を勢いよく開けて両腕を風車のように回し、ヒット数に合わせて熱々の歯車・ボルト・レンチ・パイプを敵へ次々投げつけます！"
     }
   ]
 }

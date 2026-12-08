@@ -182,7 +182,7 @@
   "SUPERAXEBOT-HEAVY_ARMOR.description": "[gold]废铁[/gold]获得的[gold]格挡[/gold]提高{HeavyArmorPower:diff()}点。\n将1张[gold]废铁[/gold]加入你的[gold]手牌[/gold]。",
   "SUPERAXEBOT-EMP_JAM.title": "电磁干扰",
   "SUPERAXEBOT-EMP_JAM.description": "目标敌人在本回合内失去{StrengthLoss:diff()}点[gold]力量[/gold]。\n如果同伴存活，同伴对目标造成{BuddyDamage:diff()}点伤害。",
-  "SUPERAXEBOT-SCRAP_DREDGE.title": "打捞零件",
+  "SUPERAXEBOT-SCRAP_DREDGE.title": "废铁口袋",
   "SUPERAXEBOT-SCRAP_DREDGE.description": "将[gold]消耗牌堆[/gold]中的所有[gold]废铁[/gold]移至你的[gold]弃牌堆[/gold]，每移回一张便造成{Damage:diff()}点伤害。{InCombat:\n（{CalculatedHits:diff()}次）|}",
   "SUPERAXEBOT-BARRIER_SHATTER.title": "力场崩解",
   "SUPERAXEBOT-BARRIER_SHATTER.description": "解除你的[gold]屏障[/gold]，对所有敌人造成等同于其数值{Percent:diff()}%的伤害。",

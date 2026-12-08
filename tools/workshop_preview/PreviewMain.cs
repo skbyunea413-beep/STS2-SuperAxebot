@@ -888,6 +888,14 @@ public partial class PreviewMain : Control
         {
             shake = beat switch { "swell" => 9f, "impact" => 48f, "small" => 8f, _ => shake };
         };
+        moves.ScrapPouch.Beat += beat =>
+        {
+            shake = beat switch { "open" => 8f, "hit" => 6f, "slam" => 9f, _ => shake };
+            if (beat == "hit")
+            {
+                Flinch();
+            }
+        };
         moves.GoldenHammerStrike.Beat += beat =>
         {
             shake = beat switch { "call" => 8f, "ignite" => 18f, "impact" => 52f, "press" => 30f, "small" => 5f, _ => shake };
@@ -1184,6 +1192,49 @@ public partial class PreviewMain : Control
             moves.PlayFlourish(QuickFlourish.Kind.Vent, null, front);
             await Wait(1.5);
             Engine.TimeScale = 1.0;
+            return;
+        }
+
+        if (move == "scrap_pouch")
+        {
+            // 고철 주머니: three pieces, eight, sixteen; then eight again repainted at a third of the speed,
+            // and five at an enemy that goes down after the second (the rest are not thrown).
+            Node2D front = new();
+            stage.AddChild(front);
+            async Task Dig(float size, float heroAt, float foeAt, int count, PaintJob paint, double slow, int enough = 0)
+            {
+                hero.Node.Scale = new Vector2(-size, size);
+                hero.Node.Position = new Vector2(screen.X * heroAt, ground);
+                hero.SetPaint(paint);
+                moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, paint.Inner));
+                dummy.Node.Visible = true;
+                dummy.Node.Scale = new Vector2(size, size);
+                dummy.Node.Position = new Vector2(screen.X * foeAt, ground);
+                stage.MoveChild(front, -1);
+                await Wait(0.7);
+                void Down(int blow, bool last)
+                {
+                    if (enough > 0 && blow == enough - 1)
+                    {
+                        dummy.Node.Visible = false;
+                        moves.ScrapPouch.Enough();
+                    }
+                }
+
+                moves.ScrapPouch.Struck += Down;
+                Engine.TimeScale = slow;
+                moves.PlayScrapPouch(dummy.Node.GlobalPosition + new Vector2(0f, -1300f * size), count, front);
+                await Wait(ScrapPouch.LengthFor(count) + 0.2);
+                Engine.TimeScale = 1.0;
+                await Wait(0.9);
+                moves.ScrapPouch.Struck -= Down;
+            }
+
+            await Dig(0.14f, 0.22f, 0.7f, 3, new PaintJob(), 1.0);
+            await Dig(0.14f, 0.22f, 0.7f, 8, new PaintJob(), 1.0);
+            await Dig(0.14f, 0.22f, 0.7f, 16, new PaintJob(), 1.0);
+            await Dig(0.17f, 0.26f, 0.62f, 8, new PaintJob { Outer = 0.58f, Inner = 0.4f }, 0.3);
+            await Dig(0.14f, 0.22f, 0.7f, 5, new PaintJob(), 1.0, enough: 2);
             return;
         }
 

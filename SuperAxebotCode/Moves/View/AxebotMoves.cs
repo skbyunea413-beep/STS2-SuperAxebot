@@ -82,6 +82,10 @@ public sealed class AxebotMoves
     /// (the companion goes up): see <see cref="PlayFlourish"/>.</summary>
     public QuickFlourish Flourish { get; }
 
+    /// <summary>고철 주머니: the belly grate open, both arms going round, scrap dug out of the furnace and
+    /// flung at the enemy piece after piece.</summary>
+    public ScrapPouch ScrapPouch { get; }
+
     /// <summary>초합금 장갑: seven gems circle the Axebot and go into it, their light bursts out as from a
     /// prism, and it stands in a blaze, gold all over for a moment.</summary>
     public AlloyAwakening AlloyAwakening { get; }
@@ -117,9 +121,10 @@ public sealed class AxebotMoves
         DiscIntake = new DiscIntake(sprite, _puppet, _hatch, art);
         Flourish = new QuickFlourish(sprite, _puppet, art);
         AlloyAwakening = new AlloyAwakening(sprite, _puppet);
+        ScrapPouch = new ScrapPouch(sprite, _puppet, _hatch, art);
         BlackHoleLook = new BlackHoleLook(sprite, skeleton, _puppet, _hatch);
-        _acts = [GreatEruption, GrandEruption, RocketPunch, DrillBreak, BuddyBarrage, TruckRush, BuddyGulp, SacrificeCannon, MegatonStrike, GoldenHammerStrike, SynchroKick, DiscIntake, AlloyAwakening, Flourish];
-        _all = [GreatEruption, GrandEruption, RocketPunch, DrillBreak, BuddyBarrage, TruckRush, BuddyGulp, SacrificeCannon, MegatonStrike, GoldenHammerStrike, SynchroKick, DiscIntake, AlloyAwakening, Flourish, Barrier, BlackHoleLook];
+        _acts = [GreatEruption, GrandEruption, RocketPunch, DrillBreak, BuddyBarrage, TruckRush, BuddyGulp, SacrificeCannon, MegatonStrike, GoldenHammerStrike, SynchroKick, DiscIntake, AlloyAwakening, ScrapPouch, Flourish];
+        _all = [GreatEruption, GrandEruption, RocketPunch, DrillBreak, BuddyBarrage, TruckRush, BuddyGulp, SacrificeCannon, MegatonStrike, GoldenHammerStrike, SynchroKick, DiscIntake, AlloyAwakening, ScrapPouch, Flourish, Barrier, BlackHoleLook];
 
         // "before": the animation has posed the bones and the runtime has not yet worked out where everything
         // ends up, the moment to move a bone by hand. "changed": final positions are known, effects go there.
@@ -272,6 +277,14 @@ public sealed class AxebotMoves
     {
         StopAll();
         AlloyAwakening.Start();
+    }
+
+    /// <summary>Plays 고철 주머니, cutting short any move still running. See <see cref="View.ScrapPouch.Start"/>
+    /// for what each thing is.</summary>
+    public void PlayScrapPouch(Vector2? target, int count, Node? layer = null)
+    {
+        StopAll();
+        ScrapPouch.Start(target, count, layer);
     }
 
     /// <summary>Plays 블랙홀 타격 with the hands of 블랙홀 형상, cutting short any move still running. See
