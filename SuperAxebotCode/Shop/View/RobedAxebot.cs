@@ -6,11 +6,16 @@ namespace SuperAxebot.SuperAxebotCode.Shop.View;
 
 /// <summary>
 /// The Axebot that keeps shop: sat where the merchant sits, in the merchant's own robe and hood, as if nobody
-/// would notice, and rattling. Nothing is drawn for it: the robe and the hood are the pieces of the game's
-/// merchant (its arms and legs are hidden), and the Axebot is the game's own rig, sat down from code
-/// (<see cref="BonePuppet"/>) in two copies: one whole behind the robe, and one in front of it that shows only
-/// what sticks out of a robe: the legs, the axe arm and the head. The hood goes on top of that head, so it
-/// is a second copy of the merchant that shows the hood alone.
+/// would notice, and rattling. The robe is the game's merchant's own (its arms, legs and hood are hidden), and
+/// the Axebot is the game's own rig, sat down from code (<see cref="BonePuppet"/>) in two copies: one whole
+/// behind the robe, and one in front of it that shows only what sticks out of a robe: the legs, the axe arm
+/// and the head.
+///
+/// The hood is worn as a hood is, the head out of its opening, and the merchant's mask lies on the floor
+/// beside it (the user, 2026-12-08: "머리를 내놓고 후드를 제대로 쓴 모습으로 ... 가면은 바닥에 두고"). The
+/// merchant's hood and mask are one picture, so three were cut out of it (art/tools/make_keeper_hood.py):
+/// the hood's dark inside, which goes behind the head; its cloth with a hole where the opening is, which
+/// goes in front of the head; and the mask. The two of the hood ride the head's bone.
 /// </summary>
 public sealed class RobedAxebot
 {
@@ -24,21 +29,15 @@ public sealed class RobedAxebot
     /// <summary>The spot on the ground under the merchant, in the merchant sprite's own space (y down).</summary>
     private static readonly Vector2 SeatAt = new(2690f, 1525f);
 
-    /// <summary>The merchant's own arms and legs, and their outlines (the skin shown under the pointer).</summary>
+    /// <summary>The merchant's own arms and legs, and their outlines (the skin shown under the pointer).
+    /// The names are the rig's of game 0.111; 0.114 exported it again with spaces for the underscores
+    /// ("l_leg" became "l leg"), so each is looked for both ways (<see cref="Slot"/>).</summary>
     private static readonly string[] MerchantLimbs =
     [
         "l_leg", "r_leg", "r_foot", "left_arm", "left_hand_1", "right_arm",
         "l_leg_s", "r_leg_s", "r_foot_s", "left arm s", "left hand 1 s", "right_arm_s",
-        // The hood too: it is worn further forward, by the copy in front.
+        // The hood too: the Axebot wears pictures of its own cut from it.
         "head", "head s", "head_highlight"
-    ];
-
-    /// <summary>What the copy of the merchant in front does not show: all of it but the hood ("head").</summary>
-    private static readonly string[] NotTheHood =
-    [
-        "l_bottom_s", "r_bottom_s", "l_leg_s", "r_leg_s", "r_foot_s", "left arm s", "l_top_s", "left hand 1 s",
-        "right_arm_s", "right_top_s", "head s", "l_bottom", "r_bottom", "l_leg", "r_leg", "r_foot", "left_arm",
-        "l_top", "left_hand_1", "left_highlight", "right_arm", "right_top", "right_highlight", "head_highlight"
     ];
 
     /// <summary>What of the Axebot is in front of the robe: both legs, and the arm with the axe.</summary>
@@ -49,17 +48,26 @@ public sealed class RobedAxebot
         "arm 2", "top arm 1", "axe", "head", "head grates"
     ];
 
-    /// <summary>How much of its own size the hood is worn at.</summary>
-    private const float HoodSize = 1.22f;
-
     /// <summary>How much of its own size the robe is worn at.</summary>
     private static readonly Vector2 RobeSize = new(1.4f, 1f);
 
-    /// <summary>How far the hood is moved from where the merchant wears it (the merchant's units, y up), and
-    /// how far it is turned (degrees counter-clockwise).</summary>
-    private static readonly Vector2 HoodAt = new(-40f, -140f);
+    // The hood's pictures on the Axebot, by where they go on the idle loop's first frame in the rig's own
+    // space (the rig faces left, as the hood does; y is down). From then on they ride the head's bone.
 
+    /// <summary>Rig units per pixel of the hood's pictures.</summary>
+    private const float HoodSize = 3.7f;
+
+    /// <summary>Where the middle of the hood's pictures goes.</summary>
+    private static readonly Vector2 HoodAt = new(210f, -2150f);
+
+    /// <summary>How far the hood is turned, in degrees clockwise.</summary>
     private const float HoodTurn = 0f;
+
+    /// <summary>Where the mask lies, from the seat, in the room's units at the merchant's usual size.</summary>
+    private static readonly Vector2 MaskAt = new(218f, -12f);
+
+    /// <summary>Room units per pixel of the mask's picture: the size the merchant wore it at.</summary>
+    private const float MaskSize = 0.47f;
 
     private const float RattleFor = 0.55f;
 
@@ -93,10 +101,11 @@ public sealed class RobedAxebot
     private readonly GodotObject?[] _hidden;
     private readonly BonePuppet _robe;
     private readonly int _robeRoot;
-    private GodotObject?[] _hoodHidden = [];
-    private BonePuppet? _hood;
-    private int _hoodRoot = -1;
-    private int _hoodBone = -1;
+    private readonly Sprite2D?[] _hood = [null, null];
+    private Sprite2D? _hoodOutline;
+    private readonly GodotObject _merchant;
+    private GodotObject? _headBone;
+    private Node2D? _wearer;
     private readonly ulong _began = Time.GetTicksMsec();
     private float _rattleAt = -10f;
     private float _nextRattle = 2.5f;
@@ -104,10 +113,16 @@ public sealed class RobedAxebot
     /// <param name="merchant">The game's merchant: a Spine sprite, already in the room.</param>
     /// <param name="behind">An Axebot to sit behind the robe.</param>
     /// <param name="front">Another, for what is in front of it.</param>
-    public RobedAxebot(Node2D merchant, AxebotRig behind, AxebotRig front)
+    /// <param name="hoodBack">The hood's inside (images/shop/keeper_hood_back.png); none, and it goes bareheaded.</param>
+    /// <param name="hoodFront">The hood's cloth (keeper_hood_front.png), the same size.</param>
+    /// <param name="mask">The mask laid on the floor (keeper_mask.png).</param>
+    /// <param name="hoodOutline">The hood's outline under the pointer (keeper_hood_outline.png), the hood's size.</param>
+    public RobedAxebot(Node2D merchant, AxebotRig behind, AxebotRig front, Texture2D? hoodBack = null, Texture2D? hoodFront = null,
+        Texture2D? mask = null, Texture2D? hoodOutline = null)
     {
         GodotObject skeleton = merchant.Call("get_skeleton").AsGodotObject()!;
-        _hidden = MerchantLimbs.Select(name => skeleton.Call("find_slot", name).AsGodotObject()).ToArray();
+        _merchant = skeleton;
+        _hidden = Slots(skeleton, MerchantLimbs);
         _robe = new BonePuppet(skeleton);
         _robeRoot = _robe.Bone("bone");
         merchant.Connect("before_world_transforms_change", Callable.From((GodotObject _) => Drape()));
@@ -131,23 +146,98 @@ public sealed class RobedAxebot
         parent.AddChild(Front);
         parent.MoveChild(Front, merchant.GetIndex() + 1);
 
-        // The hood, on top of everything: the merchant over again, with nothing but its hood shown.
-        if (ClassDB.ClassExists("SpineSprite") && ClassDB.Instantiate("SpineSprite").AsGodotObject() is Node2D hood)
+        // The mask, put down on the rug beside it: over the robe, under everything of the Axebot in front.
+        float unit = Mathf.Abs(merchant.Scale.Y) / MerchantSize;
+        if (mask != null)
         {
-            hood.Name = "RobedAxebotHood";
-            hood.Call("set_skeleton_data_res", merchant.Get("skeleton_data_res"));
-            hood.Transform = merchant.Transform;
-            parent.AddChild(hood);
-            parent.MoveChild(hood, Front.GetIndex() + 1);
-            if (hood.Call("get_skeleton").AsGodotObject() is { } bones)
+            Sprite2D lying = new() { Name = "RobedAxebotMask", Texture = mask, Position = seat + MaskAt * unit, Scale = Vector2.One * MaskSize * unit };
+            parent.AddChild(lying);
+            parent.MoveChild(lying, Front.GetIndex());
+        }
+
+        // The hood: its inside behind the Axebot in front, its cloth before it, so that the head is in it.
+        (Texture2D? Picture, string Name, int Before)[] hood = [(hoodBack, "RobedAxebotHoodBack", 0), (hoodFront, "RobedAxebotHoodFront", 1)];
+        for (int i = 0; i < hood.Length; i++)
+        {
+            if (hood[i].Picture is not { } picture)
             {
-                hood.Call("get_animation_state").AsGodotObject()?.Call("set_animation", "idle_loop", true, 0);
-                _hoodHidden = NotTheHood.Select(name => bones.Call("find_slot", name).AsGodotObject()).ToArray();
-                _hood = new BonePuppet(bones);
-                _hoodRoot = _hood.Bone("bone");
-                _hoodBone = _hood.Bone("head");
-                hood.Connect("before_world_transforms_change", Callable.From((GodotObject _) => Hood()));
+                continue;
             }
+
+            // See-through until it has been put on the head (the first pose).
+            Sprite2D piece = new() { Name = hood[i].Name, Texture = picture, Modulate = new Color(1f, 1f, 1f, 0f) };
+            parent.AddChild(piece);
+            parent.MoveChild(piece, Front.GetIndex() + hood[i].Before);
+            _hood[i] = piece;
+        }
+
+        // Its outline goes behind the robe, as the robe's own does: the two are outlined as one.
+        if (hoodOutline != null && _hood[0] != null)
+        {
+            _hoodOutline = new Sprite2D { Name = "RobedAxebotHoodOutline", Texture = hoodOutline, Visible = false };
+            parent.AddChild(_hoodOutline);
+            parent.MoveChild(_hoodOutline, merchant.GetIndex());
+        }
+
+        _headBone = front.Node.Call("get_skeleton").AsGodotObject()?.Call("find_bone", "head").AsGodotObject();
+        _wearer = front.Node;
+        front.Node.Connect("world_transforms_changed", Callable.From((GodotObject _) => WearHood()));
+    }
+
+    /// <summary>A slot of the merchant by its name, whichever way this game's rig spells it.</summary>
+    private static GodotObject? Slot(GodotObject skeleton, string name) =>
+        skeleton.Call("find_slot", name).AsGodotObject()
+        ?? skeleton.Call("find_slot", name.Replace('_', ' ')).AsGodotObject()
+        ?? skeleton.Call("find_slot", name.Replace(' ', '_')).AsGodotObject();
+
+    private static GodotObject?[] Slots(GodotObject skeleton, string[] names)
+    {
+        GodotObject?[] slots = names.Select(name => Slot(skeleton, name)).ToArray();
+        string[] missing = names.Where((_, i) => slots[i] == null).ToArray();
+        if (missing.Length > 0)
+        {
+            // Said aloud: a piece that is not found stays in sight, and the merchant shows through.
+            GD.PushWarning($"[SuperAxebot] The merchant's rig has no slot named {string.Join(", ", missing)}; has the game changed it?");
+        }
+
+        return slots;
+    }
+
+    /// <summary>Every frame, once the Axebot in front is posed: the hood's pictures go where its head is.</summary>
+    private void WearHood()
+    {
+        if (_headBone == null || _wearer == null)
+        {
+            return;
+        }
+
+        // Where the head's bone is now, as the Spine add-on's own helper nodes have it (HeadMount.Rest is that
+        // on the idle loop's first frame): turned the bone's way, as large as the bone is.
+        Vector2 along = new(_headBone.Call("get_a").AsSingle(), _headBone.Call("get_c").AsSingle());
+        Vector2 across = new(_headBone.Call("get_b").AsSingle(), _headBone.Call("get_d").AsSingle());
+        if (along.LengthSquared() < 1e-6f || across.LengthSquared() < 1e-6f)
+        {
+            return;
+        }
+
+        Transform2D bone = new(along.Angle(), new Vector2(along.Length(), across.Length()), 0f,
+            new Vector2(_headBone.Call("get_world_x").AsSingle(), _headBone.Call("get_world_y").AsSingle()));
+        Transform2D worn = new(Mathf.DegToRad(HoodTurn), Vector2.One * HoodSize, 0f, HoodAt);
+        Transform2D place = Front.Transform * _wearer.Transform * bone * HeadMount.Rest.AffineInverse() * worn;
+        foreach (Sprite2D? piece in _hood)
+        {
+            if (piece != null)
+            {
+                piece.Transform = place;
+                piece.Modulate = Colors.White;
+            }
+        }
+
+        if (_hoodOutline != null)
+        {
+            // Outlined when the merchant is: the game puts the merchant in its "outline" skin under the pointer.
+            _hoodOutline.Transform = place;
+            _hoodOutline.Visible = _merchant.Call("get_skin").AsGodotObject()?.Call("get_name").AsString() == "outline";
         }
     }
 
@@ -204,7 +294,7 @@ public sealed class RobedAxebot
         puppet.Set(target, BonePuppet.Channel.Rotation, turn);
     }
 
-    /// <summary>The merchant's turn: its arms and legs are not there, and its hood sits on an anvil.</summary>
+    /// <summary>The merchant's turn: its arms, legs and hood are not there, and its robe is let out.</summary>
     private void Drape()
     {
         Color gone = new(1f, 1f, 1f, 0f);
@@ -213,29 +303,11 @@ public sealed class RobedAxebot
             slot?.Call("set_color", gone);
         }
 
-        // The robe is taken in to the Axebot's size, and the hood let down onto its anvil of a head.
+        // The robe is let out to the Axebot's size.
         float shake = Shake(Now);
         _robe.Set(_robeRoot, BonePuppet.Channel.ScaleX, RobeSize.X - 1f);
         _robe.Set(_robeRoot, BonePuppet.Channel.ScaleY, RobeSize.Y - 1f);
         _robe.Set(_robeRoot, BonePuppet.Channel.Rotation, 1.2f * shake);
         _robe.Push();
-    }
-
-    /// <summary>The hood's turn: let down onto the anvil, and shaken with it.</summary>
-    private void Hood()
-    {
-        Color gone = new(1f, 1f, 1f, 0f);
-        foreach (GodotObject? slot in _hoodHidden)
-        {
-            slot?.Call("set_color", gone);
-        }
-
-        float shake = Shake(Now);
-        _hood!.Set(_hoodRoot, BonePuppet.Channel.ScaleX, HoodSize - 1f);
-        _hood.Set(_hoodRoot, BonePuppet.Channel.ScaleY, HoodSize - 1f);
-        _hood.Set(_hoodBone, BonePuppet.Channel.X, HoodAt.X + 10f * shake);
-        _hood.Set(_hoodBone, BonePuppet.Channel.Y, HoodAt.Y + 8f * Mathf.Abs(shake));
-        _hood.Set(_hoodBone, BonePuppet.Channel.Rotation, HoodTurn - 6f * shake);
-        _hood.Push();
     }
 }

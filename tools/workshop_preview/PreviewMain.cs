@@ -2087,7 +2087,15 @@ public partial class PreviewMain : Control
                 return;
             }
 
-            robed = new RobedAxebot(merchant, behind, front);
+            // The pictures cut from the merchant's hood (art/tools/make_keeper_hood.py), as the mod ships them.
+            Texture2D? Cut(string name)
+            {
+                string path = Path.Combine(_repo, "SuperAxebot", "images", "shop", name + ".png");
+                return File.Exists(path) ? ImageTexture.CreateFromImage(Image.LoadFromFile(path)) : null;
+            }
+
+            robed = new RobedAxebot(merchant, behind, front, Cut("keeper_hood_back"), Cut("keeper_hood_front"), Cut("keeper_mask"),
+                Cut("keeper_hood_outline"));
         }
 
         if (AxebotRig.Create() is { } rig)

@@ -23,7 +23,7 @@ public sealed class HeadMount
     // down). They are turned into the head bone's own terms once; from then on the card follows the bone.
 
     /// <summary>Where the head slot's helper node sits on that frame.</summary>
-    private static readonly Transform2D Rest = new(Mathf.DegToRad(-104.54f), new Vector2(58.51f, -1935.1f));
+    public static readonly Transform2D Rest = new(Mathf.DegToRad(-104.54f), new Vector2(58.51f, -1935.1f));
 
     /// <summary>Where the card's seat goes.</summary>
     public static readonly Vector2 SeatAt = new(58.5f, -1822f);

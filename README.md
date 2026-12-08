@@ -790,15 +790,35 @@ a **weapon card pack** in place of one of the two colourless cards.
   merchant sprite stays, with its arms, legs and hood hidden every frame (the game resets the slots when the
   pointer changes its skin) and its robe widened (`RobeSize`). The Axebot is the combat rig sat down from
   code in two copies: one whole behind the robe, one in front showing only the legs, the axe arm and the
-  head. A second copy of the merchant sprite shows the hood alone, on top, let down over the anvil so the
-  horn pokes out under the mask. It rattles (a quick shake of body, robe and hood) every few seconds and
-  whenever it "speaks".
+  head. It wears the merchant's hood with its head out of it, and the merchant's mask lies on the rug beside
+  it with its cords (asked for by the user 2026-12-08: "머리를 내놓고 후드를 제대로 쓴 모습으로 ... 가면은
+  바닥에 두고"; before that the mask hung over the face, then stood on top of the head). The merchant's hood
+  and mask are one picture in its atlas, so `python art/tools/make_keeper_hood.py` cuts four out of it into
+  `images/shop` (no image model): `keeper_hood_back` (the hood with the mask painted out: its dark inside),
+  `keeper_hood_front` (the cloth alone, with a hole for the opening), `keeper_hood_outline` (the hood's shape
+  in the yellow of the pointer's outline) and `keeper_mask` (the mask laid flat). The back goes behind the
+  front copy and the cloth before it, so the head is in the hood and sticks out of the hole; both are plain
+  sprites put on the head's bone every frame (`WearHood`; `HoodSize`, `HoodAt`, `HoodTurn` say where on the
+  rig's rest pose), so the hood nods and rattles with the head. The outline picture goes behind the robe and
+  shows while the merchant is in its "outline" skin. It rattles (a quick shake of body and robe, the hood
+  with the head) every few seconds and whenever it "speaks".
+- *Game 0.114* (beta, 2026-12-07) broke the figure: the game's own merchant sat there untouched (seen by the
+  user, 2026-12-08). Two things had changed. The merchant's rig was exported again with spaces for the
+  underscores in its slots' names ("l_leg" is now "l leg"), so nothing of it was found to hide: each name is
+  now looked for both ways (`RobedAxebot.Slot`), and a name not found either way is warned of in the log.
+  And a Spine sprite out of a scene may still be building its skeleton when its room is ready (the game's
+  own code waits with `RunWhenSpineReady`), where the mod gave up without a word: `AxebotShopkeeper.Sit` now
+  asks again each frame (up to 600) and the log says "The Axebot keeps this shop" when it has sat down, or
+  why it has not.
 - *The rattle* (`localization/*/merchant_room.json`, keys `SUPERAXEBOT_KEEPER.talk.<kind>.<n>`). The room's
   private `_dialogue` is replaced after `NMerchantRoom.Create`, so every line is "*덜그럭*" and its like. The
   merchant's voice (`event:/sfx/npcs/merchant/...`) is swapped for the Axebot's buff sound while this
   merchant is in the room.
 - `tools/workshop_preview/run.ps1 keeper` takes stills to `art/render/shop/keeper/` (the merchant's rig files
-  must be copied into the preview first; see the script's header).
+  must be copied into the preview first; see the script's header). The preview's copy
+  (`animations/backgrounds/merchant_room/top`, not kept in git) is now the 0.114 rig; `top_0111` and
+  `top_0114` beside it hold both, and the figure was looked at with each (copy one over `top` and delete
+  `top/shop_merchant_top.png.import`). Not yet seen in the game itself.
 - **Not seen in the game.** Checked only in the preview (figure) and by building (packs, lines, sound). To
   check in the game: that the packs appear and open, that a pack bought with no arm left cannot happen, how
   the swapped sound sounds, the outline under the pointer (it goes round the robe only), and the size and

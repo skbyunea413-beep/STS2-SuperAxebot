@@ -5,6 +5,9 @@ using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Nodes;
+using MegaCrit.Sts2.Core.Nodes.Screens.Overlays;
+using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.Runs;
 using SuperAxebot.SuperAxebotCode.Cards.Parts;
 using SuperAxebot.SuperAxebotCode.PartDraw.View;
 using SuperAxebot.SuperAxebotCode.Parts;
@@ -41,23 +44,54 @@ public static class PartDrawFlow
     private static Task _queue = Task.CompletedTask;
 
     /// <summary>Plays the show for an arm once any show before it is over. Returns at once.</summary>
-    public static void Show(AxebotPart part)
+    public static void Show(AxebotPart part, Player? owner = null)
     {
+        IRunState? run = owner?.RunState;
+        int startFloor = run?.TotalFloor ?? -1;
+        AbstractRoom? startRoom = run?.CurrentRoom;
         Task before = _queue;
-        _queue = After(before, part);
+        _queue = After(before, part, run, startFloor, startRoom);
     }
 
-    private static async Task After(Task before, AxebotPart part)
+    private static bool ShouldAutoDismiss(IRunState? run, int startFloor, AbstractRoom? startRoom)
+    {
+        if (run != null)
+        {
+            if (RunManager.Instance is { IsInProgress: false })
+            {
+                return true;
+            }
+
+            if (run.TotalFloor != startFloor || !ReferenceEquals(run.CurrentRoom, startRoom))
+            {
+                return true;
+            }
+        }
+
+        return NOverlayStack.Instance?.Peek() is NWorkshopScreen;
+    }
+
+    private static async Task After(Task before, AxebotPart part, IRunState? run, int startFloor, AbstractRoom? startRoom)
     {
         await before;
-        await Play(part);
+        if (ShouldAutoDismiss(run, startFloor, startRoom))
+        {
+            return;
+        }
+
+        await Play(part, run, startFloor, startRoom);
     }
 
     /// <summary>Plays the show for an arm over the game. Returns when it is over (at once, if it could not be
     /// made). Never throws.</summary>
-    public static async Task Play(AxebotPart part)
+    public static async Task Play(AxebotPart part, IRunState? run = null, int startFloor = -1, AbstractRoom? startRoom = null)
     {
         if (NGame.Instance is not { } game)
+        {
+            return;
+        }
+
+        if (ShouldAutoDismiss(run, startFloor, startRoom))
         {
             return;
         }
@@ -83,10 +117,36 @@ public static class PartDrawFlow
             TaskCompletionSource over = new();
             show.Done += () => over.TrySetResult();
             layer.TreeExiting += () => over.TrySetResult();
-            await over.Task;
-            if (GodotObject.IsInstanceValid(layer))
+
+            SceneTree? tree = game.GetTree();
+            void OnProcessFrame()
             {
-                layer.QueueFree();
+                if (ShouldAutoDismiss(run, startFloor, startRoom))
+                {
+                    over.TrySetResult();
+                }
+            }
+
+            if (tree != null)
+            {
+                tree.ProcessFrame += OnProcessFrame;
+            }
+
+            try
+            {
+                await over.Task;
+            }
+            finally
+            {
+                if (tree != null)
+                {
+                    tree.ProcessFrame -= OnProcessFrame;
+                }
+
+                if (GodotObject.IsInstanceValid(layer))
+                {
+                    layer.QueueFree();
+                }
             }
         }
         catch (Exception exception)
@@ -147,7 +207,7 @@ public static class PartDrawFlow
                     return true;
                 }
 
-                Show(part);
+                Show(part, owner);
                 return false;
             }
             catch (Exception exception)

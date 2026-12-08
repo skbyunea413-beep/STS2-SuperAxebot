@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.12 - Bugfix & New Workshop Thumbnail! Fixed Overload Injection (OverloadEruptionPower) removing all stacks at turn end instead of decrementing by 1: playing multiple copies now properly stacks the remaining turns of double Great Eruption damage (matching vanilla Conqueror), with the buff tooltip updated across all 4 languages to show remaining turns. Also updated the Workshop thumbnail and in-game mod icon to the new Super Alloy Awakening artwork."
+      "changeNote": "v0.1.13 - Balance & UI Polish: Flail Strike Rebalance & Part Draw Auto-Dismiss! Tuned Flail Strike base damage from 12 (16+) down to 6 while keeping +2 (+3+) damage per Strike card (matching Perfected Strike scaling with Axebot's arm/Strike synergies). Also updated the 'Part Get!' 3-card draw overlay (PartDrawFlow) to automatically dismiss if the floor/room changes, the run ends, or the Workshop screen opens."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.12 - 버그 수정 & 새 창작마당 썸네일! 과부하 주입(OverloadEruptionPower)을 여러 장 사용해도 턴 종료 시 스택이 전부 사라지던 버그를 수정했습니다: 이제 바닐라 정복자(Conqueror)처럼 턴 종료 시 1씩 감소하여 대분화 2배 피해 지속 턴 수가 정상적으로 중첩되며, 4개 언어 버프 툴팁에 남은 턴 수가 표시됩니다. 또한 창작마당 썸네일 및 인게임 모드 아이콘을 새 초합금 각성 아트워크로 교체했습니다."
+      "changeNote": "v0.1.13 - 밸런스 & UI 개선: 철퇴 타격 조정 및 부품 획득 연출 자동 닫힘! 철퇴 타격의 기본 피해를 12(16+)에서 6으로 하향 조정했습니다 (타격 카드 1장당 +2/+3 증가량은 유지). 또한 '부품 획득!' 3장 뽑기 연출 오버레이(PartDrawFlow)가 떠 있는 상태에서 층/방이 이동되거나 런이 종료되거나 공방이 열리면 자동으로 깔끔하게 닫히도록 개선했습니다."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.12 - 问题修复与全新创意工坊封面！ 修复了「过载注入」(OverloadEruptionPower) 叠加多层后仍在回合结束时一次性清除的 Bug： 现在与原版「征服者」(Conqueror) 一致，每回合结束时层数减 1，可正常叠加「大喷发」双倍伤害的持续回合数，并在 4 种语言的增益提示中显示剩余回合数。 同时将创意工坊封面与游戏内 Mod 图标更新为全新的超合金觉醒视觉图。"
+      "changeNote": "v0.1.13 - 平衡性与界面优化：连枷打击调整与零件获取动画自动关闭！ 将「连枷打击」的基础伤害从 12(16+) 调整为 6（每有一张打击牌 +2/+3 额外伤害保持不变）。 同时优化了「获得零件！」三选一展示界面（PartDrawFlow）：若楼层/房间切换、游戏结束或打开改造工坊，该展示层会自动关闭，避免残留遮挡画面。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.12 - バグ修正＆新ワークショップサムネイル！ 『過負荷注入』(OverloadEruptionPower) を複数枚使用してもターン終了時にスタックがすべて消えてしまっていた不具合を修正しました：バニラの『征服者』(Conqueror) と同様にターン終了時に 1 ずつ減少し、大噴火ダメージ 2 倍の持続ターン数が正しく重複するようになり、4 言語すべてのバフツールチップに残りターン数が表示されます。あわせてワークショップサムネイルおよびゲーム内 MOD アイコンを新しい超合金覚醒アートに更新しました。"
+      "changeNote": "v0.1.13 - バランス＆UI改善：フレイルストライク調整＆パーツ獲得演出の自動終了！ 『フレイルストライク』の基本ダメージを 12(16+) から 6 に調整しました（ストライクカード1枚ごとの +2/+3 追加ダメージは維持）。 また、『パーツ獲得！』の3枚演出オーバーレイ（PartDrawFlow）表示中に階層・部屋が切り替わったり、ラン終了・改造工房が開かれた場合に自動で閉じるよう改善しました。"
     }
   ]
 }

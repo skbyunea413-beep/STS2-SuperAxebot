@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Merchant;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using SuperAxebot.SuperAxebotCode.Extensions;
 using SuperAxebot.SuperAxebotCode.Shop.View;
 using SuperAxebot.SuperAxebotCode.Workshop.View;
 
@@ -29,6 +30,9 @@ public static class AxebotShopkeeper
 
     private const string MerchantVoice = "event:/sfx/npcs/merchant/";
     private const string Clank = "event:/sfx/enemy/enemy_attacks/axebot/axebot_buff";
+
+    /// <summary>How many frames the merchant's sprite is given to build its skeleton.</summary>
+    private const int WaitFrames = 600;
 
     private static readonly FieldInfo? Players = AccessTools.Field(typeof(NMerchantRoom), "_players");
     private static readonly FieldInfo? Dialogue = AccessTools.Field(typeof(NMerchantRoom), "_dialogue");
@@ -83,10 +87,54 @@ public static class AxebotShopkeeper
                 Node2D? merchant = button?.GetNodeOrNull<Node2D>("%MerchantVisual")
                     ?? __instance.FindChild("MerchantVisual", recursive: true, owned: false) as Node2D;
                 if (Players?.GetValue(__instance) is not List<Player> { Count: 1 } players
-                    || !WeaponPackStock.IsAxebotsShop(players[0])
-                    || merchant == null
-                    || merchant.Call("get_skeleton").AsGodotObject() == null)
+                    || !WeaponPackStock.IsAxebotsShop(players[0]))
                 {
+                    return;
+                }
+
+                if (merchant == null || !merchant.HasMethod("get_skeleton"))
+                {
+                    MainFile.Logger.Warn("The merchant's sprite was not found in its room; the game's own merchant keeps the shop.");
+                    return;
+                }
+
+                Sit(__instance, merchant, 0);
+            }
+            catch (Exception exception)
+            {
+                // The game's own merchant is better than a shop that will not open.
+                MainFile.Logger.Error($"The Axebot could not take the merchant's seat: {exception}");
+            }
+        }
+
+        /// <summary>Sits the Axebot down once the merchant's sprite has its skeleton. From game 0.114 a Spine
+        /// sprite may still be building it when its room is ready (the game waits for it the same way,
+        /// <c>RunWhenSpineReady</c>), so this asks again each frame for a while.</summary>
+        private static void Sit(NMerchantRoom room, Node2D merchant, int waited)
+        {
+            try
+            {
+                if (!GodotObject.IsInstanceValid(room) || !GodotObject.IsInstanceValid(merchant) || !room.IsInsideTree())
+                {
+                    return;
+                }
+
+                if (merchant.Call("get_skeleton").AsGodotObject() == null)
+                {
+                    if (waited >= WaitFrames)
+                    {
+                        MainFile.Logger.Warn($"The merchant's sprite had no skeleton after {waited} frames; the game's own merchant keeps the shop.");
+                        return;
+                    }
+
+                    SceneTree tree = room.GetTree();
+                    Action? again = null;
+                    again = () =>
+                    {
+                        tree.ProcessFrame -= again;
+                        Sit(room, merchant, waited + 1);
+                    };
+                    tree.ProcessFrame += again;
                     return;
                 }
 
@@ -96,14 +144,28 @@ public static class AxebotShopkeeper
                     return;
                 }
 
-                _keeper = new WeakReference<RobedAxebot>(Keep(__instance, new RobedAxebot(merchant, behind, front)));
-                _room = new WeakReference<NMerchantRoom>(__instance);
+                _keeper = new WeakReference<RobedAxebot>(Keep(room, new RobedAxebot(merchant, behind, front,
+                    Picture("keeper_hood_back"), Picture("keeper_hood_front"), Picture("keeper_mask"), Picture("keeper_hood_outline"))));
+                _room = new WeakReference<NMerchantRoom>(room);
+                MainFile.Logger.Info($"The Axebot keeps this shop (the merchant's sprite was ready after {waited} frame(s)).");
             }
             catch (Exception exception)
             {
-                // The game's own merchant is better than a shop that will not open.
                 MainFile.Logger.Error($"The Axebot could not take the merchant's seat: {exception}");
             }
+        }
+
+        /// <summary>One of the pictures cut from the merchant's hood (art/tools/make_keeper_hood.py).</summary>
+        private static Texture2D? Picture(string name)
+        {
+            string path = $"shop/{name}.png".ImagePath();
+            if (ResourceLoader.Exists(path))
+            {
+                return ResourceLoader.Load<Texture2D>(path);
+            }
+
+            MainFile.Logger.Warn($"The shopkeeper's picture {path} is missing.");
+            return null;
         }
 
         /// <summary>Held by the room for as long as the room is there.</summary>
