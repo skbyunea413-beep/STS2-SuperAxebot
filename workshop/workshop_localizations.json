@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.11 - Scrap Archetype Polish: Scrap Dredge Rework & Boot Up Buff! Reworked Scrap Dredge from a 1-cost Exhaust Skill into a 1-cost non-Exhaust Uncommon Attack: moves all Scrap from your Exhaust Pile to your Discard Pile and deals 2 (3+) damage to a single enemy for each Scrap moved (multi-hit), complete with live hit-count preview in combat. Adjusted Boot Up to 0-cost and 2 (3+) Scrap shuffled into your Draw Pile (from 1-cost, 3 (5+)) to lower its peak while making it much smoother to weave into turns."
+      "changeNote": "v0.1.12 - Bugfix & New Workshop Thumbnail! Fixed Overload Injection (OverloadEruptionPower) removing all stacks at turn end instead of decrementing by 1: playing multiple copies now properly stacks the remaining turns of double Great Eruption damage (matching vanilla Conqueror), with the buff tooltip updated across all 4 languages to show remaining turns. Also updated the Workshop thumbnail and in-game mod icon to the new Super Alloy Awakening artwork."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.11 - 고철 아키타입 개선: 부품 인양 리워크 & 시동 조정! 부품 인양을 1코스트 소멸 스킬에서 1코스트 비소멸 언커먼 공격 카드로 리워크했습니다: 소멸된 카드 더미의 모든 고철을 버린 카드 더미로 보내고, 옮긴 수만큼 단일 적에게 2(강화 3+) 피해를 반복 타격하며 전투 중 실시간 타수 프리뷰를 표시합니다. 시동은 고점을 낮추되 쓰기 편하도록 비용 1 → 0, 섞어 넣는 고철 수 3(5+) → 2(3+)장으로 조정했습니다."
+      "changeNote": "v0.1.12 - 버그 수정 & 새 창작마당 썸네일! 과부하 주입(OverloadEruptionPower)을 여러 장 사용해도 턴 종료 시 스택이 전부 사라지던 버그를 수정했습니다: 이제 바닐라 정복자(Conqueror)처럼 턴 종료 시 1씩 감소하여 대분화 2배 피해 지속 턴 수가 정상적으로 중첩되며, 4개 언어 버프 툴팁에 남은 턴 수가 표시됩니다. 또한 창작마당 썸네일 및 인게임 모드 아이콘을 새 초합금 각성 아트워크로 교체했습니다."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.11 - 废铁流派优化：打捞零件重做与启动调整！ 将「打捞零件」从1费消耗技能重做为1费非消耗罕见攻击牌：将消耗牌堆中的所有废铁移至弃牌堆，并按移回数量对单体敌人连续造成2(3+)点伤害（附战斗中实时次数预览）。 调整「启动」为0费、洗入2(3+)张废铁（原1费、3(5+)张），适当降低上限的同时让手牌衔接更加顺畅。"
+      "changeNote": "v0.1.12 - 问题修复与全新创意工坊封面！ 修复了「过载注入」(OverloadEruptionPower) 叠加多层后仍在回合结束时一次性清除的 Bug： 现在与原版「征服者」(Conqueror) 一致，每回合结束时层数减 1，可正常叠加「大喷发」双倍伤害的持续回合数，并在 4 种语言的增益提示中显示剩余回合数。 同时将创意工坊封面与游戏内 Mod 图标更新为全新的超合金觉醒视觉图。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.11 - スクラップ軸調整：パーツ引き揚げリワーク＆起動調整！ 『パーツ引き揚げ』を1コスト廃棄スキルから1コスト非廃棄アンコモンアタックへリワークしました：廃棄札のすべてのスクラップを捨て札に移し、その枚数分、敵1体に2(3+)ダメージを連続で与えます（戦闘中リアルタイム回数プレビュー付き）。 『起動』は上限を抑えつつ使いやすくするため、コスト1→0、混ぜるスクラップ枚数を3(5+)→2(3+)枚へ調整しました。"
+      "changeNote": "v0.1.12 - バグ修正＆新ワークショップサムネイル！ 『過負荷注入』(OverloadEruptionPower) を複数枚使用してもターン終了時にスタックがすべて消えてしまっていた不具合を修正しました：バニラの『征服者』(Conqueror) と同様にターン終了時に 1 ずつ減少し、大噴火ダメージ 2 倍の持続ターン数が正しく重複するようになり、4 言語すべてのバフツールチップに残りターン数が表示されます。あわせてワークショップサムネイルおよびゲーム内 MOD アイコンを新しい超合金覚醒アートに更新しました。"
     }
   ]
 }

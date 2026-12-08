@@ -830,6 +830,17 @@ picture. `SuperAxebot/mod_image.png` is that picture at 420 x 420 (the one befor
 (`make_thumbnail.py drafts`); a take with the hammer on its way down (`make_thumbnail.py swing`, from stills of
 `run.ps1 thumb`) was turned down: "just standing may be best". Not uploaded to Steam yet.
 
+Asked for on 2026-12-08 instead: 초합금 장갑, the seven gems and then the gold ("지금 스팀 스크린샷은 그냥
+그래"). `pwsh tools/workshop_preview/run.ps1 thumb -Move alloy_awakening` saves big stills of that move
+(`art/render/thumbnail/shots/alloy_<frame>.png`, see-through, the chest in the middle) and
+`make_thumbnail.py alloy` lays three drafts out of them: `alloy_gems` (the gold Axebot in its blaze before the
+prism's rays, the seven gems in an arch over it; the gems are drawn again here, as the move draws them),
+`alloy_ring` (the burst as the game shows it, the rainbow's ring whole) and `alloy_split` (before and after,
+side by side). The user chose `alloy_gems` (2026-12-08): `make_thumbnail.py` with nothing after it now makes
+that one the picture and writes `SuperAxebot/mod_image.png` from it too (a draft's name, or `hammer`, makes
+another). The hammer picture is kept as `art/render/thumbnail/thumbnail_hammer.png`, `.jpg` and
+`mod_image_hammer.png`. Uploaded to Steam Workshop with `v0.1.12`.
+
 ## Clips for the Steam page
 
 `python art/tools/make_gifs.py` cuts short loops out of films into `art/render/steam/`: for each entry of its

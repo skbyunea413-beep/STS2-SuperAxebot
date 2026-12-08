@@ -261,7 +261,7 @@ public partial class PreviewMain : Control
 
         if (OS.GetCmdlineUserArgs().FirstOrDefault(argument => argument.StartsWith("--thumb")) is { } thumb)
         {
-            await RenderThumb(thumb.Contains('=') ? thumb[(thumb.IndexOf('=') + 1)..] : null);
+            await RenderThumb(thumb.Contains('=') ? thumb[(thumb.IndexOf('=') + 1)..] : null, thumb.StartsWith("--thumb-alloy"));
             AxebotRig.ReleaseSharedData();
             GetTree().Quit();
             return;
@@ -557,8 +557,10 @@ public partial class PreviewMain : Control
     /// mod's picture on the Steam Workshop (art/tools/make_thumbnail.py puts the word on them), to
     /// art/render/thumbnail/shots. See-through behind the Axebot unless a backdrop is named: the blast's
     /// light is added to what is behind it, so the stills from the blow on want one. Start the engine with
-    /// --fixed-fps 60, so that a frame is a sixtieth of a second.</summary>
-    private async Task RenderThumb(string? backdrop)
+    /// --fixed-fps 60, so that a frame is a sixtieth of a second.
+    /// "--thumb-alloy": 초합금 장갑 instead (the seven gems circling, the prism burst, the gold and its blaze),
+    /// as alloy_&lt;frame&gt;.png; all of it is flat paint, so these need no backdrop.</summary>
+    private async Task RenderThumb(string? backdrop, bool alloy = false)
     {
         const int size = 2048;
         const float scale = 0.27f;
@@ -592,7 +594,8 @@ public partial class PreviewMain : Control
 
         moves.GoldenHammerStrike.SetPicture(
             ImageTexture.CreateFromImage(Image.LoadFromFile(Path.Combine(_repo, "SuperAxebot", "images", "moves", "golden_hammer.png"))));
-        Vector2 feet = new(size * 0.27f, size * 0.84f);
+        // 초합금 장갑: the chest in the middle of the still, since its rays run out to every side.
+        Vector2 feet = alloy ? new Vector2(size * 0.5f, size * 0.72f) : new Vector2(size * 0.27f, size * 0.84f);
         hero.Node.Scale = new Vector2(-scale, scale);
         hero.Node.Position = feet;
         hero.SetPaint(new PaintJob());
@@ -605,15 +608,26 @@ public partial class PreviewMain : Control
         }
 
         // Held up with its rockets lit, on its way down, and the blow (which lands on frame 60).
-        int[] wanted = [36, 44, 50, 52, 54, 56, 58, 62, 66, 72, 80];
-        moves.PlayGoldenHammerStrike([feet + new Vector2(1080f, -170f)], [null], front);
+        // 초합금 장갑: the gems on their ring, the ring closing, the burst (frame 96), the gold held.
+        int[] wanted = alloy
+            ? [36, 48, 54, 60, 66, 72, 80, 88, 98, 100, 102, 105, 108, 114, 120, 126, 132, 140]
+            : [36, 44, 50, 52, 54, 56, 58, 62, 66, 72, 80];
+        if (alloy)
+        {
+            moves.PlayAlloyAwakening();
+        }
+        else
+        {
+            moves.PlayGoldenHammerStrike([feet + new Vector2(1080f, -170f)], [null], front);
+        }
+
         for (int frame = 1; frame <= wanted[^1]; frame++)
         {
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             if (wanted.Contains(frame))
             {
                 await ToSignal(RenderingServer.Singleton, RenderingServerInstance.SignalName.FramePostDraw);
-                viewport.GetTexture().GetImage().SavePng(Path.Combine(folder, $"{frame:00}.png"));
+                viewport.GetTexture().GetImage().SavePng(Path.Combine(folder, alloy ? $"alloy_{frame:000}.png" : $"{frame:00}.png"));
             }
         }
     }

@@ -11,7 +11,7 @@ using SuperAxebot.SuperAxebotCode.Cards.Token;
 
 namespace SuperAxebot.SuperAxebotCode.Powers;
 
-/// <summary>Great Eruption deals double damage this turn.</summary>
+/// <summary>Great Eruption deals double damage for the remaining turns (stackable duration, matching ConquerorPower).</summary>
 public sealed class OverloadEruptionPower : SuperAxebotPower
 {
     public override PowerType Type => PowerType.Buff;
@@ -33,7 +33,7 @@ public sealed class OverloadEruptionPower : SuperAxebotPower
     {
         if (side == CombatSide.Player)
         {
-            await PowerCmd.Remove(this);
+            await PowerCmd.Decrement(this);
         }
     }
 }

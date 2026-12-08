@@ -4,12 +4,19 @@ model: the Axebot is the preview's own render, the backdrop is the mod's own, th
 Kreon Bold (an open font; read from a local copy of the game's files, not kept here) with barbs grown on
 their corners.
 
-    python art/tools/make_thumbnail.py            # the picture: art/render/thumbnail/thumbnail.png (and .jpg):
-                                                  # the Axebot standing before the golden hammer
+    python art/tools/make_thumbnail.py            # the picture: art/render/thumbnail/thumbnail.png (and .jpg) and,
+                                                  # at 420 x 420, SuperAxebot/mod_image.png: 초합금 장갑, the gold
+                                                  # Axebot under the seven gems (alloy_gems, chosen 2026-12-08);
+                                                  # wants `pwsh tools/workshop_preview/run.ps1 thumb -Move alloy_awakening` first
+    python art/tools/make_thumbnail.py hammer     # the picture before that one: the Axebot standing before the golden hammer
     python art/tools/make_thumbnail.py letters    # the lettering alone
     python art/tools/make_thumbnail.py drafts     # the three first layouts (forge, burst, hammer)
     python art/tools/make_thumbnail.py swing      # the hammer on its way down instead (turned down: "just standing
                                                   # may be best"); wants `pwsh tools/workshop_preview/run.ps1 thumb` first
+    python art/tools/make_thumbnail.py alloy      # three drafts of 초합금 장갑 (the seven gems, then the gold):
+                                                  # alloy_gems.png, alloy_ring.png, alloy_split.png; wants
+                                                  # `pwsh tools/workshop_preview/run.ps1 thumb -Move alloy_awakening` first
+    python art/tools/make_thumbnail.py alloy_ring # another of those as the picture
 """
 
 import math
@@ -26,6 +33,7 @@ OUT = REPO / "art" / "render" / "thumbnail"
 GAME = Path.home() / "Documents" / "STS2BetaPck_0.111.0_Recovered_20260825"
 FONT = GAME / "fonts" / "kreon_bold.ttf"
 SIZE = 1024
+MOD_IMAGE = 420
 
 GOLD_TOP = (255, 236, 84)
 GOLD_LOW = (255, 170, 16)
@@ -247,8 +255,115 @@ def swing(shot: str = "58") -> Image.Image:
     return canvas
 
 
+# 초합금 장갑, from the preview's stills (art/render/thumbnail/shots/alloy_<frame>.png, 2048 square). The middle
+# of the chest, where the rays and the ring come from, and the feet, in a still's own pixels.
+CHEST = (1000, 1021)
+RAINBOW = [(232, 65, 60), (240, 138, 42), (242, 212, 58), (79, 200, 80), (56, 200, 216), (63, 120, 232), (154, 82, 224)]
+INK = (23, 20, 28)
+NIGHT = (30, 22, 48)
+
+
+def still(frame: int) -> Image.Image:
+    return Image.open(OUT / "shots" / f"alloy_{frame:03}.png").convert("RGBA")
+
+
+def lay(canvas: Image.Image, picture: Image.Image, size: float, chest) -> None:
+    """A still on the canvas, `size` times as big, its chest at `chest`. What falls outside is lost."""
+    wide = round(picture.width * size)
+    picture = picture.resize((wide, wide), Image.LANCZOS)
+    left, top = round(chest[0] - CHEST[0] * size), round(chest[1] - CHEST[1] * size)
+    sheet = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+    sheet.paste(picture, (left, top))
+    canvas.alpha_composite(sheet)
+
+
+def jewel(size: int, colour, tilt: float = 0.0) -> Image.Image:
+    """A cut gem as the move draws it (AlloyAwakening.Jewel): a flat top, a wide girdle and a point."""
+    big = size * 4
+    picture = Image.new("RGBA", (big * 3, big * 3), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(picture)
+
+    def shade(to, much):
+        return tuple(round(c + (t - c) * much) for c, t in zip(colour, to))
+
+    def points(*pairs):
+        return [(big * 1.5 + x * big, big * 1.5 + y * big) for x, y in pairs]
+
+    a, b, c, d, e, f, g = (-0.5, -0.72), (0.5, -0.72), (0.92, -0.2), (0.0, 1.0), (-0.92, -0.2), (-0.3, -0.2), (0.3, -0.2)
+    white, black = (255, 255, 255), (0, 0, 0)
+    draw.polygon(points((a[0] * 1.22, a[1] * 1.22 + 0.02), (b[0] * 1.22, b[1] * 1.22 + 0.02), (c[0] * 1.2, c[1] * 1.2), (0, 1.22), (e[0] * 1.2, e[1] * 1.2)), fill=INK)
+    draw.polygon(points(a, b, c, e), fill=shade(white, 0.38))
+    draw.polygon(points(a, f, e), fill=shade(white, 0.12))
+    draw.polygon(points(b, c, g), fill=shade(black, 0.12))
+    draw.polygon(points(e, f, d), fill=colour)
+    draw.polygon(points(f, g, d), fill=shade(white, 0.2))
+    draw.polygon(points(g, c, d), fill=shade(black, 0.3))
+    draw.polygon(points((-0.32, -0.62), (0.05, -0.62), (-0.08, -0.42), (-0.4, -0.42)), fill=shade(white, 0.75))
+    picture = picture.rotate(-tilt, resample=Image.BICUBIC)
+    return picture.resize((size * 3, size * 3), Image.LANCZOS)
+
+
+def night(at=(0.5, 0.43)) -> Image.Image:
+    canvas = Image.new("RGBA", (SIZE, SIZE), NIGHT + (255,))
+    canvas.alpha_composite(glow(SIZE, (120, 70, 150), 0.7, at, 0.75))
+    return canvas
+
+
+def alloy_gems() -> Image.Image:
+    """The gold Axebot in its blaze, the prism's rays behind it to the edges, the seven gems in an arch over it."""
+    canvas = night()
+    chest = (SIZE * 0.5, SIZE * 0.45)
+    # The rays from the burst, where they are widest; the Axebot and its blaze from a later still, on top,
+    # where the glint that runs across the gold has gone by and the pose is held.
+    lay(canvas, still(105), 0.7, chest)
+    lay(canvas, still(132), 0.7, chest)
+    for i, colour in enumerate(RAINBOW):
+        turn = math.radians(-162 + 24 * i)
+        at = (chest[0] + math.cos(turn) * 430, chest[1] + math.sin(turn) * 370 + 10)
+        halo = glow(260, (255, 255, 255), 0.75, (0.5, 0.5), 0.5)
+        place(canvas, halo, at)
+        place(canvas, jewel(64, colour, (i - 3) * 9), at)
+    place(canvas, word_wide(1004), (SIZE * 0.5, SIZE * 0.85), 3)
+    return canvas
+
+
+def alloy_ring() -> Image.Image:
+    """The burst as the game shows it: the rainbow's ring whole round the gold Axebot, the rays through it."""
+    canvas = night((0.5, 0.45))
+    lay(canvas, still(100), 0.52, (SIZE * 0.5, SIZE * 0.45))
+    place(canvas, word_wide(1004), (SIZE * 0.5, SIZE * 0.86), 3)
+    return canvas
+
+
+def alloy_split() -> Image.Image:
+    """Before and after, side by side: the rusty Axebot ringed by the gems, and the gold one in its blaze."""
+    before = Image.new("RGBA", (SIZE, SIZE), (26, 24, 40, 255))
+    before.alpha_composite(glow(SIZE, (70, 80, 130), 0.7, (0.27, 0.5), 0.5))
+    lay(before, still(66), 0.42, (SIZE * 0.26, SIZE * 0.5))
+    after = Image.new("RGBA", (SIZE, SIZE), (92, 40, 22, 255))
+    after.alpha_composite(rays(SIZE, (150, 70, 30), (104, 44, 26), 18, (0.72, 0.5)).convert("RGBA"))
+    after.alpha_composite(glow(SIZE, (255, 200, 80), 0.8, (0.72, 0.5), 0.5))
+    lay(after, still(132), 0.58, (SIZE * 0.72, SIZE * 0.52))
+    # A slanted cut between them, with a bright edge.
+    cut = Image.new("L", (SIZE, SIZE), 0)
+    ImageDraw.Draw(cut).polygon([(SIZE * 0.56, 0), (SIZE, 0), (SIZE, SIZE), (SIZE * 0.42, SIZE)], fill=255)
+    before.paste(after, (0, 0), cut)
+    ImageDraw.Draw(before).line([(SIZE * 0.56, 0), (SIZE * 0.42, SIZE)], fill=(255, 244, 200, 255), width=10)
+    place(before, word_wide(1004), (SIZE * 0.5, SIZE * 0.86), 3)
+    return before
+
+
+ALLOY = {"alloy_gems": alloy_gems, "alloy_ring": alloy_ring, "alloy_split": alloy_split}
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    if len(sys.argv) > 1 and sys.argv[1] == "alloy":
+        for name, make in ALLOY.items():
+            make().convert("RGB").save(OUT / f"{name}.png")
+            print(OUT / f"{name}.png")
+        return
+
     if len(sys.argv) > 1 and sys.argv[1] == "letters":
         word = lettering("AXEBOT", 420)
         back = Image.new("RGBA", word.size, (58, 34, 34, 255))
@@ -264,11 +379,14 @@ def main() -> None:
             print(OUT / f"{name}.png")
         return
 
-    picture = (swing() if len(sys.argv) > 1 and sys.argv[1] == "swing" else hammer()).convert("RGB")
+    which = sys.argv[1] if len(sys.argv) > 1 else "alloy_gems"
+    picture = (ALLOY[which]() if which in ALLOY else swing() if which == "swing" else hammer()).convert("RGB")
     picture.save(OUT / "thumbnail.png")
     # Steam wants the picture under a megabyte.
     picture.save(OUT / "thumbnail.jpg", quality=92)
     print(OUT / "thumbnail.png", (OUT / "thumbnail.png").stat().st_size, (OUT / "thumbnail.jpg").stat().st_size)
+    # The picture the game's own list of mods shows.
+    picture.resize((MOD_IMAGE, MOD_IMAGE), Image.LANCZOS).save(REPO / "SuperAxebot" / "mod_image.png")
 
 
 if __name__ == "__main__":
