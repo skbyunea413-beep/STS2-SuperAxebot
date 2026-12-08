@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.10 - Hotfix: Beta 0.114.0 Load Crash & Shop Weapon Pack Fix! Fixed a Harmony patch target error (MerchantInventory.PopulateColorlessCardEntries removed in Beta 0.114.0) that prevented Super Axebot from loading on the Public Beta branch when CrossVersionCompat was not installed. WeaponPackStock now hooks MerchantInventory.CreateForNormalMerchant and updates the first colorless card slot in place, restoring both clean Beta 0.114.0 loading and the Axebot shop Weapon Card Pack while staying fully compatible with Stable 0.111.0+. Verified all 56 Harmony patches and IL references across both Beta 0.114.0 and Stable 0.111.0."
+      "changeNote": "v0.1.11 - Scrap Archetype Polish: Scrap Dredge Rework & Boot Up Buff! Reworked Scrap Dredge from a 1-cost Exhaust Skill into a 1-cost non-Exhaust Uncommon Attack: moves all Scrap from your Exhaust Pile to your Discard Pile and deals 2 (3+) damage to a single enemy for each Scrap moved (multi-hit), complete with live hit-count preview in combat. Adjusted Boot Up to 0-cost and 2 (3+) Scrap shuffled into your Draw Pile (from 1-cost, 3 (5+)) to lower its peak while making it much smoother to weave into turns."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.10 - 긴급 핫픽스: 베타 0.114.0 로드 실패 및 상점 무기팩 수정! 베타 0.114.0에서 제거된 MerchantInventory.PopulateColorlessCardEntries를 Harmony 패치하려다 CrossVersionCompat 미설치 환경에서 모드 로드가 실패하던 치명적 버그를 수정했습니다. 이제 스테이블 0.111.0과 베타 0.114.0 양쪽에 공통으로 존재하는 MerchantInventory.CreateForNormalMerchant를 패치하여 베타에서도 모드가 정상 로드되고 상점 무기 카드팩이 올바르게 진열됩니다. 전체 56개 Harmony 패치와 IL 참조를 베타 0.114.0 / 스테이블 0.111.0 양쪽에서 전수 검증했습니다."
+      "changeNote": "v0.1.11 - 고철 아키타입 개선: 부품 인양 리워크 & 시동 조정! 부품 인양을 1코스트 소멸 스킬에서 1코스트 비소멸 언커먼 공격 카드로 리워크했습니다: 소멸된 카드 더미의 모든 고철을 버린 카드 더미로 보내고, 옮긴 수만큼 단일 적에게 2(강화 3+) 피해를 반복 타격하며 전투 중 실시간 타수 프리뷰를 표시합니다. 시동은 고점을 낮추되 쓰기 편하도록 비용 1 → 0, 섞어 넣는 고철 수 3(5+) → 2(3+)장으로 조정했습니다."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.10 - 紧急热修：修复测试版 0.114.0 加载失败与商店武器包问题！ 修复了因 Harmony 补丁目标 MerchantInventory.PopulateColorlessCardEntries 在测试版 0.114.0 中被移除，导致未安装 CrossVersionCompat 时模组无法加载的问题。 现改为挂钩正式版 0.111.0 与测试版 0.114.0 共有的 MerchantInventory.CreateForNormalMerchant 并原地替换首个无色卡槽，同时恢复测试版正常加载与商店武器卡包功能，并已对全部 56 个 Harmony 补丁与 IL 引用完成双版本全量校验。"
+      "changeNote": "v0.1.11 - 废铁流派优化：打捞零件重做与启动调整！ 将「打捞零件」从1费消耗技能重做为1费非消耗罕见攻击牌：将消耗牌堆中的所有废铁移至弃牌堆，并按移回数量对单体敌人连续造成2(3+)点伤害（附战斗中实时次数预览）。 调整「启动」为0费、洗入2(3+)张废铁（原1费、3(5+)张），适当降低上限的同时让手牌衔接更加顺畅。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.10 - 緊急ホットフィックス：ベータ 0.114.0 読み込み失敗＆ショップ武器パック修正！ ベータ 0.114.0 で削除された MerchantInventory.PopulateColorlessCardEntries を Harmony パッチしようとして、CrossVersionCompat 未導入環境でMODの読み込みに失敗していた不具合を修正しました。 安定版 0.111.0・ベータ 0.114.0 共通の MerchantInventory.CreateForNormalMerchant をフックする方式に変更し、ベータでの正常読み込みとショップの武器カードパック陳列の両方を復旧しています。全56個のHarmonyパッチとIL参照を両バージョンで全数検証済みです。"
+      "changeNote": "v0.1.11 - スクラップ軸調整：パーツ引き揚げリワーク＆起動調整！ 『パーツ引き揚げ』を1コスト廃棄スキルから1コスト非廃棄アンコモンアタックへリワークしました：廃棄札のすべてのスクラップを捨て札に移し、その枚数分、敵1体に2(3+)ダメージを連続で与えます（戦闘中リアルタイム回数プレビュー付き）。 『起動』は上限を抑えつつ使いやすくするため、コスト1→0、混ぜるスクラップ枚数を3(5+)→2(3+)枚へ調整しました。"
     }
   ]
 }
