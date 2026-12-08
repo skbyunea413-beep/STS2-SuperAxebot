@@ -1272,12 +1272,34 @@ public sealed class BlackHoleLook : IAxebotMove
         }
     }
 
-    /// <summary>A soft spring: the place goes after its target and swings a little past it.</summary>
+    /// <summary>A soft spring: the place goes after its target and swings a little past it.
+    /// Uses sub-stepped implicit Euler so high pace (e.g. GammaRay hurry=8) stays unconditionally stable even at 2x-5x
+    /// TimeScale or low FPS, where explicit Euler blows up to infinity.</summary>
     /// <param name="pace">How quick it is (radians a second): the smaller, the later it arrives.</param>
     private static void Follow(ref Vector2 at, ref Vector2 speed, Vector2 target, float pace, float step)
     {
-        speed += ((target - at) * pace * pace - speed * 2f * 0.55f * pace) * step;
-        at += speed * step;
+        if (!float.IsFinite(at.X) || !float.IsFinite(at.Y) || !float.IsFinite(speed.X) || !float.IsFinite(speed.Y))
+        {
+            at = target;
+            speed = Vector2.Zero;
+            return;
+        }
+
+        if (step <= 0f || pace <= 0f)
+        {
+            return;
+        }
+
+        const float zeta = 0.55f;
+        int subSteps = Math.Clamp((int)MathF.Ceiling(pace * step / 0.25f), 1, 16);
+        float dt = step / subSteps;
+        float w2dt = pace * pace * dt;
+        float denom = 1f + 2f * zeta * pace * dt + w2dt * dt;
+        for (int i = 0; i < subSteps; i++)
+        {
+            speed = (speed + (target - at) * w2dt) / denom;
+            at += speed * dt;
+        }
     }
 
     private void Tow(int bone, Vector2 socket, float gone, float tug)

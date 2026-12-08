@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.13 - Balance & UI Polish: Flail Strike Rebalance & Part Draw Auto-Dismiss! Tuned Flail Strike base damage from 12 (16+) down to 6 while keeping +2 (+3+) damage per Strike card (matching Perfected Strike scaling with Axebot's arm/Strike synergies). Also updated the 'Part Get!' 3-card draw overlay (PartDrawFlow) to automatically dismiss if the floor/room changes, the run ends, or the Workshop screen opens."
+      "changeNote": "v0.1.14 - Visual Bugfix: Black Hole Form Arm Stability at High Speed! Fixed an animation spring instability in BlackHoleLook where using Gamma Ray Eruption at 2x+ game speed (or during low-FPS spikes) could cause the Black Hole Form's arms to blow up and stretch across the screen. Replaced the explicit Euler spring step with a sub-stepped unconditionally stable implicit Euler integrator while preserving the exact same floating arm motion at 1x speed."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.13 - 밸런스 & UI 개선: 철퇴 타격 조정 및 부품 획득 연출 자동 닫힘! 철퇴 타격의 기본 피해를 12(16+)에서 6으로 하향 조정했습니다 (타격 카드 1장당 +2/+3 증가량은 유지). 또한 '부품 획득!' 3장 뽑기 연출 오버레이(PartDrawFlow)가 떠 있는 상태에서 층/방이 이동되거나 런이 종료되거나 공방이 열리면 자동으로 깔끔하게 닫히도록 개선했습니다."
+      "changeNote": "v0.1.14 - 비주얼 버그 수정: 고배속 블랙홀 형상 팔 깨짐 수정! 2배속 이상(또는 프레임 드랍) 상태에서 감마선 대분화 사용 후 블랙홀 형상의 팔이 화면 전체로 길게 찢어지던 물리 스프링 발산 버그를 수정했습니다. 서브스텝 암시적 오일러 적분으로 교체해 1배속에서의 하늘거리는 움직임은 그대로 유지하면서 2~5배속에서도 절대 깨지지 않습니다."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.13 - 平衡性与界面优化：连枷打击调整与零件获取动画自动关闭！ 将「连枷打击」的基础伤害从 12(16+) 调整为 6（每有一张打击牌 +2/+3 额外伤害保持不变）。 同时优化了「获得零件！」三选一展示界面（PartDrawFlow）：若楼层/房间切换、游戏结束或打开改造工坊，该展示层会自动关闭，避免残留遮挡画面。"
+      "changeNote": "v0.1.14 - 视觉修复：高倍速下黑洞形态手臂错乱修复！ 修复了在 2 倍速以上（或低帧率波动）释放伽马射线大喷发后，黑洞形态手臂因弹簧数值发散而拉伸错乱铺满屏幕的问题。 改用无条件稳定的子步长隐式欧拉积分，在保持 1 倍速原有飘逸手感的同时彻底避免高倍速崩坏。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.13 - バランス＆UI改善：フレイルストライク調整＆パーツ獲得演出の自動終了！ 『フレイルストライク』の基本ダメージを 12(16+) から 6 に調整しました（ストライクカード1枚ごとの +2/+3 追加ダメージは維持）。 また、『パーツ獲得！』の3枚演出オーバーレイ（PartDrawFlow）表示中に階層・部屋が切り替わったり、ラン終了・改造工房が開かれた場合に自動で閉じるよう改善しました。"
+      "changeNote": "v0.1.14 - 演出バグ修正：高倍速時のブラックホール形態の腕崩れを修正！ 2倍速以上（またはフレーム低下時）にガンマ線大噴火を使用した後、ブラックホール形態の腕がスプリング計算の発散によって画面全体に引き伸ばされて崩れる不具合を修正しました。 サブステップ陰的オイラー積分へ置き換え、1倍速時の浮遊感をそのまま保ちつつ2〜5倍速でも安定して動作します。"
     }
   ]
 }
