@@ -1082,12 +1082,35 @@ SETS = {
         "belly at the bottom edge a fountain of junk goes up over its head in all directions: cogwheels, "
         "a kettle, a boot, a spring, a wrench, a small anvil, bolts. Background: deep blue",
     ],
+    # 바겐 세일 (Bargain Sale): multiplayer-only Skill (all players Stock 12, Exhaust). Four takes of one picture,
+    # best one placed with "place <take.png> bargain_sale".
+    "bargain": [
+        "(skill) seen from above and close on a strong diagonal: one open wooden shipping crate packed with "
+        "yellow straw, crammed overflowing with four identical small robots of the same make wedged side by "
+        "side like bargain-bin surplus, their anvil horns, glowing belly grates, axes and stone hammers poking "
+        "over the wooden rim; a big jagged blank red-and-yellow starburst sale tag hangs from the crate's "
+        "front corner on a string, NO text or numbers on the tag. Background: dark teal",
+        f"(skill) seen from low down looking up: the big robot standing heroically in the lower left, leaning "
+        f"back with both arms flung wide, showering three or four {BUDDY} outward across the sky toward the "
+        "viewer like a clearance giveaway; the nearest small robot is huge in the upper right foreground with "
+        "a blank red paper price tag tied by a string to its anvil horn, NO text on the tag. Background: dark "
+        "navy-teal with bold flat yellow-orange rays bursting behind the robot",
+        f"(skill) seen from the front and low down on a strong diagonal: a heavy industrial iron trolley cart "
+        f"on thick wheels overflowing with four identical {BUDDY} piled high like clearance stock, rolling fast "
+        "toward the lower right with flat speed streaks; behind the cart the big robot leans forward heroically, "
+        "axe and stone hammer raised high; a big jagged blank red starburst tag hangs off the front of the cart, "
+        "NO text on the tag. Background: dark teal",
+        f"(skill) seen from low down looking up on a steep diagonal: two stacked wooden shipping crates bursting "
+        f"open as four identical {BUDDY} tumble straight out toward the viewer amidst flat angular wood splinters, "
+        "each small robot rigid like factory-fresh surplus stock with a small blank red paper price tag tied to "
+        "its collar on a string, NO text on the tags. Background: deep dark teal with flat factory silhouettes",
+    ],
 }
 
 # The sets drawn as jokes.
 JOKES = {"attacks1", "attacks2", "synchro", "defends", "furnace", "furnace2", "stock", "buddy", "tune", "barrier", "parts",
          "new1", "new2", "new3", "new4", "new5", "new6", "new7", "parts2", "parts3", "parts4", "parts5", "parts6",
-         "new8", "new9", "new10", "new11", "new12", "new13"}
+         "new8", "new9", "new10", "new11", "new12", "new13", "bargain"}
 # "inject" is not one of them: its picture is pain, drawn straight. Nor is "cosmos": the form is no joke.
 
 # Which card each picture of a set is for (the card's id without the mod's prefix, in small letters; None for
@@ -1125,6 +1148,7 @@ CARDS = {
     # Four takes of the one token: the one chosen is put in by hand, "place <take.png> scrap".
     "scrap": [None, None, None, None],
     "pouch": [None, None, None, None],
+    "bargain": [None, None, None, None],
 }
 
 # A picture more for a set that needs one: the arm parts its pictures show, as the workshop preview draws

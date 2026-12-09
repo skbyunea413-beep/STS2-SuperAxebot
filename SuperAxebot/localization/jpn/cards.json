@@ -251,5 +251,7 @@
   "SUPERAXEBOT-CUBE_ARM_PART_CARD.title": "キューブアーム",
   "SUPERAXEBOT-CUBE_ARM_PART_CARD.description": "[blue]アンコモンパーツ[/blue]\nキューベックスをまるごと付けた腕。\nすべての[gold]防御[/gold]に適用。",
   "SUPERAXEBOT-CRUSHER_ARM_PART_CARD.title": "クラッシャーアーム",
-  "SUPERAXEBOT-CRUSHER_ARM_PART_CARD.description": "[blue]アンコモンパーツ[/blue]\nクラッシャーを付けた腕。\nすべての[gold]防御[/gold]に適用。"
+  "SUPERAXEBOT-CRUSHER_ARM_PART_CARD.description": "[blue]アンコモンパーツ[/blue]\nクラッシャーを付けた腕。\nすべての[gold]防御[/gold]に適用。",
+  "SUPERAXEBOT-BARGAIN_SALE.title": "バーゲンセール",
+  "SUPERAXEBOT-BARGAIN_SALE.description": "すべてのプレイヤーに[gold]在庫[/gold]{Stock:diff()}。"
 }

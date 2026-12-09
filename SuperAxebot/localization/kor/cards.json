@@ -251,5 +251,7 @@
   "SUPERAXEBOT-CUBE_ARM_PART_CARD.title": "큐브 팔",
   "SUPERAXEBOT-CUBE_ARM_PART_CARD.description": "[blue]고급 부품[/blue]\n큐브형 구조체를 통째로 단 팔.\n모든 [gold]수비[/gold]에 적용됩니다.",
   "SUPERAXEBOT-CRUSHER_ARM_PART_CARD.title": "압축 팔",
-  "SUPERAXEBOT-CRUSHER_ARM_PART_CARD.description": "[blue]고급 부품[/blue]\n분쇄자를 단 팔.\n모든 [gold]수비[/gold]에 적용됩니다."
+  "SUPERAXEBOT-CRUSHER_ARM_PART_CARD.description": "[blue]고급 부품[/blue]\n분쇄자를 단 팔.\n모든 [gold]수비[/gold]에 적용됩니다.",
+  "SUPERAXEBOT-BARGAIN_SALE.title": "바겐 세일",
+  "SUPERAXEBOT-BARGAIN_SALE.description": "모든 플레이어에게 [gold]재고[/gold] {Stock:diff()}."
 }

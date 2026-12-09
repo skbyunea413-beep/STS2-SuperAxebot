@@ -251,5 +251,7 @@
   "SUPERAXEBOT-CUBE_ARM_PART_CARD.title": "Cube Arm",
   "SUPERAXEBOT-CUBE_ARM_PART_CARD.description": "[blue]Uncommon Part[/blue]\nAn arm carrying a whole Cubex Construct.\nApplies to every [gold]Defend[/gold].",
   "SUPERAXEBOT-CRUSHER_ARM_PART_CARD.title": "Crusher Arm",
-  "SUPERAXEBOT-CRUSHER_ARM_PART_CARD.description": "[blue]Uncommon Part[/blue]\nAn arm carrying the Crusher.\nApplies to every [gold]Defend[/gold]."
+  "SUPERAXEBOT-CRUSHER_ARM_PART_CARD.description": "[blue]Uncommon Part[/blue]\nAn arm carrying the Crusher.\nApplies to every [gold]Defend[/gold].",
+  "SUPERAXEBOT-BARGAIN_SALE.title": "Bargain Sale",
+  "SUPERAXEBOT-BARGAIN_SALE.description": "ALL players [gold]Stock[/gold] {Stock:diff()}."
 }

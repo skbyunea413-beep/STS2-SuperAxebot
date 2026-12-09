@@ -251,5 +251,7 @@
   "SUPERAXEBOT-CUBE_ARM_PART_CARD.title": "方柱臂",
   "SUPERAXEBOT-CUBE_ARM_PART_CARD.description": "[blue]罕见部件[/blue]\n装有整个方柱构装体的机械臂。\n作用于所有[gold]防御[/gold]。",
   "SUPERAXEBOT-CRUSHER_ARM_PART_CARD.title": "碾碎爪臂",
-  "SUPERAXEBOT-CRUSHER_ARM_PART_CARD.description": "[blue]罕见部件[/blue]\n装有碾碎爪的机械臂。\n作用于所有[gold]防御[/gold]。"
+  "SUPERAXEBOT-CRUSHER_ARM_PART_CARD.description": "[blue]罕见部件[/blue]\n装有碾碎爪的机械臂。\n作用于所有[gold]防御[/gold]。",
+  "SUPERAXEBOT-BARGAIN_SALE.title": "大甩卖",
+  "SUPERAXEBOT-BARGAIN_SALE.description": "所有玩家[gold]库存[/gold]{Stock:diff()}。"
 }

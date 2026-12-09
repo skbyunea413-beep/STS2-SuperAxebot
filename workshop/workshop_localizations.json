@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.22 - Multiplayer Stability & Co-op Start Polish! 1) Single-Player-Only Axebot Events & Rest Site Workshop: Disabled all 5 Axebot-exclusive events and the Rest Site Modify screen in multiplayer runs to eliminate co-op desyncs and keep '?' rooms fair for non-Axebot teammates. 2) Co-op Starting Arms: In multiplayer runs, Axebot now starts with 1 random Strike arm and 1 random Defend arm automatically granted and docked from Floor 1 (deterministically synced via per-player Rewards RNG)."
+      "changeNote": "v0.1.23 - New Multiplayer-Only Card: Bargain Sale! Added a new Uncommon Multiplayer-Only Skill card: Bargain Sale (1 Energy, Exhaust) — ALL players Stock 12 (16+), complete with custom STS2-style card artwork and 4-language localization."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.22 - 멀티플레이 안정성 개선 & 멀티 시작 팔 기본 장착! 1) 전용 이벤트 5종 & 휴식처 개조실 싱글 전용화: 멀티플레이에서 동기화 어긋남(디싱크)과 타 캐릭터 동료의 보상 손실을 방지하기 위해 잘라봇 전용 이벤트 5종과 휴식처 개조 화면을 멀티에서는 비활성화했습니다. 2) 멀티 시작 팔 2종 자동 장착: 멀티플레이 런 시작 시 잘라봇이 랜덤 타격 팔 1종 + 랜덤 수비 팔 1종을 바로 장착한 상태로 1층부터 시작합니다 (플레이어별 Rewards RNG로 완전 동기화)."
+      "changeNote": "v0.1.23 - 신규 멀티 전용 카드 「바겐 세일」 추가! 고급(Uncommon) 멀티플레이 전용 스킬 카드 「바겐 세일」(비용 1, 소멸 — 모든 플레이어에게 재고 12 / 강화 시 16)을 전용 일러스트와 4개국어 번역과 함께 추가했습니다."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.22 - 多人联机稳定性优化 & 联机开局双臂装配！ 1) 专属事件与营火改装工坊改为单人限定：在多人联机模式中禁用全部 5 个巨斧机器人专属事件以及营火改装界面，彻底消除联机不同步（Desync）风险并避免影响其他角色队友的事件体验。 2) 联机开局自动装备双臂：在多人联机开局时，巨斧机器人将直接随机获得并自动装配 1 个打击机械臂 + 1 个防御机械臂（通过确定性 Rewards RNG 保证全员同步）。"
+      "changeNote": "v0.1.23 - 新增联机限定卡牌「大甩卖」！ 新增罕见联机限定技能牌「大甩卖」（1 费，消耗 — 所有玩家库存 12 / 升级后 16），附带专属卡面立绘与四国语言本地化。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.22 - マルチプレイ安定化＆マルチ開始時アーム自動装備！ 1) 専用イベント5種と休憩所「改造」画面をソロ限定化：マルチプレイでの同期ズレ（デシンク）や他キャラ仲間への影響を防ぐため、マルチでは専用イベント5種と休憩所改造画面を無効化しました。 2) マルチ開始時アーム2種を自動装備：マルチプレイ開始時、ランダムなストライク用アーム1種＋防御用アーム1種を最初から両腕に装備した状態でスタートします（プレイヤー別Rewards RNGで完全同期）。"
+      "changeNote": "v0.1.23 - マルチプレイ専用新カード「バーゲンセール」追加！ アンコモンのマルチプレイ専用スキルカード「バーゲンセール」（コスト1・廃棄 — すべてのプレイヤーに在庫12／強化時16）を専用イラスト・4言語対応で追加しました。"
     }
   ]
 }
