@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.17 - Barrier Turn-Start Bug Fix, Strike=Defend Preview Fix & Barrier +1 Buff! Bug Fixes: (1) Fixed Barrier expiring right after start-of-turn powers triggered — Absolute Domain and Iron Fortress now properly keep their start-of-turn Barrier every turn (and Field Converter still converts expiring Barrier into Block after Block clears). (2) Fixed Strike=Defend and vanilla-enchanted Strike/Defend cards not reflecting unattached docked arm Damage/Block bonuses in Deck, Inspect, and preview descriptions. Balance: +1 Barrier across core Barrier cards — Barrier Strike 5(7+)->6(8+), Emergency Evade 6(9+)->7(10+), Barrier Defend 8(11+)->9(12+), Absolute Barrier 14(18+)->15(19+), Phase Leap 10(14+)->11(15+), Iron Fortress 5->6."
+      "changeNote": "v0.1.18 - Infinite Factory Buff & Companion Card Text Polish! Balance: Infinite Factory — removed the once-per-turn limit; now triggers every time your companion is destroyed (immediately gain Stock 8 and add 1 Scrap into your Hand). UX/Text Polish (All 4 Languages): Simplified redundant 'If your companion is alive' wording across 13 companion cards, Tusk Arm, and Combine Protocol for cleaner readability (while preserving conditional wording on Synchro Kick, Field Reinforce, and Emergency Output)."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.17 - 배리어 턴 시작 버그 수정, 타격=수비 설명창 수정 및 배리어 +1 상향! 버그 수정: (1) 턴 시작 배리어 소멸 시점이 절대 영역/철벽 요새의 배리어 전개 직후에 돌아 생성되자마자 사라지던 버그 수정 (역장 변환기의 방어도 변환도 정상 유지). (2) 타격=수비 및 바닐라 인챈트가 붙은 타격/수비 카드가 덱/확대 설명창/프리뷰에서 공존 중인 팔 파츠의 피해/방어도 보너스를 누락하던 표시 버그 수정. 밸런스: 배리어 카드 6종 수치 +1 상향 — 방벽 타격 5(7+)→6(8+), 긴급 회피 6(9+)→7(10+), 배리어 전개 8(11+)→9(12+), 절대 방벽 14(18+)→15(19+), 위상 도약 10(14+)→11(15+), 철벽 요새 5→6."
+      "changeNote": "v0.1.18 - 무한 공장 상향 및 동료 카드 문구 정리! 밸런스: 무한 공장 — '턴당 1회' 제한을 제거해 동료가 파괴될 때마다 즉시 재고 8과 고철 1장을 얻도록 상향했습니다. 문구 정리 (4개 언어): 동료가 행동 주체인 카드 13종·엄니 팔·합체 프로토콜 파워에서 불필요한 '동료가 살아있다면' 표현을 제거해 설명창을 훨씬 간결하게 다듬었습니다 (조건부인 싱크로 킥·현장 증원·비상 출력은 유지)."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.17 - 屏障回合开始 Bug 修复、打击=防御预览修复与屏障 +1 加强！ 问题修复：(1) 修复屏障在回合开始时的消失时机晚于「绝对领域」「铁壁要塞」触发，导致新展开的屏障被立即清除的问题（力场转换器的格挡转换同样正常保留）。 (2) 修复「打击=防御」及带有原版附魔的打击/防御牌在牌组、放大查看与预览界面中未汇总未附着机械臂的伤害/格挡加成的问题。 平衡调整：6 张核心屏障牌数值 +1——壁垒打击 5(7+)→6(8+)、紧急回避 6(9+)→7(10+)、屏障防御 8(11+)→9(12+)、绝对壁垒 14(18+)→15(19+)、相位跃迁 10(14+)→11(15+)、铁壁要塞 5→6。"
+      "changeNote": "v0.1.18 - 无限工厂加强与同伴牌文本精简！ 平衡调整：无限工厂——移除「每回合限1次」限制，现在每当同伴被摧毁时都会立即获得库存8并将1张废铁加入手牌。 文本优化（4种语言）：精简了13张同伴牌、獠牙臂与合体协议能力中冗余的「如果同伴存活」表述，使卡牌说明更清晰简洁（保留同步飞踢、现场增援与紧急输出的条件说明）。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.17 - バリアのターン開始時不具合修正・ストライク=防御の表示修正・バリア+1強化！ 不具合修正：(1) ターン開始時のバリア解除が「絶対領域」「鉄壁要塞」のバリア展開直後に走って即座に消えていた不具合を修正（力場変換機のブロック変換も正常に維持）。 (2) 「ストライク=防御」やバニラエンチャント付きストライク/防御で、デッキ画面・拡大表示・プレビュー時に共存アームのダメージ/ブロック加算が反映されなかった表示不具合を修正。 バランス調整：主要バリアカード6種を+1強化——バリアストライク 5(7+)→6(8+)、緊急回避 6(9+)→7(10+)、バリア防御 8(11+)→9(12+)、絶対防壁 14(18+)→15(19+)、位相跳躍 10(14+)→11(15+)、鉄壁要塞 5→6。"
+      "changeNote": "v0.1.18 - 無限工場の強化＆相棒カードテキスト整理！ バランス調整：無限工場——「1ターンに1回」制限を撤廃し、相棒が破壊されるたびに即座に在庫8とスクラップ1枚を得られるようになりました。 テキスト改善（4言語）：相棒が行動主体となるカード13種・牙アーム・合体プロトコルから冗長な「相棒が生存中の場合」を整理し、説明文を読みやすく統一しました（条件判定が必要なシンクロキック・現場増援・非常出力は維持）。"
     }
   ]
 }

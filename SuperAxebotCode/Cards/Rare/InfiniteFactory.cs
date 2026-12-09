@@ -8,7 +8,7 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>무한 공장 (Infinite Factory): Once per turn, when your companion is destroyed, immediately Stock 8 and add 1 Scrap into your Hand.</summary>
+/// <summary>무한 공장 (Infinite Factory): Whenever your companion is destroyed, immediately Stock 8 and add 1 Scrap into your Hand.</summary>
 public sealed class InfiniteFactory() : SuperAxebotCard(3, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

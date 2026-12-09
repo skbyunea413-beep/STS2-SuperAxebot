@@ -12,34 +12,22 @@ using SuperAxebot.SuperAxebotCode.Companions;
 
 namespace SuperAxebot.SuperAxebotCode.Powers;
 
-/// <summary>무한 공장 (Infinite Factory): Once per turn, when your companion is destroyed, immediately Stock 8 and add 1 Scrap into your Hand.</summary>
+/// <summary>무한 공장 (Infinite Factory): Whenever your companion is destroyed, immediately Stock 8 and add 1 Scrap into your Hand.</summary>
 public sealed class InfiniteFactoryPower : SuperAxebotPower, IAxebotAfterDeathListener
 {
     public const int RespawnStock = 8;
 
     private bool _respawning;
-    private bool _triggeredThisTurn;
 
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [StockCmd.HoverTip(), HoverTipFactory.FromCard<Scrap>()];
 
-    public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants,
-        ICombatState combatState)
-    {
-        if (side == Owner.Side)
-        {
-            _triggeredThisTurn = false;
-        }
-
-        return Task.CompletedTask;
-    }
-
     public async Task OnCreatureDiedAsync(PlayerChoiceContext choiceContext, Creature creature,
         bool wasRemovalPrevented, float deathAnimLength)
     {
-        if (_respawning || _triggeredThisTurn || !CombatManager.Instance.IsInProgress
+        if (_respawning || !CombatManager.Instance.IsInProgress
             || CombatManager.Instance.IsOverOrEnding || Owner.Player == null || !Owner.IsAlive)
         {
             return;
@@ -51,7 +39,6 @@ public sealed class InfiniteFactoryPower : SuperAxebotPower, IAxebotAfterDeathLi
         }
 
         _respawning = true;
-        _triggeredThisTurn = true;
         try
         {
             Flash();
