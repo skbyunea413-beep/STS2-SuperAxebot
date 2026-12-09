@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.25 - Balance Tuning: Field Reinforce. Adjusted Field Reinforce Stock amount from 12 (16+) to 10 (12+) while keeping its +1 Strength bonus when your companion is already alive."
+      "changeNote": "v0.1.26 - Hotfix: Stinger Arm & Spike Arm on AoE Strikes! Fixed Stinger Arm (Poison) and Spike Arm (Vulnerable) not triggering when playing non-targeted AoE Strike cards such as Black Hole Strike, Spin Strike, or Joint Sweep. They now properly apply their debuffs to all living enemies hit by AoE Strikes."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.25 - 밸런스 조정: 현장 증원. 현장 증원의 재고량을 12 (강화 16) → 10 (강화 12)으로 하향 조정했습니다 (동료 생존 시 영구 힘 +1 효과는 유지)."
+      "changeNote": "v0.1.26 - 핫픽스: 광역 타격 카드에서 독침 팔·스파이크 팔 미발동 버그 수정! 블랙홀 타격, 회전 타격, 합동 소탕 등 대상을 지정하지 않는 전체 공격 타격 카드를 사용할 때 독침 팔(독)과 스파이크 팔(취약) 효과가 발동하지 않던 문제를 수정했습니다. 이제 광역 타격 시 살아있는 모든 적에게 정상 부여됩니다."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.25 - 平衡性调整：战地增援。 将「战地增援」的库存量由 12（升级 16）调整为 10（升级 12），同伴已存活时获得 +1 力量的效果保持不变。"
+      "changeNote": "v0.1.26 - 热修复：修复毒刺臂与尖刺臂在群体打击牌下不触发的问题！ 修复了使用黑洞打击、旋风打击、联合清扫等不指定单个目标的全体打击牌时，毒刺臂（中毒）和尖刺臂（易伤）未生效的 Bug，现在会对所有存活敌人正常施加减益效果。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.25 - バランス調整：現地増援。 「現地増援」の在庫量を12（強化時16）から10（強化時12）へ下方調整しました（相棒生存時の筋力+1効果は維持）。"
+      "changeNote": "v0.1.26 - ホットフィックス：全体攻撃ストライクでの毒針アーム・スパイクアーム不具合修正！ ブラックホールストライクやスピンストライクなど、単体対象を指定しない全体攻撃のストライクカード使用時に、毒針アーム（毒）およびスパイクアーム（弱体）が付与されなかった不具合を修正しました。全体攻撃時は生存中の全ての敵へ正常に付与されます。"
     }
   ]
 }

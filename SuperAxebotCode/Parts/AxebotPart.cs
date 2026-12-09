@@ -1,5 +1,6 @@
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Models;
 using SuperAxebot.SuperAxebotCode.Cards.Basic;
 using SuperAxebot.SuperAxebotCode.Extensions;
@@ -75,5 +76,37 @@ public abstract class AxebotPart : CustomEnchantmentModel
     /// <summary>Called on the old part just before another part takes its place.</summary>
     public virtual void OnDetach()
     {
+    }
+
+    /// <summary>
+    /// Resolves the living enemy target(s) hit by a Strike play so target-based arms (Stinger, Spike) also apply
+    /// properly on AoE Strikes (e.g. Black Hole Strike, Spin Strike, Joint Sweep) where <c>cardPlay.Target</c> is null.
+    /// </summary>
+    protected IReadOnlyList<Creature> ResolveAttackTargets(CardPlay? cardPlay)
+    {
+        if (cardPlay?.Target is { IsAlive: true } aimed)
+        {
+            return [aimed];
+        }
+
+        if (cardPlay?.Target != null)
+        {
+            return [];
+        }
+
+        List<Creature> alive = Card.Owner.Creature.CombatState?.HittableEnemies
+            .Where(enemy => enemy.IsAlive)
+            .ToList() ?? [];
+        if (alive.Count == 0)
+        {
+            return [];
+        }
+
+        if (Card.TargetType == TargetType.AllEnemies)
+        {
+            return alive;
+        }
+
+        return [alive[Card.Owner.RunState.Rng.CombatTargets.NextInt(alive.Count)]];
     }
 }

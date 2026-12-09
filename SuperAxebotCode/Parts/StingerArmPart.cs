@@ -1,5 +1,6 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models.Powers;
@@ -22,7 +23,7 @@ public sealed class StingerArmPart : AxebotPart
 
     public override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay? cardPlay)
     {
-        if (cardPlay?.Target is { IsAlive: true } target)
+        foreach (Creature target in ResolveAttackTargets(cardPlay))
         {
             await PowerCmd.Apply<PoisonPower>(choiceContext, target, Venom, Card.Owner.Creature, Card);
         }
