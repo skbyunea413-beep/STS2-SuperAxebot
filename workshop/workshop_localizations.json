@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.19 - Scrap Archetype & Tempo Buff Pass (6 Cards)! Scrap Pocket: Damage 2(3+) -> 8 per Exhausted Scrap moved, and Upgrade now grants Retain. Emergency Recall: Now moves all Exhausted Scrap directly into your Hand (overflow goes to Discard as usual). Scrap Cleanse: Transform is now optional (up to 1 / 2+ cards in your Draw Pile, keeping Stock 4/6+). Boot Up: Now draws 1 card after shuffling 2(3+) Scrap into your Draw Pile. Incinerate: Reworked to gain 3(4+) Plating and Transform 1 card in your Hand into Scrap. Arm Overclock: Now Innate."
+      "changeNote": "v0.1.20 - Hotfix: Cube Arm Combat Display Fix! Fixed Cube Arm (Cubex Construct graft) not displaying properly in combat because ArmGraftMount was missing Spine skin composition (moss1 + circleeye) used by the Cubex Construct rig."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.19 - 고철 아키타입 & 초반 템포 대폭 상향 (카드 6종)! 고철 주머니: 소멸 고철당 피해 2(3+) → 8 상향, 강화 시 보존(Retain) 부여. 긴급 회수: 소멸된 카드 더미의 모든 고철을 이제 손으로 직접 가져옵니다 (손 초과분은 버린 더미로 이동). 고철 정화: 뽑을 더미 변화가 최대 1(2+)장 '선택'형으로 변경 (재고 4/6+ 유지). 시동: 고철 2(3+)장을 섞어 넣은 뒤 카드 1장 뽑기 후발동 추가. 폐기 소각: 판금 3(4+) 획득 + 손의 카드 1장 고철로 변화로 리워크. 팔 오버클럭: 선천성(Innate) 추가."
+      "changeNote": "v0.1.20 - 핫픽스: 큐브 팔 전투 중 표시 버그 수정! 전투용 팔 마운트(ArmGraftMount)에서 큐브 팔(Cubex Construct)의 Spine 스킨 조합(moss1 + circleeye) 적용이 누락되어 전투 중 정상 표시되지 않던 문제를 수정했습니다."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.19 - 废铁流派与前期节奏加强（6张卡牌）！ 废铁口袋：每张消耗牌堆的废铁伤害 2(3+) → 8，升级改为获得「保留」。 紧急回收：现在将消耗牌堆中的所有废铁直接置入手牌（超出上限按惯例进入弃牌堆）。 废铁净化：抽牌堆变化改为可选最多 1(2+) 张（保留库存 4/6+）。 启动：洗入 2(3+) 张废铁后追加抽 1 张牌。 废料焚烧：重做为获得 3(4+) 层覆甲，并将手牌中 1 张牌变化为废铁。 臂部超频：新增「固有」。"
+      "changeNote": "v0.1.20 - 热修复：修复方柱臂在战斗中无法正常显示的问题！ 修复了战斗机械臂挂载组件（ArmGraftMount）遗漏方柱构装体 Spine 皮肤组合（moss1 + circleeye）加载，导致方柱臂在战斗中显示异常的 Bug。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.19 - スクラップ軸＆序盤テンポ強化（カード6種）！ スクラップポケット：廃棄札のスクラップ1枚ごとのダメージ 2(3+) → 8 に強化、アップグレードで「保留」付与。 緊急回収：廃棄札のスクラップをすべて直接手札に加えるよう変更（上限超過分は捨て札へ）。 スクラップ浄化：山札の変化を最大 1(2+)枚の任意選択に変更（在庫 4/6+ は維持）。 起動：スクラップ 2(3+)枚を山札に混ぜた後、カードを1枚引く効果を追加。 廃棄焼却：プレート 3(4+) を獲得＋手札のカード1枚をスクラップに変化へリワーク。 アームオーバークロック：「天賦」を追加。"
+      "changeNote": "v0.1.20 - ホットフィックス：キューブアームの戦闘中表示不具合を修正！ 戦闘用の腕マウント（ArmGraftMount）でキューブアーム（Cubex Construct）のSpineスキン適用（moss1 + circleeye）が抜けていたため、戦闘中に正しく表示されなかった不具合を修正しました。"
     }
   ]
 }

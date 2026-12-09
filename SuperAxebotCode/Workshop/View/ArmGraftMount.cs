@@ -181,6 +181,21 @@ public sealed class ArmGraftMount
             return;
         }
 
+        if (graft.Skins is { Length: > 0 } skins && skeleton.Call("get_data").AsGodotObject() is { } data
+            && donor.Call("new_skin", "graft").AsGodotObject() is { } worn)
+        {
+            foreach (string skin in skins)
+            {
+                if (data.Call("find_skin", skin).AsGodotObject() is { } part)
+                {
+                    worn.Call("add_skin", part);
+                }
+            }
+
+            skeleton.Call("set_skin", worn);
+            skeleton.Call("set_slots_to_setup_pose");
+        }
+
         GodotObject[] slots = skeleton.Call(Method.GetSlots).AsGodotArray().Select(slot => slot.AsGodotObject()).ToArray();
         (string Slot, string? Drawing)[] wanted = graft.Slots
             .Select(name => name.Split('=') is [var slot, var drawing] ? (slot, drawing) : (name, (string?)null))
