@@ -7,7 +7,6 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Acts;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Runs;
@@ -31,8 +30,6 @@ public sealed class BootlegDiscMachine : SuperAxebotEvent
 
     protected override string FallbackVanillaPortrait => "infested_automaton";
 
-    public override ActModel[] Acts => [ModelDb.Act<Hive>(), ModelDb.Act<Glory>()];
-
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new HpLossVar(16m),
@@ -42,7 +39,7 @@ public sealed class BootlegDiscMachine : SuperAxebotEvent
 
     public override bool IsAllowed(IRunState runState)
     {
-        if (!base.IsAllowed(runState))
+        if (!base.IsAllowed(runState) || runState.CurrentActIndex < 1)
         {
             return false;
         }

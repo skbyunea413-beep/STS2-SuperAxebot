@@ -5,7 +5,6 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Acts;
 using MegaCrit.Sts2.Core.Odds;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
@@ -23,8 +22,6 @@ namespace SuperAxebot.SuperAxebotCode.Events;
 public sealed class DeadStock : SuperAxebotEvent
 {
     protected override string FallbackVanillaPortrait => "trash_heap";
-
-    public override ActModel[] Acts => [ModelDb.Act<Overgrowth>(), ModelDb.Act<Underdocks>()];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

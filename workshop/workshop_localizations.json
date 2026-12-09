@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.23 - New Multiplayer-Only Card: Bargain Sale! Added a new Uncommon Multiplayer-Only Skill card: Bargain Sale (1 Energy, Exhaust) — ALL players Stock 12 (16+), complete with custom STS2-style card artwork and 4-language localization."
+      "changeNote": "v0.1.24 - Custom Map Mod Event Compatibility! Converted Bootleg Disc Machine (Act 2+) and Dead Stock (Act 1) from vanilla map-bound events to shared events filtered by CurrentActIndex so they appear naturally on custom map mods (Honeycomb Furnace remains Hive-specific for thematic reasons)."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.23 - 신규 멀티 전용 카드 「바겐 세일」 추가! 고급(Uncommon) 멀티플레이 전용 스킬 카드 「바겐 세일」(비용 1, 소멸 — 모든 플레이어에게 재고 12 / 강화 시 16)을 전용 일러스트와 4개국어 번역과 함께 추가했습니다."
+      "changeNote": "v0.1.24 - 커스텀 맵 모드 이벤트 호환 개선! 불법 디스크 자판기(2막 이상)와 악성재고(1막)를 특정 바닐라 맵 고정에서 CurrentActIndex(막 기준) 공용 이벤트로 전환하여 커스텀 맵 모드에서도 정상 등장하도록 개선했습니다 (벌집이 된 용광로는 테마상 벌집 맵 전용 유지)."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.23 - 新增联机限定卡牌「大甩卖」！ 新增罕见联机限定技能牌「大甩卖」（1 费，消耗 — 所有玩家库存 12 / 升级后 16），附带专属卡面立绘与四国语言本地化。"
+      "changeNote": "v0.1.24 - 自定义地图模组事件兼容性优化！ 将「盗版光盘贩卖机」（第 2 幕及以后）与「积压库存」（第 1 幕）从绑定原版地图改为按 CurrentActIndex（幕数）判定的共享事件，使其在各类自定义地图模组中也能正常出现（蜂巢熔炉因主题原因保持蜂巢地图限定）。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.23 - マルチプレイ専用新カード「バーゲンセール」追加！ アンコモンのマルチプレイ専用スキルカード「バーゲンセール」（コスト1・廃棄 — すべてのプレイヤーに在庫12／強化時16）を専用イラスト・4言語対応で追加しました。"
+      "changeNote": "v0.1.24 - カスタムマップMOD向けイベント互換性改善！ 「海賊版ディスク自販機」（第2幕以降）と「不良在庫」（第1幕）をバニラマップ固定からCurrentActIndex（幕基準）の共有イベントへ変更し、カスタムマップMODでも自然に出現するようにしました（蜂の巣炉はテーマ上ハイヴ限定を維持）。"
     }
   ]
 }
