@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.18 - Infinite Factory Buff & Companion Card Text Polish! Balance: Infinite Factory — removed the once-per-turn limit; now triggers every time your companion is destroyed (immediately gain Stock 8 and add 1 Scrap into your Hand). UX/Text Polish (All 4 Languages): Simplified redundant 'If your companion is alive' wording across 13 companion cards, Tusk Arm, and Combine Protocol for cleaner readability (while preserving conditional wording on Synchro Kick, Field Reinforce, and Emergency Output)."
+      "changeNote": "v0.1.19 - Scrap Archetype & Tempo Buff Pass (6 Cards)! Scrap Pocket: Damage 2(3+) -> 8 per Exhausted Scrap moved, and Upgrade now grants Retain. Emergency Recall: Now moves all Exhausted Scrap directly into your Hand (overflow goes to Discard as usual). Scrap Cleanse: Transform is now optional (up to 1 / 2+ cards in your Draw Pile, keeping Stock 4/6+). Boot Up: Now draws 1 card after shuffling 2(3+) Scrap into your Draw Pile. Incinerate: Reworked to gain 3(4+) Plating and Transform 1 card in your Hand into Scrap. Arm Overclock: Now Innate."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.18 - 무한 공장 상향 및 동료 카드 문구 정리! 밸런스: 무한 공장 — '턴당 1회' 제한을 제거해 동료가 파괴될 때마다 즉시 재고 8과 고철 1장을 얻도록 상향했습니다. 문구 정리 (4개 언어): 동료가 행동 주체인 카드 13종·엄니 팔·합체 프로토콜 파워에서 불필요한 '동료가 살아있다면' 표현을 제거해 설명창을 훨씬 간결하게 다듬었습니다 (조건부인 싱크로 킥·현장 증원·비상 출력은 유지)."
+      "changeNote": "v0.1.19 - 고철 아키타입 & 초반 템포 대폭 상향 (카드 6종)! 고철 주머니: 소멸 고철당 피해 2(3+) → 8 상향, 강화 시 보존(Retain) 부여. 긴급 회수: 소멸된 카드 더미의 모든 고철을 이제 손으로 직접 가져옵니다 (손 초과분은 버린 더미로 이동). 고철 정화: 뽑을 더미 변화가 최대 1(2+)장 '선택'형으로 변경 (재고 4/6+ 유지). 시동: 고철 2(3+)장을 섞어 넣은 뒤 카드 1장 뽑기 후발동 추가. 폐기 소각: 판금 3(4+) 획득 + 손의 카드 1장 고철로 변화로 리워크. 팔 오버클럭: 선천성(Innate) 추가."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.18 - 无限工厂加强与同伴牌文本精简！ 平衡调整：无限工厂——移除「每回合限1次」限制，现在每当同伴被摧毁时都会立即获得库存8并将1张废铁加入手牌。 文本优化（4种语言）：精简了13张同伴牌、獠牙臂与合体协议能力中冗余的「如果同伴存活」表述，使卡牌说明更清晰简洁（保留同步飞踢、现场增援与紧急输出的条件说明）。"
+      "changeNote": "v0.1.19 - 废铁流派与前期节奏加强（6张卡牌）！ 废铁口袋：每张消耗牌堆的废铁伤害 2(3+) → 8，升级改为获得「保留」。 紧急回收：现在将消耗牌堆中的所有废铁直接置入手牌（超出上限按惯例进入弃牌堆）。 废铁净化：抽牌堆变化改为可选最多 1(2+) 张（保留库存 4/6+）。 启动：洗入 2(3+) 张废铁后追加抽 1 张牌。 废料焚烧：重做为获得 3(4+) 层覆甲，并将手牌中 1 张牌变化为废铁。 臂部超频：新增「固有」。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.18 - 無限工場の強化＆相棒カードテキスト整理！ バランス調整：無限工場——「1ターンに1回」制限を撤廃し、相棒が破壊されるたびに即座に在庫8とスクラップ1枚を得られるようになりました。 テキスト改善（4言語）：相棒が行動主体となるカード13種・牙アーム・合体プロトコルから冗長な「相棒が生存中の場合」を整理し、説明文を読みやすく統一しました（条件判定が必要なシンクロキック・現場増援・非常出力は維持）。"
+      "changeNote": "v0.1.19 - スクラップ軸＆序盤テンポ強化（カード6種）！ スクラップポケット：廃棄札のスクラップ1枚ごとのダメージ 2(3+) → 8 に強化、アップグレードで「保留」付与。 緊急回収：廃棄札のスクラップをすべて直接手札に加えるよう変更（上限超過分は捨て札へ）。 スクラップ浄化：山札の変化を最大 1(2+)枚の任意選択に変更（在庫 4/6+ は維持）。 起動：スクラップ 2(3+)枚を山札に混ぜた後、カードを1枚引く効果を追加。 廃棄焼却：プレート 3(4+) を獲得＋手札のカード1枚をスクラップに変化へリワーク。 アームオーバークロック：「天賦」を追加。"
     }
   ]
 }

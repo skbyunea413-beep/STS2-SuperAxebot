@@ -7,7 +7,7 @@ using SuperAxebot.SuperAxebotCode.Cards.Token;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>긴급 회수 (Emergency Recall): Shuffle all Scrap from your Exhaust Pile into your Draw Pile. Exhaust. (0+ cost)</summary>
+/// <summary>긴급 회수 (Emergency Recall): Move all Scrap from your Exhaust Pile into your Hand. Exhaust. (0+ cost)</summary>
 public sealed class EmergencyRecall() : SuperAxebotCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
@@ -23,7 +23,7 @@ public sealed class EmergencyRecall() : SuperAxebotCard(1, CardType.Skill, CardR
             return;
         }
 
-        await CardPileCmd.Add(scraps, PileType.Draw, CardPilePosition.Random);
+        await CardPileCmd.Add(scraps, PileType.Hand);
     }
 
     protected override void OnUpgrade()

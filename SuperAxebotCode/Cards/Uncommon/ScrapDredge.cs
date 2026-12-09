@@ -17,7 +17,7 @@ namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 /// <summary>
 /// 고철 주머니 (Scrap Pocket; 부품 인양 / Scrap Dredge until 2026-12-08, and still so named in code and in its id,
 /// which saves keep): 1-cost Uncommon Attack — Move all Scrap from your Exhaust Pile to your Discard Pile,
-/// then deal 2 (3+) damage to a single enemy for each Scrap moved (multi-hit). The show is
+/// then deal 8 damage to a single enemy for each Scrap moved (multi-hit). Upgrade adds Retain. The show is
 /// <see cref="AxebotMoveCmd.ScrapPouch"/>: the scrap is dug out of the furnace and thrown, a piece for each hit.
 /// </summary>
 public sealed class ScrapDredge() : SuperAxebotCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
@@ -29,7 +29,7 @@ public sealed class ScrapDredge() : SuperAxebotCard(1, CardType.Attack, CardRari
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(2m, ValueProp.Move),
+        new DamageVar(8m, ValueProp.Move),
         new CalculationBaseVar(0m),
         new CalculationExtraVar(1m),
         new CalculatedVar(CalculatedHitsKey).WithMultiplier((CardModel card, Creature? _) =>
@@ -82,6 +82,6 @@ public sealed class ScrapDredge() : SuperAxebotCard(1, CardType.Attack, CardRari
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(1m);
+        AddKeyword(CardKeyword.Retain);
     }
 }

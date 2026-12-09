@@ -8,7 +8,7 @@ using SuperAxebot.SuperAxebotCode.Cards.Token;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Basic;
 
-/// <summary>시동 (Boot Up): 0-cost Uncommon Skill — Shuffle 2 (3+) Scrap into your Draw Pile.</summary>
+/// <summary>시동 (Boot Up): 0-cost Uncommon Skill — Shuffle 2 (3+) Scrap into your Draw Pile, then draw 1 card.</summary>
 public sealed class BootUp() : SuperAxebotCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
@@ -32,6 +32,7 @@ public sealed class BootUp() : SuperAxebotCard(0, CardType.Skill, CardRarity.Unc
         }
 
         CardCmd.PreviewCardPileAdd(preview);
+        await CardPileCmd.Draw(choiceContext, 1m, Owner);
     }
 
     protected override void OnUpgrade()

@@ -5,18 +5,24 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 using SuperAxebot.SuperAxebotCode.Cards.Token;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>폐기 소각 (Incinerate): Transform 1 non-Eternal card in your Hand into Scrap and draw 1 (2+) card(s).</summary>
+/// <summary>폐기 소각 (Incinerate): Gain 3 (4+) Plating and Transform 1 non-Eternal card in your Hand into Scrap.</summary>
 public sealed class Incinerate() : SuperAxebotCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Scrap>()];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PlatingPower>(3m)];
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+        [HoverTipFactory.FromPower<PlatingPower>(), HoverTipFactory.FromCard<Scrap>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        await PowerCmd.Apply<PlatingPower>(choiceContext, Owner.Creature,
+            DynamicVars["PlatingPower"].BaseValue, Owner.Creature, this);
+
         IEnumerable<CardModel> picked = await CardSelectCmd.FromHand(
             choiceContext, Owner,
             new CardSelectorPrefs(CardSelectorPrefs.TransformSelectionPrompt, 1),
@@ -27,12 +33,10 @@ public sealed class Incinerate() : SuperAxebotCard(1, CardType.Skill, CardRarity
         {
             await CardCmd.TransformTo<Scrap>(card);
         }
-
-        await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Cards.UpgradeValueBy(1m);
+        DynamicVars["PlatingPower"].UpgradeValueBy(1m);
     }
 }
