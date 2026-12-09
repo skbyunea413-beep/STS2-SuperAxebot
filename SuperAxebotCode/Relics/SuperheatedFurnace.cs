@@ -141,9 +141,47 @@ public class SuperheatedFurnace : SuperAxebotRelic
         return true;
     }
 
+    public override Task AfterObtained()
+    {
+        // In multiplayer, Axebot-exclusive events, shop weapon packs, and the Rest Site workshop are disabled to
+        // keep co-op clean and desync-free. Grant and immediately dock 1 random Strike arm + 1 random Defend arm
+        // using deterministic per-player Rewards RNG so Axebot starts equipped from Floor 1.
+        if (GetType() == typeof(SuperheatedFurnace)
+            && Owner.RunState.Players.Count > 1
+            && OwnedParts.Count == 0)
+        {
+            GrantAndDockStartingSlot(PartSlot.Strike);
+            GrantAndDockStartingSlot(PartSlot.Defend);
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private void GrantAndDockStartingSlot(PartSlot slot)
+    {
+        List<AxebotPart> pool = PartInstaller.AllParts.Where(part => part.Slot == slot).ToList();
+        if (pool.Count == 0)
+        {
+            return;
+        }
+
+        int totalWeight = pool.Sum(part => part.OfferWeight);
+        int roll = Owner.PlayerRng.Rewards.NextInt(totalWeight);
+        int index = 0;
+        while (roll >= pool[index].OfferWeight)
+        {
+            roll -= pool[index].OfferWeight;
+            index++;
+        }
+
+        AxebotPart gained = pool[index];
+        AddPart(gained);
+        PartInstaller.Dock(Owner, slot, gained);
+    }
+
     public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)
     {
-        if (player != Owner)
+        if (player != Owner || player.RunState.Players.Count > 1)
         {
             return false;
         }

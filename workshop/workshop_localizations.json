@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.21 - Modded Boss Disc Fallback & Workshop Head Pagination! 1) Custom Map Mod Compatibility: Defeating a non-vanilla Act 1 or Act 2 boss now grants a random unowned vanilla Boss Disc from that act's pool (with the full Weapon Get sequence). 2) Workshop Head Tab Pagination: Added clean page navigation (◀ 1 / 2 ▶ and mouse wheel support) so having more than 12 unlocked heads no longer overflows below the Workshop panel."
+      "changeNote": "v0.1.22 - Multiplayer Stability & Co-op Start Polish! 1) Single-Player-Only Axebot Events & Rest Site Workshop: Disabled all 5 Axebot-exclusive events and the Rest Site Modify screen in multiplayer runs to eliminate co-op desyncs and keep '?' rooms fair for non-Axebot teammates. 2) Co-op Starting Arms: In multiplayer runs, Axebot now starts with 1 random Strike arm and 1 random Defend arm automatically granted and docked from Floor 1 (deterministically synced via per-player Rewards RNG)."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.21 - 커스텀 맵 보스 디스크 폴백 & 개조실 뚝배기 페이지네이션! 1) 커스텀 맵/보스 모드 호환: 1막·2막에서 비공식(모드) 보스를 처치하면 해당 막 풀의 미보유 바닐라 보스 디스크 1종을 랜덤 지급합니다 (Weapon Get 연출 포함). 2) 개조실 뚝배기 탭 페이지 넘기기: 해금된 뚝배기가 12개를 넘어도 패널 아래로 삐져나오지 않도록 페이지 버튼(◀ 1 / 2 ▶)과 마우스 휠 넘김을 추가했습니다."
+      "changeNote": "v0.1.22 - 멀티플레이 안정성 개선 & 멀티 시작 팔 기본 장착! 1) 전용 이벤트 5종 & 휴식처 개조실 싱글 전용화: 멀티플레이에서 동기화 어긋남(디싱크)과 타 캐릭터 동료의 보상 손실을 방지하기 위해 잘라봇 전용 이벤트 5종과 휴식처 개조 화면을 멀티에서는 비활성화했습니다. 2) 멀티 시작 팔 2종 자동 장착: 멀티플레이 런 시작 시 잘라봇이 랜덤 타격 팔 1종 + 랜덤 수비 팔 1종을 바로 장착한 상태로 1층부터 시작합니다 (플레이어별 Rewards RNG로 완전 동기화)."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.21 - 自定义地图 Boss 光盘保底掉落 & 改装工坊头部换页功能！ 1) 地图/Boss 模组兼容：在第 1 幕或第 2 幕击败非官方（模组）Boss 时，现在会从对应幕数的原版 Boss 光盘池中随机发放 1 张未拥有的光盘（附完整 Weapon Get 演出）。 2) 改装工坊头部标签页分页：新增底部翻页按钮（◀ 1 / 2 ▶）与鼠标滚轮翻页，解决解锁超过 12 个头部外观时溢出面板底部的显示问题。"
+      "changeNote": "v0.1.22 - 多人联机稳定性优化 & 联机开局双臂装配！ 1) 专属事件与营火改装工坊改为单人限定：在多人联机模式中禁用全部 5 个巨斧机器人专属事件以及营火改装界面，彻底消除联机不同步（Desync）风险并避免影响其他角色队友的事件体验。 2) 联机开局自动装备双臂：在多人联机开局时，巨斧机器人将直接随机获得并自动装配 1 个打击机械臂 + 1 个防御机械臂（通过确定性 Rewards RNG 保证全员同步）。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.21 - MODマップボス用ディスクフォールバック＆改造室ヘッドページ切り替え！ 1) カスタムマップMOD対応：第1幕・第2幕で非公式（MOD）ボスを倒した際、その幕の未所持バニラ・ボスディスクからランダムに1枚獲得できるようにしました（Weapon Get演出付き）。 2) 改造室ヘッドタブのページ切り替え：解放済みヘッドが12個を超えてもパネルからはみ出さないよう、ページ送りボタン（◀ 1 / 2 ▶）とマウスホイール操作を追加しました。"
+      "changeNote": "v0.1.22 - マルチプレイ安定化＆マルチ開始時アーム自動装備！ 1) 専用イベント5種と休憩所「改造」画面をソロ限定化：マルチプレイでの同期ズレ（デシンク）や他キャラ仲間への影響を防ぐため、マルチでは専用イベント5種と休憩所改造画面を無効化しました。 2) マルチ開始時アーム2種を自動装備：マルチプレイ開始時、ランダムなストライク用アーム1種＋防御用アーム1種を最初から両腕に装備した状態でスタートします（プレイヤー別Rewards RNGで完全同期）。"
     }
   ]
 }

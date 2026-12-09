@@ -59,7 +59,7 @@ public sealed class ScrapHeadDealer : SuperAxebotEvent
     /// </summary>
     internal static bool ShouldForceNow(IRunState runState)
     {
-        if (runState.CurrentActIndex != 0 || !HasAxebotPlayer(runState))
+        if (runState.Players.Count != 1 || runState.CurrentActIndex != 0 || !HasAxebotPlayer(runState))
         {
             return false;
         }

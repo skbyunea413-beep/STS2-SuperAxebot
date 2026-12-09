@@ -32,7 +32,8 @@ public abstract class SuperAxebotEvent : CustomEventModel
     protected static bool HasAxebotPlayer(IRunState runState) =>
         runState.Players.Any(p => p.Character is AxebotCharacter || p.Relics.OfType<SuperheatedFurnace>().Any());
 
-    public override bool IsAllowed(IRunState runState) => HasAxebotPlayer(runState);
+    public override bool IsAllowed(IRunState runState) =>
+        runState.Players.Count == 1 && HasAxebotPlayer(runState);
 
     /// <summary>
     /// Builds an event option localization key using <c>Id.Entry</c> (which includes the mod prefix
