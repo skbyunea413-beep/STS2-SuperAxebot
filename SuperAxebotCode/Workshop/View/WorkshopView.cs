@@ -771,15 +771,25 @@ public sealed class WorkshopView
         // The wheel reaches here from whatever it was over (a wheel turn is passed up by buttons).
         Root.GuiInput += input =>
         {
-            if (Tab != WorkshopTab.Parts || input is not InputEventMouseButton { Pressed: true } click)
+            if (input is not InputEventMouseButton { Pressed: true } click)
             {
                 return;
             }
 
             int by = click.ButtonIndex switch { MouseButton.WheelUp => -1, MouseButton.WheelDown => 1, _ => 0 };
-            if (by != 0 && new Rect2(PanelPosition, PanelSize).HasPoint(_stage.GetLocalMousePosition()))
+            if (by == 0 || !new Rect2(PanelPosition, PanelSize).HasPoint(_stage.GetLocalMousePosition()))
+            {
+                return;
+            }
+
+            if (Tab == WorkshopTab.Parts)
             {
                 ScrollRows(by);
+                Root.AcceptEvent();
+            }
+            else if (Tab == WorkshopTab.Heads)
+            {
+                _headsPage.TurnPage(by);
                 Root.AcceptEvent();
             }
         };

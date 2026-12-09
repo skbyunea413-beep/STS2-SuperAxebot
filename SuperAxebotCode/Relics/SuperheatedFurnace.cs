@@ -198,7 +198,9 @@ public class SuperheatedFurnace : SuperAxebotRelic
             return Task.CompletedTask;
         }
 
-        if (BossDiscCatalog.MatchFromCombat(room) is { } disc && AddDisc(disc))
+        BossDiscId? disc = BossDiscCatalog.MatchFromCombat(room)
+            ?? BossDiscCatalog.PickFallbackForAct(Owner.RunState.CurrentActIndex, OwnedDiscs, Owner.PlayerRng.Rewards);
+        if (disc is { } gained && AddDisc(gained))
         {
             Flash();
         }

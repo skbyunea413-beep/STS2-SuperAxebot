@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.20 - Hotfix: Cube Arm Combat Display Fix! Fixed Cube Arm (Cubex Construct graft) not displaying properly in combat because ArmGraftMount was missing Spine skin composition (moss1 + circleeye) used by the Cubex Construct rig."
+      "changeNote": "v0.1.21 - Modded Boss Disc Fallback & Workshop Head Pagination! 1) Custom Map Mod Compatibility: Defeating a non-vanilla Act 1 or Act 2 boss now grants a random unowned vanilla Boss Disc from that act's pool (with the full Weapon Get sequence). 2) Workshop Head Tab Pagination: Added clean page navigation (◀ 1 / 2 ▶ and mouse wheel support) so having more than 12 unlocked heads no longer overflows below the Workshop panel."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.20 - 핫픽스: 큐브 팔 전투 중 표시 버그 수정! 전투용 팔 마운트(ArmGraftMount)에서 큐브 팔(Cubex Construct)의 Spine 스킨 조합(moss1 + circleeye) 적용이 누락되어 전투 중 정상 표시되지 않던 문제를 수정했습니다."
+      "changeNote": "v0.1.21 - 커스텀 맵 보스 디스크 폴백 & 개조실 뚝배기 페이지네이션! 1) 커스텀 맵/보스 모드 호환: 1막·2막에서 비공식(모드) 보스를 처치하면 해당 막 풀의 미보유 바닐라 보스 디스크 1종을 랜덤 지급합니다 (Weapon Get 연출 포함). 2) 개조실 뚝배기 탭 페이지 넘기기: 해금된 뚝배기가 12개를 넘어도 패널 아래로 삐져나오지 않도록 페이지 버튼(◀ 1 / 2 ▶)과 마우스 휠 넘김을 추가했습니다."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.20 - 热修复：修复方柱臂在战斗中无法正常显示的问题！ 修复了战斗机械臂挂载组件（ArmGraftMount）遗漏方柱构装体 Spine 皮肤组合（moss1 + circleeye）加载，导致方柱臂在战斗中显示异常的 Bug。"
+      "changeNote": "v0.1.21 - 自定义地图 Boss 光盘保底掉落 & 改装工坊头部换页功能！ 1) 地图/Boss 模组兼容：在第 1 幕或第 2 幕击败非官方（模组）Boss 时，现在会从对应幕数的原版 Boss 光盘池中随机发放 1 张未拥有的光盘（附完整 Weapon Get 演出）。 2) 改装工坊头部标签页分页：新增底部翻页按钮（◀ 1 / 2 ▶）与鼠标滚轮翻页，解决解锁超过 12 个头部外观时溢出面板底部的显示问题。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.20 - ホットフィックス：キューブアームの戦闘中表示不具合を修正！ 戦闘用の腕マウント（ArmGraftMount）でキューブアーム（Cubex Construct）のSpineスキン適用（moss1 + circleeye）が抜けていたため、戦闘中に正しく表示されなかった不具合を修正しました。"
+      "changeNote": "v0.1.21 - MODマップボス用ディスクフォールバック＆改造室ヘッドページ切り替え！ 1) カスタムマップMOD対応：第1幕・第2幕で非公式（MOD）ボスを倒した際、その幕の未所持バニラ・ボスディスクからランダムに1枚獲得できるようにしました（Weapon Get演出付き）。 2) 改造室ヘッドタブのページ切り替え：解放済みヘッドが12個を超えてもパネルからはみ出さないよう、ページ送りボタン（◀ 1 / 2 ▶）とマウスホイール操作を追加しました。"
     }
   ]
 }

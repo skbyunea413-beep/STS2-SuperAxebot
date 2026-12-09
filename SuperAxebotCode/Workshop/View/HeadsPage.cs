@@ -3,27 +3,42 @@ using Godot;
 namespace SuperAxebot.SuperAxebotCode.Workshop.View;
 
 /// <summary>
-/// The head page of the workshop screen: every head there is, laid out as a grid of dark tiles with the head's
-/// picture and name on each. The head being worn has a gold ring round its tile. Clicking a tile wears it.
+/// The head page of the workshop screen: every head there is, laid out as a paged 3×4 grid of dark tiles with the
+/// head's picture and name on each. The head being worn has a gold ring round its tile. Clicking a tile wears it.
+/// When more than 12 heads are unlocked, a pager bar at the bottom (and the mouse wheel) flips between pages.
 ///
 /// Like the rest of this folder it is built from ordinary Godot nodes and their signals.
 /// </summary>
 internal sealed class HeadsPage
 {
     private const int Columns = 3;
+    private const int RowsPerPage = 4;
+    private const int PageSize = Columns * RowsPerPage;
     private const float Gap = 10f;
-    private const float TileHeight = 138f;
-    private const float NameHeight = 34f;
+    private const float SinglePageTileHeight = 138f;
+    private const float PagedTileHeight = 126f;
+    private const float NameHeight = 32f;
+    private const float PagerHeight = 40f;
 
     private static readonly Color TileDark = new(0f, 0f, 0f, 0.38f);
     private static readonly Color TileLit = new(0.1f, 0.3f, 0.34f, 0.75f);
+    private static readonly Color ArrowDisabled = new(WorkshopView.Cream, 0.25f);
 
     private readonly WorkshopState _state;
     private readonly List<Tile> _tiles = [];
+    private readonly Control _pager = new() { MouseFilter = Control.MouseFilterEnum.Ignore };
+    private readonly Button[] _pageArrows = new Button[2];
+    private readonly Polygon2D[] _pageArrowMarks = new Polygon2D[2];
+    private readonly bool[] _pageArrowLit = new bool[2];
+    private readonly Label _pageLabel = new();
+    private int _page;
+
+    private int PageCount => Math.Max(1, (_tiles.Count + PageSize - 1) / PageSize);
 
     private sealed class Tile
     {
         public required WorkshopHead Head;
+        public required Button Button;
         public required Control Face;
         public required Control Ring;
         public required Label Name;
@@ -37,7 +52,7 @@ internal sealed class HeadsPage
     /// <summary>A head was clicked.</summary>
     public event Action<WorkshopHead>? Picked;
 
-    /// <summary>The pointer or the focus moved onto a head.</summary>
+    /// <summary>The pointer or the focus moved onto a head, or the page turned.</summary>
     public event Action? Pointed;
 
     /// <param name="state">Its heads are listed; which one is worn is read from it, never written.</param>
@@ -45,25 +60,151 @@ internal sealed class HeadsPage
     {
         _state = state;
         Root.Size = size;
-        Vector2 tileSize = new((size.X - Gap * (Columns - 1)) / Columns, TileHeight);
+        bool paged = state.Heads.Count > PageSize;
+        float tileHeight = paged ? PagedTileHeight : SinglePageTileHeight;
+        Vector2 tileSize = new((size.X - Gap * (Columns - 1)) / Columns, tileHeight);
+
         for (int i = 0; i < state.Heads.Count; i++)
         {
+            int slotInPage = i % PageSize;
             Tile tile = Build(state.Heads[i], tileSize);
-            ((Control)tile.Face.GetParent()).Position = new Vector2(i % Columns * (tileSize.X + Gap), i / Columns * (TileHeight + Gap));
+            tile.Button.Position = new Vector2(
+                slotInPage % Columns * (tileSize.X + Gap),
+                slotInPage / Columns * (tileHeight + Gap));
         }
+
+        BuildPager(size, RowsPerPage * (tileHeight + Gap) + 4f);
+
+        int wornIndex = state.Heads.FindIndex(head => head.Id == state.Head);
+        _page = wornIndex >= 0 ? wornIndex / PageSize : 0;
 
         Refresh();
     }
 
-    /// <summary>Shows which head is worn. Call after the choice changes.</summary>
-    public void Refresh()
+    /// <summary>Turns the head list forward or backward by <paramref name="delta"/> pages.</summary>
+    public void TurnPage(int delta)
     {
+        int next = Math.Clamp(_page + delta, 0, PageCount - 1);
+        if (next == _page)
+        {
+            return;
+        }
+
+        _page = next;
         foreach (Tile tile in _tiles)
         {
+            tile.Lit = false;
+        }
+
+        Pointed?.Invoke();
+        Refresh();
+    }
+
+    /// <summary>Shows the active page and which head is worn. Call after the choice or page changes.</summary>
+    public void Refresh()
+    {
+        int start = _page * PageSize;
+        int end = start + PageSize;
+        for (int i = 0; i < _tiles.Count; i++)
+        {
+            Tile tile = _tiles[i];
+            bool shown = i >= start && i < end;
+            tile.Button.Visible = shown;
+            if (!shown)
+            {
+                tile.Lit = false;
+                continue;
+            }
+
             bool worn = tile.Head.Id == _state.Head;
             tile.Ring.Visible = worn;
             tile.Face.Modulate = tile.Lit || worn ? TileLit : TileDark;
             tile.Name.AddThemeColorOverride("font_color", tile.Lit || worn ? WorkshopView.Gold : WorkshopView.Cream);
+        }
+
+        bool paged = PageCount > 1;
+        _pager.Visible = paged;
+        if (!paged)
+        {
+            return;
+        }
+
+        _pageLabel.Text = $"{_page + 1} / {PageCount}";
+        bool[] enabled = [_page > 0, _page < PageCount - 1];
+        for (int side = 0; side < 2; side++)
+        {
+            _pageArrows[side].Disabled = !enabled[side];
+            _pageArrows[side].MouseFilter = enabled[side] ? Control.MouseFilterEnum.Stop : Control.MouseFilterEnum.Ignore;
+            if (!enabled[side])
+            {
+                _pageArrowLit[side] = false;
+            }
+
+            _pageArrowMarks[side].Color = !enabled[side]
+                ? ArrowDisabled
+                : _pageArrowLit[side] ? WorkshopView.Gold : WorkshopView.Cream;
+        }
+    }
+
+    private void BuildPager(Vector2 areaSize, float y)
+    {
+        _pager.Position = new Vector2(0f, y);
+        _pager.Size = new Vector2(areaSize.X, PagerHeight);
+        Root.AddChild(_pager);
+
+        float centerX = areaSize.X * 0.5f;
+        const float labelWidth = 96f;
+        const float arrowWidth = 88f;
+
+        _pageLabel.Position = new Vector2(centerX - labelWidth * 0.5f, 0f);
+        _pageLabel.Size = new Vector2(labelWidth, PagerHeight);
+        _pageLabel.HorizontalAlignment = HorizontalAlignment.Center;
+        _pageLabel.VerticalAlignment = VerticalAlignment.Center;
+        _pageLabel.MouseFilter = Control.MouseFilterEnum.Ignore;
+        WorkshopView.StyleLabel(_pageLabel, 24, WorkshopView.Cream, WorkshopView.TealOutline, 8);
+        _pager.AddChild(_pageLabel);
+
+        for (int side = 0; side < 2; side++)
+        {
+            int dir = side == 0 ? -1 : 1;
+            int idx = side;
+            Button button = new()
+            {
+                Position = new Vector2(side == 0 ? centerX - labelWidth * 0.5f - arrowWidth : centerX + labelWidth * 0.5f, 0f),
+                Size = new Vector2(arrowWidth, PagerHeight),
+                FocusMode = Control.FocusModeEnum.All
+            };
+            WorkshopView.ClearButtonStyle(button);
+
+            float tipX = side == 0 ? 34f : 54f;
+            float baseX = side == 0 ? 56f : 32f;
+            Polygon2D mark = new()
+            {
+                Polygon = [new Vector2(baseX, 8f), new Vector2(tipX, PagerHeight * 0.5f), new Vector2(baseX, PagerHeight - 8f)],
+                Color = WorkshopView.Cream
+            };
+            button.AddChild(mark);
+
+            void LightArrow(bool lit)
+            {
+                if (lit && !_pageArrowLit[idx] && !button.Disabled)
+                {
+                    Pointed?.Invoke();
+                }
+
+                _pageArrowLit[idx] = lit;
+                Refresh();
+            }
+
+            button.MouseEntered += () => LightArrow(true);
+            button.MouseExited += () => LightArrow(button.HasFocus());
+            button.FocusEntered += () => LightArrow(true);
+            button.FocusExited += () => LightArrow(false);
+            button.Pressed += () => TurnPage(dir);
+
+            _pager.AddChild(button);
+            _pageArrows[side] = button;
+            _pageArrowMarks[side] = mark;
         }
     }
 
@@ -93,7 +234,7 @@ internal sealed class HeadsPage
         {
             Text = head.Name,
             Position = new Vector2(0f, size.Y - NameHeight),
-            Size = new Vector2(size.X, NameHeight - 6f),
+            Size = new Vector2(size.X, NameHeight - 4f),
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center,
             MouseFilter = Control.MouseFilterEnum.Ignore
@@ -108,7 +249,7 @@ internal sealed class HeadsPage
         ring.AddThemeStyleboxOverride("panel", line);
         button.AddChild(ring);
 
-        Tile tile = new() { Head = head, Face = face, Ring = ring, Name = name };
+        Tile tile = new() { Head = head, Button = button, Face = face, Ring = ring, Name = name };
         void Light(bool lit)
         {
             if (lit && !tile.Lit)
