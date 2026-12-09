@@ -7,12 +7,12 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>절대 방벽 (Absolute Barrier): Deploy Barrier 14 (18+) for 1 turn, or raise an active Barrier by the same amount.</summary>
+/// <summary>절대 방벽 (Absolute Barrier): Deploy Barrier 15 (19+) for 1 turn, or raise an active Barrier by the same amount.</summary>
 public sealed class AbsoluteBarrier() : SuperAxebotCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     private const string BarrierKey = "Barrier";
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar(BarrierKey, 14m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar(BarrierKey, 15m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BarrierPower>()];
 

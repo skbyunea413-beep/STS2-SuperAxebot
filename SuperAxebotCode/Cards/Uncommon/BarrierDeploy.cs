@@ -7,14 +7,14 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>배리어 전개 (Barrier Deploy): 1-cost Defend-tagged card that deploys Barrier 8 (11+) for 1 turn.</summary>
+/// <summary>배리어 전개 (Barrier Deploy): 1-cost Defend-tagged card that deploys Barrier 9 (12+) for 1 turn.</summary>
 public sealed class BarrierDeploy() : SuperAxebotCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     private const string BarrierKey = "Barrier";
 
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar(BarrierKey, 8m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar(BarrierKey, 9m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BarrierPower>()];
 

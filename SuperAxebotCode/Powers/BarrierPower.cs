@@ -51,13 +51,19 @@ public sealed class BarrierPower : SuperAxebotPower
 
     public void Pulse() => Flash();
 
-    public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants,
-        ICombatState combatState)
+    public override async Task AfterBlockCleared(Creature creature)
     {
-        if (side == Owner.Side)
+        if (creature != Owner)
         {
-            await PowerCmd.Remove(this);
+            return;
         }
+
+        if (Owner.Side == CombatSide.Player && Owner.Player?.PlayerCombatState?.TurnNumber == 1)
+        {
+            return;
+        }
+
+        await PowerCmd.Remove(this);
     }
 
     public override Task AfterModifyingDamageAmount(CardModel? cardSource)

@@ -9,7 +9,7 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Common;
 
-/// <summary>방벽 타격 (Barrier Strike): 1-cost Strike dealing 5 (7+) damage and deploying Barrier 5 (7+).</summary>
+/// <summary>방벽 타격 (Barrier Strike): 1-cost Strike dealing 5 (7+) damage and deploying Barrier 6 (8+).</summary>
 public sealed class BarrierStrike() : SuperAxebotCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     private const string BarrierKey = "Barrier";
@@ -17,7 +17,7 @@ public sealed class BarrierStrike() : SuperAxebotCard(1, CardType.Attack, CardRa
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(5m, ValueProp.Move), new IntVar(BarrierKey, 5m)];
+        [new DamageVar(5m, ValueProp.Move), new IntVar(BarrierKey, 6m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BarrierPower>()];
 

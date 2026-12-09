@@ -8,8 +8,10 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards;
+using MegaCrit.Sts2.Core.ValueProps;
 using SuperAxebot.SuperAxebotCode.Cards.Parts;
 using SuperAxebot.SuperAxebotCode.Character;
 using SuperAxebot.SuperAxebotCode.Relics;
@@ -277,6 +279,87 @@ internal static class ArmEnchantmentCoexistencePatches
                     string line = "[purple]" + loc.GetFormattedText() + "[/purple]";
                     __result = string.IsNullOrEmpty(__result) ? line : __result + "\n" + line;
                 }
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(DamageVar), nameof(DamageVar.UpdateCardPreview))]
+    private static class PreviewUnattachedDockedArmDamage
+    {
+        [HarmonyPostfix]
+        private static void Postfix(DamageVar __instance, CardModel card, bool runGlobalHooks)
+        {
+            List<AxebotPart> extra = GetUnattachedDockedArms(card, out SuperheatedFurnace? furnace);
+            if (extra.Count == 0)
+            {
+                return;
+            }
+
+            decimal bonus = 0m;
+            foreach (AxebotPart arm in extra)
+            {
+                if (arm.Slot == PartSlot.Strike && (furnace == null || !furnace.IsUnattachedOnceSpent(card, arm)))
+                {
+                    bonus += arm.EnchantDamageAdditive(__instance.EnchantedValue, __instance.Props);
+                }
+            }
+
+            if (bonus == 0m)
+            {
+                return;
+            }
+
+            if (!runGlobalHooks)
+            {
+                __instance.PreviewValue += bonus;
+            }
+
+            if (!card.IsEnchantmentPreview)
+            {
+                __instance.EnchantedValue += bonus;
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(BlockVar), nameof(BlockVar.UpdateCardPreview))]
+    private static class PreviewUnattachedDockedArmBlock
+    {
+        [HarmonyPostfix]
+        private static void Postfix(BlockVar __instance, CardModel card, bool runGlobalHooks)
+        {
+            if (!__instance.Props.IsPoweredCardOrMonsterMoveBlock())
+            {
+                return;
+            }
+
+            List<AxebotPart> extra = GetUnattachedDockedArms(card, out _);
+            if (extra.Count == 0)
+            {
+                return;
+            }
+
+            decimal bonus = 0m;
+            foreach (AxebotPart arm in extra)
+            {
+                if (arm.Slot == PartSlot.Defend)
+                {
+                    bonus += arm.EnchantBlockAdditive(__instance.EnchantedValue);
+                }
+            }
+
+            if (bonus == 0m)
+            {
+                return;
+            }
+
+            if (!runGlobalHooks)
+            {
+                __instance.PreviewValue += bonus;
+            }
+
+            if (!card.IsEnchantmentPreview)
+            {
+                __instance.EnchantedValue += bonus;
             }
         }
     }
