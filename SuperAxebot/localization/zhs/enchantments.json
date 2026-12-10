@@ -50,7 +50,7 @@
   "SUPERAXEBOT-GHOST_BLADE_ARM_PART.description": "无视[gold]格挡[/gold]。",
   "SUPERAXEBOT-GHOST_BLADE_ARM_PART.extraCardText": "无视[gold]格挡[/gold]。",
   "SUPERAXEBOT-AXE_ARM_PART.title": "劫掠者斧臂",
-  "SUPERAXEBOT-AXE_ARM_PART.description": "第一次打出这张牌时，造成[blue]8[/blue]点额外伤害。",
+  "SUPERAXEBOT-AXE_ARM_PART.description": "第一次打出这张牌时，造成[blue]2[/blue]点额外伤害。",
   "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.title": "活体盾臂",
   "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.description": "[gold]库存[/gold] [blue]2[/blue]。",
   "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.extraCardText": "[gold]库存[/gold] 2。",

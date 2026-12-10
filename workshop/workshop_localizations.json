@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.28 - Balance Tuning: Golden Hammer Strike! Reduced Golden Hammer Strike AoE damage from 45 (60+) to 30 (40+) to better match its easy Stock cost-reduction condition and repeatable Strike synergy."
+      "changeNote": "v0.1.29 - Balance Tuning: Raider Axe Arm! Reduced Raider Axe Arm's first-play Strike bonus damage from +8 to +2 to curb excessive early burst from a Common arm part."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.28 - 밸런스 조정: 황금 망치 타격! 황금 망치 타격의 전체 피해를 45 (60+)에서 30 (40+)으로 하향했습니다. 달성하기 쉬운 재고 비용 감소 조건과 비소멸 타격 시너지에 맞춰 피해량을 조정했습니다."
+      "changeNote": "v0.1.29 - 밸런스 조정: 습격자 도끼 팔! 일반 부품인 습격자 도끼 팔의 타격 첫 사용 추가 피해를 +8에서 +2로 하향했습니다."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.28 - 平衡调整：黄金巨锤打击！ 将黄金巨锤打击的全体伤害从 45 (60+) 下调至 30 (40+)，以更好地匹配其易于达成的库存减费条件与可重复打击协同。"
+      "changeNote": "v0.1.29 - 平衡调整：劫掠者斧臂！ 将普通部件劫掠者斧臂的首次打出打击额外伤害从 +8 下调至 +2。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.28 - バランス調整：黄金ハンマーストライク！ 黄金ハンマーストライクの全体ダメージを 45 (60+) から 30 (40+) へ下方修正しました。達成しやすい在庫コスト軽減条件と繰り返し使えるストライクシナジーに合わせて調整しています。"
+      "changeNote": "v0.1.29 - バランス調整：レイダーアックスアーム！ コモンパーツ「レイダーアックスアーム」の初回ストライク追加ダメージを +8 から +2 へ下方修正しました。"
     }
   ]
 }
