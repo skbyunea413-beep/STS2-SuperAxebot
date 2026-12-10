@@ -39,7 +39,7 @@ Adds the Act 3 mass-produced guard robot [b]Axebot[/b] as a full playable charac
 
 [h1]Current Notes[/h1]
 [list]
-[*]This is the initial [b]v0.1.27[/b] release. Balance tuning, visual polish, and bug fixes are ongoing — feedback and bug reports are always welcome.
+[*]This is the initial [b]v0.1.28[/b] release. Balance tuning, visual polish, and bug fixes are ongoing — feedback and bug reports are always welcome.
 [/list]
 
 [h1]Dependencies[/h1]

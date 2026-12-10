@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.27 - Balance Tuning: Infinite Factory! Reduced Infinite Factory's respawn Stock from 8 to 3 per companion destruction (Scrap generation unchanged) to curb infinite multi-hit face-tanking while preserving its Scrap/sacrifice engine identity."
+      "changeNote": "v0.1.28 - Balance Tuning: Golden Hammer Strike! Reduced Golden Hammer Strike AoE damage from 45 (60+) to 30 (40+) to better match its easy Stock cost-reduction condition and repeatable Strike synergy."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.27 - 밸런스 조정: 무한 공장! 무한 공장의 동료 파괴 시 즉시 재고 획득량을 8에서 3으로 하향했습니다(고철 생성 유지). 연타 공격에 대한 과도한 무한 탱킹을 완화하면서 고철·희생 엔진으로서의 정체성은 유지합니다."
+      "changeNote": "v0.1.28 - 밸런스 조정: 황금 망치 타격! 황금 망치 타격의 전체 피해를 45 (60+)에서 30 (40+)으로 하향했습니다. 달성하기 쉬운 재고 비용 감소 조건과 비소멸 타격 시너지에 맞춰 피해량을 조정했습니다."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.27 - 平衡调整：无限工厂！ 将无限工厂在同伴被摧毁时立即获得的库存由 8 下调至 3（废铁生成不变），以缓解面对多段攻击时过强的无限承伤能力，同时保留其废铁/献祭引擎的定位。"
+      "changeNote": "v0.1.28 - 平衡调整：黄金巨锤打击！ 将黄金巨锤打击的全体伤害从 45 (60+) 下调至 30 (40+)，以更好地匹配其易于达成的库存减费条件与可重复打击协同。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.27 - バランス調整：無限工場！ 無限工場の相棒破壊時に即座に得る在庫を 8 から 3 へ下方修正しました（スクラップ生成は維持）。多段攻撃に対する過剰な無限タンク性能を抑えつつ、スクラップ・生贄エンジンとしての役割は維持します。"
+      "changeNote": "v0.1.28 - バランス調整：黄金ハンマーストライク！ 黄金ハンマーストライクの全体ダメージを 45 (60+) から 30 (40+) へ下方修正しました。達成しやすい在庫コスト軽減条件と繰り返し使えるストライクシナジーに合わせて調整しています。"
     }
   ]
 }

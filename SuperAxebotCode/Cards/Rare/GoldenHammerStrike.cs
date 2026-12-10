@@ -10,14 +10,14 @@ using SuperAxebot.SuperAxebotCode.Commands;
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
 /// <summary>
-/// 황금 망치 타격 (Golden Hammer Strike): 20-cost Strike dealing 60 (80+) damage to ALL enemies.
+/// 황금 망치 타격 (Golden Hammer Strike): 20-cost Strike dealing 30 (40+) damage to ALL enemies.
 /// Costs 1 less Energy for each point of Stock gained this combat.
 /// </summary>
 public sealed class GoldenHammerStrike() : SuperAxebotCard(20, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
 {
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(45m, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(30m, ValueProp.Move)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [StockCmd.HoverTip()];
 
@@ -53,6 +53,6 @@ public sealed class GoldenHammerStrike() : SuperAxebotCard(20, CardType.Attack, 
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(15m);
+        DynamicVars.Damage.UpgradeValueBy(10m);
     }
 }
