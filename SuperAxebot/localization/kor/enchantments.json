@@ -50,7 +50,7 @@
   "SUPERAXEBOT-GHOST_BLADE_ARM_PART.description": "[gold]방어도[/gold]를 무시합니다.",
   "SUPERAXEBOT-GHOST_BLADE_ARM_PART.extraCardText": "[gold]방어도[/gold]를 무시합니다.",
   "SUPERAXEBOT-AXE_ARM_PART.title": "습격자 도끼 팔",
-  "SUPERAXEBOT-AXE_ARM_PART.description": "이 카드를 처음 사용 시, 추가로 피해를 [blue]2[/blue] 줍니다.",
+  "SUPERAXEBOT-AXE_ARM_PART.description": "이 카드를 처음 사용 시, 추가로 피해를 [blue]3[/blue] 줍니다.",
   "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.title": "산 방패 팔",
   "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.description": "[gold]재고[/gold] [blue]2[/blue].",
   "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.extraCardText": "[gold]재고[/gold] 2.",

@@ -50,7 +50,7 @@
   "SUPERAXEBOT-GHOST_BLADE_ARM_PART.description": "Ignores [gold]Block[/gold].",
   "SUPERAXEBOT-GHOST_BLADE_ARM_PART.extraCardText": "Ignores [gold]Block[/gold].",
   "SUPERAXEBOT-AXE_ARM_PART.title": "Raider Axe Arm",
-  "SUPERAXEBOT-AXE_ARM_PART.description": "The first time this card is played, it deals [blue]2[/blue] additional damage.",
+  "SUPERAXEBOT-AXE_ARM_PART.description": "The first time this card is played, it deals [blue]3[/blue] additional damage.",
   "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.title": "Living Shield Arm",
   "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.description": "[gold]Stock[/gold] [blue]2[/blue].",
   "SUPERAXEBOT-LIVING_SHIELD_ARM_PART.extraCardText": "[gold]Stock[/gold] 2.",

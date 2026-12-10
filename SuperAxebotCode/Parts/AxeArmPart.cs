@@ -6,10 +6,10 @@ using SuperAxebot.SuperAxebotCode.Workshop.View;
 
 namespace SuperAxebot.SuperAxebotCode.Parts;
 
-/// <summary>Raider Axe arm (the Axe Raider's axe on the axe arm): first time this card is played each combat, +2 damage.</summary>
+/// <summary>Raider Axe arm (the Axe Raider's axe on the axe arm): first time this card is played each combat, +3 damage.</summary>
 public sealed class AxeArmPart : AxebotPart
 {
-    public const int Bonus = 2;
+    public const int Bonus = 3;
 
     public override PartSlot Slot => PartSlot.Strike;
     public override AxebotRig.Graft Graft => WorkshopGrafts.RaiderAxe;

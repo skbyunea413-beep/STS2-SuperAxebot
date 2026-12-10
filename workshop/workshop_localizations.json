@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.29 - Balance Tuning: Raider Axe Arm! Reduced Raider Axe Arm's first-play Strike bonus damage from +8 to +2 to curb excessive early burst from a Common arm part."
+      "changeNote": "v0.1.30 - Balance Tuning: Raider Axe Arm! Adjusted Raider Axe Arm's first-play Strike bonus damage from +2 to +3 so it stands clearly above Sword Arm (+2 always) on first-play burst."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.29 - 밸런스 조정: 습격자 도끼 팔! 일반 부품인 습격자 도끼 팔의 타격 첫 사용 추가 피해를 +8에서 +2로 하향했습니다."
+      "changeNote": "v0.1.30 - 밸런스 조정: 습격자 도끼 팔! 습격자 도끼 팔의 타격 첫 사용 추가 피해를 +2에서 +3으로 조정했습니다(기존 +8 → 최종 +3)."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.29 - 平衡调整：劫掠者斧臂！ 将普通部件劫掠者斧臂的首次打出打击额外伤害从 +8 下调至 +2。"
+      "changeNote": "v0.1.30 - 平衡调整：劫掠者斧臂！ 将劫掠者斧臂的首次打出打击额外伤害由 +2 调整为 +3。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.29 - バランス調整：レイダーアックスアーム！ コモンパーツ「レイダーアックスアーム」の初回ストライク追加ダメージを +8 から +2 へ下方修正しました。"
+      "changeNote": "v0.1.30 - バランス調整：レイダーアックスアーム！ レイダーアックスアームの初回ストライク追加ダメージを +2 から +3 へ調整しました。"
     }
   ]
 }
