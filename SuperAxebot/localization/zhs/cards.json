@@ -205,7 +205,7 @@
   "SUPERAXEBOT-DUAL_RESONANCE.title": "双臂共鸣",
   "SUPERAXEBOT-DUAL_RESONANCE.description": "打出[gold]打击[/gold]时也会触发战锤臂的改装效果，打出[gold]防御[/gold]时也会触发巨斧臂的改装效果。",
   "SUPERAXEBOT-INFINITE_FACTORY.title": "无限工厂",
-  "SUPERAXEBOT-INFINITE_FACTORY.description": "每当同伴被摧毁时，立即获得[gold]库存[/gold]8并将1张[gold]废铁[/gold]加入你的[gold]手牌[/gold]。",
+  "SUPERAXEBOT-INFINITE_FACTORY.description": "每当同伴被摧毁时，立即获得[gold]库存[/gold]3并将1张[gold]废铁[/gold]加入你的[gold]手牌[/gold]。",
   "SUPERAXEBOT-SACRIFICE_CANNON.title": "同伴献祭炮",
   "SUPERAXEBOT-SACRIFICE_CANNON.description": "摧毁同伴，对所有敌人造成等同于同伴当前生命值{Mult:diff()}倍的伤害。",
   "SUPERAXEBOT-COMBINE_PROTOCOL.title": "合体协议",

@@ -12,10 +12,10 @@ using SuperAxebot.SuperAxebotCode.Companions;
 
 namespace SuperAxebot.SuperAxebotCode.Powers;
 
-/// <summary>무한 공장 (Infinite Factory): Whenever your companion is destroyed, immediately Stock 8 and add 1 Scrap into your Hand.</summary>
+/// <summary>무한 공장 (Infinite Factory): Whenever your companion is destroyed, immediately Stock 3 and add 1 Scrap into your Hand.</summary>
 public sealed class InfiniteFactoryPower : SuperAxebotPower, IAxebotAfterDeathListener
 {
-    public const int RespawnStock = 8;
+    public const int RespawnStock = 3;
 
     private bool _respawning;
 

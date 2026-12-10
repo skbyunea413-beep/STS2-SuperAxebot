@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.26 - Hotfix: Stinger Arm & Spike Arm on AoE Strikes! Fixed Stinger Arm (Poison) and Spike Arm (Vulnerable) not triggering when playing non-targeted AoE Strike cards such as Black Hole Strike, Spin Strike, or Joint Sweep. They now properly apply their debuffs to all living enemies hit by AoE Strikes."
+      "changeNote": "v0.1.27 - Balance Tuning: Infinite Factory! Reduced Infinite Factory's respawn Stock from 8 to 3 per companion destruction (Scrap generation unchanged) to curb infinite multi-hit face-tanking while preserving its Scrap/sacrifice engine identity."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.26 - 핫픽스: 광역 타격 카드에서 독침 팔·스파이크 팔 미발동 버그 수정! 블랙홀 타격, 회전 타격, 합동 소탕 등 대상을 지정하지 않는 전체 공격 타격 카드를 사용할 때 독침 팔(독)과 스파이크 팔(취약) 효과가 발동하지 않던 문제를 수정했습니다. 이제 광역 타격 시 살아있는 모든 적에게 정상 부여됩니다."
+      "changeNote": "v0.1.27 - 밸런스 조정: 무한 공장! 무한 공장의 동료 파괴 시 즉시 재고 획득량을 8에서 3으로 하향했습니다(고철 생성 유지). 연타 공격에 대한 과도한 무한 탱킹을 완화하면서 고철·희생 엔진으로서의 정체성은 유지합니다."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.26 - 热修复：修复毒刺臂与尖刺臂在群体打击牌下不触发的问题！ 修复了使用黑洞打击、旋风打击、联合清扫等不指定单个目标的全体打击牌时，毒刺臂（中毒）和尖刺臂（易伤）未生效的 Bug，现在会对所有存活敌人正常施加减益效果。"
+      "changeNote": "v0.1.27 - 平衡调整：无限工厂！ 将无限工厂在同伴被摧毁时立即获得的库存由 8 下调至 3（废铁生成不变），以缓解面对多段攻击时过强的无限承伤能力，同时保留其废铁/献祭引擎的定位。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.26 - ホットフィックス：全体攻撃ストライクでの毒針アーム・スパイクアーム不具合修正！ ブラックホールストライクやスピンストライクなど、単体対象を指定しない全体攻撃のストライクカード使用時に、毒針アーム（毒）およびスパイクアーム（弱体）が付与されなかった不具合を修正しました。全体攻撃時は生存中の全ての敵へ正常に付与されます。"
+      "changeNote": "v0.1.27 - バランス調整：無限工場！ 無限工場の相棒破壊時に即座に得る在庫を 8 から 3 へ下方修正しました（スクラップ生成は維持）。多段攻撃に対する過剰な無限タンク性能を抑えつつ、スクラップ・生贄エンジンとしての役割は維持します。"
     }
   ]
 }

@@ -205,7 +205,7 @@
   "SUPERAXEBOT-DUAL_RESONANCE.title": "両腕共鳴",
   "SUPERAXEBOT-DUAL_RESONANCE.description": "[gold]ストライク[/gold]使用時にハンマーアームの効果も発動し、[gold]防御[/gold]使用時にアックスアームの効果も発動する。",
   "SUPERAXEBOT-INFINITE_FACTORY.title": "無限工場",
-  "SUPERAXEBOT-INFINITE_FACTORY.description": "相棒が破壊されるたび、即座に[gold]在庫[/gold]8を得て[gold]手札[/gold]に[gold]スクラップ[/gold]を1枚加える。",
+  "SUPERAXEBOT-INFINITE_FACTORY.description": "相棒が破壊されるたび、即座に[gold]在庫[/gold]3を得て[gold]手札[/gold]に[gold]スクラップ[/gold]を1枚加える。",
   "SUPERAXEBOT-SACRIFICE_CANNON.title": "相棒犠牲砲",
   "SUPERAXEBOT-SACRIFICE_CANNON.description": "相棒を破壊し、その現在HPの{Mult:diff()}倍のダメージをすべての敵に与える。",
   "SUPERAXEBOT-COMBINE_PROTOCOL.title": "合体プロトコル",

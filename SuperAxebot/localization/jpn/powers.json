@@ -61,7 +61,7 @@
   "SUPERAXEBOT-DUAL_RESONANCE_POWER.smartDescription": "[gold]ストライク[/gold]と[gold]防御[/gold]が両腕の効果を受ける。",
   "SUPERAXEBOT-INFINITE_FACTORY_POWER.title": "無限工場",
   "SUPERAXEBOT-INFINITE_FACTORY_POWER.description": "相棒が破壊されるたび、即座に在庫とスクラップを得る。",
-  "SUPERAXEBOT-INFINITE_FACTORY_POWER.smartDescription": "相棒が破壊されるたび、即座に[gold]在庫[/gold][blue]{Amount}[/blue]×8を得て[gold]手札[/gold]に[gold]スクラップ[/gold]を[blue]{Amount}[/blue]枚加える。",
+  "SUPERAXEBOT-INFINITE_FACTORY_POWER.smartDescription": "相棒が破壊されるたび、即座に[gold]在庫[/gold][blue]{Amount}[/blue]×3を得て[gold]手札[/gold]に[gold]スクラップ[/gold]を[blue]{Amount}[/blue]枚加える。",
   "SUPERAXEBOT-COMBINE_PROTOCOL_POWER.title": "合体プロトコル",
   "SUPERAXEBOT-COMBINE_PROTOCOL_POWER.description": "ターン終了時、相棒の現在HPの半分だけブロックを得る。",
   "SUPERAXEBOT-COMBINE_PROTOCOL_POWER.smartDescription": "ターン終了時、相棒の現在HPの半分だけ[gold]ブロック[/gold]を[blue]{Amount}[/blue]回得る。",

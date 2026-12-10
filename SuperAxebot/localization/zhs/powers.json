@@ -61,7 +61,7 @@
   "SUPERAXEBOT-DUAL_RESONANCE_POWER.smartDescription": "[gold]打击[/gold] 与 [gold]防御[/gold] 同时享受双臂改装效果。",
   "SUPERAXEBOT-INFINITE_FACTORY_POWER.title": "无限工厂",
   "SUPERAXEBOT-INFINITE_FACTORY_POWER.description": "每当同伴被摧毁时，立即获得库存和废铁。",
-  "SUPERAXEBOT-INFINITE_FACTORY_POWER.smartDescription": "每当同伴被摧毁时，立即获得[gold]库存[/gold][blue]{Amount}[/blue]×8并将[blue]{Amount}[/blue]张[gold]废铁[/gold]加入你的[gold]手牌[/gold]。",
+  "SUPERAXEBOT-INFINITE_FACTORY_POWER.smartDescription": "每当同伴被摧毁时，立即获得[gold]库存[/gold][blue]{Amount}[/blue]×3并将[blue]{Amount}[/blue]张[gold]废铁[/gold]加入你的[gold]手牌[/gold]。",
   "SUPERAXEBOT-COMBINE_PROTOCOL_POWER.title": "合体协议",
   "SUPERAXEBOT-COMBINE_PROTOCOL_POWER.description": "在你的回合结束时，获得等同于同伴当前生命值一半的格挡。",
   "SUPERAXEBOT-COMBINE_PROTOCOL_POWER.smartDescription": "回合结束时，获得等同于同伴当前生命值一半的[gold]格挡[/gold]（[blue]{Amount}[/blue]次）。",

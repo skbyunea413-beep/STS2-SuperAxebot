@@ -61,7 +61,7 @@
   "SUPERAXEBOT-DUAL_RESONANCE_POWER.smartDescription": "[gold]Strikes[/gold] and [gold]Defends[/gold] trigger both docked arms.",
   "SUPERAXEBOT-INFINITE_FACTORY_POWER.title": "Infinite Factory",
   "SUPERAXEBOT-INFINITE_FACTORY_POWER.description": "Whenever your companion is destroyed, immediately gain Stock and Scrap.",
-  "SUPERAXEBOT-INFINITE_FACTORY_POWER.smartDescription": "Whenever your companion is destroyed, immediately gain [gold]Stock[/gold] [blue]{Amount}[/blue]x8 and add [blue]{Amount}[/blue] [gold]Scrap[/gold] into your [gold]Hand[/gold].",
+  "SUPERAXEBOT-INFINITE_FACTORY_POWER.smartDescription": "Whenever your companion is destroyed, immediately gain [gold]Stock[/gold] [blue]{Amount}[/blue]x3 and add [blue]{Amount}[/blue] [gold]Scrap[/gold] into your [gold]Hand[/gold].",
   "SUPERAXEBOT-COMBINE_PROTOCOL_POWER.title": "Combine Protocol",
   "SUPERAXEBOT-COMBINE_PROTOCOL_POWER.description": "At the end of your turn, gain Block equal to half your companion's current HP.",
   "SUPERAXEBOT-COMBINE_PROTOCOL_POWER.smartDescription": "At end of turn, gain [gold]Block[/gold] equal to half your companion's current HP ([blue]{Amount}[/blue]x).",

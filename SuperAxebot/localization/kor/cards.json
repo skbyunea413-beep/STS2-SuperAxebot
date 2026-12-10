@@ -205,7 +205,7 @@
   "SUPERAXEBOT-DUAL_RESONANCE.title": "양팔 공명",
   "SUPERAXEBOT-DUAL_RESONANCE.description": "[gold]타격[/gold] 사용 시 장착 중인 망치 팔 효과도 발동하고, [gold]수비[/gold] 사용 시 장착 중인 도끼 팔 효과도 발동합니다.",
   "SUPERAXEBOT-INFINITE_FACTORY.title": "무한 공장",
-  "SUPERAXEBOT-INFINITE_FACTORY.description": "동료가 파괴될 때마다 즉시 [gold]재고[/gold] 8을 얻고 [gold]손[/gold]에 [gold]고철[/gold]을 1장 추가합니다.",
+  "SUPERAXEBOT-INFINITE_FACTORY.description": "동료가 파괴될 때마다 즉시 [gold]재고[/gold] 3을 얻고 [gold]손[/gold]에 [gold]고철[/gold]을 1장 추가합니다.",
   "SUPERAXEBOT-SACRIFICE_CANNON.title": "동료 희생포",
   "SUPERAXEBOT-SACRIFICE_CANNON.description": "동료를 파괴하고, 동료의 현재 체력의 {Mult:diff()}배만큼 모든 적에게 피해를 줍니다.",
   "SUPERAXEBOT-COMBINE_PROTOCOL.title": "합체 프로토콜",

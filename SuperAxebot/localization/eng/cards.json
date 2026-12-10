@@ -205,7 +205,7 @@
   "SUPERAXEBOT-DUAL_RESONANCE.title": "Dual Resonance",
   "SUPERAXEBOT-DUAL_RESONANCE.description": "[gold]Strikes[/gold] also trigger your docked Hammer Arm part, and [gold]Defends[/gold] also trigger your docked Axe Arm part.",
   "SUPERAXEBOT-INFINITE_FACTORY.title": "Infinite Factory",
-  "SUPERAXEBOT-INFINITE_FACTORY.description": "Whenever your companion is destroyed, immediately gain [gold]Stock[/gold] 8 and add 1 [gold]Scrap[/gold] into your [gold]Hand[/gold].",
+  "SUPERAXEBOT-INFINITE_FACTORY.description": "Whenever your companion is destroyed, immediately gain [gold]Stock[/gold] 3 and add 1 [gold]Scrap[/gold] into your [gold]Hand[/gold].",
   "SUPERAXEBOT-SACRIFICE_CANNON.title": "Sacrifice Cannon",
   "SUPERAXEBOT-SACRIFICE_CANNON.description": "Destroy your companion and deal {Mult:diff()} times its current HP to ALL enemies.",
   "SUPERAXEBOT-COMBINE_PROTOCOL.title": "Combine Protocol",
