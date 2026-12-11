@@ -1,8 +1,10 @@
+using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Hooks;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -56,17 +58,9 @@ public sealed class HotSwapPower : SuperAxebotPower
         return Task.CompletedTask;
     }
 
-    public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer,
-        CardModel? cardSource)
-    {
-        if (target == Owner && _buddyInterceptedDeath)
-        {
-            Flash();
-            return 0m;
-        }
+    internal bool HasBuddyInterceptedDeath => _buddyInterceptedDeath;
 
-        return amount;
-    }
+    internal void TriggerInterceptFlash() => Flash();
 
     public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants,
         ICombatState combatState)
@@ -74,6 +68,23 @@ public sealed class HotSwapPower : SuperAxebotPower
         if (side == Owner.Side)
         {
             await PowerCmd.Remove(this);
+        }
+    }
+}
+
+/// <summary>
+/// Version-agnostic HP-loss clamp for <see cref="HotSwapPower"/>: works across Stable 0.111.0 / Beta 0.114.0
+/// (9-param Hook.ModifyHpLost) and Beta 0.115.0+ (10-param Hook.ModifyHpLost with DamagePreviewTiming).
+/// </summary>
+[HarmonyPatch(typeof(Hook), nameof(Hook.ModifyHpLost))]
+internal static class HotSwapHpLossPatch
+{
+    private static void Postfix(Creature target, ref decimal __result)
+    {
+        if (__result > 0m && target.GetPower<HotSwapPower>() is { HasBuddyInterceptedDeath: true } hotSwap)
+        {
+            hotSwap.TriggerInterceptFlash();
+            __result = 0m;
         }
     }
 }

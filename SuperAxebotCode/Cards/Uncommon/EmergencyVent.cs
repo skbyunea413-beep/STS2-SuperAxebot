@@ -13,7 +13,7 @@ namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 /// <summary>긴급 개방 (Emergency Vent): Pull Great Eruption into Hand from anywhere and empower it.</summary>
 public sealed class EmergencyVent() : SuperAxebotCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FurnaceChargePower>(4m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FurnaceChargePower>(3m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromCard<GreatEruptionCard>()];
@@ -33,6 +33,6 @@ public sealed class EmergencyVent() : SuperAxebotCard(0, CardType.Skill, CardRar
 
     protected override void OnUpgrade()
     {
-        DynamicVars["FurnaceChargePower"].UpgradeValueBy(3m);
+        DynamicVars["FurnaceChargePower"].UpgradeValueBy(2m);
     }
 }

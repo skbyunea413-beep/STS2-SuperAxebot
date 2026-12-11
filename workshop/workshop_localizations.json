@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.30 - Balance Tuning: Raider Axe Arm! Adjusted Raider Axe Arm's first-play Strike bonus damage from +2 to +3 so it stands clearly above Sword Arm (+2 always) on first-play burst."
+      "changeNote": "v0.1.31 - Balance Tuning & STS2 v0.115.0 Beta Compatibility! 1) Reduced Emergency Vent's Great Eruption damage boost from +4 (+7 upgraded) to +3 (+5 upgraded). 2) Updated Hot Swap's HP-loss interception hook for full compatibility with STS2 Public Beta v0.115.0+ while keeping Stable v0.111.0+ & v0.114.0 support."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.30 - 밸런스 조정: 습격자 도끼 팔! 습격자 도끼 팔의 타격 첫 사용 추가 피해를 +2에서 +3으로 조정했습니다(기존 +8 → 최종 +3)."
+      "changeNote": "v0.1.31 - 밸런스 조정 및 STS2 v0.115.0 베타 호환 패치! 1) 긴급 개방의 대분화 피해량 증가를 +4 (강화 +7)에서 +3 (강화 +5)으로 하향했습니다. 2) 예비기 교체의 체력 손실 차단 훅을 STS2 공개 베타 v0.115.0+에서도 정상 동작하도록 수정했습니다(안정판 v0.111.0+ 및 v0.114.0 모두 호환)."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.30 - 平衡调整：劫掠者斧臂！ 将劫掠者斧臂的首次打出打击额外伤害由 +2 调整为 +3。"
+      "changeNote": "v0.1.31 - 平衡调整与 STS2 v0.115.0 测试版兼容修复！ 1) 紧急泄压的大喷发伤害加成由 +4（升级 +7）调整为 +3（升级 +5）。 2) 更新了热插拔（备用机替换）的生命损失拦截钩子，完整兼容 STS2 公测版 v0.115.0+（同时保持稳定版 v0.111.0+ 与 v0.114.0 兼容）。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.30 - バランス調整：レイダーアックスアーム！ レイダーアックスアームの初回ストライク追加ダメージを +2 から +3 へ調整しました。"
+      "changeNote": "v0.1.31 - バランス調整＆STS2 v0.115.0 ベータ互換修正！ 1) 緊急開放による大噴火ダメージ増加量を +4（強化 +7）から +3（強化 +5）へ引き下げました。 2) 予備機換装のHP損失遮断フックを STS2 公開ベータ v0.115.0+ に対応させました（安定版 v0.111.0+・v0.114.0 とも引き続き互換）。"
     }
   ]
 }
