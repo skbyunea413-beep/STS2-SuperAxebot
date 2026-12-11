@@ -1,7 +1,26 @@
 # Super Axebot (잘라봇 플레이어블)
 
 A Slay the Spire 2 character mod: the Axebot (잘라봇, an Act 3 monster) as a playable character.
-Built on BaseLib, from the `alchyrsts2charmod` template. Game version: 0.114.0 (public beta).
+Built on BaseLib, from the `alchyrsts2charmod` template. Supports Stable `0.111.0+`, `0.114.0`, and Public Beta `0.115.0+`.
+
+- **Steam Workshop (Character Mod)**: https://steamcommunity.com/sharedfiles/filedetails/?id=3851812626
+- **AXEBOT AI (SpireAdvisor Add-on)**: [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854232465) · [GitHub](https://github.com/skbyunea413-beep/STS2-SuperAxebot-Advisor)
+
+## AI A10 Tier Lists (`v0.1.31` · Model `v34697` · 200 Games)
+
+Measured empirically via 200 full Ascension 10 greedy EMA runs (`36.0%` win rate, `38.3` mean floor) with the **1.14B-sample** Super Axebot SpireNet AI (`v34697`).
+
+### 01. Collectible Cards (85)
+![Super Axebot Cards Tier List](docs/tierlist_v0131/tierlist_01_cards.png)
+
+### 02. Arm Parts (22)
+![Super Axebot Arm Parts Tier List](docs/tierlist_v0131/tierlist_02_arm_parts.png)
+
+### 03. Relics (11)
+![Super Axebot Relics Tier List](docs/tierlist_v0131/tierlist_03_relics.png)
+
+### 04. Boss Discs (9)
+![Super Axebot Boss Discs Tier List](docs/tierlist_v0131/tierlist_04_boss_discs.png)
 
 ## Direction (nagis, 2026-12-03)
 
