@@ -8,10 +8,10 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>초열 노심 (Superheated Core): At the start of each turn, empower Great Eruption by 6.</summary>
+/// <summary>초열 노심 (Superheated Core): At the start of each turn, empower Great Eruption by 4.</summary>
 public sealed class SuperheatedCore() : SuperAxebotCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<SuperheatedCorePower>(6m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<SuperheatedCorePower>(4m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromCard<GreatEruptionCard>()];

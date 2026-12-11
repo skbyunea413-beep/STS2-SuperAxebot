@@ -17,22 +17,23 @@ using SuperAxebot.SuperAxebotCode.Relics;
 namespace SuperAxebot.SuperAxebotCode.Cards.Token;
 
 /// <summary>
-/// 감마선 대분화 (Gamma-Ray Eruption): Cosmic Form Great Eruption — deals 8 (10+) damage 3 times to ALL enemies
-/// and applies 8 (10+) Vulnerable. Inherits Furnace Charge, Boss Discs, Double Eruption, and Furnace Wall synergies.
+/// 감마선 대분화 (Gamma-Ray Eruption): Cosmic Form Great Eruption — deals 10 (13+) damage 2 times to ALL enemies
+/// and applies 4 (6+) Vulnerable. Inherits Furnace Charge, Boss Discs, Double Eruption, and Furnace Wall synergies.
 /// </summary>
 public sealed class GammaRayEruption() : SuperAxebotCard(2, CardType.Attack, CardRarity.Token, TargetType.AllEnemies)
 {
     public override bool CanBeGeneratedInCombat => false;
     public override bool CanBeGeneratedByModifiers => false;
-    public override bool GainsBlock => FurnaceWallAmount > 0;
+    public override bool GainsBlock => FurnaceWallAmount > 0
+        || (IsMutable && Owner?.Relics.OfType<SuperheatedFurnace>().FirstOrDefault()?.HasDisc(BossDiscId.EmperorCrab) == true);
 
     private int FurnaceWallAmount => IsMutable && Owner != null ? Owner.Creature.GetPowerAmount<FurnaceWallPower>() : 0;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(8m, ValueProp.Move),
-        new IntVar("HitCount", 3m),
-        new PowerVar<VulnerablePower>(8m),
+        new DamageVar(10m, ValueProp.Move),
+        new IntVar("HitCount", 2m),
+        new PowerVar<VulnerablePower>(4m),
         new EruptionExtrasVar()
     ];
 
@@ -46,8 +47,7 @@ public sealed class GammaRayEruption() : SuperAxebotCard(2, CardType.Attack, Car
         }
 
         SuperheatedFurnace? furnace = Owner.Relics.OfType<SuperheatedFurnace>().FirstOrDefault();
-        int triggers = 1 + Owner.Creature.GetPowerAmount<DoubleEruptionPower>()
-            + (furnace?.HasDisc(BossDiscId.EmperorCrab) == true ? 1 : 0);
+        int triggers = 1 + Owner.Creature.GetPowerAmount<DoubleEruptionPower>();
 
         bool applyArms = furnace?.AppliesArmsToEruption == true;
         AxebotPart? strikeArm = applyArms ? PartInstaller.Docked(Owner, PartSlot.Strike) : null;
@@ -146,6 +146,11 @@ public sealed class GammaRayEruption() : SuperAxebotCard(2, CardType.Attack, Car
                 {
                     await CreatureCmd.Heal(Owner.Creature, 4m);
                 }
+
+                if (furnace.HasDisc(BossDiscId.EmperorCrab))
+                {
+                    await CreatureCmd.GainBlock(Owner.Creature, 6m, ValueProp.Move, cardPlay);
+                }
             }
 
             int wallBlock = FurnaceWallAmount;
@@ -158,7 +163,7 @@ public sealed class GammaRayEruption() : SuperAxebotCard(2, CardType.Attack, Car
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(2m);
+        DynamicVars.Damage.UpgradeValueBy(3m);
         DynamicVars["VulnerablePower"].UpgradeValueBy(2m);
     }
 }

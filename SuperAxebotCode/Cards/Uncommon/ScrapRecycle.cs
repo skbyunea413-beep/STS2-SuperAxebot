@@ -17,7 +17,7 @@ namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 public sealed class ScrapRecycle() : SuperAxebotCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new PowerVar<FurnaceChargePower>(8m), new EnergyVar(2)];
+        [new PowerVar<FurnaceChargePower>(5m), new EnergyVar(2)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromCard<GreatEruptionCard>(), EnergyHoverTip];
@@ -41,6 +41,6 @@ public sealed class ScrapRecycle() : SuperAxebotCard(0, CardType.Skill, CardRari
 
     protected override void OnUpgrade()
     {
-        DynamicVars["FurnaceChargePower"].UpgradeValueBy(4m);
+        DynamicVars["FurnaceChargePower"].UpgradeValueBy(3m);
     }
 }

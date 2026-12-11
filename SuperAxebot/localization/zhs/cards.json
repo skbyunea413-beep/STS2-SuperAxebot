@@ -94,7 +94,7 @@
   "SUPERAXEBOT-WIDE_ERUPTION.title": "广域喷射",
   "SUPERAXEBOT-WIDE_ERUPTION.description": "本场战斗中[gold]大喷发[/gold]的伤害提高{FurnaceChargePower:diff()}点，且改为攻击所有敌人。",
   "SUPERAXEBOT-EMERGENCY_VENT.title": "紧急泄压",
-  "SUPERAXEBOT-EMERGENCY_VENT.description": "从任意位置将[gold]大喷发[/gold]放入你的[gold]手牌[/gold]。\n本场战斗中[gold]大喷发[/gold]的伤害提高{FurnaceChargePower:diff()}点。",
+  "SUPERAXEBOT-EMERGENCY_VENT.description": "从任意位置将[gold]大喷发[/gold]放入你的[gold]手牌[/gold]。",
   "SUPERAXEBOT-FURNACE_WALL.title": "熔炉壁垒",
   "SUPERAXEBOT-FURNACE_WALL.description": "每当你打出[gold]大喷发[/gold]，获得{FurnaceWallPower:diff()}点[gold]格挡[/gold]。",
   "SUPERAXEBOT-OVERLOAD_INJECTION.title": "过载注入",

@@ -326,6 +326,11 @@ public class SuperheatedFurnace : SuperAxebotRelic
             {
                 bonus += 4m;
             }
+
+            if (HasDisc(BossDiscId.EmperorCrab))
+            {
+                bonus += 6m;
+            }
         }
 
         if (cardSource.Tags.Contains(CardTag.Strike))

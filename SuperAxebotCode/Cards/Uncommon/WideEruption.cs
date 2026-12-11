@@ -11,7 +11,7 @@ namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 /// <summary>광역 분출 (Wide Eruption): Empowers Great Eruption and makes it target ALL enemies.</summary>
 public sealed class WideEruption() : SuperAxebotCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FurnaceChargePower>(6m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FurnaceChargePower>(4m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromCard<GreatEruptionCard>()];
@@ -25,6 +25,6 @@ public sealed class WideEruption() : SuperAxebotCard(1, CardType.Power, CardRari
 
     protected override void OnUpgrade()
     {
-        DynamicVars["FurnaceChargePower"].UpgradeValueBy(4m);
+        DynamicVars["FurnaceChargePower"].UpgradeValueBy(3m);
     }
 }

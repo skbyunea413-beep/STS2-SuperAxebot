@@ -24,7 +24,7 @@ public sealed class GreatEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
 {
     public override TargetType TargetType => HasWideEruption ? TargetType.AllEnemies : TargetType.AnyEnemy;
 
-    public override bool GainsBlock => FurnaceWallAmount > 0;
+    public override bool GainsBlock => FurnaceWallAmount > 0 || Furnace?.HasDisc(BossDiscId.EmperorCrab) == true;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -47,8 +47,7 @@ public sealed class GreatEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
         SuperheatedFurnace? furnace = Furnace;
         bool isWide = HasWideEruption;
         int repeats = 1
-            + Owner.Creature.GetPowerAmount<DoubleEruptionPower>()
-            + (furnace?.HasDisc(BossDiscId.EmperorCrab) == true ? 1 : 0);
+            + Owner.Creature.GetPowerAmount<DoubleEruptionPower>();
 
         bool applyArms = furnace?.AppliesArmsToEruption == true;
         AxebotPart? strikeArm = applyArms ? PartInstaller.Docked(Owner, PartSlot.Strike) : null;
@@ -162,6 +161,11 @@ public sealed class GreatEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
                 if (furnace.HasDisc(BossDiscId.TheInsatiable) && damageResults.Any(r => r.WasTargetKilled))
                 {
                     await CreatureCmd.Heal(Owner.Creature, 4m);
+                }
+
+                if (furnace.HasDisc(BossDiscId.EmperorCrab))
+                {
+                    await CreatureCmd.GainBlock(Owner.Creature, 6m, ValueProp.Move, cardPlay);
                 }
             }
 

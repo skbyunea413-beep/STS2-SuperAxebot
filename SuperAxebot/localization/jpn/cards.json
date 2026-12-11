@@ -94,7 +94,7 @@
   "SUPERAXEBOT-WIDE_ERUPTION.title": "広域噴出",
   "SUPERAXEBOT-WIDE_ERUPTION.description": "この戦闘中、[gold]大噴火[/gold]のダメージが{FurnaceChargePower:diff()}増加し、すべての敵を対象にする。",
   "SUPERAXEBOT-EMERGENCY_VENT.title": "緊急開放",
-  "SUPERAXEBOT-EMERGENCY_VENT.description": "どこにあっても[gold]大噴火[/gold]を[gold]手札[/gold]に加える。\nこの戦闘中、[gold]大噴火[/gold]のダメージが{FurnaceChargePower:diff()}増加する。",
+  "SUPERAXEBOT-EMERGENCY_VENT.description": "どこにあっても[gold]大噴火[/gold]を[gold]手札[/gold]に加える。",
   "SUPERAXEBOT-FURNACE_WALL.title": "溶鉱炉障壁",
   "SUPERAXEBOT-FURNACE_WALL.description": "[gold]大噴火[/gold]をプレイするたび、{FurnaceWallPower:diff()}[gold]ブロック[/gold]を得る。",
   "SUPERAXEBOT-OVERLOAD_INJECTION.title": "過負荷注入",

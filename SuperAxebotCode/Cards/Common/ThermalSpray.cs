@@ -9,11 +9,11 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Common;
 
-/// <summary>화력 분사 (Thermal Spray): Deal 5 (8+) damage to ALL enemies and empower Great Eruption by 3 (5+).</summary>
+/// <summary>화력 분사 (Thermal Spray): Deal 7 (10+) damage to ALL enemies and empower Great Eruption by 4 (6+).</summary>
 public sealed class ThermalSpray() : SuperAxebotCard(1, CardType.Attack, CardRarity.Common, TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(5m, ValueProp.Move), new PowerVar<FurnaceChargePower>(3m)];
+        [new DamageVar(7m, ValueProp.Move), new PowerVar<FurnaceChargePower>(4m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<GreatEruptionCard>()];
 

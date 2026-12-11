@@ -94,7 +94,7 @@
   "SUPERAXEBOT-WIDE_ERUPTION.title": "Wide Eruption",
   "SUPERAXEBOT-WIDE_ERUPTION.description": "Increase [gold]Great Eruption's[/gold] damage by {FurnaceChargePower:diff()} and it now targets ALL enemies.",
   "SUPERAXEBOT-EMERGENCY_VENT.title": "Emergency Vent",
-  "SUPERAXEBOT-EMERGENCY_VENT.description": "Put [gold]Great Eruption[/gold] into your Hand from anywhere.\nIncrease its damage by {FurnaceChargePower:diff()} this combat.",
+  "SUPERAXEBOT-EMERGENCY_VENT.description": "Put [gold]Great Eruption[/gold] into your Hand from anywhere.",
   "SUPERAXEBOT-FURNACE_WALL.title": "Furnace Wall",
   "SUPERAXEBOT-FURNACE_WALL.description": "[gold]Great Eruption[/gold] also grants {FurnaceWallPower:diff()} [gold]Block[/gold].",
   "SUPERAXEBOT-OVERLOAD_INJECTION.title": "Overload Injection",

@@ -57,6 +57,11 @@ public sealed class EruptionExtrasVar() : StringVar("EruptionExtras", "")
                 flatDmg += 10;
             }
 
+            if (furnace.HasDisc(BossDiscId.EmperorCrab))
+            {
+                flatDmg += 6;
+            }
+
             if (flatDmg > 0)
             {
                 tags.Add(Tag("DMG", flatDmg));
@@ -69,8 +74,7 @@ public sealed class EruptionExtrasVar() : StringVar("EruptionExtras", "")
         }
 
         int repeats = 1
-            + (runGlobalHooks ? owner.Creature.GetPowerAmount<DoubleEruptionPower>() : 0)
-            + (furnace?.HasDisc(BossDiscId.EmperorCrab) == true ? 1 : 0);
+            + (runGlobalHooks ? owner.Creature.GetPowerAmount<DoubleEruptionPower>() : 0);
         if (repeats > 1)
         {
             tags.Add(Tag("REPEATS", repeats));
@@ -140,6 +144,11 @@ public sealed class EruptionExtrasVar() : StringVar("EruptionExtras", "")
             if (furnace.HasDisc(BossDiscId.TheInsatiable))
             {
                 tags.Add(Tag("KILL_HEAL", 4));
+            }
+
+            if (furnace.HasDisc(BossDiscId.EmperorCrab))
+            {
+                tags.Add(Tag("BLOCK", 6));
             }
         }
 

@@ -13,14 +13,14 @@ using SuperAxebot.SuperAxebotCode.Powers;
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
 /// <summary>
-/// 용광로 폭주 (Meltdown): 0-cost Exhaust — Great Eruption costs 0 this turn and gains +12 (+20) damage this combat.
+/// 용광로 폭주 (Meltdown): 0-cost Exhaust — Great Eruption costs 0 this turn and gains +5 (+9) damage this combat.
 /// Add 2 Burns into your Discard Pile.
 /// </summary>
 public sealed class Meltdown() : SuperAxebotCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FurnaceChargePower>(8m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FurnaceChargePower>(5m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromCard<GreatEruptionCard>(), HoverTipFactory.FromCard<Burn>()];
@@ -56,6 +56,6 @@ public sealed class Meltdown() : SuperAxebotCard(0, CardType.Skill, CardRarity.R
 
     protected override void OnUpgrade()
     {
-        DynamicVars["FurnaceChargePower"].UpgradeValueBy(6m);
+        DynamicVars["FurnaceChargePower"].UpgradeValueBy(4m);
     }
 }
