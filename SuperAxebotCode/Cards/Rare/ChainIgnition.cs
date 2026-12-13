@@ -9,10 +9,10 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>연쇄 점화 (Chain Ignition): Power — Whenever you play a Scrap, increase Great Eruption's damage by 5 (8+) this combat.</summary>
+/// <summary>연쇄 점화 (Chain Ignition): Power — Whenever you play a Scrap, increase Great Eruption's damage by 6 (9+) this combat.</summary>
 public sealed class ChainIgnition() : SuperAxebotCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ChainIgnitionPower>(5m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ChainIgnitionPower>(6m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromCard<Scrap>(), HoverTipFactory.FromCard<GreatEruptionCard>()];

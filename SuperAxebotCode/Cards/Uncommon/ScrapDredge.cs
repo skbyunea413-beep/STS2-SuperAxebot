@@ -15,10 +15,8 @@ using SuperAxebot.SuperAxebotCode.Moves;
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
 /// <summary>
-/// 고철 주머니 (Scrap Pocket; 부품 인양 / Scrap Dredge until 2026-12-08, and still so named in code and in its id,
-/// which saves keep): 1-cost Uncommon Attack — Move all Scrap from your Exhaust Pile to your Discard Pile,
-/// then deal 8 damage to a single enemy for each Scrap moved (multi-hit). Upgrade adds Retain. The show is
-/// <see cref="AxebotMoveCmd.ScrapPouch"/>: the scrap is dug out of the furnace and thrown, a piece for each hit.
+/// 고철 주머니 (Scrap Pocket; 부품 인양 / Scrap Dredge): 1-cost Uncommon Attack — Deal 8 (10+) damage to a single
+/// enemy for each Scrap in your Exhaust Pile (multi-hit; does not recover Scrap).
 /// </summary>
 public sealed class ScrapDredge() : SuperAxebotCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
@@ -44,21 +42,17 @@ public sealed class ScrapDredge() : SuperAxebotCard(1, CardType.Attack, CardRari
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, nameof(cardPlay.Target));
 
-        List<CardModel> scraps = PileType.Exhaust.GetPile(Owner).Cards
-            .Where(c => c is Scrap)
-            .ToList();
-        if (scraps.Count == 0)
+        int scrapCount = PileType.Exhaust.GetPile(Owner).Cards.Count(c => c is Scrap);
+        if (scrapCount == 0)
         {
             return;
         }
 
-        await CardPileCmd.Add(scraps, PileType.Discard);
-
         // One attack of that many hits, as before; the move throws a piece for each, and each hit's damage
         // waits for its piece. Without the game's hook for that the hits come at the game's own pace.
-        await AxebotMoveCmd.ScrapPouch(Owner.Creature, cardPlay.Target, scraps.Count);
+        await AxebotMoveCmd.ScrapPouch(Owner.Creature, cardPlay.Target, scrapCount);
         AttackCommand attack = DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .WithHitCount(scraps.Count)
+            .WithHitCount(scrapCount)
             .FromCard(this, cardPlay)
             .Targeting(cardPlay.Target)
             .WithNoAttackerAnim()
@@ -82,6 +76,6 @@ public sealed class ScrapDredge() : SuperAxebotCard(1, CardType.Attack, CardRari
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Retain);
+        DynamicVars.Damage.UpgradeValueBy(2m);
     }
 }

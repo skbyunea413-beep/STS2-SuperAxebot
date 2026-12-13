@@ -8,8 +8,8 @@ using SuperAxebot.SuperAxebotCode.Cards.Token;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>긴급 개방 (Emergency Vent): 0-cost Exhaust (non-Exhaust+) — Pull Great Eruption into Hand from anywhere.</summary>
-public sealed class EmergencyVent() : SuperAxebotCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+/// <summary>긴급 개방 (Emergency Vent): 1 (0+) cost Exhaust — Pull Great Eruption into Hand from anywhere.</summary>
+public sealed class EmergencyVent() : SuperAxebotCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
@@ -29,6 +29,6 @@ public sealed class EmergencyVent() : SuperAxebotCard(0, CardType.Skill, CardRar
 
     protected override void OnUpgrade()
     {
-        RemoveKeyword(CardKeyword.Exhaust);
+        EnergyCost.UpgradeBy(-1);
     }
 }

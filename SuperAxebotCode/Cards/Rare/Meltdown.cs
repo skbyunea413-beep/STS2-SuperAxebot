@@ -14,7 +14,7 @@ namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
 /// <summary>
 /// 용광로 폭주 (Meltdown): 0-cost Exhaust — Great Eruption costs 0 this turn and gains +5 (+9) damage this combat.
-/// Add 2 Burns into your Discard Pile.
+/// Add 1 Burn into your Discard Pile.
 /// </summary>
 public sealed class Meltdown() : SuperAxebotCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
@@ -43,14 +43,9 @@ public sealed class Meltdown() : SuperAxebotCard(0, CardType.Skill, CardRarity.R
 
         if (CombatState != null)
         {
-            List<CardPileAddResult> results = [];
-            for (int i = 0; i < 2; i++)
-            {
-                CardModel burn = CombatState.CreateCard<Burn>(Owner);
-                results.Add(await CardPileCmd.AddGeneratedCardToCombat(burn, PileType.Discard, Owner));
-            }
-
-            CardCmd.PreviewCardPileAdd(results);
+            CardModel burn = CombatState.CreateCard<Burn>(Owner);
+            CardPileAddResult result = await CardPileCmd.AddGeneratedCardToCombat(burn, PileType.Discard, Owner);
+            CardCmd.PreviewCardPileAdd(result);
         }
     }
 

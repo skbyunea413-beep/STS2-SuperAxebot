@@ -40,6 +40,7 @@ Adds the Act 3 mass-produced guard robot [b]Axebot[/b] as a full playable charac
 
 [h1]Current Notes[/h1]
 [list]
+[*][b]v0.1.36[/b] Cost-efficiency tuning! Adjusted Armored Charge (1-cost Ethereal, companion HP only), Emergency Vent (1→0 cost Exhaust), Strike=Defend (3→2 cost 12/12), Scrap Pocket (removed Scrap recovery & Retain, 8/10+ hits), Sacrifice Cannon (2-cost), Force Reboot (2 draw fixed), Phase Leap (Barrier 6/8+), and Field Reinforce (Stock 9/11+, removed Strength), while buffing 6 underpicked cards (Meltdown, Field Converter, Hot Swap, Emergency Evade, Chain Ignition, Scrap Shards).
 [*][b]v0.1.35[/b] Major balance overhaul! Reworked Barrier so hits exceeding its threshold are reduced by its value before shattering, buffed Spin Strike (returns to Hand next turn) and 16 underpicked companion/utility cards, and toned down overtuned staples (Boot Up, Emergency Cool, Golden Hammer Strike, Guts Circuit, Full Deployment, Megaton Strike, Phase Leap, and more) toward vanilla STS2 balance.
 [*][b]v0.1.34[/b] Fixed an issue that could leave enemies such as the Louse Progenitor floating after Rocket Strike. Added five new Stock entrances alongside the original landing, a buddy dance, and finishers for Golden Hammer Strike and Rocket Strike. Updated Megaton Strike and event art.
 [/list]

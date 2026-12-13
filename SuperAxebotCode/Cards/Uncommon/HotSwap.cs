@@ -7,8 +7,8 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>예비기 교체 (Hot Swap): 1-cost (0+) Exhaust — If your companion is alive, it takes all damage you would take this turn.</summary>
-public sealed class HotSwap() : SuperAxebotCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+/// <summary>예비기 교체 (Hot Swap): 0-cost Exhaust (Retain+) — If your companion is alive, it takes all damage you would take this turn.</summary>
+public sealed class HotSwap() : SuperAxebotCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
@@ -29,6 +29,6 @@ public sealed class HotSwap() : SuperAxebotCard(1, CardType.Skill, CardRarity.Un
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        AddKeyword(CardKeyword.Retain);
     }
 }

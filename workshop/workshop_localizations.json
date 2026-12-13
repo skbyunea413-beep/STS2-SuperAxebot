@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.35 - Major Balance Overhaul & Barrier Rework!\n- Barrier Rework: Hits exceeding Barrier now have their damage reduced by the Barrier value before shattering; trimmed Barrier card values by 1-2 to compensate.\n- Buffs & Reworks: Spin Strike buffed to 8 (11+) AoE and returns to Hand next turn; buffed 16 underpicked cards (Buddy Detonate, Sacrifice Cannon, Chain Assault, Barrier Shatter, Armored Charge, Coop Strike, Scrap Shards, Steel Bond, Joint Sweep, Shadow Protocol, Emergency Recall, Dual Resonance, Arm Overclock, Truck Rush, Overdrive Engine, Flail Strike).\n- Balance Adjustments: Toned down Scrap, Emergency Cool, Boot Up, Frontline Shift, Mass Deploy, Golden Hammer Strike, Combine Protocol, Gear Sync, Super Alloy, Black Hole Strike/Supernova Defend, Double Eruption, Assembly Line, Knowledge Demon Disc, Auto Reassembler, Cube/Tusk/Lantern Arm Parts, Megaton Strike, Guts Circuit (start of turn +1 Strength while companion alive), Phase Leap (Exhaust), Incinerate (Plating 2/3+), Synchro Kick (10/13+ base), and Full Deployment (3-cost Stock 18/24+)."
+      "changeNote": "v0.1.36 - Cost-Efficiency Balance Tuning!\n- Adjustments: Armored Charge (1-cost Ethereal, companion current HP only, removes Ethereal on upgrade), Emergency Vent (1->0 cost Exhaust), Strike=Defend (3->2 cost 12/12), Scrap Pocket (no longer recovers Scrap or gains Retain; 8/10+ damage per Exhausted Scrap), Sacrifice Cannon (2-cost 2x/3x+), Force Reboot (2 draw fixed, Stock 3/5+), Phase Leap (Barrier 6/8+ Exhaust), Field Reinforce (Stock 9/11+, removed Strength).\n- Buffs: Meltdown (Burn 2->1), Field Converter (1->0 cost), Hot Swap (0-cost Exhaust, Retain+), Emergency Evade (Barrier 7/10+), Chain Ignition (+6/9+), Scrap Shards (14/18+ AoE)."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.35 - 대규모 밸런스 개편 및 배리어 리워크!\n- 배리어 리워크: 수치를 넘는 공격에도 수치만큼 피해를 줄인 뒤 파괴되도록 변경했으며, 이에 맞춰 배리어 카드 수치를 1~2 소폭 조정했습니다.\n- 버프 & 리워크: 회전 타격(8/11+ 전체 피해 + 다음 턴 손 복귀) 및 하위권 16종(동료 폭파·동료 희생포·연쇄 돌격·역장 붕괴·철벽 돌격·협공 타격·파편 산탄·강철 연대·합동 일격·쉐도우 프로토콜·긴급 회수·양팔 공명·팔 오버클럭·변신 돌진·폭주 엔진·철퇴 타격)을 상향했습니다.\n- 밸런스 조정: 고철·긴급 냉각·시동·전선 교대·일제 출격·황금 망치 타격·합체 프로토콜·장비 동기화·초합금 장갑·블랙홀 타격/초신성 수비·이중 분화·양산 라인·지식 대분화 디스크·자동 재조립기·큐브/엄니/등불 팔·메가톤 타격·근성 회로(턴 시작 시 동료 생존 시 힘 1)·위상 도약(소멸)·폐기 소각(판금 2/3+)·싱크로 킥(기본 10/13+)·예비기 총출동(3코 재고 18/24+)을 바닐라 체급에 맞게 조정했습니다."
+      "changeNote": "v0.1.36 - 코스트 효율 정밀 밸런스 조정!\n- 조정: 철벽 돌격(1코 휘발성, 추가피해 없이 동료 현재 체력만 사용, 강화 시 휘발성 제거), 긴급 개방(1→0코 소멸), 타격=수비(3→2코 12/12), 고철 주머니(회수·보존 제거, 소멸된 고철당 8/10+ 피해), 동료 희생포(2코 2배/3배+), 강제 재부팅(2드로우 고정, 재고 3/5+), 위상 도약(배리어 6/8+ 소멸), 현장 증원(재고 9/11+, 힘 제거).\n- 버프: 용광로 폭주(화상 2→1), 역장 변환기(1→0코), 예비기 교체(0코 소멸, 강화 시 보존), 긴급 회피(배리어 7/10+), 연쇄 점화(+6/9+), 파편 산탄(전체 14/18+)."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.35 - 大规模平衡调整与屏障机制重做！\n- 屏障重做：超过屏障数值的攻击现在会先减免等量伤害再击碎屏障，相应微调了屏障牌数值 1~2 点。\n- 加强与重做：旋转打击加强为 8(11+) 全体伤害且下回合返回手牌；加强 16 张低选取率卡牌（同伴爆破、同伴牺牲炮、连锁突击、力场崩坏、铁壁突击、协攻打击、碎片霰弹、钢铁连带、协同扫击、暗影协议、紧急回收、双臂共鸣、臂部超频、变形冲撞、暴走引擎、连枷打击）。\n- 数值回调：调整了废铁、紧急冷却、启动、前线换防、齐射出击、黄金巨锤打击、合体协议、装备同步、超合金装甲、黑洞打击/超新星防御、双重喷发、量产线、知识大喷发光盘、自动重组器、方块/獠牙/提灯臂、百万吨打击、根性回路（回合开始同伴存活时力量+1）、相位跃迁（消耗）、废弃焚烧（镀层 2/3+）、同步飞踢（基础 10/13+）与备用机全员出动（3费 库存 18/24+）。"
+      "changeNote": "v0.1.36 - 费用效率精细平衡调整！\n- 调整：铁壁突击（1费虚无，仅按同伴当前生命值造成伤害，升级移除虚无）、紧急泄压（1→0费消耗）、打击=防御（3→2费 12/12）、废铁口袋（移除回收与保留，每张已消耗废铁造成 8/10+ 伤害）、同伴牺牲炮（2费 2倍/3倍+）、强制重启（固定抽2张，库存 3/5+）、相位跃迁（屏障 6/8+ 消耗）、现场增援（库存 9/11+，移除力量）。\n- 加强：熔炉暴走（灼伤 2→1）、力场转换器（1→0费）、热插拔（0费消耗，升级保留）、紧急闪避（屏障 7/10+）、连锁点火（+6/9+）、碎片霰弹（全体 14/18+）。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.35 - 大規模バランス調整＆バリアリワーク！\n- バリアリワーク：数値を超える攻撃も数値分ダメージを軽減してから破壊されるように変更し、バリアカードの数値も1〜2微調整しました。\n- 強化＆リワーク：スピンストライクを全体8(11+)ダメージ＋次ターン手札復帰へ強化し、低採用率カード16種（相棒爆破・相棒犠牲砲・連鎖突撃・力場崩壊・鉄壁突撃・協攻ストライク・破片散弾・鋼鉄の連帯・合同掃討・シャドウプロトコル・緊急回収・両腕共鳴・アームオーバークロック・変形突進・暴走エンジン・フレイルストライク）を強化しました。\n- バランス調整：スクラップ・緊急冷却・起動・前線交代・一斉出撃・黄金ハンマーストライク・合体プロトコル・装備同期・超合金装甲・ブラックホールストライク/超新星防御・二重噴火・量産ライン・知識大噴火ディスク・自動再組立機・キューブ/牙/ランタン腕・メガトンストライク・根性回路（ターン開始時に相棒生存で筋力+1）・位相跳躍（廃棄）・廃棄焼却（プレート2/3+）・シンクロキック（基礎10/13+）・予備機総出動（3コスト 在庫18/24+）を調整しました。"
+      "changeNote": "v0.1.36 - コスト効率の精密バランス調整！\n- 調整：鉄壁突撃（1コスト・エセリアル、相棒の現在HPのみ、強化でエセリアル削除）、緊急開放（1→0コスト廃棄）、ストライク＝防御（3→2コスト 12/12）、スクラップ袋（回収・保留削除、廃棄スクラップ1枚につき8/10+ダメージ）、相棒犠牲砲（2コスト 2倍/3倍+）、強制再起動（2ドロー固定、在庫3/5+）、位相跳躍（バリア6/8+廃棄）、現場増員（在庫9/11+、筋力削除）。\n- 強化：炉心暴走（火傷2→1）、力場変換器（1→0コスト）、予備機換装（0コスト廃棄、強化で保留）、緊急回避（バリア7/10+）、連鎖点火（+6/9+）、破片散弾（全体14/18+）。"
     }
   ]
 }

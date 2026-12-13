@@ -9,7 +9,7 @@ using SuperAxebot.SuperAxebotCode.Commands;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Common;
 
-/// <summary>강제 재부팅 (Force Reboot): Discard 1 card, draw 2 (3+) cards, and Stock 3 (5+).</summary>
+/// <summary>강제 재부팅 (Force Reboot): Discard 1 card, draw 2 cards, and Stock 3 (5+).</summary>
 public sealed class ForceReboot() : SuperAxebotCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
     private const string StockKey = "Stock";
@@ -38,7 +38,6 @@ public sealed class ForceReboot() : SuperAxebotCard(1, CardType.Skill, CardRarit
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Cards.UpgradeValueBy(1m);
         DynamicVars[StockKey].UpgradeValueBy(2m);
     }
 }

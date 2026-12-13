@@ -7,8 +7,8 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>역장 변환기 (Field Converter): Whenever your Barrier fades or breaks, gain Block equal to its value.</summary>
-public sealed class FieldConverter() : SuperAxebotCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+/// <summary>역장 변환기 (Field Converter): 1 (0+) cost — Whenever your Barrier fades or breaks, gain Block equal to its value.</summary>
+public sealed class FieldConverter() : SuperAxebotCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FieldConverterPower>(1m)];
 

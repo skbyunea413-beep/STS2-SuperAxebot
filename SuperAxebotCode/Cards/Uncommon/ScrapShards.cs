@@ -8,7 +8,7 @@ using SuperAxebot.SuperAxebotCode.Commands;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>파편 산탄 (Scrap Shards): If companion is alive, it deals 12 (16+) to ALL enemies, you gain 12 (16+) Block, and companion is destroyed.</summary>
+/// <summary>파편 산탄 (Scrap Shards): If companion is alive, it deals 14 (18+) to ALL enemies, you gain 12 (16+) Block, and companion is destroyed.</summary>
 public sealed class ScrapShards() : SuperAxebotCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
 {
     private const string BuddyDamageKey = "BuddyDamage";
@@ -17,7 +17,7 @@ public sealed class ScrapShards() : SuperAxebotCard(1, CardType.Attack, CardRari
     protected override bool ShouldGlowRedInternal => IsMutable && Owner != null && !StockCmd.IsBuddyAlive(Owner);
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new IntVar(BuddyDamageKey, 12m), new BlockVar(12m, ValueProp.Move)];
+        [new IntVar(BuddyDamageKey, 14m), new BlockVar(12m, ValueProp.Move)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [StockCmd.HoverTip()];
 

@@ -1,35 +1,25 @@
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
 using SuperAxebot.SuperAxebotCode.Commands;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>현장 증원 (Field Reinforce): Stock 10 (12+). If your companion was already alive, gain 1 Strength.</summary>
+/// <summary>현장 증원 (Field Reinforce): 2-cost — Stock 9 (11+).</summary>
 public sealed class FieldReinforce() : SuperAxebotCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     private const string StockKey = "Stock";
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new IntVar(StockKey, 10m), new PowerVar<StrengthPower>(1m)];
+        [new IntVar(StockKey, 9m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-        [StockCmd.HoverTip(DynamicVars[StockKey]), HoverTipFactory.FromPower<StrengthPower>()];
-
-    protected override bool ShouldGlowGoldInternal => IsMutable && Owner != null && StockCmd.IsBuddyAlive(Owner);
+        [StockCmd.HoverTip(DynamicVars[StockKey])];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        bool wasAlive = StockCmd.IsBuddyAlive(Owner);
         await StockCmd.Stock(choiceContext, Owner, DynamicVars[StockKey].IntValue, this);
-        if (wasAlive)
-        {
-            await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature,
-                DynamicVars["StrengthPower"].BaseValue, Owner.Creature, this);
-        }
     }
 
     protected override void OnUpgrade()
