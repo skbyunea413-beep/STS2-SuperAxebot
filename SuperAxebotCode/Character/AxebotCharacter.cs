@@ -85,8 +85,11 @@ public class AxebotCharacter : PlaceholderCharacterModel
         {
             // The colours, head, and arm graft mount chosen on the workshop screen, plus card move animations.
             AxebotPainter? painter = PaintStore.Paint(body);
-            HeadStore.Wear(body, painter?.HeadMaterial);
-            ArmGraftMount.Attach(body, painter);
+            if (!SkinStore.Wear(body, painter))
+            {
+                HeadStore.Wear(body, painter?.HeadMaterial);
+                ArmGraftMount.Attach(body, painter);
+            }
             AxebotMoveCmd.Attach(body, painter?.BodyMaterial);
         }
 

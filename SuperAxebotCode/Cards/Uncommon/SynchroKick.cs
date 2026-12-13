@@ -22,9 +22,9 @@ public sealed class SynchroKick() : SuperAxebotCard(2, CardType.Attack, CardRari
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(12m, ValueProp.Move),
-        new CalculationBaseVar(12m),
-        new ExtraDamageVar(12m),
+        new DamageVar(10m, ValueProp.Move),
+        new CalculationBaseVar(10m),
+        new ExtraDamageVar(10m),
         new CalculatedDamageVar(ValueProp.Move).WithMultiplier((CardModel card, Creature? _) =>
             card.Owner != null && StockCmd.IsBuddyAlive(card.Owner) ? 1m : 0m),
         new PowerVar<VulnerablePower>(2m)

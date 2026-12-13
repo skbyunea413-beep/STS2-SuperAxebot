@@ -6,8 +6,8 @@ using SuperAxebot.SuperAxebotCode.Commands;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>철벽 돌격 (Armored Charge): If your companion is alive, it attacks the target for its current HP + 4 (8+).</summary>
-public sealed class ArmoredCharge() : SuperAxebotCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+/// <summary>철벽 돌격 (Armored Charge): 1-cost — If your companion is alive, it attacks the target for its current HP + 4 (8+).</summary>
+public sealed class ArmoredCharge() : SuperAxebotCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
     private const string BonusKey = "Bonus";
 

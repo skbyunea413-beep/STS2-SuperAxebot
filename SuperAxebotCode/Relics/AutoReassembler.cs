@@ -10,10 +10,10 @@ using SuperAxebot.SuperAxebotCode.Companions;
 
 namespace SuperAxebot.SuperAxebotCode.Relics;
 
-/// <summary>자동 재조립기 (Auto-Reassembler): Rare relic — the first time your Reserve Axebot dies each combat, Stock 10.</summary>
+/// <summary>자동 재조립기 (Auto-Reassembler): Rare relic — the first time your Reserve Axebot dies each combat, Stock 6.</summary>
 public sealed class AutoReassembler : SuperAxebotRelic, IAxebotAfterDeathListener
 {
-    public const int StockAmount = 10;
+    public const int StockAmount = 6;
 
     private bool _usedThisCombat;
 

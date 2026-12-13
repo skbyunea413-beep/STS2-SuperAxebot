@@ -170,6 +170,8 @@ public sealed class AxebotPainter
         uniform float outer = 0.0;
         uniform float inner = 0.0;
         uniform float all_inner = 0.0;
+        uniform bool doll_rust = false;
+        uniform float mono_lens_y = 0.0;
 
         // Gold all over, for a moment (the 초합금 장갑 move): at 1 every tone of the paint is a tone of gold.
         // A glint can be run across it: a band of the canvas, measured along a slant.
@@ -219,6 +221,27 @@ public sealed class AxebotPainter
 
         void fragment() {
             vec4 pixel = texture(TEXTURE, UV);
+            if (mono_lens_y > 0.0) {
+                // The mono-eye slides inside the visor. Work in head-card pixels, so the light
+                // and the lens stay together even when the head turns during Final Output.
+                const vec2 card = vec2(960.0, 800.0);
+                vec2 pos = UV * card;
+                // Yaw the rounded face toward the target, keeping the neck and both outer
+                // edges seated. The command fin follows the brow as a straight piece.
+                float radius = mix(129.0, 155.0, smoothstep(630.0, 694.0, pos.y));
+                float side = (pos.x - 480.0) / radius;
+                float depth = radius * max(0.0, 1.0 - side * side);
+                pos.x -= 0.25 * mix(109.0, depth, smoothstep(521.0, 592.0, pos.y));
+                float shift = 51.0 + 4.0 * sin(TIME * 1.9);
+                vec2 lens = vec2(451.0 + shift, mono_lens_y);
+                float mask = smoothstep(392.0, lens.x - 14.0, pos.x)
+                    * (1.0 - smoothstep(lens.x + 10.0, 571.0, pos.x))
+                    * (1.0 - smoothstep(10.0, 21.0, abs(pos.y - lens.y)));
+                pixel = texture(TEXTURE, (pos - vec2(shift * mask, 0.0)) / card);
+                vec2 d = pos - lens;
+                pixel.rgb += vec3(1.0, 0.40, 0.68) * exp(-dot(d,d) / 610.0) * 0.42
+                    + vec3(0.88, 0.72, 0.80) * exp(-dot(d,d) / 95.0);
+            }
             float high = max(pixel.r, max(pixel.g, pixel.b));
             float low = min(pixel.r, min(pixel.g, pixel.b));
             float rich = high > 0.0 ? (high - low) / high : 0.0;
@@ -229,11 +252,20 @@ public sealed class AxebotPainter
             glow = max(all_inner, glow * smoothstep(0.35, 0.6, rich));
 
             vec3 painted = mix(turn(pixel.rgb, outer), turn(pixel.rgb, inner), glow);
+            if (doll_rust) {
+                // Age only brown midtones. UV-anchored mottling stays on the panels as they move.
+                float brown = smoothstep(0.035, 0.18, pixel.r - pixel.b)
+                    * smoothstep(0.10, 0.32, high) * (1.0 - smoothstep(0.70, 0.96, high));
+                vec2 p = UV / TEXTURE_PIXEL_SIZE;
+                float wear = sin(p.x * 0.19 + sin(p.y * 0.13) * 2.0) * sin(p.y * 0.22 + sin(p.x * 0.18));
+                vec3 oxide = vec3(0.54, 0.20, 0.075) * (0.47 + high);
+                painted = mix(painted, oxide, brown * (0.115 + 0.09 * wear));
+            }
             if (gild > 0.001) {
                 float tone = pow(dot(painted, vec3(0.299, 0.587, 0.114)), 0.62);
-                vec3 gold = mix(vec3(0.36, 0.19, 0.04), vec3(0.86, 0.56, 0.10), smoothstep(0.12, 0.42, tone));
-                gold = mix(gold, vec3(1.0, 0.83, 0.28), smoothstep(0.42, 0.68, tone));
-                gold = mix(gold, vec3(1.0, 0.95, 0.66), smoothstep(0.72, 0.95, tone));
+                vec3 gold = mix(vec3(0.12, 0.050, 0.048), vec3(0.70, 0.34, 0.045), smoothstep(0.21, 0.43, tone));
+                gold = mix(gold, vec3(1.0, 0.79, 0.22), smoothstep(0.38, 0.56, tone));
+                gold = mix(gold, vec3(1.0, 0.98, 0.78), smoothstep(0.61, 0.86, tone));
                 float band = gild_glint_wide > 0.0
                     ? 1.0 - smoothstep(0.0, gild_glint_wide, abs(place.x * 0.8 + place.y * 0.6 - gild_glint_at))
                     : 0.0;

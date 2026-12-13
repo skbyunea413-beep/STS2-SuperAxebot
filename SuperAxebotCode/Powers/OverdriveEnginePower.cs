@@ -10,12 +10,12 @@ using MegaCrit.Sts2.Core.Models.Cards;
 namespace SuperAxebot.SuperAxebotCode.Powers;
 
 /// <summary>
-/// 폭주 엔진 (Overdrive Engine): At the start of your turn, gain Energy, empower Great Eruption by 3 per stack,
+/// 폭주 엔진 (Overdrive Engine): At the start of your turn, gain Energy, empower Great Eruption by 5 per stack,
 /// and add a Burn into your Discard Pile per stack.
 /// </summary>
 public sealed class OverdriveEnginePower : SuperAxebotPower
 {
-    public const int ChargePerStack = 3;
+    public const int ChargePerStack = 5;
 
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;

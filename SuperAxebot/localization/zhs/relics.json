@@ -21,7 +21,7 @@
   "SUPERAXEBOT-HIGH_VOLTAGE_COIL.description": "每当 [gold]屏障[/gold] 无效化一次敌人的攻击，对攻击者造成 [blue]5[/blue] 点伤害。",
   "SUPERAXEBOT-HIGH_VOLTAGE_COIL.flavor": "触碰力场的瞬间，反弹电流就会灼穿敌人的护甲。",
   "SUPERAXEBOT-AUTO_REASSEMBLER.title": "自动重组仪",
-  "SUPERAXEBOT-AUTO_REASSEMBLER.description": "每场战斗首次有同伴被摧毁时，立即 [gold]库存[/gold] [blue]10[/blue]。",
+  "SUPERAXEBOT-AUTO_REASSEMBLER.description": "每场战斗首次有同伴被摧毁时，立即 [gold]库存[/gold] [blue]6[/blue]。",
   "SUPERAXEBOT-AUTO_REASSEMBLER.flavor": "哪怕粉身碎骨，连一颗螺丝都会像磁铁般重新聚拢。",
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.title": "热血推进器",
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.description": "每场战斗首次打出 [gold]大喷发[/gold] 时，获得 {Energy:energyIcons()}。",

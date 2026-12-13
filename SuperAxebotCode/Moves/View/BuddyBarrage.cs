@@ -637,6 +637,7 @@ public sealed class BuddyBarrage : IAxebotMove
                 {
                     helper.Set("slot_name", child.Get("slot_name"));
                     CopyPaint(child, helper);
+                    if (part.Any(i => names[i] == child.Get("slot_name").AsString())) DollMount.CopyPiece(child, helper);
                     copy.AddChild(helper);
                 }
             }

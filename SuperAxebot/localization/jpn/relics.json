@@ -21,7 +21,7 @@
   "SUPERAXEBOT-HIGH_VOLTAGE_COIL.description": "[gold]バリア[/gold]が敵の攻撃を無効化するたび、攻撃者に[blue]5[/blue]ダメージを与える。",
   "SUPERAXEBOT-HIGH_VOLTAGE_COIL.flavor": "力場に触れた瞬間、反射電流が敵の装甲を焼き焦がす。",
   "SUPERAXEBOT-AUTO_REASSEMBLER.title": "自動再組立機",
-  "SUPERAXEBOT-AUTO_REASSEMBLER.description": "各戦闘で初めて相棒が破壊された時、即座に[gold]在庫[/gold][blue]10[/blue]。",
+  "SUPERAXEBOT-AUTO_REASSEMBLER.description": "各戦闘で初めて相棒が破壊された時、即座に[gold]在庫[/gold][blue]6[/blue]。",
   "SUPERAXEBOT-AUTO_REASSEMBLER.flavor": "粉々になっても、ネジ一本まで磁石のように集まって元通り。",
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.title": "熱血ブースター",
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.description": "各戦闘で初めて[gold]大噴火[/gold]をプレイした時、{Energy:energyIcons()}を得る。",

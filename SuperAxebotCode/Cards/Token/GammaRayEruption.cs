@@ -139,7 +139,6 @@ public sealed class GammaRayEruption() : SuperAxebotCard(2, CardType.Attack, Car
                 if (furnace.HasDisc(BossDiscId.KnowledgeDemon))
                 {
                     await CardPileCmd.Draw(choiceContext, 2m, Owner);
-                    await PlayerCmd.GainEnergy(1, Owner);
                 }
 
                 if (furnace.HasDisc(BossDiscId.TheInsatiable) && damageResults.Any(r => r.WasTargetKilled))

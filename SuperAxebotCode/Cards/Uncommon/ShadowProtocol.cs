@@ -6,8 +6,8 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>쉐도우 프로토콜 (Shadow Protocol): Playing any Strike while your companion is alive makes it strike too.</summary>
-public sealed class ShadowProtocol() : SuperAxebotCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+/// <summary>쉐도우 프로토콜 (Shadow Protocol): 1-cost — Playing any Strike while your companion is alive makes it strike for 5 (8+) too.</summary>
+public sealed class ShadowProtocol() : SuperAxebotCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ShadowProtocolPower>(5m)];
 
@@ -19,6 +19,6 @@ public sealed class ShadowProtocol() : SuperAxebotCard(2, CardType.Power, CardRa
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars["ShadowProtocolPower"].UpgradeValueBy(3m);
     }
 }

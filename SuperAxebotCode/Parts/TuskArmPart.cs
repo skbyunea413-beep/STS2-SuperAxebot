@@ -7,10 +7,10 @@ using SuperAxebot.SuperAxebotCode.Workshop.View;
 
 namespace SuperAxebot.SuperAxebotCode.Parts;
 
-/// <summary>Tusk arm (the Tracker Raider's boar head on the axe arm): if your companion is alive, it also hits the target for 2 damage.</summary>
+/// <summary>Tusk arm (the Tracker Raider's boar head on the axe arm): if your companion is alive, it also hits the target for 1 damage.</summary>
 public sealed class TuskArmPart : AxebotPart
 {
-    public const int BuddyDamage = 2;
+    public const int BuddyDamage = 1;
 
     public override PartSlot Slot => PartSlot.Strike;
     public override AxebotRig.Graft Graft => WorkshopGrafts.BoarTusk;

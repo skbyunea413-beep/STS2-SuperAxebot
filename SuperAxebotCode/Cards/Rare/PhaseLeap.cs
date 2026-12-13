@@ -8,13 +8,15 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>위상 도약 (Phase Leap): Deploy Barrier 11 (15+). At the start of your next turn, draw 2 cards and gain 1 Energy.</summary>
+/// <summary>위상 도약 (Phase Leap): Exhaust. Deploy Barrier 9 (12+). At the start of your next turn, draw 2 cards and gain 1 Energy.</summary>
 public sealed class PhaseLeap() : SuperAxebotCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     private const string BarrierKey = "Barrier";
 
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new IntVar(BarrierKey, 11m), new CardsVar(2), new EnergyVar(1)];
+        [new IntVar(BarrierKey, 9m), new CardsVar(2), new EnergyVar(1)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<BarrierPower>(), EnergyHoverTip];
@@ -27,6 +29,6 @@ public sealed class PhaseLeap() : SuperAxebotCard(1, CardType.Skill, CardRarity.
 
     protected override void OnUpgrade()
     {
-        DynamicVars[BarrierKey].UpgradeValueBy(4m);
+        DynamicVars[BarrierKey].UpgradeValueBy(3m);
     }
 }

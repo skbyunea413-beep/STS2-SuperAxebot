@@ -40,6 +40,8 @@ public sealed class WorkshopHead
 
     /// <summary>A small picture of the head alone, for the list.</summary>
     public Texture2D? Icon { get; init; }
+    public DollSkin? Costume { get; init; }
+    public bool Locked { get; init; }
 }
 
 /// <summary>What is docked and what is lying in storage. The screen edits this in place; the game side reads
@@ -63,6 +65,8 @@ public sealed class WorkshopState
 
     /// <summary>The <see cref="WorkshopHead.Id"/> of the head worn; empty for the Axebot's own.</summary>
     public string Head { get; set; } = "";
+    public List<WorkshopHead> Skins { get; } = [];
+    public string Skin { get; set; } = "";
 }
 
 /// <summary>The pages of the workshop screen.</summary>
@@ -75,7 +79,8 @@ public enum WorkshopTab
     Heads,
 
     /// <summary>Choosing colours.</summary>
-    Paint
+    Paint,
+    Skins
 }
 
 /// <summary>All wording on the screen, so the screen itself knows no language.</summary>
@@ -91,6 +96,8 @@ public sealed class WorkshopTexts
 
     public string TabParts { get; init; } = "Parts";
     public string TabHeads { get; init; } = "Head";
+    public string TabSkins { get; init; } = "Skins";
+    public string SkinsHelp { get; init; } = "Find costumes in the Abandoned Doll Shop.";
     public string TabPaint { get; init; } = "Paint";
     public string HeadsHelp { get; init; } = "Click a head to wear it.";
     public string PaintHelp { get; init; } = "Drag a bar to turn a colour round the colour wheel.";

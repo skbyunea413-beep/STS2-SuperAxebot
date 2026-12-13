@@ -29,7 +29,7 @@ public sealed class DrillBreak : IAxebotMove
     public const float Length = End + PierceStop + BlastStop;
 
     // The beats, on the move's own clock, which stands still for a moment at the piercing and at the blast.
-    // Cut down from 5 s to 3.7, the drill through the enemy at about 2 s instead of 2.7 (the user,
+    // Cut down from 5 s, the drill through the enemy at about 2 s instead of 2.7 (the user,
     // 2026-12-05: "나머지 시전이 너무 긴 동작들 간결화 하자"): every beat is still there, each given less time,
     // most taken from the grown drill held up for all to see and from the grinding.
     private const float Spikes = 0.34f; // drills burst out of the body
@@ -45,10 +45,12 @@ public sealed class DrillBreak : IAxebotMove
     private const float Contact = Dash + 0.13f; // the point of the drill is on the enemy, and bites
     private const float Pierce = Contact + 0.34f; // ...and is through
     private const float Arrive = Pierce + 0.24f; // standing beyond the enemy
-    private const float Shrunk = Arrive + 0.22f; // the drill is gone, the axe is back
     private const float Cross = Arrive + 0.26f; // a cross of light on the enemy
     private const float Blast = Arrive + 0.42f;
-    private const float Hop = Blast + 0.28f; // jumps for home
+    private const float Flick = Blast - 0.13f;
+    private const float Hold = Blast + 0.37f;
+    private const float Shrunk = Hold + 0.14f; // needle retracts before the hop
+    private const float Hop = Shrunk + 0.07f; // jumps for home
     private const float Home = Hop + 0.36f; // lands
     private const float End = Home + 0.28f;
     private const float PierceStop = 0.13f;
@@ -61,17 +63,15 @@ public sealed class DrillBreak : IAxebotMove
     private const float BigRadius = 950f;
 
     /// <summary>How far past the enemy the Axebot comes to rest, in rig units.</summary>
-    private const float BeyondEnemy = 2300f;
+    private const float BeyondEnemy = 2540f;
 
-    /// <summary>The least room it needs past the enemy to stand there; with less, it goes off the screen.</summary>
-    private const float LeastBeyond = 1500f;
-
+    private const float LandingMargin = 2030f; // leave room for the forward arm
     private const float HalfWidth = 1100f;
 
     /// <summary>How far the drill works its way in while it grinds, before it breaks through.</summary>
     private const float Bite = 450f;
 
-    private const float GrindEvery = 0.08f;
+    private const float GrindEvery = 0.105f;
 
     /// <summary>How much longer the drill is drawn out in the charge.</summary>
     private const float Stretch = 1.14f;
@@ -96,8 +96,9 @@ public sealed class DrillBreak : IAxebotMove
         new Key(Raised, -17f, Ease.In), new Key(Raised + 0.1f, -9f, Ease.Out), new Key(Sprout, -9f), new Key(Sprout + 0.05f, -13f, Ease.Out),
         new Key(Grown, -11f), new Key(Level, -9f), new Key(Lifted, -13f, Ease.Out), new Key(Levelled, 9f, Ease.In),
         new Key(Levelled + 0.07f, 1f, Ease.Out), new Key(Dash, -6f), new Key(Dash + 0.06f, 28f, Ease.In),
-        new Key(Arrive, 24f), new Key(Arrive + 0.12f, 6f, Ease.Out), new Key(Arrive + 0.4f, -4f), new Key(Blast, -4f),
-        new Key(Blast + 0.08f, 6f, Ease.Out), new Key(Hop, 8f), new Key(Hop + 0.15f, -12f, Ease.Out), new Key(Home, -4f),
+        new Key(Arrive, 24f), new Key(Arrive + 0.07f, 27f, Ease.Out), new Key(Flick, -12f, Ease.Out),
+        new Key(Blast, 13f, Ease.In), new Key(Blast + 0.065f, 9f, Ease.Out), new Key(Hold, 9f),
+        new Key(Hop, 14f), new Key(Hop + 0.15f, -12f, Ease.Out), new Key(Home, -4f),
         new Key(Home + 0.07f, 10f, Ease.Out), new Key(End, 0f));
 
     /// <summary>The axe arm's upper bone, as it looks on the screen (the lean of the body is taken out in
@@ -109,15 +110,21 @@ public sealed class DrillBreak : IAxebotMove
         new Key(0f, 0f), new Key(0.3f, 22f, Ease.Out), new Key(0.34f, 24f, Ease.Linear), new Key(0.44f, 70f, Ease.Out),
         new Key(RaiseFrom, 78f), new Key(RaiseFrom + 0.12f, 48f, Ease.In), new Key(Raised, -49f - Held - 9f, Ease.Linear), new Key(Raised + 0.1f, -49f - Held, Ease.Out),
         new Key(Level, -49f - Held), new Key(Lifted, -49f - Held - 4f, Ease.Out), new Key(Levelled, -49f, Ease.In), new Key(Arrive, -49f),
-        new Key(Arrive + 0.3f, 22f, Ease.Out), new Key(Blast, 16f), new Key(Home, 0f));
+        new Key(Arrive + 0.07f, -58f), new Key(Flick - 0.04f, -119f, Ease.Out), new Key(Flick, -116f),
+        new Key(Blast - 0.045f, -210f, Ease.In), new Key(Blast, -252f, Ease.Out),
+        new Key(Blast + 0.08f, -246f, Ease.Out), new Key(Hold, -246f),
+        new Key(Shrunk, -269f, Ease.In), new Key(Hop + 0.06f, -340f, Ease.Out), new Key(Home, -360f));
 
     /// <summary>Which way the grown drill points, in degrees above straight ahead. One plain story: it swells
     /// where the arm holds it and stays there, turning; a breath in; it is brought down in one stroke, goes a
-    /// hair past level with its own weight, and is still. From then on it does not move at all: it is the
-    /// Axebot that goes.</summary>
+    /// hair past level with its own weight, then locks for the charge. After landing, the thin shaft
+    /// swings back over the shoulder and stops on the explosion.</summary>
     private static readonly MoveCurve DrillLift = new(
         new Key(Swell, Held), new Key(Level, Held), new Key(Lifted, Held + 4f, Ease.Out),
-        new Key(Levelled, -3f, Ease.In), new Key(Levelled + 0.07f, 0f, Ease.Out));
+        new Key(Levelled, -3f, Ease.In), new Key(Levelled + 0.07f, 0f, Ease.Out),
+        new Key(Arrive, 0f), new Key(Arrive + 0.07f, 9f), new Key(Flick - 0.04f, 70f, Ease.Out), new Key(Flick, 67f),
+        new Key(Blast - 0.045f, 161f, Ease.In), new Key(Blast, 203f, Ease.Out),
+        new Key(Blast + 0.08f, 197f, Ease.Out), new Key(Hold, 197f), new Key(Shrunk, 220f, Ease.In));
 
     private static readonly (string Bone, BonePuppet.Channel Channel, MoveCurve Curve)[] Body =
     [
@@ -126,31 +133,31 @@ public sealed class DrillBreak : IAxebotMove
             new Key(RaiseFrom, -110f), new Key(Raised, 110f, Ease.In), new Key(Raised + 0.1f, 10f, Ease.Out), new Key(Sprout, 0f),
             new Key(Sprout + 0.05f, -50f, Ease.Out), new Key(Grown, -70f), new Key(Level, -60f), new Key(Lifted, 30f, Ease.Out),
             new Key(Levelled, -150f, Ease.In), new Key(Dash, -160f), new Key(Dash + 0.06f, 120f, Ease.In), new Key(Arrive, 60f), new Key(Arrive + 0.08f, -150f, Ease.Out),
-            new Key(Arrive + 0.4f, -60f), new Key(Blast, -50f), new Key(Hop, -130f), new Key(Hop + 0.1f, 100f, Ease.Out),
+            new Key(Flick, 65f, Ease.Out), new Key(Blast, -135f, Ease.In), new Key(Blast + 0.075f, -80f, Ease.Out), new Key(Hold, -80f), new Key(Hop, -165f), new Key(Hop + 0.1f, 100f, Ease.Out),
             new Key(Home, 40f), new Key(Home + 0.07f, -150f, Ease.Out), new Key(End, 0f))),
         ("cog", BonePuppet.Channel.X, new MoveCurve(
             new Key(0f, 0f), new Key(0.3f, 40f, Ease.Out), new Key(0.42f, -30f, Ease.Out), new Key(RaiseFrom, 60f),
             new Key(Raised, -30f, Ease.In), new Key(Raised + 0.1f, 0f, Ease.Out), new Key(Grown, 40f), new Key(Level, 40f),
             new Key(Lifted, 90f, Ease.Out), new Key(Levelled, 10f, Ease.In), new Key(Dash, 150f, Ease.Out),
             new Key(Dash + 0.06f, -220f, Ease.In), new Key(Arrive, -120f),
-            new Key(Arrive + 0.1f, -40f, Ease.Out), new Key(Blast, 0f), new Key(End, 0f))),
+            new Key(Flick, 120f, Ease.Out), new Key(Blast, -155f, Ease.In), new Key(Hold, -155f), new Key(Hop, 0f))),
         ("body", BonePuppet.Channel.Rotation, BodyTurn),
         ("head", BonePuppet.Channel.Rotation, new MoveCurve(
             new Key(0f, 0f), new Key(0.3f, 10f, Ease.Out), new Key(0.42f, -20f, Ease.Out), new Key(RaiseFrom, -4f),
             new Key(Raised, -30f, Ease.In), new Key(Raised + 0.1f, -25f, Ease.Out),
             new Key(Grown, -26f), new Key(Level, -24f), new Key(Lifted, -28f), new Key(Levelled, -2f, Ease.In), new Key(Dash + 0.06f, 10f, Ease.In),
-            new Key(Arrive, 6f), new Key(Arrive + 0.3f, 13f), new Key(Blast, 13f), new Key(Hop, 0f), new Key(End, 0f))),
+            new Key(Arrive, 6f), new Key(Flick, -8f), new Key(Blast, 12f, Ease.In), new Key(Hold, 12f), new Key(Hop, 0f), new Key(End, 0f))),
         ("arm_lower_r", BonePuppet.Channel.Rotation, new MoveCurve(
             new Key(0f, 0f), new Key(0.3f, -30f, Ease.Out), new Key(0.44f, 25f, Ease.Out), new Key(RaiseFrom, 5f), new Key(Raised, 55f, Ease.In),
-            new Key(Arrive + 0.05f, 55f), new Key(Arrive + 0.3f, 20f, Ease.Out), new Key(Home, 0f))),
+            new Key(Shrunk, 55f), new Key(Hop + 0.04f, 20f, Ease.Out), new Key(Home, 0f))),
         // The hammer arm, on the far side: flung out with the drills, trailing in the charge.
         ("arm_upper_l", BonePuppet.Channel.Rotation, new MoveCurve(
             new Key(0f, 0f), new Key(0.3f, -14f, Ease.Out), new Key(0.44f, -50f, Ease.Out), new Key(RaiseFrom, -44f),
             new Key(Raised, 14f, Ease.In), new Key(Raised + 0.1f, 6f, Ease.Out),
             new Key(Grown, 0f), new Key(Level, 0f), new Key(Lifted, -8f, Ease.Out), new Key(Levelled, 34f, Ease.In), new Key(Dash + 0.06f, 55f, Ease.In), new Key(Arrive, 50f),
-            new Key(Arrive + 0.3f, 0f, Ease.Out))),
+            new Key(Flick, 27f, Ease.Out), new Key(Blast, -6f, Ease.In), new Key(Hold, -6f), new Key(Hop, 0f))),
         ("arm_lower_l", BonePuppet.Channel.Rotation, new MoveCurve(
-            new Key(0f, 0f), new Key(0.3f, -25f, Ease.Out), new Key(0.44f, 50f, Ease.Out), new Key(Raised, 15f), new Key(End, 0f)))
+            new Key(0f, 0f), new Key(0.3f, -25f, Ease.Out), new Key(0.44f, 50f, Ease.Out), new Key(Raised, 15f), new Key(Arrive, 12f), new Key(Flick, -11f), new Key(Blast, 28f), new Key(Hold, 28f), new Key(Hop, 0f)))
     ];
 
     /// <summary>The feet, off the ground: trailing behind in the charge, tucked up in the hop home.</summary>
@@ -205,7 +212,8 @@ public sealed class DrillBreak : IAxebotMove
     private readonly Node2D? _back;
     private readonly DrillProp _drill;
     private readonly DrillProp[] _spikes;
-    private readonly Sprite2D[] _rings = new Sprite2D[3];
+    private readonly Node2D _ink = new();
+    private readonly ShapeBatch _lines = new();
     private readonly CpuParticles2D _wind;
     private readonly CpuParticles2D _dust;
     private readonly ImpactFx _sproutFx;
@@ -215,7 +223,6 @@ public sealed class DrillBreak : IAxebotMove
     private readonly CpuParticles2D _grind;
     private readonly Sprite2D _grindFlash;
     private int _ground;
-    private readonly Sprite2D _hole;
     private readonly Sprite2D _holeCore;
     private readonly Sprite2D _crossA;
     private readonly Sprite2D _crossB;
@@ -244,10 +251,14 @@ public sealed class DrillBreak : IAxebotMove
     private float _reach; // how far it must go for the point of the drill to be on the enemy
     private float _beyond; // where it comes to rest
     private Vector2 _moved;
+    private Vector2 _frameShift;
+    private Color _homeTint;
+    private int _homeZ;
     private Vector2 _axis = Vector2.Up;
     private Node2D? _victim;
     private Transform2D _victimHome;
     private Color _victimTint;
+    private Vector2 _victimShift;
     private int _warm = 3;
 
     /// <summary>What it does to the screen behind the fighters. Whoever sets the moves up puts
@@ -255,7 +266,7 @@ public sealed class DrillBreak : IAxebotMove
     public MoveBackdrop Backdrop { get; }
 
     /// <summary>The beats of the move as they pass: "spikes", "raise", "sprout", "swell", "grown", "level", "dash", "contact", "grind" (several), "pierce",
-    /// "arrive", "cross", "blast", "hop", "land", "end". For sounds, screen shake and the like.</summary>
+    /// "arrive", "cross", "flick", "blast", "hop", "land", "end". For sounds, screen shake and the like.</summary>
     public event Action<string>? Beat;
 
     public bool Playing => _clock >= 0f;
@@ -310,7 +321,6 @@ public sealed class DrillBreak : IAxebotMove
 
         // Everything that belongs to the enemy's spot.
         _fx.AddChild(_world);
-        _hole = new Sprite2D { Texture = art.Ring, Material = add, Visible = false };
         _holeCore = new Sprite2D { Texture = art.Soft, Material = add, Visible = false };
         _crossA = new Sprite2D { Texture = art.Streak, Material = add, Visible = false };
         _crossB = new Sprite2D { Texture = art.Streak, Material = add, Visible = false };
@@ -323,8 +333,8 @@ public sealed class DrillBreak : IAxebotMove
         _fireBack = new CpuParticles2D
         {
             Material = fire, AngleMin = 0f, AngleMax = 360f,
-            Emitting = false, OneShot = true, Explosiveness = 0.9f, Amount = 54, Lifetime = 0.95f, LocalCoords = true,
-            Texture = art.Lump, Spread = 180f, InitialVelocityMin = 1500f, InitialVelocityMax = 11500f,
+            Emitting = false, OneShot = true, Explosiveness = 0.9f, Amount = 42, Lifetime = 0.79f, LocalCoords = true,
+            Texture = art.Lump, Spread = 180f, InitialVelocityMin = 1500f, InitialVelocityMax = 8100f,
             DampingMin = 9000f, DampingMax = 13000f, Gravity = new Vector2(0f, -1300f),
             ScaleAmountMin = 9f, ScaleAmountMax = 21f,
             ScaleAmountCurve = MoveKit.Shape((0f, 0.3f), (0.15f, 1f), (0.6f, 0.85f), (1f, 0.1f))
@@ -333,7 +343,7 @@ public sealed class DrillBreak : IAxebotMove
         {
             Material = fire, AngleMin = 0f, AngleMax = 360f,
             Emitting = false, OneShot = true, Explosiveness = 0.9f, Amount = 60, Lifetime = 0.7f, LocalCoords = true,
-            Texture = art.Lump, Spread = 180f, InitialVelocityMin = 1200f, InitialVelocityMax = 9500f,
+            Texture = art.Lump, Spread = 180f, InitialVelocityMin = 1200f, InitialVelocityMax = 7350f,
             DampingMin = 9000f, DampingMax = 13000f, Gravity = new Vector2(0f, -1300f),
             ScaleAmountMin = 5f, ScaleAmountMax = 14f,
             ScaleAmountCurve = MoveKit.Shape((0f, 0.3f), (0.15f, 1f), (0.55f, 0.75f), (1f, 0.05f))
@@ -345,12 +355,12 @@ public sealed class DrillBreak : IAxebotMove
             InitialVelocityMin = 6000f, InitialVelocityMax = 21000f, DampingMin = 9000f, DampingMax = 9000f,
             ScaleAmountMin = 3f, ScaleAmountMax = 7f, ScaleAmountCurve = MoveKit.Shape((0f, 1f), (1f, 0f)), Material = add
         };
+        _world.Draw += DrawBlast;
         _world.AddChild(_fireBack);
         _world.AddChild(_fire);
         _world.AddChild(_boomRing);
         _world.AddChild(_boomFlash);
         _world.AddChild(_debris);
-        _world.AddChild(_hole);
         _world.AddChild(_holeCore);
         _world.AddChild(_crossA);
         _world.AddChild(_crossB);
@@ -361,7 +371,7 @@ public sealed class DrillBreak : IAxebotMove
         // hold still.
         _grind = new CpuParticles2D
         {
-            Emitting = false, Amount = 80, Lifetime = 0.34f, LocalCoords = true, Texture = art.Streak, ParticleFlagAlignY = true,
+            Emitting = false, Amount = 54, Lifetime = 0.245f, LocalCoords = true, Texture = art.Streak, ParticleFlagAlignY = true,
             Direction = new Vector2(1f, -0.35f), Spread = 62f, InitialVelocityMin = 7000f, InitialVelocityMax = 21000f,
             DampingMin = 7000f, DampingMax = 7000f, Gravity = new Vector2(0f, 11000f),
             ScaleAmountMin = 3f, ScaleAmountMax = 7.5f, ScaleAmountCurve = MoveKit.Shape((0f, 1f), (1f, 0.15f)), Material = add
@@ -384,13 +394,9 @@ public sealed class DrillBreak : IAxebotMove
         };
         _fx.AddChild(_wind);
 
-        _drill = new DrillProp(_fx, art, 6.5f);
-        for (int i = 0; i < _rings.Length; i++)
-        {
-            _rings[i] = new Sprite2D { Texture = art.Ring, Material = add, Visible = false };
-            _fx.AddChild(_rings[i]);
-        }
-
+        _drill = new DrillProp(_fx, art, 5.25f);
+        _fx.AddChild(_ink);
+        _ink.Draw += () => _lines.Flush(_ink);
         _sproutFx = new ImpactFx(_fx, art);
         _fx.Visible = false;
         sprite.AddChild(_fx);
@@ -435,6 +441,9 @@ public sealed class DrillBreak : IAxebotMove
     {
         Stop();
         _homePosition = _sprite.Position;
+        _homeTint = _sprite.Modulate;
+        _homeZ = _sprite.ZIndex;
+        _frameShift = Vector2.Zero;
         _homeBasis = _sprite.Transform;
         _homeGlobal = _sprite.GetGlobalTransform();
         _enemy = target is { } aim ? _homeGlobal.AffineInverse() * aim : DefaultEnemy;
@@ -463,6 +472,7 @@ public sealed class DrillBreak : IAxebotMove
         _spikeRoot.Visible = true;
         _spikeRoot.Modulate = Colors.White;
         _world.Position = Vector2.Zero;
+        _world.QueueRedraw();
     }
 
     public void Stop()
@@ -475,6 +485,11 @@ public sealed class DrillBreak : IAxebotMove
         _clock = -1f;
         _puppet.Clear();
         _sprite.Position = _homePosition;
+        _sprite.Modulate = _homeTint;
+        _sprite.ZIndex = _homeZ;
+        _world.Modulate = Colors.White;
+        _world.ZIndex = 0;
+        _ink.Modulate = Colors.White;
         if (_victim != null && GodotObject.IsInstanceValid(_victim))
         {
             _victim.GlobalTransform = _victimHome;
@@ -489,6 +504,7 @@ public sealed class DrillBreak : IAxebotMove
             _hidAxe = false;
         }
 
+        _lines.Clear();
         _fx.Visible = false;
         _spikeRoot.Visible = false;
         _drill.Visible = false;
@@ -497,7 +513,7 @@ public sealed class DrillBreak : IAxebotMove
             spike.Visible = false;
         }
 
-        foreach (Sprite2D sprite in new[] { _hole, _holeCore, _crossA, _crossB, _boomFlash, _boomRing, _rings[0], _rings[1], _rings[2] })
+        foreach (Sprite2D sprite in new[] { _holeCore, _crossA, _crossB, _boomFlash, _boomRing })
         {
             sprite.Visible = false;
         }
@@ -545,14 +561,16 @@ public sealed class DrillBreak : IAxebotMove
 
         // The arm, with whatever it takes to keep the forearm on the drill's line (worked out in Draw).
         // The arm hangs on the body: its lean is taken out again, so the arm is where the curve says.
-        float steady = MoveKit.Window(t, RaiseFrom, Arrive + 0.1f, Raised - RaiseFrom, 0.1f);
+        float steady = MoveKit.Window(t, RaiseFrom, Hop + 0.03f, Raised - RaiseFrom, 0.1f);
         _puppet.Set(_arm, BonePuppet.Channel.Rotation, ArmCurve.At(t) - BodyTurn.At(t) * steady + _trim);
 
+        // The trailing foot plants behind the shoulder before the wrist flick.
+        float stance = MoveKit.Window(t, Arrive - 0.04f, Hop, 0.11f, 0.14f);
         float back = FeetBack.At(t);
         float up = FeetUp.At(t);
-        _puppet.Set(_footNear, BonePuppet.Channel.X, back);
+        _puppet.Set(_footNear, BonePuppet.Channel.X, back + 245f * stance);
         _puppet.Set(_footNear, BonePuppet.Channel.Y, up);
-        _puppet.Set(_footFar, BonePuppet.Channel.X, back * 1.3f);
+        _puppet.Set(_footFar, BonePuppet.Channel.X, back * 1.3f - 220f * stance);
         _puppet.Set(_footFar, BonePuppet.Channel.Y, up * 0.8f);
 
         // It shakes with what it is holding in, and with the weight of the thing once it is grown.
@@ -627,7 +645,15 @@ public sealed class DrillBreak : IAxebotMove
         }
 
         float t = _time;
-        _world.Position = -_moved;
+        // At the edge, carry the scenery of the hit back with the victim just enough
+        // to frame the landing. The owner's normal transform is restored on return.
+        float pan = MoveCurve.Shape((t - Pierce) / (Arrive - Pierce), Ease.Out)
+            * (1f - MoveCurve.Shape((t - Hop) / (Home - Hop), Ease.InOut));
+        _frameShift = Vector2.Right * Mathf.Max(0f, _beyond - _enemy.X + BeyondEnemy) * pan;
+        _world.Position = _frameShift - _moved;
+        Backlight(t);
+        _lines.Clear();
+        _ink.QueueRedraw();
         Vector2 hand = _puppet.Where(_hand);
         Vector2 forearm = hand - _puppet.Where(_elbow);
         forearm = forearm.LengthSquared() > 1f ? forearm.Normalized() : Vector2.Up;
@@ -639,7 +665,7 @@ public sealed class DrillBreak : IAxebotMove
         Vector2 wanted = Vector2.Left.Rotated(Mathf.DegToRad(DrillLift.At(t)));
         float own = Mathf.Clamp((t - Swell) / 0.1f, 0f, 1f);
         _axis = forearm.Slerp(wanted, own).Normalized();
-        if (t >= Swell + 0.05f && t < Arrive)
+        if (t >= Swell + 0.05f && t < Shrunk)
         {
             // Bone turns are counted the other way from screen turns.
             _trim = Mathf.Clamp(_trim - Mathf.RadToDeg(forearm.AngleTo(wanted)), -70f, 70f);
@@ -652,6 +678,7 @@ public sealed class DrillBreak : IAxebotMove
         float length = 0f;
         float radius = 0f;
         bool drilling = t >= Sprout && t < Shrunk;
+        Vector2 tip = hand;
         if (drilling)
         {
             if (t < Swell)
@@ -666,49 +693,37 @@ public sealed class DrillBreak : IAxebotMove
                 radius = Mathf.Lerp(ThinRadius, BigRadius * Mathf.Lerp(0.78f, 1f, (_big - LeastLength) / (BigLength - LeastLength)), swollen);
             }
 
-            if (t >= Arrive)
+            if (t >= Pierce)
             {
-                float left = 1f - MoveCurve.Shape((t - Arrive) / (Shrunk - Arrive), Ease.In);
-                length *= left;
-                radius *= left;
+                // The outer flights fold in while the shaft is still extended.
+                float close = MoveCurve.Shape((t - Pierce - 0.09f) / 0.19f, Ease.InOut);
+                float left = 1f - MoveCurve.Shape((t - Hold) / (Shrunk - Hold), Ease.InOut);
+                length = Mathf.Lerp(length, 2340f, close) * left;
+                radius = Mathf.Lerp(radius, 158f, close) * left;
             }
 
-            // Faster and hotter as it goes: lazy as it shoots up, screaming in the charge.
-            float fury = t < Grown ? Mathf.Lerp(4f, 8f, Mathf.Clamp((t - Sprout) / (Grown - Sprout), 0f, 1f))
-                : t < Dash ? Mathf.Lerp(8f, 12f, (t - Grown) / (Dash - Grown))
-                : t < Contact ? 16f
-                : t < Pierce ? 24f
-                : t < Arrive ? 16f
-                : 5f;
+            // Limit the spin so the blades still turn forward at 30 frames per second.
+            float fury = t < Dash ? Mathf.Lerp(2f, 6.5f, Mathf.Clamp((t - Sprout) / (Dash - Sprout), 0f, 1f))
+                : t < Pierce ? 9.5f : t < Arrive ? 7f : 3f;
             _spun += fury * _delta;
             float heat = t < Swell ? 0.3f : t < Dash ? Mathf.Lerp(0.45f, 0.8f, (t - Swell) / (Dash - Swell)) : t < Arrive ? 1f : 0.4f;
-            float throb = t >= Grown && t < Arrive ? 1f + 0.018f * Mathf.Sin(_clock * 60f) : 1f;
-            // Drawn out long in the charge.
             length *= 1f + (Stretch - 1f) * MoveKit.Window(t, Dash, Arrive, 0.06f, 0.1f);
-            _drill.Place(hand - _axis * Mathf.Min(140f, length * 0.05f), _axis, length, radius * throb);
+            if ((t < Levelled || t >= Arrive) && _axis.Y < -0.05f)
+            {
+                // Leave space for the tip in a close-up or a short viewport.
+                float top = (_homeGlobal.AffineInverse() * new Vector2(_homeGlobal.Origin.X, 32f)).Y;
+                length = Mathf.Min(length, Mathf.Max(0f, (hand.Y - top) / -_axis.Y + 120f));
+            }
+            Vector2 root = hand - _axis * Mathf.Min(140f, length * 0.05f);
+            tip = root + _axis * length;
+            _drill.Place(root, _axis, length, radius);
+            float flare = MoveKit.Window(t, Swell, Arrive, 0.19f, 0.12f);
+            if (flare > 0f && length > 40f) SpinLines(root, length, radius, flare);
             _drill.Turn(_spun, heat);
+            if (t > Flick && t < Blast + 0.075f) FlickArc(t, tip);
         }
 
         _drill.Visible = drilling && length > 40f;
-
-        // Rings of light running up it while it stands grown.
-        float ringed = MoveKit.Window(t, Swell + 0.15f, Arrive, 0.2f, 0.08f);
-        for (int i = 0; i < _rings.Length; i++)
-        {
-            Sprite2D ring = _rings[i];
-            ring.Visible = drilling && ringed > 0f;
-            if (!ring.Visible)
-            {
-                continue;
-            }
-
-            float along = Mathf.PosMod(_clock * 1.7f + i / (float)_rings.Length, 1f);
-            float girth = radius * Mathf.Pow(1f - along * 0.93f, 0.84f) * 1.55f + 120f;
-            ring.Position = hand + _axis * length * along;
-            ring.Rotation = _axis.Angle();
-            ring.Scale = new Vector2(0.26f, 1f) * (girth * 2f / 256f);
-            ring.Modulate = new Color(_palette.Mid, 0.8f * ringed * Mathf.Sin(Mathf.Pi * along));
-        }
 
         // Before the charge: how far it has to go.
         Vector2 forward = _homeGlobal.BasisXform(Vector2.Left);
@@ -725,7 +740,7 @@ public sealed class DrillBreak : IAxebotMove
             _reach = _stepBack - RunUp;
         }
 
-        if (t < Dash)
+        if (t < Contact)
         {
             if (t >= Levelled)
             {
@@ -733,18 +748,12 @@ public sealed class DrillBreak : IAxebotMove
                 // would plough the ground) or rises to put it on the enemy's middle. And this is how far it
                 // must go to put the drill's point on the enemy.
                 _dip = Mathf.Clamp(_enemy.Y - hand.Y, -600f, 260f);
-                _reach = Mathf.Min(_enemy.X - (hand.X - _big * Stretch), _moved.X - 250f);
+                _reach = Mathf.Min(_enemy.X - (hand.X + 140f - _big * Stretch), _stepBack - 250f);
             }
 
-            // It comes to rest past the enemy with its back to it, if the screen has room for that. An enemy
-            // that stands near the edge leaves none: then it goes right off the screen, and comes home from
-            // there.
+            // Keep enough of the stage in front of the body to read the silhouette.
             float edge = (_homeGlobal.AffineInverse() * new Vector2(forward.X > 0f ? view.Size.X : 0f, _homeGlobal.Origin.Y)).X;
-            float room = edge + HalfWidth;
-            _beyond = room > -(Mathf.Abs(_enemy.X) + LeastBeyond)
-                ? edge - HalfWidth * 1.8f
-                : Mathf.Max(-(Mathf.Abs(_enemy.X) + BeyondEnemy), room);
-            _beyond = Mathf.Min(_beyond, _reach - Bite - 500f);
+            _beyond = Mathf.Max(_enemy.X - BeyondEnemy, edge + LandingMargin);
         }
 
         // ---- The drills out of the body -------------------------------------------------------------
@@ -777,6 +786,8 @@ public sealed class DrillBreak : IAxebotMove
 
         // ---- The enemy ------------------------------------------------------------------------------
         ShakeVictim(t);
+        Vector2 mark = _enemy + _homeGlobal.AffineInverse().BasisXform(_victimShift);
+        if (t >= Contact && t < Blast) Bore(mark + _frameShift - _moved, t);
 
         // ---- Effects --------------------------------------------------------------------------------
         if (Crossed(Spikes))
@@ -805,7 +816,7 @@ public sealed class DrillBreak : IAxebotMove
         if (Crossed(Grown))
         {
             // Full size: a ring of sparks off its point.
-            _sproutFx.Fire(hand + _axis * length, _axis, 0.9f, 60f);
+            _sproutFx.Fire(tip, _axis, 0.68f, 60f);
             Beat?.Invoke("grown");
         }
 
@@ -828,7 +839,7 @@ public sealed class DrillBreak : IAxebotMove
         }
 
         // The grinding: sparks all the while, and a fresh burst off the point several times a second.
-        Vector2 point = hand + _axis * length + _moved;
+        Vector2 point = tip + _moved;
         bool grinding = t >= Contact && t < Pierce;
         _grind.Emitting = grinding;
         _grindFlash.Visible = grinding;
@@ -836,13 +847,13 @@ public sealed class DrillBreak : IAxebotMove
         {
             _grind.Position = point;
             _grindFlash.Position = point;
-            _grindFlash.Scale = Vector2.One * _random.RandfRange(5f, 12f);
+            _grindFlash.Scale = Vector2.One * (4.6f + Mathf.Sin(76f * t));
             _grindFlash.Modulate = new Color(_palette.Hot, _random.RandfRange(0.55f, 1f));
             int due = (int)((t - Contact) / GrindEvery) + 1;
             if (_ground < due)
             {
                 _ground = due;
-                _grindFx[due % _grindFx.Length].Fire(point, new Vector2(1f, -0.3f).Normalized(), _random.RandfRange(0.55f, 0.9f), 75f);
+                _grindFx[due % _grindFx.Length].Fire(point, new Vector2(1f, -0.3f).Normalized(), _random.RandfRange(0.26f, 0.48f), 75f);
                 Beat?.Invoke("grind");
             }
         }
@@ -854,7 +865,7 @@ public sealed class DrillBreak : IAxebotMove
 
         if (Crossed(Pierce))
         {
-            _pierceFx.Fire(_enemy, Vector2.Left, 2.2f, 75f);
+            _pierceFx.Fire(mark, Vector2.Left, 1.36f, 57f);
             Beat?.Invoke("pierce");
         }
 
@@ -862,6 +873,11 @@ public sealed class DrillBreak : IAxebotMove
         {
             Kick();
             Beat?.Invoke("arrive");
+        }
+
+        if (Crossed(Flick))
+        {
+            Beat?.Invoke("flick");
         }
 
         if (Crossed(Cross))
@@ -902,20 +918,13 @@ public sealed class DrillBreak : IAxebotMove
         _wind.Emitting = t >= Dash && t < Arrive - 0.05f;
         _wind.Position = hand + _axis * length * 0.35f;
 
-        // The hole it left: a ring of light on the black shape, turning, until the blast.
         float holed = MoveKit.Window(t, Pierce, Blast, 0.05f, 0.04f);
-        _hole.Visible = holed > 0f;
         _holeCore.Visible = holed > 0f;
         if (holed > 0f)
         {
-            float wide = Mathf.Lerp(2.2f, 4.6f, MoveCurve.Shape((t - Pierce) / (Blast - Pierce), Ease.Out));
-            _hole.Position = _enemy;
-            _hole.Rotation = _clock * 9f;
-            _hole.Scale = Vector2.One * wide * (1f + 0.06f * Mathf.Sin(_clock * 50f));
-            _hole.Modulate = new Color(_palette.Hot, holed);
-            _holeCore.Position = _enemy;
-            _holeCore.Scale = Vector2.One * wide * 1.3f;
-            _holeCore.Modulate = new Color(_palette.Mid, 0.75f * holed);
+            _holeCore.Position = mark;
+            _holeCore.Scale = Vector2.One * (4.6f + 0.7f * Mathf.Sin(t * 27f));
+            _holeCore.Modulate = new Color(_palette.Mid, 0.73f * holed);
         }
 
         // The cross of light: two long thin strokes, struck and drawn out to nothing.
@@ -927,11 +936,11 @@ public sealed class DrillBreak : IAxebotMove
         {
             float drawn = MoveCurve.Shape(struck, Ease.Out);
             Vector2 stroke = new(Mathf.Lerp(22f, 2f, struck), Mathf.Lerp(20f, 130f, drawn));
-            _crossA.Position = _enemy;
+            _crossA.Position = mark;
             _crossA.Rotation = Mathf.DegToRad(24f);
             _crossA.Scale = stroke;
             _crossA.Modulate = _palette.Hot;
-            _crossB.Position = _enemy;
+            _crossB.Position = mark;
             _crossB.Rotation = Mathf.DegToRad(114f);
             _crossB.Scale = stroke;
             _crossB.Modulate = _palette.Hot;
@@ -939,12 +948,13 @@ public sealed class DrillBreak : IAxebotMove
 
         // The blast.
         float blown = t - Blast;
+        if (t >= Blast && _last < Shrunk) _world.QueueRedraw();
         _boomFlash.Visible = blown is >= 0f and < 0.32f;
         if (_boomFlash.Visible)
         {
             float burst = blown / 0.32f;
             _boomFlash.Position = _enemy;
-            _boomFlash.Scale = Vector2.One * Mathf.Lerp(14f, 75f, MoveCurve.Shape(burst, Ease.Out));
+            _boomFlash.Scale = Vector2.One * Mathf.Lerp(12f, 47f, MoveCurve.Shape(burst, Ease.Out));
             _boomFlash.Modulate = new Color(_palette.Hot, 1f - burst * burst);
         }
 
@@ -953,7 +963,7 @@ public sealed class DrillBreak : IAxebotMove
         {
             float wave = blown / 0.5f;
             _boomRing.Position = _enemy;
-            _boomRing.Scale = Vector2.One * Mathf.Lerp(5f, 60f, MoveCurve.Shape(wave, Ease.Out));
+            _boomRing.Scale = Vector2.One * Mathf.Lerp(5f, 41f, MoveCurve.Shape(wave, Ease.Out));
             _boomRing.Modulate = new Color(_palette.Mid, 0.9f * (1f - wave));
         }
 
@@ -962,7 +972,146 @@ public sealed class DrillBreak : IAxebotMove
         float rise = MoveKit.Window(t, Swell, Dash, 0.15f, 0.1f);
         float rush = MoveKit.Window(t, Dash - 0.03f, Arrive + 0.05f, 0.05f, 0.15f);
         float flash = Mathf.Max(0.85f * Fading(_clock - Pierce, 0.3f), 0.95f * Fading(t - Blast, 0.45f));
-        Backdrop.Show(dark, rise, rush, flash, _clock, _homeGlobal.BasisXform(Vector2.Left).X > 0f);
+        float afterglow = blown < 0f ? 0f : 0.93f * (1f - MoveCurve.Shape(blown / (Shrunk - Blast), Ease.InOut));
+        Backdrop.Show(dark * 0.82f, rise * 0.29f, rush * 0.39f, Mathf.Max(flash * 0.68f, afterglow), _clock, _homeGlobal.BasisXform(Vector2.Left).X > 0f);
+    }
+
+    // A short, faceted backlight behind the pose. Separate the long rays from the
+    // rising embers so the silhouettes of the hammer and the two feet stay clear.
+    private readonly ShapeBatch _rays = new();
+
+    private void DrawBlast()
+    {
+        if (!Playing || _time < Blast || _time >= Shrunk) return;
+        float u = (_time - Blast) / (Shrunk - Blast);
+        float open = 0.55f + 0.45f * MoveCurve.Shape(u / 0.32f, Ease.Out);
+        float fade = 1f - MoveCurve.Shape(u, Ease.InOut);
+        for (int i = 0; i < 18; i++)
+        {
+            float angle = Mathf.Tau * i / 18f + 0.18f * Mathf.Sin(i * 23f);
+            Vector2 way = Vector2.FromAngle(angle);
+            float length = (3500f + 1550f * Mathf.Sin(i * 37f)) * open;
+            Vector2 edge = _enemy + way * length;
+            Vector2 wing = way.Orthogonal() * (260f + 320f * (i % 2)) * fade;
+            Color core = new(_palette.Hot, fade);
+            Color end = new(_palette.Mid, 0.56f * fade);
+            _rays.Triangle(_enemy - wing, edge, _enemy + wing, core, end, core);
+        }
+        _rays.Flush(_world);
+    }
+
+    private void Backlight(float t)
+    {
+        // Let the blast pass behind the entire rig, including borrowed parts. Cancel
+        // the actor tint on the effects layer so the fire keeps its own colours.
+        float amount = t < Blast ? 0f : 1f - MoveCurve.Shape((t - Hold) / (Shrunk - Hold), Ease.InOut);
+        float light = Mathf.Lerp(1f, 0.072f, amount);
+        _sprite.Modulate = _homeTint * new Color(light, light, light);
+        _sprite.ZIndex = amount > 0f ? Mathf.Min(4096, _homeZ + 2) : _homeZ;
+        _world.ZIndex = amount > 0f ? -1 : 0;
+        _ink.Modulate = _world.Modulate = new Color(1f / light, 1f / light, 1f / light);
+    }
+
+    // Draw the trailing edge of the sweep at the wrist's actual radius. Sample
+    // the curve rather than previous frames so it also reads at fast game speed.
+    private void FlickArc(float t, Vector2 tip)
+    {
+        Vector2 shoulder = _puppet.Where(_arm);
+        float end = DrillLift.At(Mathf.Min(t, Blast));
+        float start = Mathf.Max(67f, end - 104f);
+        float fade = 1f - MoveCurve.Shape((_clock - BlastTime) / 0.085f, Ease.Out);
+        float radius = tip.DistanceTo(shoulder);
+        float angle = (tip - shoulder).Angle();
+        for (int i = 0; i < 2; i++)
+        {
+            Vector2 last = default, inside = default;
+            float reach = radius * (1f - 0.15f * i);
+            for (int j = 0; j <= 28; j++)
+            {
+                float u = j / 28f;
+                Vector2 axis = Vector2.FromAngle(angle - Mathf.DegToRad((end - start) * (1f - u)));
+                Vector2 p = shoulder + axis * reach;
+                Vector2 q = p - axis * ((i == 0 ? 192f : 63f) * fade * Mathf.Sin(Mathf.Pi * u));
+                if (j > 0) _lines.Quad(last, p, q, inside, i == 0 ? _palette.Hot : _palette.Mid);
+                last = p;
+                inside = q;
+            }
+        }
+    }
+
+    // Two open sweeps wrap the turning bit. Only the near side crosses its face.
+    // The visible length, pitch and light all come from the drill used this frame.
+    private void SpinLines(Vector2 root, float length, float radius, float strength)
+    {
+        Vector2 across = _axis.Orthogonal();
+        for (int i = 0; i < 2; i++)
+        {
+            float phase = _spun * 0.28f + 0.5f * i;
+            Vector2 last = default, inner = default;
+            for (int j = 0; j <= 64; j++)
+            {
+                float u = j / 64f;
+                float angle = Mathf.Tau * (u * 1.12f - phase);
+                float wave = Mathf.Sin(angle);
+                float facing = Mathf.Clamp(0.55f + Mathf.Cos(angle) * 1.6f, 0f, 1f);
+                float girth = radius * (1.38f - u * 0.99f);
+                Vector2 p = root + _axis * (length * (0.08f + 0.9f * u)) + across * (wave * girth);
+                float weight = strength * Mathf.Sin(u * Mathf.Pi) * facing;
+                Vector2 q = p - (across * wave + _axis * 0.72f) * (96f * weight);
+                if (j > 0)
+                {
+                    _lines.Triangle(last, p, q, _palette.Mid, _palette.Mid, _palette.Hot);
+                    _lines.Triangle(last, q, inner, _palette.Mid, _palette.Hot, _palette.Hot);
+                }
+                last = p;
+                inner = q;
+            }
+        }
+    }
+
+    // Three hooked cuts stay anchored to the victim. On breakthrough they open out
+    // into a pressure wave, leaving a small, tight spiral for the delayed detonation.
+    private void Bore(Vector2 at, float t)
+    {
+        float charge = MoveCurve.Shape((t - Contact) / (Pierce - Contact), Ease.In);
+        float fade = 1f - MoveCurve.Shape((t - Cross) / (Blast - Cross), Ease.In);
+        float spin = (t - Contact) * 14f;
+        float r = (305f + 285f * charge) * fade;
+        for (int i = 0; i < 3; i++)
+        {
+            float angle = spin + i * Mathf.Tau / 3f;
+            Sweep(at, angle, r, 135f * fade, t < Pierce ? 0.48f : 0.95f, _palette.Hot);
+            Sweep(at, angle - 0.36f, r * 1.15f, 78f * fade, t < Pierce ? 0.48f : 0.95f, _palette.Mid);
+        }
+
+        float age = _clock - Pierce;
+        if (age is < 0f or >= 0.38f) return;
+        float wave = MoveCurve.Shape(age / 0.38f, Ease.Out);
+        float left = 1f - age / 0.38f;
+        for (int i = 0; i < 3; i++)
+            Sweep(at, 0.48f + i * Mathf.Tau / 3f + wave, 680f + 1770f * wave, 245f * left, 0.39f, _palette.Hot);
+        for (int i = -1; i <= 1; i++)
+        {
+            Vector2 mid = at + new Vector2(-780f * wave, i * 325f * wave);
+            Vector2 w = Vector2.Down * (i == 0 ? 146f : 56f) * left * left;
+            _lines.Quad(mid - w, mid + new Vector2(-4200f, 140f * i) * (0.42f + wave),
+                mid + w, mid + Vector2.Right * 2600f * left, i == 0 ? _palette.Hot : _palette.Mid);
+        }
+    }
+
+    private void Sweep(Vector2 origin, float angle, float radius, float width, float aspect, Color colour)
+    {
+        Vector2 previous = default, previousInner = default;
+        for (int j = 0; j <= 17; j++)
+        {
+            float u = j / 17f;
+            Vector2 normal = Vector2.FromAngle(angle + 1.92f * u) * new Vector2(aspect, 1f);
+            Vector2 outer = origin + normal * (radius * (1.06f - 0.25f * u));
+            Vector2 inner = outer - normal * (width * u * (2f - u));
+            if (j > 0) _lines.Quad(previous, outer, inner, previousInner, colour);
+            previous = outer;
+            previousInner = inner;
+        }
     }
 
     private static float Fading(float since, float over)
@@ -986,6 +1135,7 @@ public sealed class DrillBreak : IAxebotMove
 
     private void ShakeVictim(float t)
     {
+        _victimShift = Vector2.Zero;
         if (_victim == null)
         {
             return;
@@ -1003,7 +1153,7 @@ public sealed class DrillBreak : IAxebotMove
             // The drill is on it: pushed back, rattled.
             Vector2 forward = _homeGlobal.BasisXform(Vector2.Left).Normalized();
             float pushed = (t - Contact) / (Pierce - Contact);
-            shift = forward * 40f * MoveCurve.Shape(pushed, Ease.Out)
+            shift = forward * (270f * _homeGlobal.X.Length()) * MoveCurve.Shape(pushed, Ease.Out)
                     + new Vector2(_random.RandfRange(-1f, 1f), _random.RandfRange(-1f, 1f)) * 7f;
         }
         else if (t >= Pierce && t < Blast)
@@ -1012,8 +1162,8 @@ public sealed class DrillBreak : IAxebotMove
             float since = _clock - Pierce;
             _victim.Modulate = _victimTint.Lerp(new Color(Silhouette, _victimTint.A), Mathf.Clamp(since / 0.04f, 0f, 1f));
             Vector2 forward = _homeGlobal.BasisXform(Vector2.Left).Normalized();
-            shift = forward * (40f + 30f * Mathf.Exp(-since * 7f)) * Mathf.Max(0f, 1f - since / 0.5f)
-                    + new Vector2(_random.RandfRange(-1f, 1f), _random.RandfRange(-1f, 1f)) * 5f;
+            shift = forward * (_homeGlobal.X.Length() * (270f + 165f * Mathf.Exp(-since * 7f))) * Mathf.Max(0f, 1f - since / 0.5f)
+                    + new Vector2(_random.RandfRange(-1f, 1f), _random.RandfRange(-1f, 1f)) * (4f * Mathf.Max(0f, 1f - since / 0.32f));
         }
         else if (t >= Blast)
         {
@@ -1022,7 +1172,8 @@ public sealed class DrillBreak : IAxebotMove
             shift = new Vector2(_random.RandfRange(-1f, 1f), _random.RandfRange(-1f, 1f)) * 14f * Mathf.Max(0f, 1f - since / 0.35f);
         }
 
-        _victim.GlobalTransform = new Transform2D(0f, shift) * _victimHome;
+        _victimShift = shift;
+        _victim.GlobalTransform = new Transform2D(0f, shift + _homeGlobal.BasisXform(_frameShift)) * _victimHome;
     }
 
     /// <summary>The first few frames of the sprite's life: the drill and the effects are drawn once, all but

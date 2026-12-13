@@ -118,10 +118,8 @@ public sealed class DeadStock : SuperAxebotEvent
 }
 
 /// <summary>
-/// Guarantees Act 1 '?' event pacing for Axebot:
-/// 1) The very first '?' room in Act 1 is always <see cref="DeadStock"/>.
-/// 2) Later in Act 1 (at a seed-chosen floor 5..8, or by the 3rd '?' event), <see cref="ScrapHeadDealer"/>
-///    is also guaranteed once so players reliably encounter head unlocks early in a run.
+/// Only the introductory arm event takes the first eligible question mark. All other events
+/// are ordinary members of the shared event pool.
 /// </summary>
 public static class DeadStockFirstUnknownPatches
 {
@@ -134,7 +132,7 @@ public static class DeadStockFirstUnknownPatches
             try
             {
                 if (runState != null
-                    && (DeadStock.ShouldForceNow(runState) || ScrapHeadDealer.ShouldForceNow(runState))
+                    && DeadStock.ShouldForceNow(runState)
                     && (blacklist == null || !blacklist.Contains(RoomType.Event)))
                 {
                     __result = RoomType.Event;
@@ -168,14 +166,6 @@ public static class DeadStockFirstUnknownPatches
                     EventModel deadStock = ModelDb.Event<DeadStock>();
                     runState.AddVisitedEvent(deadStock);
                     __result = deadStock;
-                    return false;
-                }
-
-                if (ScrapHeadDealer.ShouldForceNow(runState))
-                {
-                    EventModel dealer = ModelDb.Event<ScrapHeadDealer>();
-                    runState.AddVisitedEvent(dealer);
-                    __result = dealer;
                     return false;
                 }
             }

@@ -63,5 +63,13 @@
   "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.DRINK_HONEY.description": "你把嘴凑到格栅上喝了个痛快。比机油甜多了。关节有点发黏，但心情很好。",
   "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.HAUL_AWAY.description": "把它从蜂蜡里撬出来时，外壳被刮得到处是痕。你扛起灌满蜂蜜的机身上路了。备用机们已经排起了队。",
   "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.TAKE_HEAD.description": "你把被蜂蜡裹住的脑袋拧了下来。缝隙里的蜂蜜也卖了个好价钱。你解锁了[gold]蜂巢[/gold]头部！",
-  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.SCRAPE_WAX.description": "蜂巢头部你已经有了。于是你刮下上好的蜂蜡，装满了口袋。"
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.SCRAPE_WAX.description": "蜂巢头部你已经有了。于是你刮下上好的蜂蜡，装满了口袋。",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.title": "废弃玩偶店",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.description": "你推开门，老旧的扬声器爆发出一阵掌声。观众席上只有灰尘。\n\n舞台中央有个尺寸正合适的箱子。盖子上贴着一张字条。\n\n[gold]今晚该你上场了。[/gold]",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.OPEN.title": "打开箱子",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.OPEN.description": "随机永久解锁并穿上一款未拥有的[gold]皮肤[/gold]。",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.LEAVE.title": "拉下帷幕",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.LEAVE.description": "空手离开。",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.OPEN.description": "你刚系好领结，握着麦克风的手臂就自己举了起来。\n\n获得[gold]{SkinName}[/gold]皮肤。可以在休息处的[blue]改造[/blue]中更换。",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.LEAVE.description": "幕布落下，掌声戛然而止。片刻之后，有人又拍了两下手。"
 }

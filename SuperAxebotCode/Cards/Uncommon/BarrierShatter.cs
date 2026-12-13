@@ -8,7 +8,7 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>역장 붕괴 (Barrier Shatter): Remove your Barrier and deal 150% (200%+) of its value as damage to ALL enemies.</summary>
+/// <summary>역장 붕괴 (Barrier Shatter): Remove your Barrier and deal 200% (250%+) of its value as damage to ALL enemies.</summary>
 public sealed class BarrierShatter() : SuperAxebotCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
 {
     private const string PercentKey = "Percent";
@@ -16,7 +16,7 @@ public sealed class BarrierShatter() : SuperAxebotCard(1, CardType.Attack, CardR
     protected override bool ShouldGlowGoldInternal => IsMutable && Owner?.Creature.HasPower<BarrierPower>() == true;
     protected override bool ShouldGlowRedInternal => IsMutable && Owner?.Creature.HasPower<BarrierPower>() != true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar(PercentKey, 150m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar(PercentKey, 200m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BarrierPower>()];
 

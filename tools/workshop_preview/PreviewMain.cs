@@ -23,11 +23,165 @@ public partial class PreviewMain : Control
     private string _repo = "";
     private string _outDir = "";
 
+    // Render equipment thumbnails from the actual moving rig. Do not read or write game saves.
+    private async Task PrepareSkins(WorkshopState state)
+    {
+        string folder = Path.Combine(_repo, "SuperAxebot", "images", "skins");
+        SubViewport viewport = new()
+        {
+            Size = new Vector2I(340, 400), TransparentBg = true, RenderTargetUpdateMode = SubViewport.UpdateMode.Always
+        };
+        AddChild(viewport);
+        AxebotRig mannequin = AxebotRig.Create()!;
+        viewport.AddChild(mannequin.Node);
+        mannequin.Node.Call("get_animation_state").AsGodotObject()?.Call("set_time_scale", 0f);
+        mannequin.Node.Position = new Vector2(149, 345);
+        foreach (string id in DollSkin.Ids.Prepend("own"))
+        {
+            DollSkin? skin = id == "own" ? null : DollSkin.Load(id, part =>
+                ImageTexture.CreateFromImage(Image.LoadFromFile(Path.Combine(folder, part + ".png"))));
+            // Leave room for the command antenna and the wider boots on the icon.
+            mannequin.Node.Scale = new Vector2(-1f, 1f) * (skin?.Armor != null ? 0.106f : 0.115f);
+            mannequin.SetSkin(skin);
+            await Wait(0.12);
+            await ToSignal(RenderingServer.Singleton, RenderingServerInstance.SignalName.FramePostDraw);
+            Image icon = viewport.GetTexture().GetImage();
+            icon.SavePng(Path.Combine(folder, id + "_icon.png"));
+            state.Skins.Add(new WorkshopHead { Id = id == "own" ? "" : id,
+                Name = id switch
+                {
+                    "singer" => "무대의 곰", "encore" => "심야의 곰",
+                    "field" => "자쿠 II", "ace" => "샤아 전용 자쿠", _ => "기본 외형"
+                },
+                Icon = ImageTexture.CreateFromImage(icon), Costume = skin });
+        }
+        viewport.QueueFree();
+    }
+
+    private void SetForgeStage()
+    {
+        GetWindow().ContentScaleSize = new Vector2I(1280, 720);
+        GetWindow().ContentScaleMode = Window.ContentScaleModeEnum.CanvasItems;
+        string file = Path.Combine(_repo, "SuperAxebot", "images", "select", "background.png");
+        AddChild(new TextureRect
+        {
+            Texture = ImageTexture.CreateFromImage(Image.LoadFromFile(file)),
+            Size = new Vector2(1280, 720), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered, Modulate = new Color(0.52f, 0.49f, 0.56f)
+        });
+    }
+
+    private async Task FilmFaceoff()
+    {
+        SetForgeStage();
+        if (AxebotRig.Create() is not { } hero || AxebotRig.Create() is not { } rival)
+        {
+            GD.PrintErr("Missing Axebot rig for the face-off.");
+            return;
+        }
+
+        AddChild(rival.Node);
+        AddChild(hero.Node);
+        rival.Node.Position = new Vector2(956, 615);
+        hero.Node.Position = new Vector2(321, 615);
+        rival.Node.Scale = Vector2.One * 0.183f;
+        hero.Node.Scale = new Vector2(-0.183f, 0.183f);
+        hero.SetPaint(new PaintJob());
+        AxebotMoves moves = AxebotMoves.Attach(hero.Node, null, hero.BodyPaint)!;
+        await Wait(0.36);
+        AxebotFaceoff.Beckon(rival.Node);
+        moves.PlayFaceoff();
+        await Wait(AxebotFaceoff.Length + 0.5f);
+    }
+
+    private async Task FilmFinalOutput()
+    {
+        SetForgeStage();
+        if (AxebotRig.Create() is not { } hero || WeaponGetShow.Dummy.Create() is not { } dummy)
+        {
+            GD.PrintErr("Final Output needs both the player and the training dummy rigs.");
+            return;
+        }
+
+        AddChild(dummy.Node);
+        dummy.Node.Visible = true;
+        dummy.Node.Position = new Vector2(980, 630);
+        dummy.Node.Scale = Vector2.One * 1.02f;
+        AddChild(hero.Node);
+        hero.Node.Position = new Vector2(255, 630);
+        hero.Node.Scale = new Vector2(-0.174f, 0.174f);
+        hero.SetPaint(new PaintJob());
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(arg => arg.StartsWith("--skin=")) is { } costume)
+        {
+            string folder = Path.Combine(_repo, "SuperAxebot", "images", "skins");
+            hero.SetSkin(DollSkin.Load(costume["--skin=".Length..], part =>
+                ImageTexture.CreateFromImage(Image.LoadFromFile(Path.Combine(folder, part + ".png")))));
+        }
+        AxebotMoves moves = AxebotMoves.Attach(hero.Node, null, hero.BodyPaint)!;
+        moves.SetGlow(FurnacePalette.FactoryGlow);
+        moves.FinalOutput.Struck += last =>
+        {
+            if (last) dummy.React(true);
+            dummy.Node.Position = new Vector2(last ? 1005 : 986, 630);
+            dummy.Node.Rotation = last ? 0.11f : 0.075f;
+            Tween recoil = CreateTween().SetParallel().SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+            recoil.TweenProperty(dummy.Node, "position:x", 980f, last ? 0.32 : 0.1);
+            recoil.TweenProperty(dummy.Node, "rotation", 0f, last ? 0.32 : 0.1);
+        };
+        await Wait(0.45);
+        moves.PlayFinalOutput(dummy.Node.GlobalPosition + Vector2.Up * 250f, 3);
+        await Wait(moves.FinalOutput.LastImpact + 0.38f);
+        dummy.React(false);
+        await Wait(0.42);
+    }
+
     public override async void _Ready()
     {
         _repo = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", ".."));
         _outDir = Path.Combine(_repo, "art", "render", "workshop");
         Directory.CreateDirectory(_outDir);
+
+        if (OS.GetCmdlineUserArgs().Contains("--shopkeeper"))
+        {
+            await StillKeeper();
+            AxebotRig.ReleaseSharedData();
+            GetTree().Quit();
+            return;
+        }
+
+        bool faceoff = OS.GetCmdlineUserArgs().Contains("--move=faceoff");
+        if (faceoff || OS.GetCmdlineUserArgs().Contains("--move=final_output"))
+        {
+            if (faceoff) await FilmFaceoff();
+            else await FilmFinalOutput();
+            AxebotRig.ReleaseSharedData();
+            GetTree().Quit();
+            return;
+        }
+
+        // Film these without constructing an unused, off-tree workshop and all its Spine rigs.
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(argument => argument.StartsWith("--move=")) is { } film)
+        {
+            await FilmMoves(film["--move=".Length..]);
+            AxebotRig.ReleaseSharedData();
+            GetTree().Quit();
+            return;
+        }
+
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(argument => argument.StartsWith("--weapon")) is { } weapon)
+        {
+            await FilmWeaponGet(weapon.Contains('=') ? weapon[(weapon.IndexOf('=') + 1)..] : "Vantom");
+            AxebotRig.ReleaseSharedData();
+            GetTree().Quit();
+            return;
+        }
+
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(argument => argument.StartsWith("--draw")) is { } draw)
+        {
+            await FilmPartDraw(draw.Contains('=') ? draw[(draw.IndexOf('=') + 1)..] : "common");
+            GetTree().Quit();
+            return;
+        }
 
         WorkshopPart axe = new() { Id = "", Name = "도끼 팔", Description = "기본 팔입니다.", Slot = AxebotRig.AxeArm, IsBasic = true };
         WorkshopPart hammer = new() { Id = "", Name = "망치 팔", Description = "기본 팔입니다.", Slot = AxebotRig.HammerArm, IsBasic = true };
@@ -148,6 +302,8 @@ public partial class PreviewMain : Control
         state.Inventory.AddRange([spike, prong, shield, speaker, sword, flail, gun, fist, gripper, lantern, crossbow, lance, stinger, bomb, globe, clam,
             tusk, ghostBlade, raiderAxe, livingShield, cube, crusher]);
         AddHeads(state);
+        bool skinPreview = OS.GetCmdlineUserArgs().Contains("--skins");
+        if (skinPreview) await PrepareSkins(state);
 
         WorkshopTexts texts = new()
         {
@@ -161,6 +317,8 @@ public partial class PreviewMain : Control
             SlotRoles = ["타격", "수비"],
             TabParts = "부품",
             TabHeads = "머리",
+            TabSkins = "스킨",
+            SkinsHelp = "버려진 인형가게에서 스킨을 찾으세요. 스킨을 벗으면 기존 머리와 도색, 팔이 다시 보입니다.",
             HeadsHelp = "머리를 누르면 바꿔 씁니다. 머리는 공짜이고, 다음 판에도 그대로 남습니다.",
             TabPaint = "도색",
             PaintHelp = "막대를 끌어서 색을 바꿉니다. 도색은 공짜이고, 다음 판에도 그대로 남습니다.",
@@ -179,14 +337,6 @@ public partial class PreviewMain : Control
         ColorRect room = new() { Color = new Color(0.33f, 0.24f, 0.2f) };
         room.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
 
-        if (OS.GetCmdlineUserArgs().FirstOrDefault(argument => argument.StartsWith("--move=")) is { } film)
-        {
-            await FilmMoves(film["--move=".Length..]);
-            AxebotRig.ReleaseSharedData();
-            GetTree().Quit();
-            return;
-        }
-
         if (OS.GetCmdlineUserArgs().FirstOrDefault(argument => argument.StartsWith("--select")) is { } select)
         {
             await FilmSelect(select.EndsWith("=bare"));
@@ -202,15 +352,6 @@ public partial class PreviewMain : Control
             return;
         }
 
-        if (OS.GetCmdlineUserArgs().Contains("--shopkeeper"))
-        {
-            await StillKeeper();
-            // The merchant's Spine data is still held here, and the engine hangs on its way out with it:
-            // the pictures are saved, so the program is simply ended.
-            System.Environment.Exit(0);
-            return;
-        }
-
         if (OS.GetCmdlineUserArgs().Contains("--shopprobe"))
         {
             await ProbeShop();
@@ -223,21 +364,6 @@ public partial class PreviewMain : Control
         {
             await FilmRest(rest.Contains('=') ? rest[(rest.IndexOf('=') + 1)..] : "overgrowth");
             AxebotRig.ReleaseSharedData();
-            GetTree().Quit();
-            return;
-        }
-
-        if (OS.GetCmdlineUserArgs().FirstOrDefault(argument => argument.StartsWith("--weapon")) is { } weapon)
-        {
-            await FilmWeaponGet(weapon.Contains('=') ? weapon[(weapon.IndexOf('=') + 1)..] : "Vantom");
-            AxebotRig.ReleaseSharedData();
-            GetTree().Quit();
-            return;
-        }
-
-        if (OS.GetCmdlineUserArgs().FirstOrDefault(argument => argument.StartsWith("--draw")) is { } draw)
-        {
-            await FilmPartDraw(draw.Contains('=') ? draw[(draw.IndexOf('=') + 1)..] : "common");
             GetTree().Quit();
             return;
         }
@@ -325,6 +451,22 @@ public partial class PreviewMain : Control
         };
         window.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         AddChild(window);
+
+        if (skinPreview)
+        {
+            _view.ShowTab(WorkshopTab.Skins);
+            foreach (int index in Enumerable.Range(1, state.Skins.Count - 1).Append(0))
+            {
+                _view.PickSkin(state.Skins[index]);
+                await Wait(0.68);
+                await Shot("skin_" + index);
+            }
+            _view.ShowTab(WorkshopTab.Parts);
+            await Wait(0.45);
+            await Shot("skin_restored");
+            GetTree().Quit();
+            return;
+        }
 
         await Wait(1.2);
         await Shot("01_idle");
@@ -844,18 +986,6 @@ public partial class PreviewMain : Control
         // What the drill does to the screen goes behind the fighters, in front of the wall and floor.
         AddChild(moves.DrillBreak.Backdrop.Node);
         MoveChild(moves.DrillBreak.Backdrop.Node, stage.GetIndex());
-        moves.DrillBreak.Beat += beat =>
-        {
-            shake = beat switch
-            {
-                "spikes" => 7f, "raise" => 10f, "sprout" => 7f, "swell" => 8f, "grown" => 6f, "level" => 14f, "dash" => 12f, "contact" => 14f, "grind" => 11f, "pierce" => 26f, "arrive" => 12f,
-                "blast" => 36f, "land" => 10f, _ => shake
-            };
-            if (beat == "blast")
-            {
-                Flinch();
-            }
-        };
         moves.TruckRush.Beat += beat =>
         {
             shake = beat switch { "split" => 14f, "thud" => 16f, "clunk" => 6f, "built" => 9f, "go" => 8f, "crash" => 30f, "bounce" => 4f, "snap" => 6f, "whole" => 9f, _ => shake };
@@ -870,13 +1000,13 @@ public partial class PreviewMain : Control
         };
         moves.AlloyAwakening.Beat += beat =>
         {
-            shake = beat switch { "gather" => 5f, "flash" => 30f, _ => shake };
+            shake = beat switch { "gather" => 5f, "flash" => 13f, _ => shake };
         };
         moves.BlackHoleLook.Beat += beat =>
         {
             shake = beat switch
             {
-                "open" => 10f, "head" => 7f, "arm" => 7f, "shut" => 9f, "rise" => 22f, "arms" => 30f, "hole" => 18f, "burst" => 5f, "reflect" => 12f,
+                "pull" => 15f, "rise" => 6f, "hole" => 18f, "burst" => 5f, "reflect" => 12f,
                 "gamma_fire" => 44f, "gamma_burst" => 26f, _ => shake
             };
         };
@@ -886,7 +1016,7 @@ public partial class PreviewMain : Control
         };
         moves.MegatonStrike.Beat += beat =>
         {
-            shake = beat switch { "swell" => 9f, "impact" => 48f, "small" => 8f, _ => shake };
+            shake = beat switch { "impact" => 17f, "wave" => 14f, _ => shake };
         };
         moves.ScrapPouch.Beat += beat =>
         {
@@ -944,12 +1074,7 @@ public partial class PreviewMain : Control
             dummy.Node.Position = new Vector2(screen.X * (dummyAt ?? 2f), ground);
             await Wait(0.7);
             Vector2? aim = dummyAt == null ? null : dummy.Node.GlobalPosition + new Vector2(0f, -1300f * size);
-            if (move == "drill_break")
-            {
-                moves.PlayDrillBreak(aim, dummyAt == null ? null : dummy.Node);
-                await Wait(DrillBreak.Length + 0.8);
-            }
-            else if (move == "truck_rush")
+            if (move == "truck_rush")
             {
                 moves.PlayTruckRush(aim, dummyAt == null ? null : dummy.Node);
                 await Wait(TruckRush.Length + 0.8);
@@ -962,7 +1087,7 @@ public partial class PreviewMain : Control
             else if (move == "black_hole")
             {
                 moves.BlackHoleLook.Enter();
-                await Wait(BlackHoleLook.Length + 3.6);
+                await Wait(BlackHoleLook.Length + 1.35);
                 moves.BlackHoleLook.Leave();
                 await Wait(1.2);
             }
@@ -1083,6 +1208,147 @@ public partial class PreviewMain : Control
             await Meal(0.16f, 0.27f, 0.72f, new PaintJob());
             await Meal(0.13f, 0.24f, 0.42f, new PaintJob());
             await Meal(0.13f, 0.24f, 0.56f, new PaintJob { Outer = 0.58f, Inner = 0.4f });
+            return;
+        }
+
+        if (move == "stock_arrivals")
+        {
+            dummy.Node.Visible = false;
+            hero.Node.Scale = new Vector2(-0.109f, 0.109f);
+            hero.Node.Position = new Vector2(screen.X * 0.195f, ground);
+            if (WeaponGetShow.Dummy.Create() is not { } foe) return;
+            stage.AddChild(foe.Node);
+            foe.Node.Visible = true;
+            foe.Node.Position = new Vector2(screen.X * 0.865f, ground);
+            foe.Node.Scale = Vector2.One * 0.68f;
+            await Wait(0.33);
+            foreach (var kind in Enum.GetValues<BuddyArrival.Kind>())
+            {
+                if (AxebotRig.Create() is not { } buddy) return;
+                Dress(buddy, arms: false);
+                buddy.Node.Scale = new Vector2(-0.109f, 0.109f);
+                buddy.Node.Position = new Vector2(screen.X * 0.51f, ground + 5f);
+                stage.AddChild(buddy.Node);
+                GD.Print($"Stock: {kind} at {Engine.GetProcessFrames()}");
+                if (kind == BuddyArrival.Kind.Vanilla)
+                {
+                    var state = buddy.Node.Call("get_animation_state").AsGodotObject();
+                    state?.Call("set_animation", "respawn", false, 0);
+                    state?.Call("add_animation", "idle_loop", true, 0);
+                }
+                else if (!BuddyArrival.Play(buddy.Node, kind, 1f, beat =>
+                    shake = beat switch { "slam" => 15f, "touch" => 2f, _ => shake }))
+                    throw new InvalidOperationException("Missing Stock rig");
+                await Wait(BuddyArrival.Length(kind) + 0.34f);
+                buddy.Node.QueueFree();
+                await Wait(0.13);
+            }
+            return;
+        }
+
+        if (move == "rocket_restore")
+        {
+            // Probe a post-card Curl and a changed combat layout while the uppercut is still in flight.
+            dummy.Node.Visible = false;
+            hero.Node.Scale = new Vector2(-0.115f, 0.115f);
+            hero.Node.Position = new Vector2(screen.X * 0.2f, ground);
+            Node2D holder = new() { Position = new Vector2(screen.X * 0.75f, ground - 65f) };
+            stage.AddChild(holder);
+            var foe = AxebotRig.CreateSprite("louse_progenitor/louse_progenitor", "louse_progenitor_skel_data.tres")
+                ?? throw new InvalidOperationException("Needs the Louse Progenitor preview rig");
+            holder.AddChild(foe);
+            foe.Position = new Vector2(-7, 9);
+            foe.Scale = Vector2.One * 0.16f;
+            var state = foe.Call("get_animation_state").AsGodotObject()!;
+            state.Call("set_animation", "idle_loop", true, 0);
+            Transform2D home = foe.Transform;
+            await Wait(0.38);
+            void Punch() => moves.PlayRocketPunch(foe.GlobalPosition + Vector2.Up * 130, foe);
+            Punch();
+            await Wait(RocketPunch.SmashTime + 0.24f);
+            float airborne = foe.Position.DistanceTo(home.Origin);
+            state.Call("set_animation", "curl", false, 0);
+            state.Call("add_animation", "curled_loop", true, 0);
+            holder.Position += new Vector2(24, 64);
+            holder.Scale = new Vector2(0.94f, 0.94f);
+            await Wait(RocketPunch.Length - moves.RocketPunch.Clock + 0.18f);
+            float landed = foe.Position.DistanceTo(home.Origin);
+            bool normal = foe.Transform.IsEqualApprox(home) && !moves.RocketPunch.Playing;
+            GD.Print($"Rocket probe: airborne={airborne:F2}, landed={landed:F2}, normal={normal}");
+            foe.Transform = home;
+            Punch();
+            await Wait(RocketPunch.SmashTime + 0.18f);
+            holder.Position += new Vector2(-12, -31);
+            moves.StopAll();
+            bool interrupted = foe.Transform.IsEqualApprox(home);
+            Punch();
+            await Wait(RocketPunch.PunchTime + 0.03f);
+            if (!moves.RocketPunch.ArmFinish(stage, stage)) throw new InvalidOperationException("No finisher");
+            await Wait(RocketPunch.SmashTime - moves.RocketPunch.Clock + 0.14f);
+            bool zoom = foe.Transform.IsEqualApprox(home);
+            moves.StopAll();
+            await Wait(0.4);
+            GD.Print($"Rocket probe: interrupted={interrupted}, zoom={zoom}, cancelled={foe.Transform.IsEqualApprox(home)}");
+            if (!normal || airborne > 0.01f || !interrupted || !zoom || !foe.Transform.IsEqualApprox(home))
+                throw new InvalidOperationException("Rocket Strike wrote into the target's transform");
+            return;
+        }
+
+
+        if (move == "rocket_finish")
+        {
+            dummy.Node.Visible = false;
+            if (WeaponGetShow.Dummy.Create() is not { } foe) return;
+            var behind = new Node2D();
+            stage.AddChild(behind);
+            stage.MoveChild(behind, 0);
+            stage.AddChild(foe.Node);
+            hero.Node.Scale = new Vector2(-0.13f, 0.13f);
+            hero.Node.Position = new Vector2(screen.X * 0.202f, ground);
+            foe.Node.Visible = true;
+            foe.Node.Scale = Vector2.One * 0.81f;
+            foe.Node.Position = new Vector2(screen.X * 0.746f, ground);
+            moves.RocketPunch.Beat += beat =>
+            {
+                shake = beat switch { "finish" => 14f, "ring" => 25f, "game" => 8f, _ => shake };
+                if (beat == "punch") foe.React(true);
+                if (beat == "ring") foe.Node.Visible = false;
+            };
+            await Wait(0.53);
+            moves.PlayRocketPunch(foe.Node.GlobalPosition + Vector2.Up * 176f, foe.Node);
+            await Wait(RocketPunch.PunchTime);
+            if (!moves.RocketPunch.ArmFinish(behind, stage)) throw new InvalidOperationException("No finisher");
+            await Wait(RocketPunch.ExitTime - moves.RocketPunch.Clock);
+            moves.RocketPunch.ConfirmFinish();
+            await Wait(RocketPunch.FinishLength - moves.RocketPunch.Clock + 0.36f);
+            return;
+        }
+
+        if (move == "roller_finish")
+        {
+            dummy.Node.Visible = false;
+            if (WeaponGetShow.Dummy.Create() is not { } foe) return;
+            stage.AddChild(foe.Node);
+            stage.MoveChild(foe.Node, 0);
+            var front = new Node2D();
+            stage.AddChild(front);
+            var rollerSource = File.ReadAllText(Path.Combine(_repo, "SuperAxebot", "images", "moves", "road_roller.svg"));
+            using var rollerImage = new Image();
+            if (rollerImage.LoadSvgFromString(rollerSource) != Error.Ok) throw new InvalidDataException("road_roller.svg");
+            var roller = ImageTexture.CreateFromImage(rollerImage);
+            hero.Node.Scale = new Vector2(-0.126f, 0.126f);
+            hero.Node.Position = new Vector2(screen.X * 0.204f, ground);
+            foe.Node.Visible = true;
+            foe.Node.Scale = Vector2.One * 0.7875f;
+            foe.Node.Position = new Vector2(screen.X * 0.708f, ground);
+            moves.Roller.Beat += beat =>
+            {
+                shake = beat switch { "jump" => 6f, "impact" => 24f, "clank" => 10f, "roar" => 9f, _ => shake };
+                if (beat == "impact") foe.Node.Visible = false;
+            };
+            await Wait(0.53);
+            moves.PlayRoller(roller, [foe.Node.GlobalPosition + Vector2.Up * 182f], front);
+            await Wait(RoadRollerFinish.Length + 0.3);
             return;
         }
 
@@ -1238,43 +1504,53 @@ public partial class PreviewMain : Control
             return;
         }
 
+        if (move == "idle_duet")
+        {
+            if (AxebotRig.Create() is not { } partner) return;
+            stage.AddChild(partner.Node);
+            Dress(partner, arms: false);
+            hero.Node.Scale = new Vector2(-0.136f, 0.136f);
+            hero.Node.Position = new Vector2(screen.X * 0.213f, ground);
+            partner.Node.Scale = new Vector2(-0.102f, 0.102f);
+            partner.Node.Position = new Vector2(screen.X * 0.524f, ground + 6f);
+            dummy.Node.Visible = false;
+            if (WeaponGetShow.Dummy.Create() is not { } foe) return;
+            stage.AddChild(foe.Node);
+            foe.Node.Visible = true;
+            foe.Node.Scale = Vector2.One * 0.74f;
+            foe.Node.Position = new Vector2(screen.X * 0.84f, ground);
+            await Wait(0.42);
+            bool resolving = true, playerTurn = true;
+            moves.InviteDuet(partner.Node, () => playerTurn, () => !resolving);
+            await Wait(0.25);
+            resolving = false;
+            // One invitation, two complete phrases, then end the turn mid-step.
+            await Wait(2.5 + 0.16 + 2 * 1.8 + 0.84);
+            playerTurn = false;
+            await Wait(0.55);
+            return;
+        }
+
         if (move == "megaton_strike")
         {
-            // 메가톤 타격: one enemy to be hit and two more standing by (Axebots, darkened). Once at a fight's
-            // distance, once with the enemy close, and once more repainted at a third of the speed from
-            // just before the hammer goes over.
-            List<AxebotRig> foes = [dummy];
-            for (int i = 0; i < 2; i++)
+            dummy.Node.Visible = false;
+            List<WeaponGetShow.Dummy> foes = [];
+            for (int i = 0; i < 3; i++)
             {
-                if (AxebotRig.Create() is { } foe)
-                {
-                    stage.AddChild(foe.Node);
-                    stage.MoveChild(foe.Node, 0);
-                    foes.Add(foe);
-                }
-            }
-
-            foreach (AxebotRig foe in foes)
-            {
-                foe.Node.Modulate = new Color(0.6f, 0.62f, 0.78f);
+                if (WeaponGetShow.Dummy.Create() is not { } foe) return;
+                stage.AddChild(foe.Node);
+                stage.MoveChild(foe.Node, 0);
+                foes.Add(foe);
             }
 
             Node2D front = new();
             stage.AddChild(front);
             moves.MegatonStrike.Beat += beat =>
             {
-                // The card's damage lands with the hammer.
-                if (beat != "impact")
-                {
-                    return;
-                }
-
-                GodotObject? state = foes[0].Node.Call("get_animation_state").AsGodotObject();
-                state?.Call("set_animation", "hurt", false, 0);
-                state?.Call("add_animation", "idle_loop", 0f, true, 0);
+                if (beat == "impact") foes[0].React(true);
             };
 
-            async Task Blow(float size, float heroAt, float[] foesAt, PaintJob paint, double slow)
+            async Task Blow(float size, float heroAt, float[] foesAt, PaintJob paint)
             {
                 hero.Node.Scale = new Vector2(-size, size);
                 hero.Node.Position = new Vector2(screen.X * heroAt, ground);
@@ -1282,32 +1558,21 @@ public partial class PreviewMain : Control
                 moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, paint.Inner));
                 for (int i = 0; i < foes.Count; i++)
                 {
+                    foes[i].React(false);
                     foes[i].Node.Visible = i < foesAt.Length;
-                    foes[i].Node.Scale = new Vector2(size * 0.85f, size * 0.85f);
-                    foes[i].Node.Position = new Vector2(screen.X * (i < foesAt.Length ? foesAt[i] : 2f), ground - (i == 1 ? 24f : 0f));
+                    foes[i].Node.Scale = Vector2.One * size * 6.25f;
+                    foes[i].Node.Position = new Vector2(screen.X * (i < foesAt.Length ? foesAt[i] : 2f), ground);
                 }
-
                 stage.MoveChild(front, -1);
-                await Wait(0.9);
-                moves.PlayMegatonStrike(foes[0].Node.GlobalPosition + new Vector2(0f, -1300f * size * 0.85f * 0.5f), foes[0].Node,
+                await Wait(0.58);
+                moves.PlayMegatonStrike(foes[0].Node.GlobalPosition + Vector2.Up * (1440f * size), foes[0].Node,
                     foes.Skip(1).Where(foe => foe.Node.Visible).Select(foe => (Node2D?)foe.Node).ToArray(), front);
-                if (slow < 1.0)
-                {
-                    await Wait(0.6);
-                    Engine.TimeScale = slow;
-                    await Wait(0.75);
-                    Engine.TimeScale = 1.0;
-                    await Wait(MegatonStrike.Length - 1.35 + 0.9);
-                }
-                else
-                {
-                    await Wait(MegatonStrike.Length + 0.9);
-                }
+                await Wait(MegatonStrike.Length + 0.46);
             }
 
-            await Blow(0.14f, 0.2f, [0.62f, 0.78f, 0.92f], new PaintJob(), 1.0);
-            await Blow(0.17f, 0.24f, [0.52f, 0.8f], new PaintJob(), 1.0);
-            await Blow(0.14f, 0.2f, [0.62f, 0.78f, 0.92f], new PaintJob { Outer = 0.58f, Inner = 0.4f }, 0.3);
+            await Blow(0.126f, 0.195f, [0.663f], new PaintJob());
+            await Blow(0.155f, 0.245f, [0.574f], new PaintJob());
+            await Blow(0.105f, 0.158f, [0.52f, 0.706f, 0.886f], new PaintJob { Outer = 0.58f, Inner = 0.4f });
             return;
         }
 
@@ -1401,47 +1666,47 @@ public partial class PreviewMain : Control
             return;
         }
 
+        if (move == "alloy_awakening")
+        {
+            await Take(0.122f, 0.50f, null, new PaintJob());
+            if (WeaponGetShow.Dummy.Create() is { } target)
+            {
+                stage.AddChild(target.Node);
+                stage.MoveChild(target.Node, 0);
+                target.Node.Position = new Vector2(screen.X * 0.765f, ground);
+                target.Node.Scale = Vector2.One * 0.77f;
+                target.Node.Visible = true;
+            }
+            await Take(0.114f, 0.265f, null, new PaintJob { Outer = 0.58f, Inner = 0.4f });
+            return;
+        }
+
         if (move == "grand_eruption")
         {
-            // Three enemies in a row (more Axebots, darkened): at fight size, repainted with two of them, twice
-            // running, and close up with nothing to hit.
-            List<AxebotRig> foes = [dummy];
-            for (int i = 0; i < 2; i++)
+            // Use the same training dummies as the other demonstrations.
+            dummy.Node.Visible = false;
+            List<WeaponGetShow.Dummy> foes = [];
+            for (int i = 0; i < 3; i++)
             {
-                if (AxebotRig.Create() is { } foe)
-                {
-                    stage.AddChild(foe.Node);
-                    stage.MoveChild(foe.Node, 0);
-                    foes.Add(foe);
-                }
-            }
-
-            foreach (AxebotRig foe in foes)
-            {
-                foe.Node.Modulate = new Color(0.6f, 0.62f, 0.78f);
+                if (WeaponGetShow.Dummy.Create() is not { } foe)
+                    throw new InvalidOperationException("Missing training dummy rig");
+                stage.AddChild(foe.Node);
+                stage.MoveChild(foe.Node, 0);
+                foes.Add(foe);
             }
 
             moves.GrandEruption.Beat += beat =>
             {
-                shake = beat switch { "open" => 10f, "fire" => 34f, "hit" => 30f, "slam" => 9f, _ => shake };
-                if (beat == "hit")
-                {
-                    foreach (AxebotRig foe in foes.Where(foe => foe.Node.Visible))
-                    {
-                        GodotObject? state = foe.Node.Call("get_animation_state").AsGodotObject();
-                        state?.Call("set_animation", "hurt", false, 0);
-                        state?.Call("add_animation", "idle_loop", 0f, true, 0);
-                    }
-                }
+                shake = beat switch { "open" => 6f, "fire" => 5f, "hit" => 20f, "slam" => 6f, _ => shake };
+                if (beat is "hit" or "slam")
+                    foreach (var foe in foes.Where(foe => foe.Node.Visible)) foe.React(beat == "hit");
             };
-            // The game is asked to shake for as long as the beam lasts.
+            // The hard kick falls on contact, then settles before the stream contracts.
             GetTree().ProcessFrame += () =>
             {
-                float clock = moves.GrandEruption.Clock;
-                if (clock >= GrandEruption.HitTime && clock < GrandEruption.CutTime)
-                {
-                    shake = Mathf.Max(shake, 13f);
-                }
+                float age = moves.GrandEruption.Clock - GrandEruption.HitTime;
+                if (age is >= 0f and < 0.38f)
+                    shake = Mathf.Min(shake, 20f * Mathf.Exp(-age * 13f));
             };
 
             async Task Beam(float size, float heroAt, float[] foesAt, PaintJob paint, int times = 1)
@@ -1455,13 +1720,14 @@ public partial class PreviewMain : Control
                     bool there = i < foesAt.Length;
                     foes[i].Node.Visible = there;
                     // The one at the back is a little bigger, the way a fight's row of enemies is not all one size.
-                    float foeSize = size * (i == 2 ? 1.15f : 1f);
+                    float foeSize = size * 2600f / WeaponGetShow.Dummy.Height * (i == 2 ? 1.1f : 1f);
                     foes[i].Node.Scale = new Vector2(foeSize, foeSize);
                     foes[i].Node.Position = new Vector2(screen.X * (there ? foesAt[i] : 2f), ground);
                 }
 
                 await Wait(0.7);
-                Vector2[] aims = foes.Take(foesAt.Length).Select(foe => foe.Node.GlobalPosition + new Vector2(0f, -1300f * size)).ToArray();
+                Vector2[] aims = foes.Take(foesAt.Length)
+                    .Select(foe => foe.Node.GlobalPosition + Vector2.Up * (WeaponGetShow.Dummy.Height * 0.5f * foe.Node.Scale.Y)).ToArray();
                 Node2D[] bodies = foes.Take(foesAt.Length).Select(foe => foe.Node).ToArray();
                 moves.PlayGrandEruption(aims, bodies);
                 for (int i = 1; i < times; i++)
@@ -1473,10 +1739,10 @@ public partial class PreviewMain : Control
                 await Wait(GrandEruption.Length + 0.8);
             }
 
-            await Beam(0.15f, 0.2f, [0.56f, 0.7f, 0.85f], new PaintJob());
-            await Beam(0.15f, 0.2f, [0.6f, 0.8f], new PaintJob { Outer = 0.58f, Inner = 0.4f });
-            await Beam(0.15f, 0.2f, [0.56f, 0.7f, 0.85f], new PaintJob(), 2);
-            await Beam(0.26f, 0.3f, [], new PaintJob());
+            await Beam(0.109f, 0.229f, [0.462f, 0.602f, 0.742f], new PaintJob());
+            await Beam(0.118f, 0.245f, [0.52f, 0.72f], new PaintJob { Outer = 0.58f, Inner = 0.4f });
+            await Beam(0.109f, 0.229f, [0.462f, 0.602f, 0.742f], new PaintJob(), 2);
+            await Beam(0.164f, 0.34f, [], new PaintJob());
             return;
         }
 
@@ -1926,9 +2192,39 @@ public partial class PreviewMain : Control
 
         if (move == "drill_break")
         {
-            await Take(0.17f, 0.2f, 0.62f, new PaintJob());
-            await Take(0.15f, 0.22f, 0.76f, new PaintJob());
-            await Take(0.15f, 0.22f, 0.76f, new PaintJob { Outer = 0.58f, Inner = 0.4f });
+            dummy.Node.Visible = false;
+            if (WeaponGetShow.Dummy.Create() is not { } foe) return;
+            stage.AddChild(foe.Node);
+            stage.MoveChild(foe.Node, 0);
+            moves.DrillBreak.Beat += beat =>
+            {
+                shake = beat switch
+                {
+                    "spikes" => 5f, "raise" => 4f, "swell" => 5f, "level" => 7f, "dash" => 6f,
+                    "contact" => 7f, "grind" => 3f, "pierce" => 14f, "arrive" => 5f,
+                    "blast" => 20f, "land" => 4f, _ => shake
+                };
+                if (beat == "blast") foe.React(true);
+                if (beat == "land") foe.React(false);
+            };
+
+            async Task Drill(float size, float heroAt, float aimAt, PaintJob paint)
+            {
+                hero.Node.Scale = new Vector2(-size, size);
+                hero.Node.Position = new Vector2(screen.X * heroAt, ground);
+                hero.SetPaint(paint);
+                moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, paint.Inner));
+                foe.Node.Visible = true;
+                foe.Node.Scale = Vector2.One * size * 6.8f;
+                foe.Node.Position = new Vector2(screen.X * aimAt, ground);
+                await Wait(0.56);
+                moves.PlayDrillBreak(foe.Node.GlobalPosition + Vector2.Up * 1440f * size, foe.Node);
+                await Wait(DrillBreak.Length + 0.60);
+            }
+
+            await Drill(0.114f, 0.195f, 0.675f, new PaintJob());
+            await Drill(0.143f, 0.236f, 0.604f, new PaintJob());
+            await Drill(0.108f, 0.167f, 0.737f, new PaintJob { Outer = 0.58f, Inner = 0.4f });
             return;
         }
 
@@ -1943,8 +2239,16 @@ public partial class PreviewMain : Control
         if (move == "black_hole")
         {
             // It is wide: stood well in from the edge. Close up, then as in a fight.
-            await Take(0.19f, 0.42f, null, new PaintJob());
-            await Take(0.15f, 0.3f, 0.78f, new PaintJob());
+            ground = screen.Y * 0.78f;
+            await Take(0.13f, 0.50f, null, new PaintJob());
+            ground = screen.Y * 0.81f;
+            if (WeaponGetShow.Dummy.Create() is not { } target) return;
+            stage.AddChild(target.Node);
+            stage.MoveChild(target.Node, 0);
+            target.Node.Position = new Vector2(screen.X * 0.776f, ground);
+            target.Node.Scale = Vector2.One * 0.75f;
+            target.Node.Visible = true;
+            await Take(0.108f, 0.287f, null, new PaintJob());
             return;
         }
 
@@ -2182,6 +2486,37 @@ public partial class PreviewMain : Control
         skeleton.Call("set_slots_to_setup_pose");
         await Wait(0.8);
         await Shot("outline");
+
+        // Use the same hand and scale as the inventory scene, with the real rug behind it.
+        const string handPath = "res://animations/backgrounds/merchant_room/hand/merchanthand";
+        if (!Godot.FileAccess.FileExists(handPath + ".skel")) return;
+        room.Visible = false;
+        string rug = Path.Combine(game, "images", "rooms", "merchant_room", "shop_rug.png");
+        if (File.Exists(rug))
+            viewport.AddChild(new TextureRect { Texture = ImageTexture.CreateFromImage(Image.LoadFromFile(rug)),
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, Size = ScreenSize });
+        var handAtlas = ClassDB.Instantiate("SpineAtlasResource").AsGodotObject()!;
+        var handFile = ClassDB.Instantiate("SpineSkeletonFileResource").AsGodotObject()!;
+        var handData = ClassDB.Instantiate("SpineSkeletonDataResource").AsGodotObject()!;
+        handAtlas.Call("load_from_atlas_file", handPath + ".atlas");
+        handFile.Call("load_from_file", handPath + ".skel");
+        handData.Set("atlas_res", handAtlas);
+        handData.Set("skeleton_file_res", handFile);
+        for (int i = 0; i < 3; i++)
+        {
+            var hand = (Node2D)ClassDB.Instantiate("SpineSprite").AsGodotObject()!;
+            hand.Call("set_skeleton_data_res", handData);
+            hand.Scale = Vector2.One * 0.4f;
+            hand.Position = new Vector2(385 + i * 570, i == 1 ? 390 : 780);
+            viewport.AddChild(hand);
+            hand.Call("get_animation_state").AsGodotObject()!.Call("set_animation", "default", true, 0);
+            var hinge = hand.Call("get_skeleton").AsGodotObject()!.Call("find_bone", "rotate_me").AsGodotObject()!;
+            float turn = (i - 1) * 74f;
+            hand.Connect("before_world_transforms_change", Callable.From((GodotObject _) => hinge.Call("set_rotation", turn)));
+            KeeperSleeve.Point(hand);
+        }
+        await Wait(0.45);
+        await Shot("point");
     }
 
     /// <summary>"-- --shopprobe": where the Axebot's bones are, and which way each turns: one still per
@@ -2392,7 +2727,6 @@ public partial class PreviewMain : Control
         AddChild(floor);
 
         string game = OS.GetCmdlineUserArgs().FirstOrDefault(argument => argument.StartsWith("--game-files="))?["--game-files=".Length..] ?? "";
-        string ribbon = Path.Combine(game, "images", "ui", "reward_screen", "reward_banner.png");
         string letters = Path.Combine(game, "fonts", "kor", "GyeonggiCheonnyeonBatangBold.ttf");
         Font font = new SystemFont { FontNames = ["Malgun Gothic"], FontWeight = 700 };
         if (game != "" && File.Exists(letters))
@@ -2404,25 +2738,10 @@ public partial class PreviewMain : Control
             }
         }
 
-        string door = Path.Combine(_repo, "SuperAxebot", "images", "moves", "hatch_door.png");
-        WeaponGetLook look = new(
-            game != "" && File.Exists(ribbon) ? ImageTexture.CreateFromImage(Image.LoadFromFile(ribbon)) : null,
-            font,
-            File.Exists(door) ? ImageTexture.CreateFromImage(Image.LoadFromFile(door)) : null);
-
-        // Three more Axebots to try it on, tinted so as not to be taken for the hero.
-        List<WeaponGetVictim> victims = [];
-        foreach (float size in new[] { 0.13f, 0.155f, 0.12f })
-        {
-            if (AxebotRig.Create() is not { } foe)
-            {
-                continue;
-            }
-
-            foe.Node.Scale = new Vector2(size, size);
-            foe.Node.Modulate = new Color(0.6f, 0.62f, 0.78f);
-            victims.Add(new WeaponGetVictim(foe.Node, 2800f * size));
-        }
+        static Texture2D? Picture(string path) => File.Exists(path) ? ImageTexture.CreateFromImage(Image.LoadFromFile(path)) : null;
+        WeaponGetLook look = WeaponGetLook.Load(disc, font,
+            file => game != "" ? Picture(Path.Combine(game, "images", file)) : null,
+            file => Picture(Path.Combine(_repo, "SuperAxebot", "images", file)));
 
         // The mod's own Korean words, with the game's colour marks turned into the engine's.
         Dictionary<string, string> words = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(
@@ -2437,7 +2756,7 @@ public partial class PreviewMain : Control
 
         WeaponGetShow show = new(
             new WeaponGetTexts(Words("banner"), Words($"{disc}.name"), Words($"{disc}.description"), Words("skip")),
-            look, WeaponKit.Of(disc), owned, new PaintJob(), null, victims);
+            look, WeaponKit.Of(disc), owned, new PaintJob(), null);
         TaskCompletionSource over = new();
         show.Done += () => over.TrySetResult();
         await Wait(0.5);
@@ -2508,7 +2827,12 @@ public partial class PreviewMain : Control
             File.Exists(card) ? ImageTexture.CreateFromImage(Image.LoadFromFile(card)) : null,
             Rarity);
 
-        PartDrawShow show = new(prize, new PartDrawTexts(Words("title"), Words("pick"), Words("stored"), Words("continue")), font);
+        Texture2D? Picture(string file)
+        {
+            string path = Path.Combine(game, "images", file);
+            return game != "" && File.Exists(path) ? ImageTexture.CreateFromImage(Image.LoadFromFile(path)) : null;
+        }
+        PartDrawShow show = new(prize, new PartDrawTexts(Words("title"), Words("pick"), Words("stored"), Words("continue")), font, Picture);
         TaskCompletionSource over = new();
         show.Done += () => over.TrySetResult();
         show.Beat += beat => GD.Print($"beat {beat}");

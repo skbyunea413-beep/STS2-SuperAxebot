@@ -7,8 +7,8 @@ using SuperAxebot.SuperAxebotCode.Cards.Token;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>긴급 회수 (Emergency Recall): Move all Scrap from your Exhaust Pile into your Hand. Exhaust. (0+ cost)</summary>
-public sealed class EmergencyRecall() : SuperAxebotCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+/// <summary>긴급 회수 (Emergency Recall): 0-cost Exhaust (removes Exhaust on upgrade) — Move all Scrap from your Exhaust Pile into your Hand.</summary>
+public sealed class EmergencyRecall() : SuperAxebotCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Scrap>()];
@@ -28,6 +28,6 @@ public sealed class EmergencyRecall() : SuperAxebotCard(1, CardType.Skill, CardR
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        RemoveKeyword(CardKeyword.Exhaust);
     }
 }

@@ -3,13 +3,18 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Nodes;
+using MegaCrit.Sts2.Core.Nodes.Audio;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using MegaCrit.Sts2.Core.Nodes.Screens.Settings;
 using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Settings;
+using SuperAxebot.SuperAxebotCode.Character;
 using SuperAxebot.SuperAxebotCode.Discs;
 using SuperAxebot.SuperAxebotCode.Extensions;
 using SuperAxebot.SuperAxebotCode.Moves.View;
@@ -37,6 +42,8 @@ public static class AxebotMoveCmd
     private const string GoldenHammerPicture = "moves/golden_hammer.png";
 
     // Borrowed from the game until the mod has sounds of its own.
+    private const string ForgeSfx = "event:/sfx/characters/regent/regent_forge";
+    private const string UnlockSfx = "event:/sfx/ui/timeline/ui_timeline_unlock";
     private const string BuildUpSfx = "event:/sfx/enemy/enemy_attacks/axebot/axebot_buff";
     private const string GushSfx = "event:/sfx/enemy/enemy_attacks/mechaknight/mechaknight_flamethrower";
     private const string BurstSfx = "event:/sfx/characters/attack_fire";
@@ -125,6 +132,135 @@ public static class AxebotMoveCmd
         }
     }
 
+    // Shuffle all entrances once per cycle, independently of combat and map RNG.
+    private sealed class Arrivals
+    {
+        private readonly BuddyArrival.Kind[] _bag = Enum.GetValues<BuddyArrival.Kind>();
+        private int _at;
+        private BuddyArrival.Kind? _last;
+
+        public BuddyArrival.Kind Next()
+        {
+            if (_at == 0)
+            {
+                System.Random.Shared.Shuffle(_bag);
+                if (_bag[0] == _last) (_bag[0], _bag[1]) = (_bag[1], _bag[0]);
+            }
+            var next = _bag[_at];
+            _at = (_at + 1) % _bag.Length;
+            _last = next;
+            return next;
+        }
+    }
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Player, Arrivals> Entrances = new();
+
+    internal static BuddyArrival.Kind NextArrival(Player player, Node2D? body)
+    {
+        if (body == null || IsInstantMode) return BuddyArrival.Kind.Vanilla;
+        BuddyArrival.Settle(body);
+        MovesOf(player.Creature)?.CancelDuet();
+        return Entrances.GetValue(player, _ => new Arrivals()).Next();
+    }
+
+    internal static bool Arrive(Creature buddy, BuddyArrival.Kind kind)
+    {
+        if (kind == BuddyArrival.Kind.Vanilla || IsInstantMode ||
+            NCombatRoom.Instance?.GetCreatureNode(buddy) is not { Body: { } body } node) return false;
+        try
+        {
+            node.SetAnimationTrigger("Idle");
+            return BuddyArrival.Play(body, kind, BaseMoveSpeed(), beat =>
+            {
+                switch (beat)
+                {
+                    case "slam":
+                        SfxCmd.Play("event:/sfx/enemy/enemy_attacks/mechaknight/mechaknight_heavy_attack");
+                        NGame.Instance?.ScreenShake(ShakeStrength.Strong, ShakeDuration.Short);
+                        break;
+                    case "touch":
+                        SfxCmd.Play(BarrierHitSfx, 0.65f);
+                        break;
+                    case "open":
+                        SfxCmd.Play("event:/sfx/ui/enchant_shimmer");
+                        break;
+                    case "zip":
+                        SfxCmd.Play(DashSfx, 0.32f);
+                        break;
+                    case "snap":
+                        SfxCmd.Play(DashSfx, 0.66f);
+                        break;
+                    case "canopy":
+                        SfxCmd.Play(DashSfx, 0.5f);
+                        break;
+                }
+            });
+        }
+        catch (Exception e)
+        {
+            BuddyArrival.Settle(body);
+            MainFile.Logger.Warn($"Stock entrance unavailable: {e.Message}");
+            return false;
+        }
+    }
+
+    // One visual-only roll per completed card. Never touch the run RNG or queue a combat action.
+    internal static void AfterAction(Player player)
+    {
+        Creature hero = player.Creature;
+        if (IsInstantMode || hero.CombatState is not { } state || MovesOf(hero) is not { } moves) return;
+        moves.CancelDuet();
+        if (Commands.StockCmd.GetAliveBuddy(player) is not { } buddy || System.Random.Shared.Next(3) != 0
+            || NCombatRoom.Instance?.GetCreatureNode(buddy)?.Body is not { } partner) return;
+
+        int round = state.RoundNumber;
+        CombatManager combat = CombatManager.Instance;
+        moves.InviteDuet(partner,
+            () => combat.IsInProgress && !combat.IsOverOrEnding && hero.CombatState == state
+                && state.RoundNumber == round && combat.IsPartOfPlayerTurn(player)
+                && !combat.EndingPlayerTurnPhaseOne && !combat.EndingPlayerTurnPhaseTwo
+                && !combat.IsPlayerReadyToEndTurn(player) && !combat.PlayerActionsDisabled
+                && hero.IsAlive && buddy.IsAlive && buddy.CombatState == state && buddy.PetOwner == player,
+            () => !combat.IsPaused && RunManager.Instance.ActionExecutor is { IsRunning: false, IsPaused: false });
+    }
+
+    // CombatBegan is raised once, after both visuals are ready and before the opening banner.
+    // The stock monster is in AxebotsNormal. Checking the monster also covers an elite variant
+    // using that model without firing on a stock respawn, a companion or a second player.
+    internal static void OnCombatBegan(CombatState state)
+    {
+        try
+        {
+            if (IsInstantMode || NCombatRoom.Instance is not { } room
+                || !state.Players.Any(p => p.Character is AxebotCharacter)) return;
+
+            Node2D[] rivals = state.Enemies
+                .Where(e => e.Monster is MegaCrit.Sts2.Core.Models.Monsters.Axebot)
+                .Select(e => room.GetCreatureNode(e)?.Body).OfType<Node2D>().ToArray();
+            if (rivals.Length == 0) return;
+
+            float speed = BaseMoveSpeed();
+            bool paired = false;
+            foreach (var player in state.Players)
+            {
+                if (player.Character is AxebotCharacter && room.GetCreatureNode(player.Creature)?.Body is { } body
+                    && AxebotMoves.Of(body) is { Busy: false } moves)
+                {
+                    moves.PlayFaceoff(speed);
+                    paired = true;
+                }
+            }
+            if (paired)
+            {
+                foreach (Node2D rival in rivals) AxebotFaceoff.Beckon(rival, speed);
+            }
+        }
+        catch (Exception exception)
+        {
+            MainFile.Logger.Warn($"Could not play the Axebot face-off: {exception.Message}");
+        }
+    }
+
     /// <summary>Gives the Axebot's body its moves. Called once, when the body is made.</summary>
     /// <param name="sprite">The SpineSprite showing the Axebot.</param>
     /// <param name="bodyPaint">The body's paint, from <see cref="PaintStore.Paint"/>.</param>
@@ -147,6 +283,20 @@ public static class AxebotMoveCmd
             {
                 switch (beat)
                 {
+                    case "finish":
+                        SfxCmd.Play(ForgeSfx);
+                        NGame.Instance?.ScreenShake(ShakeStrength.Strong, ShakeDuration.Short);
+                        break;
+                    // The lethal hit can finish combat before these last two beats.
+                    // SfxCmd skips sounds while IsEnding, so play them on the game's mixer.
+                    case "ring":
+                        if (!NonInteractiveMode.IsActive) NAudioManager.Instance?.PlayOneShot(BoomSfx);
+                        NGame.Instance?.ScreenShake(ShakeStrength.TooMuch, ShakeDuration.Normal);
+                        break;
+                    case "game":
+                        if (!NonInteractiveMode.IsActive) NAudioManager.Instance?.PlayOneShot(UnlockSfx);
+                        NGame.Instance?.ScreenShake(ShakeStrength.Medium, ShakeDuration.Short);
+                        break;
                     case "launch":
                         SfxCmd.Play(BurstSfx);
                         NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
@@ -235,9 +385,12 @@ public static class AxebotMoveCmd
                         SfxCmd.Play(BurstSfx);
                         NGame.Instance?.ScreenShake(ShakeStrength.Strong, ShakeDuration.Short);
                         break;
+                    case "flick":
+                        SfxCmd.Play(DashSfx);
+                        break;
                     case "blast":
                         SfxCmd.Play(BoomSfx);
-                        NGame.Instance?.ScreenShake(ShakeStrength.TooMuch, ShakeDuration.Normal);
+                        NGame.Instance?.ScreenShake(ShakeStrength.Strong, ShakeDuration.Short);
                         break;
                     case "land":
                         NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
@@ -315,6 +468,31 @@ public static class AxebotMoveCmd
                 }
             };
 
+            moves.Roller.Beat += beat =>
+            {
+                switch (beat)
+                {
+                    case "jump":
+                        SfxCmd.Play(BurstSfx);
+                        NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
+                        break;
+                    case "drop":
+                        SfxCmd.Play(DashSfx);
+                        break;
+                    case "impact":
+                        SfxCmd.Play(BoomSfx);
+                        SfxCmd.Play(BarrierBreakSfx);
+                        NGame.Instance?.ScreenShake(ShakeStrength.TooMuch, ShakeDuration.Normal);
+                        break;
+                    case "clank":
+                        SfxCmd.Play(BarrierHitSfx);
+                        break;
+                    case "roar":
+                        SfxCmd.Play(GushSfx);
+                        NGame.Instance?.ScreenShake(ShakeStrength.Medium, ShakeDuration.Short);
+                        break;
+                }
+            };
             moves.GoldenHammerStrike.Beat += beat =>
             {
                 switch (beat)
@@ -358,6 +536,15 @@ public static class AxebotMoveCmd
                 }
             };
 
+            moves.FinalOutput.Struck += last =>
+            {
+                SfxCmd.Play(last ? BarrierBreakSfx : BarrierHitSfx);
+                if (last)
+                {
+                    NGame.Instance?.ScreenShake(ShakeStrength.Medium, ShakeDuration.Short);
+                }
+            };
+
             moves.ScrapPouch.Beat += beat =>
             {
                 switch (beat)
@@ -382,27 +569,20 @@ public static class AxebotMoveCmd
             {
                 switch (beat)
                 {
-                    case "raise":
-                        SfxCmd.Play(DashSfx);
-                        break;
-                    case "swell":
-                        SfxCmd.Play(BarrierHitSfx);
-                        NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
-                        break;
-                    case "teeter":
+                    case "wind":
                         SfxCmd.Play(BuildUpSfx);
                         break;
-                    case "fall":
+                    case "dash":
                         SfxCmd.Play(DashSfx);
                         break;
                     case "impact":
-                        SfxCmd.Play(BoomSfx);
                         SfxCmd.Play(BarrierBreakSfx);
-                        NGame.Instance?.ScreenShake(ShakeStrength.TooMuch, ShakeDuration.Normal);
+                        NGame.Instance?.ScreenShake(ShakeStrength.Strong, ShakeDuration.Short, 8f);
                         break;
-                    case "small":
-                        SfxCmd.Play(BarrierHitSfx);
-                        NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
+                    case "wave":
+                        SfxCmd.Play(BoomSfx);
+                        SfxCmd.Play(BurstSfx);
+                        NGame.Instance?.ScreenShake(ShakeStrength.Strong, ShakeDuration.Short, 74f);
                         break;
                 }
             };
@@ -495,10 +675,11 @@ public static class AxebotMoveCmd
                         NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
                         break;
                     case "fire":
-                        // The shake lasts about as long as the beam does.
-                        SfxCmd.Play(BoomSfx);
                         SfxCmd.Play(GushSfx);
-                        NGame.Instance?.ScreenShake(ShakeStrength.Strong, ShakeDuration.Long);
+                        break;
+                    case "hit":
+                        SfxCmd.Play(BoomSfx);
+                        NGame.Instance?.ScreenShake(ShakeStrength.Strong, ShakeDuration.Short);
                         break;
                     case "slam":
                         NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
@@ -511,11 +692,12 @@ public static class AxebotMoveCmd
                 switch (beat)
                 {
                     case "open":
-                        SfxCmd.Play(BurstSfx);
-                        NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
+                        SfxCmd.Play(BuildUpSfx);
                         break;
                     case "pull":
-                        SfxCmd.Play(BuildUpSfx);
+                        SfxCmd.Play(BoomSfx);
+                        SfxCmd.Play(BarrierHitSfx);
+                        NGame.Instance?.ScreenShake(ShakeStrength.Strong, ShakeDuration.Short, 76f);
                         break;
                     case "head":
                     case "arm":
@@ -526,11 +708,10 @@ public static class AxebotMoveCmd
                         break;
                     case "rise":
                         SfxCmd.Play(BoomSfx);
-                        NGame.Instance?.ScreenShake(ShakeStrength.Strong, ShakeDuration.Short);
+                        NGame.Instance?.ScreenShake(ShakeStrength.Medium, ShakeDuration.Short);
                         break;
                     case "arms":
                         SfxCmd.Play(DashSfx);
-                        NGame.Instance?.ScreenShake(ShakeStrength.Medium, ShakeDuration.Short);
                         break;
                     case "guard":
                         SfxCmd.Play(BarrierUpSfx);
@@ -762,6 +943,30 @@ public static class AxebotMoveCmd
         await WaitMove(moves, View.RocketPunch.PunchTime);
     }
 
+    internal static bool ArmRocketFinish(Creature owner) =>
+        !IsInstantMode && MovesOf(owner) is { RocketPunch.Playing: true } moves &&
+        NCombatRoom.Instance is { } room &&
+        moves.RocketPunch.ArmFinish(room.BackCombatVfxContainer, room);
+
+    internal static Task RocketExit(Creature owner) =>
+        MovesOf(owner) is { RocketPunch.Finishing: true } moves
+            ? WaitMove(moves, View.RocketPunch.ExitTime - moves.RocketPunch.Clock)
+            : Task.CompletedTask;
+
+    internal static async Task RocketHome(Creature owner, bool won)
+    {
+        if (MovesOf(owner) is not { RocketPunch.Finishing: true } moves) return;
+        var punch = moves.RocketPunch;
+        if (!won)
+        {
+            punch.Stop();
+            return;
+        }
+        punch.ConfirmFinish();
+        await Cmd.Wait((View.RocketPunch.FinishLength - punch.Clock) / Mathf.Max(moves.SpeedScale, 0.1f),
+            ignoreCombatEnd: true);
+    }
+
     /// <summary>The second half of <see cref="RocketPunch"/>: returns when the spinning arm lands. Call it
     /// straight after the first hit has been dealt.</summary>
     public static Task RocketPunchSmash() =>
@@ -789,7 +994,7 @@ public static class AxebotMoveCmd
     /// // ... the blast: the big number
     /// </code>
     /// The Axebot's own picture is moved across the screen and put back; the enemy's is blackened and shaken
-    /// and put back. About 4.8 s in all. (The drill meets the enemy and grinds on it for half a second before
+    /// and put back. About four seconds in all. (The drill grinds for a third of a second before
     /// it is through: <see cref="View.DrillBreak.ContactTime"/> is when that starts.)
     /// </summary>
     public static async Task DrillBreak(Creature owner, Creature? target)
@@ -952,7 +1157,8 @@ public static class AxebotMoveCmd
     {
         private static bool Prefix(float fastSeconds, float standardSeconds, ref Task __result)
         {
-            if ((_barrageInPlay is not { Playing: true } && _pouchInPlay is not { Playing: true }) || !Mathf.IsEqualApprox(fastSeconds, 0.1f) || !Mathf.IsEqualApprox(standardSeconds, 0.2f))
+            if ((_barrageInPlay is not { Playing: true } && _pouchInPlay is not { Playing: true }
+                && _outputInPlay is not { Playing: true }) || !Mathf.IsEqualApprox(fastSeconds, 0.1f) || !Mathf.IsEqualApprox(standardSeconds, 0.2f))
             {
                 return true;
             }
@@ -975,6 +1181,7 @@ public static class AxebotMoveCmd
     {
         try
         {
+            BuddyArrival.Settle(sprite);
             if (SpineParts.Hurry(sprite, SettleFor) is { } settled)
             {
                 await Cmd.Wait(SettleFor + 0.02f);
@@ -1055,19 +1262,8 @@ public static class AxebotMoveCmd
             : Task.CompletedTask;
 
     /// <summary>
-    /// 메가톤 타격: the hammer goes up and grows in three jolts to several times the Axebot's size, tips it
-    /// back, goes over and comes down on the enemy on its end; the enemy is flat under it, the floor cracks
-    /// and everybody else standing on it hops. Returns as it lands (<see cref="View.MegatonStrike.HitTime"/>
-    /// seconds in), when the damage is due:
-    /// <code>
-    /// await AxebotMoveCmd.MegatonStrike(Owner.Creature, cardPlay.Target, CombatState.HittableEnemies.ToList());
-    /// // ... the damage (with no attack animation of the game's), then Weak and Vulnerable
-    /// </code>
-    /// The hammer goes back to its size and the enemy springs back up on their own, done
-    /// <see cref="View.MegatonStrike.Length"/> seconds in; nothing need wait for that. The enemy's picture
-    /// is squashed and let go; the others' are hopped and put back.
+    /// 메가톤 타격 returns at the lunging hit. The delayed shockwave is cosmetic.
     /// </summary>
-    /// <param name="everyone">All the enemies, the target among them or not: the ones that are not it hop.</param>
     public static async Task MegatonStrike(Creature owner, Creature? target, IReadOnlyList<Creature>? everyone = null)
     {
         NCombatRoom? room = NCombatRoom.Instance;
@@ -1091,6 +1287,41 @@ public static class AxebotMoveCmd
     }
 
     private static Action<int, bool>? _pouchHits;
+    private static FinalOutputRush? _outputInPlay;
+
+    /// <summary>Face the nearest opponent for the rush. The card still hits the whole row.</summary>
+    public static AxebotMoves? BeginFinalOutput(Creature owner, IReadOnlyList<Creature> enemies, int count)
+    {
+        NCombatRoom? room = NCombatRoom.Instance;
+        if (IsInstantMode || room?.GetCreatureNode(owner) is not { } self
+            || self.Body is not { } body || AxebotMoves.Of(body) is not { } moves
+            || enemies.Select(room.GetCreatureNode).OfType<NCreature>()
+                .MinBy(node => Mathf.Abs(node.VfxSpawnPosition.X - self.VfxSpawnPosition.X)) is not { } nearest)
+        {
+            return null;
+        }
+
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        moves.PlayFinalOutput(nearest.VfxSpawnPosition, count);
+        moves.SpeedScale = BaseMoveSpeed();
+        _outputInPlay = moves.FinalOutput;
+        return moves;
+    }
+
+    public static Task FinalOutputHit(AxebotMoves moves, int index) =>
+        moves.FinalOutput.Playing
+            ? WaitMove(moves, moves.FinalOutput.DamageTime(index) - moves.FinalOutput.Clock)
+            : Task.CompletedTask;
+
+    public static void EndFinalOutput(AxebotMoves moves, bool interrupted)
+    {
+        if (_outputInPlay == moves.FinalOutput)
+        {
+            _outputInPlay = null;
+            if (interrupted) moves.FinalOutput.Stop();
+        }
+    }
+
     private static ScrapPouch? _pouchInPlay; // the move whose pieces set the pace of the card's hits
     private static int _pouchLanded; // how many of its pieces have reached the enemy
     private static TaskCompletionSource? _pouchNext; // a card waiting for the next one
@@ -1196,7 +1427,7 @@ public static class AxebotMoveCmd
     /// <see cref="View.GoldenHammerBlow.Length"/> seconds in; nothing need wait for that. The enemies'
     /// pictures are squashed or hopped, and put back.
     /// </summary>
-    public static async Task GoldenHammerStrike(Creature owner, IReadOnlyList<Creature>? enemies = null)
+    public static async Task GoldenHammerStrike(Creature owner, IReadOnlyList<Creature>? enemies = null, bool finish = false)
     {
         NCombatRoom? room = NCombatRoom.Instance;
         if (room?.GetCreatureNode(owner)?.Body is not { } body || AxebotMoves.Of(body) is not { } moves)
@@ -1219,8 +1450,30 @@ public static class AxebotMoveCmd
         NCreature?[] nodes = (enemies ?? []).Select(room.GetCreatureNode).ToArray();
         Vector2[] targets = nodes.Where(node => node != null).Select(node => node!.VfxSpawnPosition).ToArray();
         Node2D?[] victims = nodes.Where(node => node != null).Select(VictimBody).ToArray();
+        if (finish && targets.Length > 0 && Picture("moves/road_roller.svg") is { } roller)
+        {
+            moves.PlayRoller(roller, targets, room.CombatVfxContainer);
+            await WaitMove(moves, RoadRollerFinish.HitTime);
+            return;
+        }
         moves.PlayGoldenHammerStrike(targets, victims, room.CombatVfxContainer);
         await WaitMove(moves, View.GoldenHammerBlow.HitTime);
+    }
+
+    internal static bool RollerPlaying(Creature owner) => MovesOf(owner)?.Roller.Playing == true;
+
+    internal static async Task RollerHome(Creature owner)
+    {
+        if (MovesOf(owner) is not { Roller.Playing: true } moves) return;
+        // A revive, damage redirection or a summoned replacement can invalidate a preview.
+        if (!CombatManager.Instance.IsOverOrEnding || !owner.IsAlive)
+        {
+            moves.Roller.Stop();
+            return;
+        }
+        // Default waits are skipped precisely when a victory pose is needed.
+        await Cmd.Wait((RoadRollerFinish.Length - moves.Roller.Clock) / Mathf.Max(moves.SpeedScale, 0.1f),
+            ignoreCombatEnd: true);
     }
 
     /// <summary>
@@ -1326,6 +1579,7 @@ public static class AxebotMoveCmd
             PlaceBackdrop(room, moves.SynchroKick.Backdrop.Node);
         }
 
+        BuddyArrival.Settle(buddy?.Body);
         moves.PlaySynchroKick(enemy?.VfxSpawnPosition, VictimBody(enemy),
             buddy == null ? null : buddy.Body ?? (Node2D)buddy.Visuals, room.CombatVfxContainer, finish);
         await WaitMove(moves, moves.SynchroKick.HitTime);
@@ -1489,6 +1743,8 @@ public static class AxebotMoveCmd
             return false;
         }
 
+        int shake = SaveManager.Instance?.PrefsSave?.ScreenShakeOptionIndex ?? 2;
+        moves.BlackHoleLook.ShockMotion = Mathf.Clamp(NScreenshakePaginator.GetShakeMultiplier(shake), 0f, 1f);
         moves.BlackHoleLook.Enter();
         await WaitMove(moves, View.BlackHoleLook.RiseTime, allowSkipStop: false);
         return true;

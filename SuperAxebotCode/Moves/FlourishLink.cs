@@ -16,7 +16,7 @@ namespace SuperAxebot.SuperAxebotCode.Moves;
 /// <see cref="Kinds"/>; a card that gets a real move leaves it.
 ///
 /// Left with nothing on purpose (not everything needs a show): 철벽 돌격 (the companion's own blow), 타격=수비
-/// and 최종 출력 (the game's own blow), 긴급 회수 and 연쇄 점화 (they open a card choice first), 위상 도약
+/// (the game's own blow), 긴급 회수 and 연쇄 점화 (they open a card choice first), 위상 도약
 /// (the barrier's own coming up).
 /// </summary>
 [HarmonyPatch]

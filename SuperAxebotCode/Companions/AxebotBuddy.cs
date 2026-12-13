@@ -50,7 +50,10 @@ public sealed class AxebotBuddy : CustomMonsterModel
             body.Scale = new Vector2(-body.Scale.X, body.Scale.Y);
             body.Position = new Vector2(-body.Position.X, body.Position.Y);
             AxebotPainter? painter = PaintStore.Paint(body);
-            HeadStore.Wear(body, painter?.HeadMaterial);
+            if (!SkinStore.Wear(body, painter))
+            {
+                HeadStore.Wear(body, painter?.HeadMaterial);
+            }
         }
 
         if ((visuals.GetNodeOrNull<Node2D>("CenterPos") ?? visuals.GetNodeOrNull<Node2D>("%CenterPos")) is { } center)

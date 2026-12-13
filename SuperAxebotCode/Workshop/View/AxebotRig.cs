@@ -113,6 +113,11 @@ public sealed class AxebotRig
     private readonly bool _moving;
     private readonly AxebotPainter _painter;
     private readonly HeadMount _head;
+    private DollMount? _costume;
+    private DollSkin? _skin;
+    private readonly PaintJob _underPaint = new();
+    private readonly Graft?[] _underArms = new Graft?[2];
+    private Texture2D? _underHead;
     private int? _solo;
     private GodotObject?[]? _soloSlots;
     private int _reads;
@@ -208,7 +213,25 @@ public sealed class AxebotRig
     }
 
     /// <summary>Repaints the body, and any borrowed piece it wears.</summary>
-    public void SetPaint(PaintJob job) => _painter.Apply(job);
+    public void SetPaint(PaintJob job)
+    {
+        _underPaint.CopyFrom(job);
+        if (_skin == null) _painter.Apply(job);
+    }
+
+    public void SetSkin(DollSkin? skin)
+    {
+        if (_skin == skin) return;
+        _costume?.Remove();
+        _costume = null;
+        _skin = skin;
+        _painter.Apply(skin == null ? _underPaint : new PaintJob());
+        if (skin == null) _head.Wear(_underHead);
+        else _head.Wear(skin.Head, DollSkin.HeadLean);
+        for (int i = 0; i < _limbs.Length; i++)
+            ShowGraft(i, skin == null ? _underArms[i] : null);
+        if (skin != null) _costume = new DollMount(Node, _painter, skin);
+    }
 
     /// <summary>The painter, for whoever lights the body with a lamp (<see cref="AxebotPainter.SetLamp"/>).</summary>
     public AxebotPainter Painter => _painter;
@@ -237,7 +260,11 @@ public sealed class AxebotRig
 
     /// <summary>Wears a head card (see <see cref="HeadMount"/>) in place of the Axebot's own head; null puts
     /// its own head back.</summary>
-    public void SetHead(Texture2D? card) => _head.Wear(card);
+    public void SetHead(Texture2D? card)
+    {
+        _underHead = card;
+        if (_skin == null) _head.Wear(card);
+    }
 
     /// <summary>Gets ready to wear head cards, so the first change of head does not hitch.</summary>
     public void PrepareHead() => _head.Prepare();
@@ -250,6 +277,12 @@ public sealed class AxebotRig
 
     /// <summary>Swaps the limb's weapon head for another bot's piece; null puts its own head back.</summary>
     public void SetGraft(int limb, Graft? graft)
+    {
+        _underArms[limb] = graft;
+        if (_skin == null) ShowGraft(limb, graft);
+    }
+
+    private void ShowGraft(int limb, Graft? graft)
     {
         LimbState state = _limbs[limb];
         if (state.Graft == graft)

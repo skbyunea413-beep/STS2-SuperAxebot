@@ -8,8 +8,8 @@ using SuperAxebot.SuperAxebotCode.Powers;
 namespace SuperAxebot.SuperAxebotCode.Commands;
 
 /// <summary>
-/// Applies or raises a Super Robot style Barrier: negates attack hits at or below its threshold, shatters if
-/// exceeded without blocking that hit, and can always be upgraded to a higher threshold.
+/// Applies or raises a Super Robot style Barrier: negates attack hits at or below its threshold, reduces higher hits
+/// by its threshold before shattering, and can always be upgraded to a higher threshold.
 /// </summary>
 public static class BarrierCmd
 {

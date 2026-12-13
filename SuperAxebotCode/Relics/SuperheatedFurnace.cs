@@ -406,6 +406,8 @@ public class SuperheatedFurnace : SuperAxebotRelic
         {
             await TriggerUnattachedPartAsync(choiceContext, cardPlay, PartInstaller.Docked(Owner, PartSlot.Defend));
         }
+
+        Moves.AxebotMoveCmd.AfterAction(Owner);
     }
 
     internal bool IsUnattachedOnceSpent(CardModel card, AxebotPart arm)

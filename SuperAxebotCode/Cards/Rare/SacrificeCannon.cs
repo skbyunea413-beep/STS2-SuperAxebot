@@ -8,8 +8,8 @@ using SuperAxebot.SuperAxebotCode.Commands;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>동료 희생포 (Sacrifice Cannon): 2 (1+) cost — If companion is alive, destroy it and deal 2x its current HP to ALL enemies.</summary>
-public sealed class SacrificeCannon() : SuperAxebotCard(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
+/// <summary>동료 희생포 (Sacrifice Cannon): 1-cost — If companion is alive, destroy it and deal 2x (3x+) its current HP to ALL enemies.</summary>
+public sealed class SacrificeCannon() : SuperAxebotCard(1, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
 {
     private const string MultKey = "Mult";
 
@@ -41,6 +41,6 @@ public sealed class SacrificeCannon() : SuperAxebotCard(2, CardType.Attack, Card
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars[MultKey].UpgradeValueBy(1m);
     }
 }

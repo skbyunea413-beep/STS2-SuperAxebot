@@ -63,5 +63,13 @@
   "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.DRINK_HONEY.description": "You put your mouth to the grate and drink your fill. Far sweeter than oil. Your joints are a little sticky, but you feel great.",
   "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.HAUL_AWAY.description": "Prying it out of the wax scratches your plating all over. You shoulder the honey-filled body and set off. Your reserve units are already lining up.",
   "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.TAKE_HEAD.description": "You twist the wax-caked head off its collar. The honey stuck in its seams fetches a good price, too. You unlocked the [gold]Hive[/gold] head!",
-  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.SCRAPE_WAX.description": "You already have the Hive head. You scrape off the good wax instead and fill your pockets."
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.SCRAPE_WAX.description": "You already have the Hive head. You scrape off the good wax instead and fill your pockets.",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.title": "Abandoned Doll Shop",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.description": "A burst of applause crackles from a dusty speaker. The seats are empty.\n\nA box on the stage is just your size. A note on the lid reads,\n\n[gold]You’re on tonight.[/gold]",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.OPEN.title": "Open the Box",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.OPEN.description": "Permanently unlock and wear a random new [gold]Skin[/gold].",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.LEAVE.title": "Draw the Curtain",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.LEAVE.description": "Leave empty-handed.",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.OPEN.description": "As you straighten the bow tie, your arm lifts the microphone all by itself.\n\nYou unlocked [gold]{SkinName}[/gold]. Change skins with [blue]Modify[/blue] at a Rest Site.",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.LEAVE.description": "The applause cuts out as the curtain falls. A moment later, one pair of hands claps twice more."
 }

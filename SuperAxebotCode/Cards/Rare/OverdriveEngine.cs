@@ -9,7 +9,7 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>폭주 엔진 (Overdrive Engine): 1-cost (Innate+) Power — At the start of each turn, gain 1 Energy, empower Great Eruption by 3, and add a Burn to Discard.</summary>
+/// <summary>폭주 엔진 (Overdrive Engine): 1-cost (Innate+) Power — At the start of each turn, gain 1 Energy, empower Great Eruption by 5, and add a Burn to Discard.</summary>
 public sealed class OverdriveEngine() : SuperAxebotCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>

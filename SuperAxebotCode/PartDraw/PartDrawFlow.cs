@@ -101,7 +101,8 @@ public static class PartDrawFlow
             PartDrawShow show = new(Prize(part), new PartDrawTexts(
                 Text("title", "Part Get!"), Text("pick", "Pick a card"),
                 Text("stored", "Put in storage. Dock it with Modify at a Rest Site."), Text("continue", "Click to continue")),
-                WorkshopFlow.Font());
+                WorkshopFlow.Font(), file => ResourceLoader.Exists("res://images/" + file)
+                    ? ResourceLoader.Load<Texture2D>("res://images/" + file) : null);
             show.Beat += beat =>
             {
                 foreach ((string sound, float volume) in Sounds.GetValueOrDefault(beat, []))

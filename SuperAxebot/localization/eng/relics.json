@@ -21,7 +21,7 @@
   "SUPERAXEBOT-HIGH_VOLTAGE_COIL.description": "Whenever your [gold]Barrier[/gold] negates an enemy's attack, deal [blue]5[/blue] damage back to the attacker.",
   "SUPERAXEBOT-HIGH_VOLTAGE_COIL.flavor": "Touch the field, and the backlash arcs straight through enemy armor.",
   "SUPERAXEBOT-AUTO_REASSEMBLER.title": "Auto-Reassembler",
-  "SUPERAXEBOT-AUTO_REASSEMBLER.description": "The first time your companion is destroyed each combat, immediately [gold]Stock[/gold] [blue]10[/blue].",
+  "SUPERAXEBOT-AUTO_REASSEMBLER.description": "The first time your companion is destroyed each combat, immediately [gold]Stock[/gold] [blue]6[/blue].",
   "SUPERAXEBOT-AUTO_REASSEMBLER.flavor": "Even shattered into scrap, every bolt snaps magnetically back into place.",
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.title": "Hot-Blooded Booster",
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.description": "The first time you play [gold]Great Eruption[/gold] each combat, gain {Energy:energyIcons()}.",

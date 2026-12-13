@@ -12,7 +12,7 @@ using SuperAxebot.SuperAxebotCode.Extensions;
 namespace SuperAxebot.SuperAxebotCode.Cards.Token;
 
 /// <summary>
-/// 고철 (Scrap): 0-cost colorless Token Skill — Gain 3 (5+) Block, Draw 1 card, Exhaust.
+/// 고철 (Scrap): 0-cost colorless Token Skill — Gain 2 (4+) Block, Draw 1 card, Exhaust.
 /// Produced whenever your Backup Axebot is destroyed or by Scrap generator cards.
 /// </summary>
 [Pool(typeof(TokenCardPool))]
@@ -27,7 +27,7 @@ public sealed class Scrap() : CustomCardModel(0, CardType.Skill, CardRarity.Toke
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new BlockVar(3m, ValueProp.Move), new CardsVar(1)];
+        [new BlockVar(2m, ValueProp.Move), new CardsVar(1)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

@@ -7,8 +7,8 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>합체 프로토콜 (Combine Protocol): 2-cost (Innate+) Power — At the end of your turn, gain Block equal to half your companion's HP.</summary>
-public sealed class CombineProtocol() : SuperAxebotCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+/// <summary>합체 프로토콜 (Combine Protocol): 3-cost (2-cost+) Power — At the end of your turn, gain Block equal to half your companion's HP.</summary>
+public sealed class CombineProtocol() : SuperAxebotCard(3, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [StockCmd.HoverTip()];
 
@@ -19,6 +19,6 @@ public sealed class CombineProtocol() : SuperAxebotCard(2, CardType.Power, CardR
 
     protected override void OnUpgrade()
     {
-        AddKeyword(CardKeyword.Innate);
+        EnergyCost.UpgradeBy(-1);
     }
 }

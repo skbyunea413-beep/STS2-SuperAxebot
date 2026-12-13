@@ -60,9 +60,9 @@
   "SUPERAXEBOT_WEAPON_GET.SoulFysh.name": "霊魂大噴火",
   "SUPERAXEBOT_WEAPON_GET.SoulFysh.description": "[gold]大噴火[/gold]のダメージが[blue]6[/blue]増加し、[gold]ブロック[/gold]を無視する。",
   "SUPERAXEBOT_WEAPON_GET.EmperorCrab.name": "甲殻大噴火",
-  "SUPERAXEBOT_WEAPON_GET.EmperorCrab.description": "[gold]大噴火[/gold]のダメージが6増加し、使用時に[gold]ブロック[/gold]を6得る。",
+  "SUPERAXEBOT_WEAPON_GET.EmperorCrab.description": "[gold]大噴火[/gold]のダメージが[blue]6[/blue]増加し、使用時に[gold]ブロック[/gold]を[blue]6[/blue]得る。",
   "SUPERAXEBOT_WEAPON_GET.KnowledgeDemon.name": "知識大噴火",
-  "SUPERAXEBOT_WEAPON_GET.KnowledgeDemon.description": "[gold]大噴火[/gold]をプレイするとカードを[blue]2[/blue]枚引き、エナジーを[blue]1[/blue]得る。",
+  "SUPERAXEBOT_WEAPON_GET.KnowledgeDemon.description": "[gold]大噴火[/gold]をプレイするとカードを[blue]2[/blue]枚引く。",
   "SUPERAXEBOT_WEAPON_GET.TheInsatiable.name": "貪食大噴火",
   "SUPERAXEBOT_WEAPON_GET.TheInsatiable.description": "[gold]大噴火[/gold]のダメージが[blue]10[/blue]増加し、敵を倒すとHPを[blue]4[/blue]回復する。",
   "SUPERAXEBOT_PART_DRAW.title": "パーツ獲得！",
@@ -74,5 +74,12 @@
   "SUPERAXEBOT_PART_DRAW.rarity2": "レアパーツ",
   "SUPERAXEBOT_PART_DRAW.applies0": "すべてのストライクに適用。",
   "SUPERAXEBOT_PART_DRAW.applies1": "すべての防御に適用。",
-  "SUPERAXEBOT_WORKSHOP.head_hive": "蜂の巣"
+  "SUPERAXEBOT_WORKSHOP.head_hive": "蜂の巣",
+  "SUPERAXEBOT_WORKSHOP.tabSkins": "スキン",
+  "SUPERAXEBOT_WORKSHOP.skinsHelp": "捨てられた人形店でスキンを入手できます。外すと元の頭と塗装と腕に戻ります。",
+  "SUPERAXEBOT_WORKSHOP.skin_own": "元の姿",
+  "SUPERAXEBOT_WORKSHOP.skin_singer": "舞台のクマ",
+  "SUPERAXEBOT_WORKSHOP.skin_encore": "深夜のクマ",
+  "SUPERAXEBOT_WORKSHOP.skin_field": "ザクII",
+  "SUPERAXEBOT_WORKSHOP.skin_ace": "シャア専用ザク"
 }

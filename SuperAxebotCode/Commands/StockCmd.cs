@@ -16,6 +16,7 @@ using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
 using SuperAxebot.SuperAxebotCode.Cards.Rare;
 using SuperAxebot.SuperAxebotCode.Companions;
+using SuperAxebot.SuperAxebotCode.Moves;
 using SuperAxebot.SuperAxebotCode.Moves.View;
 using SuperAxebot.SuperAxebotCode.Powers;
 using SuperAxebot.SuperAxebotCode.Relics;
@@ -24,7 +25,7 @@ namespace SuperAxebot.SuperAxebotCode.Commands;
 
 /// <summary>
 /// Handles the Stock (재고) companion resource: summons or strengthens the Axebot's reserve buddy using the
-/// vanilla Axebot respawn animation and Osty's damage-interception mechanic (DieForYouPower).
+/// Axebot's entrance animations and Osty's damage-interception mechanic (DieForYouPower).
 /// </summary>
 public static class StockCmd
 {
@@ -185,15 +186,33 @@ public static class StockCmd
         else
         {
             buddy = await PlayerCmd.AddPet<AxebotBuddy>(summoner);
-            await PowerCmd.Apply<DieForYouPower>(choiceContext, buddy, 1m, null, null);
-            NCombatRoom.Instance?.GetCreatureNode(buddy)?.TrackBlockStatus(summoner.Creature);
         }
 
-        PositionBuddy(summoner, buddy!);
-        RestoreVisual(buddy!);
-        await CreatureCmd.SetMaxHp(buddy!, amount);
-        await CreatureCmd.Heal(buddy!, amount, isReviving);
-        await CreatureCmd.TriggerAnim(buddy!, "Revive", 0f);
+        // Heal can start the native revive itself. Keep the buddy out of sight during
+        // setup, but let the game restore its UI, hitbox, powers and HP as usual.
+        var body = NCombatRoom.Instance?.GetCreatureNode(buddy!)?.Body;
+        var entrance = AxebotMoveCmd.NextArrival(summoner, body);
+        Color tint = body?.Modulate ?? Colors.White;
+        if (body != null) body.Modulate = new Color(tint, 0f);
+        try
+        {
+            if (!isReviving)
+            {
+                await PowerCmd.Apply<DieForYouPower>(choiceContext, buddy!, 1m, null, null);
+                NCombatRoom.Instance?.GetCreatureNode(buddy!)?.TrackBlockStatus(summoner.Creature);
+            }
+            PositionBuddy(summoner, buddy!);
+            RestoreVisual(buddy!);
+            await CreatureCmd.SetMaxHp(buddy!, amount);
+            await CreatureCmd.Heal(buddy!, amount, isReviving);
+        }
+        finally
+        {
+            if (body != null && GodotObject.IsInstanceValid(body)) body.Modulate = tint;
+        }
+
+        if (buddy!.IsAlive && !AxebotMoveCmd.Arrive(buddy, entrance))
+            await CreatureCmd.TriggerAnim(buddy, "Revive", 0f);
         return buddy;
     }
 
@@ -210,6 +229,7 @@ public static class StockCmd
             return;
         }
 
+        BuddyArrival.Settle(NCombatRoom.Instance?.GetCreatureNode(buddy)?.Body);
         RecordBuddyAttack(buddy.CombatState, buddy.PetOwner);
         decimal total = damage + BuddyBonusDamage(buddy.PetOwner);
         SfxCmd.Play(AxebotBuddy.AttackSfxPath);
@@ -227,6 +247,7 @@ public static class StockCmd
             return;
         }
 
+        BuddyArrival.Settle(NCombatRoom.Instance?.GetCreatureNode(buddy)?.Body);
         RecordBuddyAttack(buddy.CombatState, buddy.PetOwner);
         decimal total = damage + BuddyBonusDamage(buddy.PetOwner);
         SfxCmd.Play(AxebotBuddy.AttackSfxPath);

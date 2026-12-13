@@ -21,7 +21,7 @@
   "SUPERAXEBOT-HIGH_VOLTAGE_COIL.description": "[gold]배리어[/gold]가 적의 공격을 무효화할 때마다 공격자에게 피해를 [blue]5[/blue] 줍니다.",
   "SUPERAXEBOT-HIGH_VOLTAGE_COIL.flavor": "역장에 닿는 순간, 반사 전류가 적의 장갑을 지져버립니다.",
   "SUPERAXEBOT-AUTO_REASSEMBLER.title": "자동 재조립기",
-  "SUPERAXEBOT-AUTO_REASSEMBLER.description": "매 전투마다 처음으로 동료가 파괴되면 즉시 [gold]재고[/gold] [blue]10[/blue].",
+  "SUPERAXEBOT-AUTO_REASSEMBLER.description": "매 전투마다 처음으로 동료가 파괴되면 즉시 [gold]재고[/gold] [blue]6[/blue].",
   "SUPERAXEBOT-AUTO_REASSEMBLER.flavor": "산산조각이 나도 나사 하나까지 자석처럼 다시 모여듭니다.",
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.title": "열혈 부스터",
   "SUPERAXEBOT-HOT_BLOODED_BOOSTER.description": "매 전투마다 처음으로 [gold]대분화[/gold]를 사용하면 {Energy:energyIcons()}를 얻습니다.",

@@ -8,7 +8,7 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Token;
 
-/// <summary>초신성 수비 (Supernova Defend): Cosmic Form Defend — gain 12 (16+) Block and reflect blocked attack damage this turn.</summary>
+/// <summary>초신성 수비 (Supernova Defend): Cosmic Form Defend — gain 9 (12+) Block and reflect blocked attack damage this turn.</summary>
 public sealed class SupernovaDefend() : SuperAxebotCard(1, CardType.Skill, CardRarity.Token, TargetType.Self)
 {
     public override bool CanBeGeneratedInCombat => false;
@@ -17,7 +17,7 @@ public sealed class SupernovaDefend() : SuperAxebotCard(1, CardType.Skill, CardR
 
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(12m, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(9m, ValueProp.Move)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<SupernovaReflectPower>()];
 
@@ -29,6 +29,6 @@ public sealed class SupernovaDefend() : SuperAxebotCard(1, CardType.Skill, CardR
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(4m);
+        DynamicVars.Block.UpgradeValueBy(3m);
     }
 }

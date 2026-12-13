@@ -126,12 +126,19 @@ node carrying a material for its group; inside a picture the glow is told from t
 Turning a colour cannot make white, black or grey, and stone pieces (axe, hammer, toes) stay as they are. The
 game's one-second potion splash recolours the whole sprite and will not show on painted pieces.
 
-**Heads** (머리, `Workshop/View/HeadMount.cs`, `HeadsPage.cs`, `Workshop/HeadStore.cs`). The workshop's middle
+**Skins** (스킨). Abandoned Doll Shop appears in the shared solo Axebot event pool while an
+uncollected costume remains. The box unlocks and equips a random missing suit (Stage Bear, Midnight Bear,
+Zaku II or Char's Zaku II). The workshop's Skins tab switches suits or restores the original appearance. A suit covers
+the head, paint and graft visuals without changing the player's equipment. The other tabs preview
+the underlying setup. Unlocks and the current choice persist in `user://superaxebot_skins.cfg`.
+The head dealer and disc machine use ordinary event selection. Only Dead Stock retains its forced
+first encounter. Costume parts use the original Spine slots in `Workshop/View/DollSkin.cs`.
+
+**Heads** (머리, `Workshop/View/HeadMount.cs`, `HeadsPage.cs`, `Workshop/HeadStore.cs`). The workshop's head
 tab lists every head as a tile; clicking one drops it onto the collar. A head is a flat picture on a card, not
 a Spine piece: `HeadMount` hides the rig's own head and hangs the card under a Spine slot node on the `head`
 slot, so it rides the head bone and keeps the head's place in the drawing order, and gives it the head's paint.
-Where a card sits is three numbers in `HeadMount` (`SeatAt`, `Lean`, `Size`). My own choices, not confirmed by
-nagis: every head is there from the start, a head changes looks only, and like paint it is saved per machine
+Where a card sits is three numbers in `HeadMount` (`SeatAt`, `Lean`, `Size`). Heads change looks only. Like paint, the choice is saved per machine
 (`user://superaxebot_head.cfg`) and worn in combat (`AxebotCharacter.CreateCustomVisuals`).
 
 The pictures are drawn by an image model. The pipeline, each step one script in `art/tools`:
@@ -178,7 +185,7 @@ nodes hung on the sprite, not pictures of the rig, so a move that copies the spr
 hand's picture has to carry them itself. Fixed 2026-12-07: the part copies of `SpineParts` (동료 흡입, 동료
 희생포) and of `BuddyBarrage` count the see-through head pictures as a part when a card is worn, and that
 copy wears the card (`HeadMount.CopyTo`); `TruckRush`'s copies of the two hands wear the grafts
-(`ArmGraftMount.CopyTo`) while the Axebot's own grafts step aside; `DrillBreak`, `MegatonStrike` and
+(`ArmGraftMount.CopyTo`) while the Axebot's own grafts step aside. `DrillBreak` and
 `GoldenHammerBlow` put the graft away (`SetAway`) while the drill or big hammer has the hand's place. The big
 hammers are still the rig's own hammer, whatever is grafted. `run.ps1 move <move> -Worn` films a move with a
 head card and two grafts put on the way a fight does it.
@@ -228,15 +235,13 @@ effect that forgets its copy shows green there. The fix is seen in the preview f
   bigger than the Axebot (1.04); the light goes down and it is held there, turning, for a fifth of a second;
   then it is brought down level in one stroke (1.33 to 1.39) and the whole Axebot goes with it; the point
   meets the enemy (1.63) and grinds there, sparks flying, working its way in, and then is through all at once
-  (1.97), leaving the enemy a black shape with a ring of light where it was run through; a cross of light,
-  and it goes up in a blast (2.76); the Axebot hops home. About 3.7 s (it was 5 s, the drill through at
-  2.73: cut down 2026-12-05 with the other long moves, at the user's wish, every beat kept). While it is grown the drill has a
-  line of its own and the arm is steered onto it, so it never wavers; in the charge it is dead level and
-  it is the Axebot that is aimed. It grows only as long as the distance to the enemy allows (and the
-  Axebot backs off first if even that is too long), so its point always stops on the enemy. The drill is a shader (`View/DrillProp.cs`): a painted picture could
-  not turn about its own length, so the thread runs along it instead. The Axebot comes to rest past the
-  enemy with its back to it when the screen has room; when the enemy stands near the edge it goes right
-  off the screen and hops home from there. What happens to the whole screen (dark, streaks, flashes) is
+  (1.97). The enemy turns dark with a spiral at the point of impact. The Axebot lands with its feet
+  apart as the drill narrows, lifts the shaft and snaps it back over its shoulder. The explosion at
+  2.76 s lights the silhouette from behind. The pose holds for 0.44 s including the impact stop,
+  then the drill retracts and the Axebot hops home. The move lasts 4.05 s. At the edge of the screen
+  the landing and target shift together to keep the pose in view. The drill shader (`View/DrillProp.cs`)
+  turns the thread along the shaft. The arm tracks its angle during both the charge and the finish.
+  The screen effects (darkness, streaks and flashes) use
   `View/MoveBackdrop.cs`, which the game side puts on the fight's own layer for effects behind the
   creatures (`NCombatRoom.BackCombatVfxContainer`) and the preview puts on its stage. The name is a working
   one.
@@ -319,13 +324,14 @@ effect that forgets its copy shows green there. The fix is seen in the preview f
   it, a rainbow flash like a prism, a burst of power, a pose, gold for a moment). Seven cut gems come up
   round the Axebot one after another and circle it, the far half of the ring passing behind it, faster and
   faster while it crouches and shakes; the ring closes in (1.28 s) and goes off (1.6, where the call returns
-  and the card's power lands): rainbow rays, one seven-coloured ring running out, and a jagged three-tone
-  golden blaze that stands up round it and licks upward, with slivers rising and stones lifted off the floor.
+  and the card's power lands). A short prism flash breaks into a low shock wave. Gold streaks sweep up
+  from the feet, with lightning at the shoulders, dust kicked out to either side and stones lifting off the floor.
   It throws its arms out, body and head back, and is gold all over, with one glint running across it; the
   gold leaves from 2.5, the pose is let go at 2.85, all over at 3.6. The gold is in the paint shader
   (`gild` in `Workshop/View/AxebotPaint.cs`: the picture's light and dark turned into shades of gold), so it
-  takes the head worn, the arms mounted and the paint job with it. The gems and the blaze are plain shapes
-  drawn each frame in the move's own file, no pictures. The card (`Cards/Rare/SuperAlloy.cs`) is not changed:
+  takes the head worn, the arms mounted and the paint job with it. The aura uses overlapping curved
+  strokes animated at 15 fps. `ShapeBatch` draws them, the gems, trails, shock wave and sparks without textures.
+  The card (`Cards/Rare/SuperAlloy.cs`) is not changed:
   `Moves/AlloyAwakeningLink.cs` puts the move round the card's own code with a Harmony prefix and can be
   deleted once the card calls the two lines itself. The pose is a first guess. Seen only in the preview
   film, not in the game; the sounds are borrowed and unheard.
@@ -336,14 +342,16 @@ effect that forgets its copy shows green there. The fix is seen in the preview f
   (`Cards/Rare/BlackHoleForm.cs`) is not touched: `Moves/BlackHoleFormLink.cs` plays the change round it
   (`AxebotMoveCmd.BlackHoleForm` returns as the hole comes up, where the card applies its power;
   `BlackHoleFormDone` waits for the arms), to be deleted once the card calls the two lines itself. The form
-  stays on until the fight's body is thrown away; nothing takes it off. The change, as the user laid it out: the belly grate
-  bangs open on a black hole (0.06 s) that draws streaks in from all round; the Axebot shakes harder and
-  harder; its head is dragged down into the hole (gone at 1.0), then one arm and the other (1.24, 1.34),
+  stays on until the fight's body is thrown away. During the entrance (`View/BlackHoleCast.cs`), the Axebot
+  bows to inspect its furnace, then recoils as the grate opens (0.18 s). It braces with both feet planted
+  and gradually yields to the pull. Its head disappears at 1.0 s and its arms follow at 1.24 and 1.34 s,
   each drawn out thin and turning as it goes (the bones are carried to the furnace mouth and scaled down:
   `BonePuppet` has scale channels for this now); the belly hole closes (1.36) and a black hole swells up
   out of the empty collar (1.5), its ring spinning out; a knot of dust and fire churns at either end of the
   ring, an arm shoots out of each (1.95) and a hand opens at the head of it like a bud; settled at 2.95.
-  `Enter(change: false)` starts at the hole coming up. Standing: the Axebot's head and arms are hidden; a black hole floats over the collar
+  The star field stays fixed. Short horizontal distortions mark the tearing of the body,
+  then two pairs of dark violet and rust-coloured jets spread behind it. These effects
+  end by 2.62 s. `Enter(change: false)` skips the struggle and jets and starts at the hole coming up. Standing: the Axebot's head and arms are hidden; a black hole floats over the collar
   with a flat ring of burning streaks turning round it (the far half behind the body, the near half in
   front); two arms come out of the middle of the hole (it is drawn over where they start: the user's
   correction, they first left the ends of the ring), up and over and down round the body. An arm is a
@@ -474,6 +482,14 @@ effect that forgets its copy shows green there. The fix is seen in the preview f
   destroys the companion and deals the damage), to be deleted once the card calls it itself. Cost
   (`run.ps1 bench`): 0.42 ms a frame against 0.41 ms with a companion standing by. Seen only in the
   preview film, not in the game; the sounds are borrowed and unheard.
+- 잘라봇 vs 잘라봇 (`Moves/View/AxebotFaceoff.cs`, `run.ps1 move faceoff`). On `CombatBegan` a stock
+  Axebot beckons twice with its hammer. The player's Axebot plants its feet, holds a low stance with
+  rising embers and relaxes. This checks the enemy model because the standard encounter is
+  `AxebotsNormal`. It never delays the turn, repeats on respawn or plays in Instant mode.
+- 최종 출력 / Final Output (`Moves/View/FinalOutputRush.cs`, `run.ps1 move final_output`). The Axebot
+  looks away and combs its head with the axe while the hammer rattles off at least eight strokes.
+  The card still makes one all-enemy attack with X damage beats, ending on the heavy stroke.
+  The preview uses the same training dummy as the disc demonstrations.
 - 고철 주머니 / Scrap Pocket (`Moves/View/ScrapPouch.cs`, `run.ps1 move scrap_pouch`; the card is
   `Cards/Uncommon/ScrapDredge.cs`, 부품 인양 / Scrap Dredge until 2026-12-08: renamed in the four languages
   only, its class and id are kept for the sake of saves). Asked for by the user when the card became the
@@ -503,23 +519,11 @@ effect that forgets its copy shows green there. The fix is seen in the preview f
   blue, close, sweating and crowded with junk, and is not one of `JOKES` (its `NOTES` say how). The fishing
   picture it replaces is `new13`'s fourth.
 
-- 메가톤 타격 / Megaton Strike (`Moves/View/MegatonStrike.cs`, `run.ps1 move megaton_strike`; the second
-  of the rare cards' shows, 2026-12-06: "응, 메가톤 타격"). The hammer arm goes up and the hammer grows in
-  three jolts (a ring and sparks off the head, dust and hopping pebbles at the feet each time), driving the
-  Axebot into its knees and tipping it back until it staggers; then it goes over, still growing and its
-  shaft drawn out to the enemy as it comes, with a band of fire left behind it, and lands on the enemy on
-  its end: a standstill with the colours turned, the enemy's picture squashed to a quarter of its height
-  under it, glowing cracks across the floor, slabs of floor stood on edge, sparks out both ways from under
-  the head, stones thrown up, and every other enemy hopping. The Axebot is lifted off its feet by the
-  handle when the head is taller than it can reach. After 0.4 s the hammer goes back to its size and the
-  enemy springs back up. The big hammer is drawn in code, flat, in the rig's greys (the rig's own picture
-  is 155 pixels across and cannot be shown at four times its size); the rig's is hidden meanwhile, and the
-  drawn one is held at the rig's hand (between `arm_lower_graphic_l` and `hammer_extension`). How big it
-  gets follows how far off the enemy is. The card is not changed: `Moves/MegatonStrikeLink.cs` plays
-  `AxebotMoveCmd.MegatonStrike` before the card's own code, to be deleted once the card calls it itself.
-  Not thought through: an Axebot whose hammer arm has been swapped for another arm still gets the big
-  hammer. Cost (`run.ps1 bench`): no more than the Axebot standing (0.41 ms a frame). Seen only in the
-  preview film, not in the game; the sounds are borrowed and unheard.
+- 메가톤 타격 / Megaton Strike (`Moves/View/MegatonStrike.cs`, `run.ps1 move megaton_strike`).
+  The Axebot turns away with one knee high, plants its foot and pivots back into a horizontal strike.
+  `Moves/MegatonStrikeLink.cs` lets the card resolve at contact (0.68 s). After a brief crouch,
+  energy erupts from the planted foot (1.045 s) and sweeps forward. The wave is cosmetic.
+  The arm stays on the rig throughout. The preview shows two distances and a repainted group shot.
 - 황금 망치 타격 / Golden Hammer Strike (`Moves/View/GoldenHammerBlow.cs`, so named because the card's own
   class is `GoldenHammerStrike` and `StockCmd` imports both namespaces; `run.ps1 move golden_hammer_strike`;
   the user, 2026-12-06: a nod to the golden hammers of super robot shows, "a cool mechanical golden hammer
@@ -560,7 +564,7 @@ effect that forgets its copy shows green there. The fix is seen in the preview f
   blast where the companion stands). Nothing waits for any of it, and none of it is played while a real
   move is running. Which card gets what is the table in `Moves/FlourishLink.cs` (one Harmony prefix on all
   of them; the cards are not changed). Left with nothing on purpose: 철벽 돌격 (the companion's own blow),
-  타격=수비 and 최종 출력 (the game's own blow), 긴급 회수 and 연쇄 점화 (they open a card choice first),
+  타격=수비 (the game's own blow), 긴급 회수 and 연쇄 점화 (they open a card choice first),
   위상 도약 (the barrier's own coming up). Seen only in the preview film; the hiss is a borrowed
   flamethrower sound nobody has listened to.
 - What the black hole form costs to draw (the user, 2026-12-06: "there are a great many particles, low-end
@@ -600,26 +604,23 @@ now (`AxebotMoveCmd`). Seen only in the preview film, not in the game.
 **Weapon get** (무기 획득, `SuperAxebotCode/WeaponGet`). When the furnace takes a boss's disc, a show plays over
 the game (`WeaponGet/View/WeaponGetShow.cs`, engine only; `WeaponGetFlow.cs` hangs it on
 `SuperheatedFurnace.AddDisc` with a patch, so the relic knows nothing of it): a dark room under the game's own
-rewards ribbon, the Axebot dropped in big, the disc spinning to it and taken through the belly grate
+rewards ribbon, the Axebot dropped in big against the forge, the disc with the boss portrait spinning to it and taken through the belly grate
 (`Moves/View/DiscIntake.cs`), a burst as its glow turns the weapon's colour, the weapon's name and what it does
-written beside it; then the view draws back, three enemies are pushed on (in the game: the game's own
-pictures of two gremlins and the training dummy) and the weapon is shown off on them; the stuff runs down over
-the screen and off, and the game (its rewards) is there again. About 11 to 12 s; a click skips to the end.
+written beside it on the reward panel. The camera pulls back to a single Battleworn Dummy. Both the game and
+the preview load its Spine rig directly and play its idle and hurt clips. If the rig cannot load, the reward
+description still appears and the demo ends there. A click skips to the end.
 
-Every boss disc has its own (`WeaponGet/View/WeaponKit.cs`: its brew, its colour, the sign on its disc, and what
-the enemies do, which says what the disc does to 대분화):
-
-| Disc | Weapon | Brew (`EruptionBrew`) | What the enemies do (`WeaponAct`) |
+| Disc | Weapon | Brew | Demonstration |
 | --- | --- | --- | --- |
-| Vantom | 잉크 대분화 | `Ink`, black | sag (약화) |
-| WaterfallGiant | 폭포 대분화 | `Torrent`, a wide teal torrent | are washed away (damage by 방어도) |
-| TheKin | 혈족 대분화 | `Flock`, olive and yellow | a small Axebot bounces in and lands on each (the companion attacks too) |
-| CeremonialBeast | 의식 대분화 | `Rite`, pale, half as wide again | are sent into the sky (힘 twice) |
-| LagavulinMatriarch | 수면 대분화 | `Slumber`, mint | shrink and nod off (힘 lost) |
-| SoulFysh | 영혼 대분화 | `Soul`, cream, seen through | put shields up, and it goes through shields and all (cannot be blocked) |
-| EmperorCrab | 연발 대분화 | `Volley`, violet | are hit, and hit again on the way back (fires once more) |
-| KnowledgeDemon | 지식 대분화 | `Lore`, gold | get a ring of signs, and two cards fly to the hand (draw 2) |
-| TheInsatiable | 탐식 대분화 | `Hunger`, blue | are swallowed, and what was in them heals the Axebot |
+| Vantom | 잉크 대분화 | Ink | Slippery 1 before the shot, then Weak 2 on the dummy |
+| WaterfallGiant | 폭포 대분화 | Torrent | The torrent passes through the Axebot's own shield and sweeps the dummy away |
+| TheKin | 혈족 대분화 | Flock | One companion stomp for 6 damage |
+| CeremonialBeast | 의식 대분화 | Rite | The dummy flies up and the Axebot gains 1 Strength |
+| LagavulinMatriarch | 수면 대분화 | Slumber | The dummy sags and loses 2 Strength |
+| SoulFysh | 영혼 대분화 | Soul | The beam pierces the dummy's shield and knocks it over |
+| EmperorCrab | 갑각 대분화 | Volley | One stronger hit and a braced recovery for 6 Block |
+| KnowledgeDemon | 지식 대분화 | Lore | Two cards fly from the draw pile into the hand and the Axebot gains 1 Energy |
+| TheInsatiable | 탐식 대분화 | Hunger | Defeating the dummy heals the Axebot for 4 HP |
 
 대분화 itself (`Moves/View/GreatEruption.cs`, looks in `EruptionBrews.cs`): with discs in the furnace their brews
 come out instead of molten metal, **all of them together** (the user's direction, since every disc adds its effect):
@@ -635,9 +636,8 @@ build-up (`again`), which the card's repeats use.
 `run.ps1 move mix_eruption -Brews Ink,Torrent,Lore` film the move alone. Now and then the preview dies part way
 through a film (about one take in ten, cause not found): check the film's length. In the game's console
 `axebot_weaponget <Disc> [owned discs...]` plays a show without a boss. Seen only in the preview films, not in the
-game; the sounds are borrowed from the game and unheard. The weapons' names and the wording of what they do
-(`rest_site_ui.json`, `SUPERAXEBOT_WEAPON_GET.*`) are placeholders that follow the card and relic code as it was on
-2026-12-04; if those numbers change, these lines must be changed by hand.
+game. The descriptions in `rest_site_ui.json` and the animated numbers in `WeaponGetShow.cs` should be
+updated alongside any changes to the disc effects.
 
 **Part draw** (부품 획득, `SuperAxebotCode/PartDraw`). Arms are given at random now
 (`SalvagedArm.GrantRandomPart`, called by the Dead Stock and Assembly Graveyard events and the Toolbox). When
@@ -667,12 +667,15 @@ so **a change to one has to be made to the other**; `FurnaceChargePower`, `Overl
 대 분 화! from outside. Those three are stand-ins: once the checks themselves know the card, delete them.
 
 The move (`Moves/View/GrandEruption.cs`, `AxebotMoveCmd.GrandEruption(owner, enemies)`): the Axebot folds over its
-belly while light streams into the grate, the grate bangs open on a ball of fire, and a beam as thick as the Axebot
-is tall goes across the screen through every enemy for about a second. The enemies are raised over the beam and
+belly while light streams into the grate. A molten core rolls out and opens into a broad stream that runs
+through every enemy for about a second. As in Gamma-Ray Eruption, waves travel along the two edges
+independently. Slower currents turn inside the stream. A shock wave opens at first contact and the enemies
+recoil after a short pause. At cutoff the stream contracts along its full length into a bright line
+and fades. The enemies are raised over the beam and
 darkened so that they show in it as dark shapes, blown back along it and shaken, with the beam breaking round them;
 they are put back when it stops. Always in the Axebot's own glow colour. A second one straight after a first
-(`again`) leaves the enemies out where they were. `run.ps1 move grand_eruption` films it (three enemies, repainted
-with two, twice running, close up). Seen only in that film; in the game nothing of it has been seen (whether the
+(`again`) leaves the enemies out where they were. `run.ps1 move grand_eruption` films it (three training dummies,
+repainted with two, twice running, close up). Seen only in that film; in the game nothing of it has been seen (whether the
 enemies really draw over the beam there depends on how the fight's layers are stacked), the relic patch is untried,
 and the sounds are borrowed and unheard. The beam is this card's alone (the user, 2026-12-05: "대 분 화 전용으로
 하자. 그 외에는 그냥 모션을 쓰자"): an ordinary 대분화 that something has made hit every enemy plays the

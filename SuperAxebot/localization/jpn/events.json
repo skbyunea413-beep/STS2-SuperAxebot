@@ -63,5 +63,13 @@
   "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.DRINK_HONEY.description": "格子に口をつけて思う存分飲んだ。オイルよりずっと甘い。関節が少しべたつくが、気分は上々だ。",
   "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.HAUL_AWAY.description": "蜜蝋から引きはがすうちに外装があちこち傷ついた。ハチミツの詰まった胴体を丸ごと担いで歩き出す。予備機たちがもう列を作っている。",
   "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.TAKE_HEAD.description": "蜜蝋で固まった頭をねじって引き抜いた。隙間に詰まったハチミツもいい値で売れた。[gold]蜂の巣[/gold]の頭を獲得した！",
-  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.SCRAPE_WAX.description": "蜂の巣の頭はもう持っている。代わりに上質な蜜蝋を削り集めて懐に入れた。"
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.SCRAPE_WAX.description": "蜂の巣の頭はもう持っている。代わりに上質な蜜蝋を削り集めて懐に入れた。",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.title": "捨てられた人形店",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.description": "ドアを開けると、古いスピーカーから拍手が響いた。客席には埃しかない。\n\n舞台には君の体にぴったりの箱がある。蓋のメモにはこう書いてある。\n\n[gold]今夜は君の出番だ。[/gold]",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.OPEN.title": "箱を開ける",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.OPEN.description": "未入手の[gold]スキン[/gold]をランダムに1つ永久に解放し、装着する。",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.LEAVE.title": "幕を下ろす",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.LEAVE.description": "何も持たずに立ち去る。",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.OPEN.description": "蝶ネクタイを直した途端、マイクを握る腕が勝手に上がった。\n\n[gold]{SkinName}[/gold]を入手した。休憩所の[blue]改造[/blue]で着替えられる。",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.LEAVE.description": "幕が下り、拍手が止む。少し遅れて、誰かがあと二度だけ手を叩いた。"
 }

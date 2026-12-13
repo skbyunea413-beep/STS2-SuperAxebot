@@ -5,8 +5,8 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>양팔 공명 (Dual Resonance): Strikes also trigger your docked Hammer Arm part, and Defends also trigger your docked Axe Arm part.</summary>
-public sealed class DualResonance() : SuperAxebotCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+/// <summary>양팔 공명 (Dual Resonance): 1 (0+) cost — Strikes also trigger your docked Hammer Arm part, and Defends also trigger your docked Axe Arm part.</summary>
+public sealed class DualResonance() : SuperAxebotCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

@@ -145,7 +145,6 @@ public sealed class GrandEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
                 if (furnace.HasDisc(BossDiscId.KnowledgeDemon))
                 {
                     await CardPileCmd.Draw(choiceContext, 2m, Owner);
-                    await PlayerCmd.GainEnergy(1, Owner);
                 }
 
                 if (furnace.HasDisc(BossDiscId.TheInsatiable) && damageResults.Any(result => result.WasTargetKilled))

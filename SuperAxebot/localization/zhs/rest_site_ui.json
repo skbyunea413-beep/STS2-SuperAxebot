@@ -60,9 +60,9 @@
   "SUPERAXEBOT_WEAPON_GET.SoulFysh.name": "灵魂大喷发",
   "SUPERAXEBOT_WEAPON_GET.SoulFysh.description": "[gold]大喷发[/gold] 的伤害提高 [blue]6[/blue] 点，且无视 [gold]格挡[/gold]。",
   "SUPERAXEBOT_WEAPON_GET.EmperorCrab.name": "甲壳大喷发",
-  "SUPERAXEBOT_WEAPON_GET.EmperorCrab.description": "[gold]大喷发[/gold]伤害提高6点，打出时获得6点[gold]格挡[/gold]。",
+  "SUPERAXEBOT_WEAPON_GET.EmperorCrab.description": "[gold]大喷发[/gold]伤害提高[blue]6[/blue]点，打出时获得[blue]6[/blue]点[gold]格挡[/gold]。",
   "SUPERAXEBOT_WEAPON_GET.KnowledgeDemon.name": "知识大喷发",
-  "SUPERAXEBOT_WEAPON_GET.KnowledgeDemon.description": "打出 [gold]大喷发[/gold] 时抽 [blue]2[/blue] 张牌并获得 [blue]1[/blue] 点能量。",
+  "SUPERAXEBOT_WEAPON_GET.KnowledgeDemon.description": "打出 [gold]大喷发[/gold] 时抽 [blue]2[/blue] 张牌。",
   "SUPERAXEBOT_WEAPON_GET.TheInsatiable.name": "暴食大喷发",
   "SUPERAXEBOT_WEAPON_GET.TheInsatiable.description": "[gold]大喷发[/gold] 的伤害提高 [blue]10[/blue] 点，击杀敌人时回复 [blue]4[/blue] 点生命。",
   "SUPERAXEBOT_PART_DRAW.title": "获得部件！",
@@ -74,5 +74,12 @@
   "SUPERAXEBOT_PART_DRAW.rarity2": "稀有部件",
   "SUPERAXEBOT_PART_DRAW.applies0": "作用于所有打击牌。",
   "SUPERAXEBOT_PART_DRAW.applies1": "作用于所有防御牌。",
-  "SUPERAXEBOT_WORKSHOP.head_hive": "蜂巢"
+  "SUPERAXEBOT_WORKSHOP.head_hive": "蜂巢",
+  "SUPERAXEBOT_WORKSHOP.tabSkins": "皮肤",
+  "SUPERAXEBOT_WORKSHOP.skinsHelp": "在废弃玩偶店中寻找皮肤。卸下皮肤后将恢复原有的头部、涂装和手臂。",
+  "SUPERAXEBOT_WORKSHOP.skin_own": "原始外观",
+  "SUPERAXEBOT_WORKSHOP.skin_singer": "舞台熊",
+  "SUPERAXEBOT_WORKSHOP.skin_encore": "午夜熊",
+  "SUPERAXEBOT_WORKSHOP.skin_field": "扎古II",
+  "SUPERAXEBOT_WORKSHOP.skin_ace": "夏亚专用扎古"
 }

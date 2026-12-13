@@ -6,7 +6,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Token;
 
-/// <summary>블랙홀 타격 (Black Hole Strike): Cosmic Form Strike — deals 12 (16+) damage to ALL enemies.</summary>
+/// <summary>블랙홀 타격 (Black Hole Strike): Cosmic Form Strike — deals 10 (14+) damage to ALL enemies.</summary>
 public sealed class BlackHoleStrike() : SuperAxebotCard(1, CardType.Attack, CardRarity.Token, TargetType.AllEnemies)
 {
     public override bool CanBeGeneratedInCombat => false;
@@ -14,7 +14,7 @@ public sealed class BlackHoleStrike() : SuperAxebotCard(1, CardType.Attack, Card
 
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(12m, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(10m, ValueProp.Move)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

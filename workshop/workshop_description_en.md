@@ -11,6 +11,7 @@ Adds the Act 3 mass-produced guard robot [b]Axebot[/b] as a full playable charac
 [*][b]Stock & Backup Buddies[/b] - Deploy mass-produced [b]Backup Axebots[/b] alongside you, perform [b]Synchro[/b] combination moves, or recycle and launch them for massive payoffs.
 [*][b]Barrier & Super-Robot Moves[/b] - Protect yourself with damage-absorbing [b]Barrier[/b] and trigger full-screen custom animations and cut-ins (Megaton Strike, Golden Hammer Strike, Rocket Punch, Drill Break, Synchro Kick, Sacrifice Cannon, Truck Rush, Black Hole Form, and more).
 [*][b]Heads & Paint Workshop[/b] - Customize Axebot's appearance freely at the Rest Site Workshop with [b]13 interchangeable heads[/b] (Anvil + Duck + Hero unlocked from the start; 10 more unlockable in-run) and full armor/glow/per-part paint sliders saved across runs.
+[*][b]Full-body skins[/b] – Find the Abandoned Doll Shop in solo runs to unlock one of four skins at random. Change skins at the Rest Site Workshop. Equipped monster arms keep their effects while hidden.
 [/list]
 
 [h1]Included Content[/h1]
@@ -19,7 +20,7 @@ Adds the Act 3 mass-produced guard robot [b]Axebot[/b] as a full playable charac
 [*][b]22 Swappable Monster Arms[/b] (11 Axe-shoulder + 11 Hammer-shoulder parts with visual rig grafts)
 [*][b]9 Boss Discs[/b] (for all Act 1 & Act 2 bosses, each with its own Weapon Get and attack staging)
 [*][b]11 Relics[/b] & [b]3 Potions[/b]
-[*][b]5 Custom Events[/b] (Assembly Graveyard, Bootleg Disc Machine, Dead Stock, Scrap Head Dealer, Honeycomb Furnace)
+[*][b]6 Custom Events[/b] (Assembly Graveyard, Bootleg Disc Machine, Dead Stock, Scrap Head Dealer, Honeycomb Furnace, Abandoned Doll Shop)
 [*][b]13 Heads & Paint Customization[/b] (persistent across runs)
 [*][b]Custom Animations[/b] across combat moves, Character Select, Campfire Workshop, and Merchant Room
 [/list]
@@ -34,12 +35,13 @@ Adds the Act 3 mass-produced guard robot [b]Axebot[/b] as a full playable charac
 [h1]AI Disclosure[/h1]
 [list]
 [*]Most of this mod — including C# implementation, card/head/relic/potion/event artwork, custom Spine animation staging scripts, and multi-language localizations — was produced with AI assistance under the author's direction, design, curation, and playtesting.
-[*]All names, artwork, and parody homages are original works inspired by classic super-robot shows and do not copy assets from external franchises.
+[*]Some skins and animations pay homage to characters and scenes from other games and animation.
 [/list]
 
 [h1]Current Notes[/h1]
 [list]
-[*]This is the initial [b]v0.1.32[/b] release. Balance tuning, visual polish, and bug fixes are ongoing — feedback and bug reports are always welcome.
+[*][b]v0.1.35[/b] Major balance overhaul! Reworked Barrier so hits exceeding its threshold are reduced by its value before shattering, buffed Spin Strike (returns to Hand next turn) and 16 underpicked companion/utility cards, and toned down overtuned staples (Boot Up, Emergency Cool, Golden Hammer Strike, Guts Circuit, Full Deployment, Megaton Strike, Phase Leap, and more) toward vanilla STS2 balance.
+[*][b]v0.1.34[/b] Fixed an issue that could leave enemies such as the Louse Progenitor floating after Rocket Strike. Added five new Stock entrances alongside the original landing, a buddy dance, and finishers for Golden Hammer Strike and Rocket Strike. Updated Megaton Strike and event art.
 [/list]
 
 [h1]Dependencies[/h1]

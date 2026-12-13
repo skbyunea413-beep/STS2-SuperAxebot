@@ -10,10 +10,10 @@ using SuperAxebot.SuperAxebotCode.Cards.Token;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>폐기 소각 (Incinerate): Gain 3 (4+) Plating and Transform 1 non-Eternal card in your Hand into Scrap.</summary>
+/// <summary>폐기 소각 (Incinerate): Gain 2 (3+) Plating and Transform 1 non-Eternal card in your Hand into Scrap.</summary>
 public sealed class Incinerate() : SuperAxebotCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PlatingPower>(3m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<PlatingPower>(2m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromPower<PlatingPower>(), HoverTipFactory.FromCard<Scrap>()];

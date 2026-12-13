@@ -9,11 +9,11 @@ using SuperAxebot.SuperAxebotCode.Moves;
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
 /// <summary>
-/// 변신 돌진 (Truck Rush): 3-cost AoE Attack dealing 20 (26+) damage to ALL enemies using the Truck Rush animation.
+/// 변신 돌진 (Truck Rush): 2-cost AoE Attack dealing 16 (22+) damage to ALL enemies using the Truck Rush animation.
 /// </summary>
-public sealed class TruckRushCard() : SuperAxebotCard(3, CardType.Attack, CardRarity.Common, TargetType.AllEnemies)
+public sealed class TruckRushCard() : SuperAxebotCard(2, CardType.Attack, CardRarity.Common, TargetType.AllEnemies)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(20m, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(16m, ValueProp.Move)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

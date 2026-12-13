@@ -18,6 +18,9 @@ public sealed class AxebotMoves
 
     private readonly Node2D _sprite;
     private readonly BonePuppet _puppet;
+    private readonly MoveArt _art;
+    private AxebotFaceoff? _intro;
+    private IdleDuet? _duet;
     private readonly FurnaceHatch _hatch;
     private ulong _lastPoseFrame = ulong.MaxValue;
 
@@ -66,6 +69,7 @@ public sealed class AxebotMoves
     /// <summary>황금 망치 타격: a golden rocket hammer bigger than the Axebot, brought down on its rockets
     /// on the whole row of enemies.</summary>
     public GoldenHammerBlow GoldenHammerStrike { get; }
+    public RoadRollerFinish Roller { get; }
 
     /// <summary>변신 돌진: the Axebot comes apart, falls together as a badly built truck, charges, and breaks up
     /// on the enemy; its parts come home one by one.</summary>
@@ -85,6 +89,7 @@ public sealed class AxebotMoves
     /// <summary>고철 주머니: the belly grate open, both arms going round, scrap dug out of the furnace and
     /// flung at the enemy piece after piece.</summary>
     public ScrapPouch ScrapPouch { get; }
+    public FinalOutputRush FinalOutput { get; }
 
     /// <summary>초합금 장갑: seven gems circle the Axebot and go into it, their light bursts out as from a
     /// prism, and it stands in a blaze, gold all over for a moment.</summary>
@@ -104,6 +109,7 @@ public sealed class AxebotMoves
     {
         _sprite = sprite;
         MoveArt art = new();
+        _art = art;
         _puppet = new BonePuppet(skeleton);
         _hatch = new FurnaceHatch(sprite, skeleton, hatchDoor, bodyPaint, art);
         GreatEruption = new GreatEruption(sprite, _puppet, _hatch, art);
@@ -115,16 +121,18 @@ public sealed class AxebotMoves
         TruckRush = new TruckRush(sprite, skeleton, _puppet, art);
         BuddyGulp = new BuddyGulp(sprite, _puppet, _hatch, art);
         SacrificeCannon = new SacrificeCannon(sprite, _puppet, _hatch);
-        MegatonStrike = new MegatonStrike(sprite, skeleton, _puppet);
+        MegatonStrike = new MegatonStrike(sprite, _puppet);
         GoldenHammerStrike = new GoldenHammerBlow(sprite, skeleton, _puppet, art);
+        Roller = new RoadRollerFinish(sprite, _puppet);
         SynchroKick = new SynchroKick(sprite, skeleton, _puppet, art);
         DiscIntake = new DiscIntake(sprite, _puppet, _hatch, art);
         Flourish = new QuickFlourish(sprite, _puppet, art);
         AlloyAwakening = new AlloyAwakening(sprite, _puppet);
+        FinalOutput = new FinalOutputRush(sprite, _puppet, art);
         ScrapPouch = new ScrapPouch(sprite, _puppet, _hatch, art);
         BlackHoleLook = new BlackHoleLook(sprite, skeleton, _puppet, _hatch);
-        _acts = [GreatEruption, GrandEruption, RocketPunch, DrillBreak, BuddyBarrage, TruckRush, BuddyGulp, SacrificeCannon, MegatonStrike, GoldenHammerStrike, SynchroKick, DiscIntake, AlloyAwakening, ScrapPouch, Flourish];
-        _all = [GreatEruption, GrandEruption, RocketPunch, DrillBreak, BuddyBarrage, TruckRush, BuddyGulp, SacrificeCannon, MegatonStrike, GoldenHammerStrike, SynchroKick, DiscIntake, AlloyAwakening, ScrapPouch, Flourish, Barrier, BlackHoleLook];
+        _acts = [Roller, GreatEruption, GrandEruption, RocketPunch, DrillBreak, BuddyBarrage, TruckRush, BuddyGulp, SacrificeCannon, MegatonStrike, GoldenHammerStrike, SynchroKick, DiscIntake, AlloyAwakening, ScrapPouch, FinalOutput, Flourish];
+        _all = [Roller, GreatEruption, GrandEruption, RocketPunch, DrillBreak, BuddyBarrage, TruckRush, BuddyGulp, SacrificeCannon, MegatonStrike, GoldenHammerStrike, SynchroKick, DiscIntake, AlloyAwakening, ScrapPouch, FinalOutput, Flourish, Barrier, BlackHoleLook];
 
         // "before": the animation has posed the bones and the runtime has not yet worked out where everything
         // ends up, the moment to move a bone by hand. "changed": final positions are known, effects go there.
@@ -145,7 +153,11 @@ public sealed class AxebotMoves
         AxebotMoves moves = new(sprite, skeleton, hatchDoor, bodyPaint);
         ulong id = sprite.GetInstanceId();
         Known[id] = moves;
-        sprite.TreeExited += () => Known.Remove(id);
+        sprite.TreeExited += () =>
+        {
+            moves.CancelDuet();
+            Known.Remove(id);
+        };
         return moves;
     }
 
@@ -264,6 +276,12 @@ public sealed class AxebotMoves
         GoldenHammerStrike.Start(targets, victims, layer);
     }
 
+    public void PlayRoller(Texture2D picture, Vector2[] targets, Node layer)
+    {
+        StopAll();
+        Roller.Start(picture, targets, layer);
+    }
+
     /// <summary>Plays 싱크로 킥, cutting short any move still running. See <see cref="View.SynchroKick.Start"/>
     /// for what each thing is.</summary>
     public void PlaySynchroKick(Vector2? target, Node2D? victim, Node2D? buddy = null, Node? layer = null, bool finish = false)
@@ -277,6 +295,28 @@ public sealed class AxebotMoves
     {
         StopAll();
         AlloyAwakening.Start();
+    }
+
+    /// <summary>The opening stance never queues ahead of a card. An attack can cut it short.</summary>
+    public void PlayFaceoff(float speed = 1f)
+    {
+        if (!Busy && _intro == null)
+        {
+            _intro = new AxebotFaceoff(_sprite, _puppet, speed, _art);
+        }
+    }
+
+    private void EndFaceoff()
+    {
+        if (_intro == null) return;
+        _intro.Stop();
+        _intro = null;
+    }
+
+    public void PlayFinalOutput(Vector2 target, int count)
+    {
+        StopAll();
+        FinalOutput.Start(target, count);
     }
 
     /// <summary>Plays 고철 주머니, cutting short any move still running. See <see cref="View.ScrapPouch.Start"/>
@@ -325,12 +365,16 @@ public sealed class AxebotMoves
             return;
         }
 
+        CancelDuet();
+        EndFaceoff();
         Flourish.Start(kind, where, layer);
     }
 
     /// <summary>Cuts short whatever move is playing. The barrier, if it is up, stays up.</summary>
     public void StopAll()
     {
+        CancelDuet();
+        EndFaceoff();
         foreach (IAxebotMove move in _acts)
         {
             move.Stop();
@@ -339,12 +383,28 @@ public sealed class AxebotMoves
         SpeedScale = 1f;
     }
 
+    internal void InviteDuet(Node2D buddy, Func<bool> sameTurn, Func<bool> free, float delay = 2.5f)
+    {
+        CancelDuet();
+        if (buddy.HasMethod(GetSkeleton) && buddy.HasMethod("get_animation_state"))
+            _duet = new IdleDuet(_sprite, _puppet, buddy, sameTurn, free, delay);
+    }
+
+    internal void CancelDuet()
+    {
+        _duet?.Stop();
+        _duet = null;
+    }
+
     private void Pose()
     {
         ulong frame = Engine.GetProcessFrames();
         float rawDelta = frame == _lastPoseFrame ? 0f : (float)_sprite.GetProcessDeltaTime();
         _lastPoseFrame = frame;
         Elapsed += rawDelta;
+        if (_duet != null && !_duet.Tick(rawDelta, _intro != null || Busy || Barrier.Playing || BlackHoleLook.Playing))
+            CancelDuet();
+        if (_intro != null && !_intro.Pose(rawDelta)) EndFaceoff();
 
         float speed = Mathf.Max(SpeedScale, 0.1f);
         float scaledDelta = rawDelta * speed;

@@ -6,14 +6,15 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using SuperAxebot.SuperAxebotCode.Commands;
+using SuperAxebot.SuperAxebotCode.Moves;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
 /// <summary>
-/// 황금 망치 타격 (Golden Hammer Strike): 20-cost Strike dealing 30 (40+) damage to ALL enemies.
+/// 황금 망치 타격 (Golden Hammer Strike): 30-cost Strike dealing 30 (40+) damage to ALL enemies.
 /// Costs 1 less Energy for each point of Stock gained this combat.
 /// </summary>
-public sealed class GoldenHammerStrike() : SuperAxebotCard(20, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
+public sealed class GoldenHammerStrike() : SuperAxebotCard(30, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
 {
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
 
@@ -44,11 +45,16 @@ public sealed class GoldenHammerStrike() : SuperAxebotCard(20, CardType.Attack, 
             return;
         }
 
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+        var owner = Owner.Creature;
+        bool roller = await GoldenHammerStrikeLink.BeforeHit(this, cardPlay);
+        if (CombatState == null) return;
+        var strike = DamageCmd.Attack(DynamicVars.Damage.BaseValue)
             .FromCard(this, cardPlay)
             .TargetingAllOpponents(CombatState)
-            .WithHitFx("vfx/vfx_attack_blunt")
-            .Execute(choiceContext);
+            .WithHitFx("vfx/vfx_attack_blunt");
+        if (roller) strike.WithNoAttackerAnim();
+        await strike.Execute(choiceContext);
+        if (roller) await AxebotMoveCmd.RollerHome(owner);
     }
 
     protected override void OnUpgrade()

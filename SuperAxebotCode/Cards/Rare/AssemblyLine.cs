@@ -8,10 +8,10 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>양산 라인 (Assembly Line): At the start of each turn, Stock 5.</summary>
+/// <summary>양산 라인 (Assembly Line): At the start of each turn, Stock 3 (4+).</summary>
 public sealed class AssemblyLine() : SuperAxebotCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<AssemblyLinePower>(5m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<AssemblyLinePower>(3m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [StockCmd.HoverTip(DynamicVars["AssemblyLinePower"])];
 
@@ -23,6 +23,6 @@ public sealed class AssemblyLine() : SuperAxebotCard(2, CardType.Power, CardRari
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars["AssemblyLinePower"].UpgradeValueBy(1m);
     }
 }

@@ -7,10 +7,10 @@ using SuperAxebot.SuperAxebotCode.Workshop.View;
 
 namespace SuperAxebot.SuperAxebotCode.Parts;
 
-/// <summary>Cube arm (the Cubex Construct on the hammer arm): each Defend raises Barrier by 2 (or creates Barrier 2).</summary>
+/// <summary>Cube arm (the Cubex Construct on the hammer arm): each Defend raises Barrier by 1 (or creates Barrier 1).</summary>
 public sealed class CubeArmPart : AxebotPart
 {
-    public const int Boost = 2;
+    public const int Boost = 1;
 
     public override PartSlot Slot => PartSlot.Defend;
     public override AxebotRig.Graft Graft => WorkshopGrafts.CubexCube;

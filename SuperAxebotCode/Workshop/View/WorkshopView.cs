@@ -72,7 +72,8 @@ public sealed class WorkshopView
     private readonly Label _help = new();
     private readonly PaintPage _paintPage;
     private readonly HeadsPage _headsPage;
-    private readonly TabButton[] _tabs = new TabButton[3];
+    private readonly HeadsPage _skinsPage;
+    private readonly TabButton[] _tabs = new TabButton[4];
     private readonly Callout[] _callouts = new Callout[AxebotRig.Limbs.Length];
     private readonly Dictionary<WorkshopPart, Row> _rowOf = [];
     private readonly Button[] _rowArrows = new Button[2];
@@ -106,6 +107,7 @@ public sealed class WorkshopView
     private sealed class Callout
     {
         public required Button Button;
+        public required Control Frame;
         public required Label PartName;
         public required RichTextLabel Description;
         public required Label Hint;
@@ -305,10 +307,17 @@ public sealed class WorkshopView
         _headsPage.Picked += PickHead;
         _headsPage.Pointed += () => SoundRequested?.Invoke(WorkshopSound.Hover, 1f);
         _stage.AddChild(_headsPage.Root);
+        _skinsPage = new HeadsPage(State, _headsPage.Root.Size, skins: true);
+        _skinsPage.Root.Position = _headsPage.Root.Position;
+        _skinsPage.Root.Visible = false;
+        _skinsPage.Picked += PickSkin;
+        _skinsPage.Pointed += () => SoundRequested?.Invoke(WorkshopSound.Hover, 1f);
+        _stage.AddChild(_skinsPage.Root);
         BuildDoneButton();
         _tabs[(int)WorkshopTab.Parts] = BuildTab(WorkshopTab.Parts, _texts.TabParts);
         _tabs[(int)WorkshopTab.Heads] = BuildTab(WorkshopTab.Heads, _texts.TabHeads);
         _tabs[(int)WorkshopTab.Paint] = BuildTab(WorkshopTab.Paint, _texts.TabPaint);
+        _tabs[(int)WorkshopTab.Skins] = BuildTab(WorkshopTab.Skins, _texts.TabSkins);
         RefreshTabs();
 
         StyleLabel(_dockLabel, 26, Gold, Outline, 10);
@@ -318,6 +327,11 @@ public sealed class WorkshopView
 
         RefreshCallouts();
         RebuildRows();
+        if (State.Skin != "" && !State.Inventory.Any(part => part.IsNew))
+        {
+            _rigShift = 240f;
+            ShowTab(WorkshopTab.Skins);
+        }
         for (int slot = 0; slot < State.Installed.Length; slot++)
         {
             _spare[slot] = MakeSpare(State.Installed[slot]);
@@ -354,10 +368,14 @@ public sealed class WorkshopView
         _guides.Visible = parts;
         _paintPage.Root.Visible = tab == WorkshopTab.Paint;
         _headsPage.Root.Visible = tab == WorkshopTab.Heads;
+        _skinsPage.Root.Visible = tab == WorkshopTab.Skins;
+        // Inspect the underlying parts, paint and head without unequipping a costume.
+        _rig?.SetSkin(tab == WorkshopTab.Skins ? State.Skins.Find(skin => skin.Id == State.Skin)?.Costume : null);
         _inventoryEmpty.Visible = parts && State.Inventory.Count == 0;
         _help.Size = new Vector2(parts ? 340f : 420f, 160f);
         _help.Text = tab switch
         {
+            WorkshopTab.Skins => _texts.SkinsHelp,
             WorkshopTab.Heads => _texts.HeadsHelp,
             WorkshopTab.Paint => _texts.PaintHelp,
             _ => _texts.Help
@@ -369,6 +387,15 @@ public sealed class WorkshopView
 
         RefreshTabs();
         SoundRequested?.Invoke(WorkshopSound.Hover, 1f);
+    }
+
+    public void PickSkin(WorkshopHead item)
+    {
+        if (item.Locked || item.Id == State.Skin || !State.Skins.Contains(item)) return;
+        State.Skin = item.Id;
+        _skinsPage.Refresh();
+        _rig?.SetSkin(item.Costume);
+        SoundRequested?.Invoke(WorkshopSound.Dock, 0.8f);
     }
 
     /// <summary>Wears a head (what clicking it on the head page does). The new head drops onto the collar.</summary>
@@ -580,7 +607,7 @@ public sealed class WorkshopView
     /// a glowing edge when its page is showing, with lettering that is dim until then.</summary>
     private TabButton BuildTab(WorkshopTab tab, string text)
     {
-        Vector2 size = new(216f, 72f);
+        Vector2 size = new(173f, 72f);
         Button button = new()
         {
             Position = new Vector2(60f + (int)tab * (size.X + 10f), 168f),
@@ -673,7 +700,8 @@ public sealed class WorkshopView
             FocusMode = Control.FocusModeEnum.All
         };
         ClearButtonStyle(button);
-        button.AddChild(Framed("hover_tip.png", new Vector2(336f, 204f), 55, 43, 91, 32, new Color(0.1f, 0.14f, 0.17f, 0.96f)));
+        Control frame = Framed("hover_tip.png", button.Size, 55, 43, 91, 32, new Color(0.1f, 0.14f, 0.17f, 0.96f));
+        button.AddChild(frame);
 
         Label title = new()
         {
@@ -682,12 +710,12 @@ public sealed class WorkshopView
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
         title.AddThemeFontSizeOverride("font_size", 22);
-        title.AddThemeColorOverride("font_color", Gold);
+        title.AddThemeColorOverride("font_color", RoleColors[slot]);
         button.AddChild(title);
 
         Label partName = new() { Position = new Vector2(22f, 44f), Size = new Vector2(280f, 36f), MouseFilter = Control.MouseFilterEnum.Ignore };
         partName.AddThemeFontSizeOverride("font_size", 28);
-        partName.AddThemeColorOverride("font_color", Cream);
+        partName.AddThemeColorOverride("font_color", Gold);
         button.AddChild(partName);
 
         RichTextLabel description = new()
@@ -720,7 +748,7 @@ public sealed class WorkshopView
         button.FocusEntered += () => HoverSlot(slot);
         button.FocusExited += () => HoverSlot(null);
         _stage.AddChild(button);
-        return new Callout { Button = button, PartName = partName, Description = description, Hint = hint };
+        return new Callout { Button = button, Frame = frame, PartName = partName, Description = description, Hint = hint };
     }
 
     private void BuildStorage()
@@ -787,9 +815,9 @@ public sealed class WorkshopView
                 ScrollRows(by);
                 Root.AcceptEvent();
             }
-            else if (Tab == WorkshopTab.Heads)
+            else if (Tab is WorkshopTab.Heads or WorkshopTab.Skins)
             {
-                _headsPage.TurnPage(by);
+                (Tab == WorkshopTab.Skins ? _skinsPage : _headsPage).TurnPage(by);
                 Root.AcceptEvent();
             }
         };
@@ -1012,6 +1040,9 @@ public sealed class WorkshopView
             callout.PartName.Text = part.Name;
             callout.Description.Text = part.Description;
             callout.Hint.Visible = !part.IsBasic;
+            // Basic arms have no detach prompt. Keep space for a wrapped translation.
+            float height = part.IsBasic ? 160f : 204f;
+            callout.Button.Size = callout.Frame.Size = new Vector2(336f, height);
         }
     }
 
@@ -1184,7 +1215,9 @@ public sealed class WorkshopView
         }
 
         _shake = Mathf.MoveToward(_shake, 0f, delta * 70f);
-        _rigShift = Mathf.Lerp(_rigShift, Tab == WorkshopTab.Parts ? 0f : PaintShift, 1f - Mathf.Exp(-9f * delta));
+        _rigShift = Mathf.Lerp(_rigShift, Tab == WorkshopTab.Parts ? 0f : Tab == WorkshopTab.Skins ? 240f : PaintShift, 1f - Mathf.Exp(-9f * delta));
+        // Leave the top hat clear of the tab strip, keeping the feet anchored.
+        _rigHolder.Scale = Vector2.One * (Tab == WorkshopTab.Skins ? 0.835f : 1f);
         _rigHolder.Position = RigFeet + new Vector2(
             _rigShift + Mathf.Sin((float)_time * 97f) * _shake,
             Mathf.Cos((float)_time * 83f) * _shake * 0.5f);
@@ -1231,12 +1264,15 @@ public sealed class WorkshopView
             Button button = _callouts[slot].Button;
             Vector2 start = button.Position + new Vector2(6f, button.Size.Y * 0.42f);
             Vector2 head = _rig != null ? ToStage(_rig.HeadPosition(slot)) : FallbackSocket(slot);
-            _guides.DrawLine(start, head, new Color(Outline, 0.6f), 6f, true);
-            _guides.DrawLine(start, head, new Color(Cream, 0.75f), 2.5f, true);
-            _guides.DrawCircle(head, 8f, Outline);
-            _guides.DrawCircle(head, 5.5f, Cream);
-
             float separation = _separation[slot];
+            float focus = Mathf.Clamp(separation * 4f, 0f, 1f);
+            Color ink = new(RoleColors[slot].Lerp(Gold, focus), 0.68f + 0.32f * focus);
+            Vector2 bend = start + Vector2.Left * 34f;
+            _guides.DrawPolyline([head, bend, start], new Color(Outline, 0.65f), 6f, true);
+            _guides.DrawPolyline([head, bend, start], ink, 2.5f, true);
+            _guides.DrawCircle(head, 8f, Outline);
+            _guides.DrawCircle(head, 5.5f, ink);
+
             if (separation < 0.04f)
             {
                 continue;

@@ -12,8 +12,8 @@ namespace SuperAxebot.SuperAxebotCode.Moves.View;
 ///
 /// The user's brief (2026-12-06): "어디선가 많이 본 일곱 색깔의 보석이 주변을 빙 돌더니 프리즘같은 무지개빛
 /// 아름다운 번쩍임과 함께 초사이어인 같은 기 폭발이 일며 포즈를 취하며 순간 황금색으로 빛나는거야".
-/// Everything is drawn here from flat shapes; the gold is the paint shader's (its "gild" value), set on
-/// whatever paint materials the sprite's pieces carry.
+/// Batched vector strokes, sparks and pressure waves sit on either side
+/// of the original rig. Its paint shader turns each plate gold without replacing the artwork.
 /// </summary>
 public sealed class AlloyAwakening : IAxebotMove
 {
@@ -36,7 +36,6 @@ public sealed class AlloyAwakening : IAxebotMove
     private const float RingWide = 2150f;
     private const float RingDeep = 560f;
     private const float GemSize = 215f;
-    private const float Floor = 40f;
 
     private static readonly Color Ink = new("17141c");
     private static readonly Color[] Rainbow =
@@ -44,9 +43,17 @@ public sealed class AlloyAwakening : IAxebotMove
         new("e8413c"), new("f08a2a"), new("f2d43a"), new("4fc850"), new("38c8d8"), new("3f78e8"), new("9a52e0")
     ];
 
-    private static readonly Color AuraDeep = new("c8721a");
-    private static readonly Color AuraMid = new("f0b42a");
-    private static readonly Color AuraHot = new("ffe27a");
+    private static readonly Color DustShadow = new("432535");
+    private static readonly Color DustBody = new("8e5841");
+    private static readonly Color DustLight = new("e39954");
+    private static readonly Color ArcLight = new("fff9cc");
+    private static readonly Color StoneFace = new("925445");
+    private static readonly Color AuraDeep = new("d97819");
+    private static readonly Color AuraMid = new("ffbd23");
+    private static readonly Color AuraHot = new("ffed89");
+
+    private readonly ShapeBatch _light = new();
+    private readonly ShapeBatch _near = new();
 
     private static readonly (string Bone, BonePuppet.Channel Channel, MoveCurve Curve)[] Body =
     [
@@ -348,7 +355,8 @@ public sealed class AlloyAwakening : IAxebotMove
 
         Blaze(t);
         Prism(t);
-        GemsOn(_behind, t, false);
+        GemsOn(_light, t, false);
+        _light.Flush(_behind);
     }
 
     private void DrawFront()
@@ -359,44 +367,40 @@ public sealed class AlloyAwakening : IAxebotMove
             return;
         }
 
-        GemsOn(_front, t, true);
+        GemsOn(_near, t, true);
 
-        // Rings of every colour running out from the chest.
-        float wave = (t - FlashTime) / 0.5f;
-        if (wave is >= 0f and < 1f)
+        float age = t - FlashTime;
+        if (age is >= 0f and < 0.40f)
         {
-            // One band, the seven side by side, red outermost.
-            float out_ = MoveCurve.Shape(wave, Ease.Out);
-            float width = 95f * (1f - wave * wave * wave);
+            float wave = MoveCurve.Shape(age / 0.40f, Ease.Out);
+            float fade = 1f - age / 0.40f;
+            float radius = 370f + 3400f * wave;
             for (int i = 0; i < Gems; i++)
             {
-                float radius = 1500f + 4200f * out_ - width * i;
-                _front.DrawArc(_chest, radius, 0f, Mathf.Tau, 48, Rainbow[i], width + 4f);
+                float a = i * Mathf.Tau / Gems + 0.2f * wave;
+                Color colour = Rainbow[i].Lerp(Colors.White, 0.52f);
+                _near.Arc(_chest, radius, a, a + Mathf.Tau / Gems, 12, new Color(colour, fade), 96f * fade);
             }
+            float flash = 1f - MoveCurve.Shape(age / 0.16f, Ease.InOut);
+            _near.Halo(_chest, 0f, 2950f, new Color(Colors.White, flash), new Color(AuraHot, 0f));
         }
 
         // Slivers of light streaming up past it while the power is on.
         float on = MoveKit.Window(t, FlashTime + 0.05f, Rest + 0.25f, 0.1f, 0.35f);
         if (on > 0f)
         {
+            GroundWave(age, on);
+            Spark(age, on);
             foreach (Sliver sliver in _slivers)
             {
-                float age = (t - sliver.Born) / 0.5f;
-                if (age is < 0f or > 1f)
-                {
-                    continue;
-                }
-
-                Vector2 foot = new(_chest.X + sliver.X, sliver.Y - sliver.Speed * age * 0.5f);
-                float wide = 34f * on * Mathf.Sin(Mathf.Pi * age);
-                if (wide < 3f)
-                {
-                    continue;
-                }
-
-                _front.DrawColoredPolygon(
-                    [foot + new Vector2(-wide, 0f), foot + new Vector2(0f, -sliver.Long), foot + new Vector2(wide, 0f), foot + new Vector2(0f, sliver.Long * 0.25f)],
-                    AuraHot with { A = 0.85f });
+                float rise = (t - sliver.Born) / 0.5f;
+                if (rise is <= 0f or >= 1f) continue;
+                float scale = on * Mathf.Sin(Mathf.Pi * rise);
+                Vector2 at = new(_chest.X + sliver.X + 125f * Mathf.Sin(t * 9f + sliver.X),
+                    sliver.Y - sliver.Speed * rise * 0.5f);
+                Vector2 tip = new(sliver.X * 0.042f, -sliver.Long * scale);
+                Vector2 w = Vector2.Right * (35f * scale);
+                _near.Quad(at - w, at + tip, at + w, at - tip * 0.24f, new Color(ArcLight, on));
             }
         }
 
@@ -412,174 +416,242 @@ public sealed class AlloyAwakening : IAxebotMove
                     continue;
                 }
 
-                // Twice the size they would be as mere pebbles: they have to be seen.
                 Vector2 at = new(_chest.X + stone.At.X, stone.At.Y - stone.Rise * up + 30f * Mathf.Sin(t * 4f + stone.Turn));
-                Vector2 along = Vector2.FromAngle(stone.Turn + stone.Spin * t) * stone.Size;
-                Vector2 side = along.Orthogonal() * 0.7f;
-                _front.DrawColoredPolygon([at + along * 1.25f, at + side * 1.2f, at - along * 1.2f, at - side * 1.2f], Ink);
-                _front.DrawColoredPolygon([at + along, at + side, at - along, at - side], new Color("6b5a4e"));
+                Vector2 along = Vector2.FromAngle(stone.Turn + stone.Spin * t) * (stone.Size * 0.86f * lift);
+                Vector2 side = along.Orthogonal() * 0.72f;
+                Vector2 cut = at - along * 0.27f - side * 0.93f;
+                _near.Quad(at + along, at + side, at - along, cut, Ink);
+                _near.Triangle(at - along, cut, at + along * 0.46f, StoneFace);
+                _near.Triangle(at - along, cut, at - along * 0.5f, AuraHot);
             }
         }
+        _near.Flush(_front);
     }
 
     /// <summary>The gems on one side of the body: the far half of the ring behind it, the near half in front.</summary>
-    private void GemsOn(Node2D on, float t, bool near)
+    private void GemsOn(ShapeBatch batch, float t, bool near)
     {
-        if (t >= FlashTime)
+        if (t >= FlashTime) return;
+
+        // Sample along the orbit. Split each ribbon at the side of the body, so even
+        // when the gems are moving fast a tail never jumps from back to front.
+        const int steps = 10;
+        for (int i = 0; i < Gems; i++)
         {
-            return;
+            var head = Gem(i, t);
+            if (head.Size <= 12f) continue;
+            var prev = head;
+            Vector2 edge = default;
+            Color start = new(Rainbow[i].Lerp(Colors.White, 0.25f), 0.88f);
+            for (int j = 1; j <= steps; j++)
+            {
+                float u = j / (float)steps;
+                var tail = Gem(i, t - u * 0.088f);
+                if (tail.Size <= 0f) break;
+                Vector2 normal = (prev.At - tail.At).Normalized().Orthogonal();
+                if (j == 1) edge = normal * (head.Size * 0.50f);
+                Vector2 end = normal * (tail.Size * 0.50f * (1f - u));
+                Color finish = new(Rainbow[i], 0.85f * (1f - u));
+                if ((prev.Near + tail.Near >= 0f) == near)
+                {
+                    batch.Triangle(prev.At + edge, prev.At - edge, tail.At + end, start, start, finish);
+                    batch.Triangle(prev.At - edge, tail.At - end, tail.At + end, start, finish, finish);
+                }
+                prev = tail;
+                edge = end;
+                start = finish;
+            }
         }
 
         for (int i = 0; i < Gems; i++)
         {
             (Vector2 at, float depth, float size) = Gem(i, t);
-            if (size <= 12f || depth >= 0f != near)
-            {
-                continue;
-            }
-
-            // What it leaves behind it: where it was a moment ago, thinner each time.
-            for (int ghost = 3; ghost >= 1; ghost--)
-            {
-                float before = t - 0.022f * ghost;
-                if (before <= Appear + AppearGap * i)
-                {
-                    continue;
-                }
-
-                (Vector2 was, float _, float wasSize) = Gem(i, before);
-                if (wasSize < 12f || at.DistanceSquaredTo(was) < 100f)
-                {
-                    continue;
-                }
-
-                Vector2 way = (at - was).Normalized();
-                Vector2 wide = way.Orthogonal() * wasSize * (0.75f - 0.17f * ghost);
-                on.DrawColoredPolygon([was + wide, at + wide * 0.9f, at - wide * 0.9f, was - wide], Rainbow[i] with { A = 0.62f - 0.15f * ghost });
-            }
-
-            Jewel(on, at, size, Rainbow[i], 0.25f * Mathf.Sin(t * 4f + i));
+            if (size <= 12f || (depth >= 0f) != near) continue;
+            batch.Place(new Transform2D(0.25f * Mathf.Sin(t * 4f + i), new Vector2(size, size), 0f, at));
+            Jewel(batch, Rainbow[i]);
+            batch.Unplace();
         }
     }
 
-    /// <summary>A cut gem: a flat top, a wide girdle and a point, in flat facets.</summary>
-    private static void Jewel(Node2D on, Vector2 at, float size, Color colour, float tilt)
+    private static void Jewel(ShapeBatch batch, Color colour)
     {
-        Transform2D place = new(tilt, new Vector2(size, size), 0f, at);
-        Vector2[] Points(params Vector2[] points) => points.Select(point => place * point).ToArray();
         Vector2 a = new(-0.5f, -0.72f), b = new(0.5f, -0.72f), c = new(0.92f, -0.2f), d = new(0f, 1f), e = new(-0.92f, -0.2f);
         Vector2 f = new(-0.3f, -0.2f), g = new(0.3f, -0.2f);
-        on.DrawColoredPolygon(Points(a * 1.22f + new Vector2(0f, 0.02f), b * 1.22f + new Vector2(0f, 0.02f), c * 1.2f, d * 1.22f, e * 1.2f), Ink);
-        on.DrawColoredPolygon(Points(a, b, c, e), colour.Lerp(Colors.White, 0.38f));
-        on.DrawColoredPolygon(Points(a, f, e), colour.Lerp(Colors.White, 0.12f));
-        on.DrawColoredPolygon(Points(b, c, g), colour.Darkened(0.12f));
-        on.DrawColoredPolygon(Points(e, f, d), colour);
-        on.DrawColoredPolygon(Points(f, g, d), colour.Lerp(Colors.White, 0.2f));
-        on.DrawColoredPolygon(Points(g, c, d), colour.Darkened(0.3f));
-        on.DrawColoredPolygon(Points(new Vector2(-0.32f, -0.62f), new Vector2(0.05f, -0.62f), new Vector2(-0.08f, -0.42f), new Vector2(-0.4f, -0.42f)),
-            colour.Lerp(Colors.White, 0.75f));
+        batch.Halo(Vector2.Zero, 0f, 1.85f, new Color(colour, 0.58f), new Color(colour, 0f));
+        batch.Quad(a * 1.14f, b * 1.14f, c * 1.14f, e * 1.14f, Ink);
+        batch.Triangle(e * 1.14f, c * 1.14f, d * 1.16f, Ink);
+        batch.Quad(a, b, c, e, colour.Lerp(Colors.White, 0.38f));
+        batch.Triangle(a, f, e, colour.Lerp(Colors.White, 0.12f));
+        batch.Triangle(b, c, g, colour.Darkened(0.12f));
+        batch.Triangle(e, f, d, colour);
+        batch.Triangle(f, g, d, colour.Lerp(Colors.White, 0.2f));
+        batch.Triangle(g, c, d, colour.Darkened(0.3f));
+        batch.Quad(new(-0.32f, -0.62f), new(0.05f, -0.62f), new(-0.08f, -0.42f), new(-0.4f, -0.42f),
+            colour.Lerp(Colors.White, 0.88f));
     }
 
-    /// <summary>The light of all seven, split as by a prism: a ray of each colour out of the chest, turning.</summary>
+    // The seven colours refract only at the tips, leaving the centre of the flash nearly white.
     private void Prism(float t)
     {
-        float burst = (t - FlashTime) / 0.6f;
-        if (burst is < 0f or >= 1f)
-        {
-            return;
-        }
+        float age = t - FlashTime;
+        float draw = MoveKit.Window(age, -0.24f, 0.32f, 0.24f, 0.32f);
+        if (draw <= 0f) return;
+        float strike = MoveCurve.Shape(age / 0.12f, Ease.Out);
+        _light.Halo(_chest, 0f, 2100f + 2400f * strike, new Color(AuraHot, draw), new Color(AuraMid, 0f));
+        if (age < 0f) return;
 
-        float open = Mathf.Sin(Mathf.Pi * Mathf.Pow(burst, 0.55f));
-        float reach = 8000f * MoveCurve.Shape(burst / 0.22f, Ease.Out);
-        float turn = 0.5f + 0.5f * burst;
-        // The seven colours in their order, three times round, every other ray short.
-        const int rays = Gems * 3;
-        for (int i = 0; i < rays; i++)
+        for (int i = 0; i < Gems * 2; i++)
         {
-            float angle = turn + Mathf.Tau * i / rays;
-            bool tall = i % 2 == 0;
-            float half = (tall ? 0.085f : 0.055f) * open;
-            float far = reach * (tall ? 1f : 0.62f);
-            if (half < 0.004f || far < 50f)
+            float angle = Mathf.Tau * i / (Gems * 2) + 0.21f + 0.17f * strike;
+            Vector2 way = Vector2.FromAngle(angle);
+            Vector2 across = way.Orthogonal();
+            float length = (3200f + 2300f * Hash(i)) * strike;
+            float width = (130f + 260f * Hash(i + 32)) * draw;
+            Vector2 end = _chest + way * length;
+            Vector2 shoulder = _chest + way * length * 0.52f;
+            Color colour = new(Rainbow[i % Gems].Lerp(AuraHot, 0.22f), draw * 0.86f);
+            Color tip = new(colour, 0f);
+            Color white = new(Colors.White, draw);
+            for (int side = -1; side <= 1; side += 2)
             {
-                // Too thin a shape to draw.
-                continue;
+                Vector2 edge = shoulder + across * (width * side);
+                _light.Triangle(_chest, shoulder, edge, white, white, colour);
+                _light.Triangle(shoulder, edge, end, white, colour, tip);
             }
-
-            _behind.DrawColoredPolygon(
-                [_chest, _chest + Vector2.FromAngle(angle - half) * far, _chest + Vector2.FromAngle(angle + half) * far],
-                Rainbow[i % Gems] with { A = 0.94f });
         }
     }
 
-    /// <summary>The blaze standing off the body while the power is on it: jagged, running upward, in three
-    /// flat tones, with its foot on the floor.</summary>
+    // Each stroke follows a quadratic curve from the floor to its tip. The broad
+    // strokes overlap like cels. Narrow slices break away on the next exposure.
     private void Blaze(float t)
     {
-        float on = MoveKit.Window(t, FlashTime, Rest + 0.45f, 0.09f, 0.5f);
-        if (on <= 0f)
+        float age = t - FlashTime;
+        if (age <= 0f || t >= Rest + 0.38f) return;
+        float open = MoveCurve.Shape(age / 0.155f, Ease.Out);
+        float release = MoveCurve.Shape((t - Rest + 0.09f) / 0.47f, Ease.InOut);
+        float kick = Mathf.Exp(-age * 9f);
+        float frame = Mathf.Floor(age * 15f) / 15f;
+        float breath = Mathf.Sin(14f * frame);
+        float width = 1f + 0.32f * kick + 0.028f * breath - 0.15f * release;
+        float height = open * (1f + 0.035f * Mathf.Sin(16f * frame) + 0.08f * kick);
+        _light.Place(new Transform2D(0f, new Vector2(width, -height), 0f, new Vector2(_chest.X, -32f)));
+
+        // A low kick out to either side, taller hooks at the shoulders and an off-centre crown.
+        for (int layer = 0; layer < 3; layer++)
         {
-            return;
+            Color fill = layer switch { 0 => AuraDeep, 1 => AuraMid, _ => AuraHot };
+            float inset = 1f - layer * 0.125f;
+            float top = 1f - layer * 0.085f;
+            float peel = Mathf.Clamp(release * (1f + 0.23f * layer), 0f, 1f);
+            if (peel >= 1f) break;
+            float sway = Mathf.Sin(frame * 10f - layer * 0.6f);
+            Plume(new(0, 0), new(-540 * sway, 2180), new((110 + 320 * sway) * inset, (4390 + 170 * breath) * top),
+                1950 * inset, peel, fill);
+            for (int sign = -1; sign <= 1; sign += 2)
+            {
+                float x = sign * inset;
+                float a = Mathf.Sin(13f * frame + sign * 1.7f - 0.35f * layer);
+                float b = Mathf.Sin(19f * frame - sign * 0.8f + 0.3f * layer);
+                Plume(new(230 * x, 0), new(870 * x, 1340), new((1170 + 210 * b) * x, (3780 + 380 * a - sign * 150) * top),
+                    1460 * inset, peel, fill);
+                Plume(new(520 * x, 0), new(1700 * x, 1220), new((1730 + 150 * a) * x, (2990 + 430 * b + sign * 180) * top),
+                    1160 * inset, peel, fill);
+                Plume(new(650 * x, 0), new(1450 * x, 510), new((2210 + 140 * b) * x, (1950 - 380 * a) * top),
+                    890 * inset, peel, fill);
+                Plume(new(260 * x, 10), new(1290 * x, 165), new((2050 - 250 * a) * x, (640 + 190 * b) * top),
+                    680 * inset, peel, fill);
+            }
         }
 
-        // Thrown out wide as it bursts, then standing.
-        float swell = 1f + 0.5f * Mathf.Exp(-9f * (t - FlashTime));
-        Flame(t, 1f * swell * on, AuraDeep with { A = 0.9f }, 0f);
-        Flame(t, 0.8f * swell * on, AuraMid, 1.7f);
-        Flame(t, 0.56f * swell * on, AuraHot, 3.1f);
-
-        // Flat on the floor: a ring thrown out as it bursts.
-        float wave = (t - FlashTime) / 0.45f;
-        if (wave is >= 0f and < 1f)
+        // Detached ink-like slashes. Vary the timing on each side of the pose.
+        for (int side = -1; side <= 1; side += 2)
         {
-            float radius = 500f + 3600f * MoveCurve.Shape(wave, Ease.Out);
-            _behind.DrawSetTransform(new Vector2(_chest.X, -20f), 0f, new Vector2(1f, 0.16f));
-            _behind.DrawArc(Vector2.Zero, radius, 0f, Mathf.Tau, 40, AuraHot with { A = 0.9f }, 700f * (1f - wave));
-            _behind.DrawSetTransform(Vector2.Zero);
+            float tilt = Mathf.Sin(14f * frame + side * 2f);
+            Plume(new(520 * side, 0), new(1190 * side, 640),
+                new((1240 + 160 * tilt) * side, 2380 - 360 * tilt), 285, release, ArcLight);
+            Plume(new(465 * side, 1570), new(740 * side, 2250),
+                new((665 - 170 * tilt) * side, 3110 + 300 * tilt), 148, release, ArcLight);
+            for (int i = 0; i < 5; i++)
+            {
+                float life = (frame * (1.63f + i * 0.12f) + i * 0.29f + side * 0.13f + 1f) % 1f;
+                float h = 360f + life * 2970f;
+                float x = (1190f + Mathf.Sin(life * 3.75f) * 615f + (i % 3) * 200f) * side;
+                float thin = Mathf.Sin(life * Mathf.Pi);
+                Plume(new(x - 450 * side, h - 580), new(x + 120 * side, h - 170),
+                    new(x + side * (450 - 540 * life), h + 240 + 700 * thin),
+                    (i % 2 == 0 ? 170 : 87) * thin, release, i % 2 == 0 ? AuraMid : ArcLight);
+            }
+        }
+        _light.Unplace();
+    }
+
+    private void Plume(Vector2 root, Vector2 bend, Vector2 tip, float width, float peel, Color colour)
+    {
+        Vector2 left = root, right = root;
+        for (int j = 0; j <= 12; j++)
+        {
+            float u = Mathf.Lerp(peel, 1f, j / 12f);
+            float v = 1f - u;
+            Vector2 p = v * v * root + 2f * v * u * bend + u * u * tip;
+            float half = width * 2f * v * (u - peel) * (1.48f - 1.29f * u);
+            Vector2 a = p - Vector2.Right * half, b = p + Vector2.Right * half;
+            if (j > 0) _light.Quad(left, right, b, a, colour);
+            left = a;
+            right = b;
         }
     }
 
-    private void Flame(float t, float size, Color colour, float offset)
+    // The leading edge of the shock skims the ground and splits as it runs out.
+    private void GroundWave(float age, float power)
     {
-        const int points = 26;
-        // The tongues change a dozen times a second, and each change is a step up the body.
-        float step = Mathf.Floor(t * 13f);
-        Vector2 middle = _chest + new Vector2(0f, 150f);
-        Vector2[] outline = new Vector2[points];
-        for (int i = 0; i < points; i++)
+        float progress = MoveCurve.Shape(age / 0.48f, Ease.Out);
+        float life = 1f - Mathf.Clamp(age / 0.48f, 0f, 1f);
+        if (life > 0f)
         {
-            float angle = Mathf.Tau * i / points;
-            Vector2 way = new(Mathf.Sin(angle), -Mathf.Cos(angle));
-            // Taller than wide, and tallest straight up.
-            float up = Mathf.Max(0f, way.Y * -1f);
-            float reach = Mathf.Lerp(1500f, 3500f, up * up);
-            float tongue = Hash(i * 3.7f + step * 1.3f + offset);
-            bool tip = (i + (int)step) % 2 == 0;
-            reach *= tip ? 0.8f + 0.5f * tongue : 0.55f + 0.14f * tongue;
-            Vector2 at = middle + way * reach * size;
-            if (tip)
-            {
-                // A tongue at the side licks upward.
-                at.Y -= Mathf.Abs(way.X) * reach * size * 0.5f;
-            }
-
-            // Its foot is on the floor: a tongue that would go under it is cut short where it meets it.
-            if (at.Y > Floor)
-            {
-                at = middle + way * ((Floor - middle.Y) / way.Y);
-            }
-
-            outline[i] = at;
+            float r = 550f + 3150f * progress;
+            _near.Place(new Transform2D(0f, new Vector2(1f, 0.14f), 0f, new Vector2(_chest.X, -55f)));
+            _near.Arc(Vector2.Zero, r * 0.94f, 0f, Mathf.Tau, 64, new Color(AuraMid, life), 210f * life);
+            _near.Arc(Vector2.Zero, r, 0f, Mathf.Tau, 64, new Color(Colors.White, life), 36f + 118f * life);
+            _near.Unplace();
         }
-
-        for (int i = 0; i < points; i++)
+        for (int i = 0; i < 15; i++)
         {
-            Vector2 a = outline[i] - middle;
-            Vector2 b = outline[(i + 1) % points] - middle;
-            if (Mathf.Abs(a.Cross(b)) > 400f)
+            float seed = Hash(i + 10);
+            float ageOf = (age - 0.14f * seed) / (0.42f + Hash(i) * 0.33f);
+            if (ageOf is <= 0f or >= 1f) continue;
+            float sign = (i % 2) * 2 - 1;
+            float distance = (1350f + seed * 1420f) * MoveCurve.Shape(ageOf, Ease.Out);
+            Vector2 center = new(_chest.X + sign * (750f + distance), -55f - ageOf * ageOf * seed * 375f);
+            float radius = (120f + seed * 151f) * Mathf.Sin(Mathf.Pi * Mathf.Sqrt(ageOf)) * power;
+            for (int k = 0; k < 3; k++)
             {
-                _behind.DrawColoredPolygon([middle, outline[i], outline[(i + 1) % points]], colour);
+                Vector2 at = center + new Vector2(sign * (k - 1) * radius, -radius * (k == 1 ? 0.51f : 0.12f));
+                float size = radius * (k == 1 ? 1f : 0.64f);
+                _near.Circle(at, size, new Color(DustShadow, 0.78f));
+                _near.Circle(at - new Vector2(sign * 0.16f, 0.21f) * size, size * 0.86f, new Color(DustBody, 0.93f));
+                _near.Circle(at - new Vector2(sign * 0.34f, 0.48f) * size, size * 0.55f, new Color(DustLight, 0.72f));
             }
+        }
+    }
+
+    private void Spark(float age, float power)
+    {
+        // Brief white-gold branches around the shoulders. Only the crackle steps between frames.
+        int beat = Mathf.FloorToInt(age * 10f);
+        if (beat % 4 == 3) return;
+        float side = beat % 3 == 0 ? -1f : 1f;
+        float y = -750f - 1300f * Hash(beat + 50);
+        Vector2 at = new(_chest.X + side * 1230f, y);
+        for (int i = 0; i < 7; i++)
+        {
+            float seed = Hash(beat * 11 + i);
+            Vector2 to = new(_chest.X + side * (1350f + seed * 640f), y - (i + 1) * 192f);
+            if (i % 3 == 1) to.Y += 268f;
+            _near.Line(at, to, new Color(AuraDeep, power), 58f);
+            _near.Line(at, to, new Color(Colors.White, power), 29f);
+            if (i == 3)
+                _near.Triangle(to, to + new Vector2(side * 388f, -262f), to + new Vector2(0f, 31f), AuraHot with { A = power });
+            at = to;
         }
     }
 

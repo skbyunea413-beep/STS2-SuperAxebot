@@ -24,7 +24,7 @@ internal sealed class DrillProp
         uniform float turns = 6.0;
         uniform float spin = 0.0;
         uniform float heat = 0.0;
-        uniform float collar = 0.07;
+        uniform float collar = 0.11;
 
         varying vec2 at;
 
@@ -33,40 +33,50 @@ internal sealed class DrillProp
         }
 
         void fragment() {
-            float seen = COLOR.a;
-            float x = at.x;
-            float y = at.y;
+            float x = at.x, y = at.y;
             float rough = texture(grain, vec2(x * 2.3, y * 0.9)).r - 0.5;
+            float ay = abs(y);
+            vec3 light = mix(bright.rgb, hot.rgb, heat * 0.18);
+            vec3 ember = mix(glow.rgb, hot.rgb, smoothstep(0.53, 1.0, heat));
             vec3 colour;
-            float inside;
+            float width;
             if (x < collar) {
-                // The collar it sits in: a plain band of iron with a lip at each end.
-                float along = x / collar;
-                inside = step(abs(y), 0.6 + 0.06 * step(0.78, along) + 0.06 * step(along, 0.2));
-                float lit = 0.6 - y * 0.5 + rough * 0.12;
-                colour = lit > 0.72 ? steel.rgb : shade.rgb;
-                colour = mix(colour, shade.rgb * 0.7, step(0.78, along) * 0.6);
+                // Fixed socket, two broad rims and a recessed band of hot vents.
+                float u = x / collar;
+                float rim = max(step(u, 0.17), step(0.74, u));
+                width = 0.37 + 0.46 * smoothstep(0.14, 0.88, u) + 0.09 * rim;
+                float h = y / width;
+                colour = mix(shade.rgb, steel.rgb * (0.55 + 0.45 * rim), step(h, -0.17));
+                if (abs(h + 0.46) < 0.075) colour = light;
+                if (u > 0.29 && u < 0.61) {
+                    colour = shade.rgb;
+                    if (ay < 0.4 && abs(fract(y * 5.8 + 0.5) - 0.5) < 0.30)
+                        colour = mix(glow.rgb * 0.42, ember, heat);
+                }
             } else {
-                float along = (x - collar) / (1.0 - collar);
-                float width = pow(clamp(1.0 - along, 0.0, 1.0), 0.84);
-                // The thread shows on the outline too: a saw edge that runs toward the point as it turns.
-                float edge = fract(along * turns + sign(y) * 0.25 - spin);
-                width *= 1.0 - 0.1 * edge;
-                inside = step(abs(y), width);
-                float across = clamp(y / max(width, 0.0001), -1.0, 1.0);
-                float ridge = fract(along * turns + asin(across) / TAU - spin);
-                // Each turn of the thread: bright where it stands proud, falling away into the groove.
-                float tone = mix(1.0, 0.42, ridge) * (0.62 - across * 0.42) + rough * 0.1;
-                colour = tone > 0.6 ? bright.rgb : tone > 0.33 ? steel.rgb : shade.rgb;
-                // A line of shine along its length.
-                colour = mix(colour, bright.rgb, step(abs(across + 0.5), 0.05) * step(ridge, 0.7));
-                // The bottom of the groove, where the heat shows.
-                float groove = step(ridge, 0.13);
-                vec3 ember = mix(shade.rgb * 0.75, mix(glow.rgb, hot.rgb, clamp(heat * 1.4 - 0.6, 0.0, 1.0)), clamp(heat * 1.6, 0.0, 1.0));
-                colour = mix(colour, ember, groove);
+                // The thread runs along a tapered shaft. Use the undisturbed profile
+                // for the angle, so the shadow, cutting edge and silhouette turn together.
+                float u = (x - collar) / (1.0 - collar);
+                float cone = pow(max(1.0 - u, 0.0), 0.86);
+                float h = clamp(y / max(cone, 0.0001), -1.0, 1.0);
+                float phase = u * turns - spin;
+                float ridge = fract(phase + asin(h) / TAU);
+                float edge = fract(phase + sign(y) * 0.25);
+                width = cone * (1.0 - 0.135 * edge);
+                // Separate the facets with changes in value and the light inside the groove.
+                float plane = h + 0.27 * ridge + rough * 0.045;
+                colour = plane < -0.71 ? steel.rgb : plane < -0.23 ? light
+                       : plane < 0.17 ? steel.rgb : shade.rgb;
+                if (ridge > 0.74) colour = max(shade.rgb, colour * 0.65);
+                if (ridge > 0.925 && heat > 0.12) colour = mix(glow.rgb * 0.52, ember, heat);
+                if (ridge > 0.07 && ridge < 0.15)
+                    colour = mix(steel.rgb, light, step(h, 0.26));
+                if (abs(plane + 0.37) < 0.046 && ridge > 0.1 && ridge < 0.64)
+                    colour = mix(light, vec3(1.0), 0.76);
+                if (u > 0.93) colour = mix(steel.rgb, hot.rgb, step(h, 0.02) * heat);
             }
-
-            COLOR = vec4(colour, inside * seen);
+            float aa = max(fwidth(y), 0.002);
+            COLOR = vec4(colour * COLOR.rgb, COLOR.a * (1.0 - smoothstep(width - aa, width + aa, ay)));
         }
         """;
 

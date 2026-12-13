@@ -1,73 +1,48 @@
-using System.Reflection;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Hooks;
+using MegaCrit.Sts2.Core.ValueProps;
 using SuperAxebot.SuperAxebotCode.Cards.Rare;
+using SuperAxebot.SuperAxebotCode.Commands;
 
 namespace SuperAxebot.SuperAxebotCode.Moves;
 
-/// <summary>
-/// Plays <see cref="AxebotMoveCmd.GoldenHammerStrike"/> when 황금 망치 타격 (<see cref="GoldenHammerStrike"/>)
-/// is played, from the outside, so that the card itself did not have to be changed: the golden hammer comes
-/// down on its rockets, and the card deals its damage to everybody as it lands. This stands in for one line
-/// in the card (<c>await AxebotMoveCmd.GoldenHammerStrike(Owner.Creature, CombatState.HittableEnemies.ToList());</c>
-/// before the attack); once the card has it, delete this file.
-/// </summary>
-[HarmonyPatch(typeof(GoldenHammerStrike), "OnPlay")]
-public static class GoldenHammerStrikeLink
+/// <summary>Choose the cut-in before damage. The card always executes its own attack exactly once.</summary>
+internal static class GoldenHammerStrikeLink
 {
-    private static readonly MethodInfo? Play = AccessTools.Method(typeof(GoldenHammerStrike), "OnPlay");
-
-    // Set for the one call in which the card's own code is run from here, so that call is let through.
-    private static bool _passing;
-
-    public static bool Prefix(GoldenHammerStrike __instance, PlayerChoiceContext choiceContext, CardPlay cardPlay, ref Task __result)
+    internal static async Task<bool> BeforeHit(GoldenHammerStrike card, CardPlay cardPlay)
     {
-        if (_passing || Play == null)
-        {
-            return true;
-        }
-
-        __result = WithTheShow(__instance, choiceContext, cardPlay);
-        return false;
-    }
-
-    private static async Task WithTheShow(GoldenHammerStrike card, PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
+        var owner = card.Owner.Creature;
+        if (owner.CombatState is not { } fight || !fight.HittableEnemies.Any()) return false;
+        var foes = fight.HittableEnemies.ToList();
+        bool finish = false;
         try
         {
-            // Only when the card itself will go on to hit somebody.
-            Creature owner = card.Owner.Creature;
-            if (owner.CombatState is { } fight && fight.HittableEnemies.Any())
-            {
-                await AxebotMoveCmd.GoldenHammerStrike(owner, fight.HittableEnemies.ToList());
-            }
+            // Synchro Kick's preview, extended to the entire field including untargetable survivors.
+            finish = !Hook.ShouldStopCombatFromEnding(fight)
+                && fight.Enemies.Where(e => e.IsAlive).All(foes.Contains)
+                && foes.All(target =>
+                {
+                    decimal preview = Hook.ModifyDamage(card.Owner.RunState, fight, target, owner,
+                        card.DynamicVars.Damage.BaseValue, ValueProp.Move, card, cardPlay,
+                        ModifyDamageHookType.All, CardPreviewMode.None, out _);
+                    return CompatCmd.WouldKill(card.Owner.RunState, fight, target, preview, ValueProp.Move, owner, card)
+                        && Hook.ShouldDie(card.Owner.RunState, fight, target, out _);
+                });
         }
         catch (Exception exception)
         {
-            // The show is only a show: the card does what it does without it.
-            MainFile.Logger.Warn($"황금 망치 타격's move could not be played: {exception.Message}");
+            MainFile.Logger.Warn($"Golden hammer preview unavailable: {exception.Message}");
         }
 
-        await TheCardItself(card, choiceContext, cardPlay);
-    }
-
-    private static Task TheCardItself(GoldenHammerStrike card, PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-        _passing = true;
         try
         {
-            // The call comes back at the card's first wait, by which time the prefix above has let it through.
-            return (Task)Play!.Invoke(card, [choiceContext, cardPlay])!;
+            await AxebotMoveCmd.GoldenHammerStrike(owner, foes, finish);
+            return finish && AxebotMoveCmd.RollerPlaying(owner);
         }
-        catch (TargetInvocationException exception) when (exception.InnerException != null)
+        catch (Exception exception)
         {
-            return Task.FromException(exception.InnerException);
-        }
-        finally
-        {
-            _passing = false;
+            MainFile.Logger.Warn($"Golden hammer animation unavailable: {exception.Message}");
+            return false;
         }
     }
 }

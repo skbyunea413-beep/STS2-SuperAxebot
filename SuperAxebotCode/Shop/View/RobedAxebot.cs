@@ -181,6 +181,8 @@ public sealed class RobedAxebot
 
         _headBone = front.Node.Call("get_skeleton").AsGodotObject()?.Call("find_bone", "head").AsGodotObject();
         _wearer = front.Node;
+        if (KeeperSleeve.Dress(front.Node))
+            front.ShowOnlySlots(OutOfTheRobe.Except(["arm 2", "top arm 1"]).ToArray());
         front.Node.Connect("world_transforms_changed", Callable.From((GodotObject _) => WearHood()));
     }
 

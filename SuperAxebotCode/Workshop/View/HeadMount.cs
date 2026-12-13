@@ -47,6 +47,9 @@ public sealed class HeadMount
     private Node2D? _node;
     private Sprite2D? _picture;
     private float _drop;
+    private float _lean = Lean;
+    private bool _mirrored;
+    private static readonly StringName GetScaleY = "get_scale_y";
 
     /// <param name="sprite">The SpineSprite showing the Axebot.</param>
     /// <param name="skeleton">Its skeleton.</param>
@@ -58,6 +61,19 @@ public sealed class HeadMount
         _paint = paint;
         // Asked for once: the runtime hands out a new wrapper object each time.
         _slots = Slots.Select(name => skeleton.Call(FindSlot, name).AsGodotObject()).ToArray();
+        // A SpineSlotNode follows rotation and unsigned scale. Restore the sign when the
+        // head turns away in Final Output, even for a helmet or a full costume.
+        if (_slots[0]?.Call("get_bone").AsGodotObject() is { } bone)
+        {
+            sprite.Connect("world_transforms_changed", Callable.From((GodotObject _) =>
+            {
+                if (_picture == null) return;
+                bool mirrored = bone.Call(GetScaleY).AsSingle() < 0;
+                if (_mirrored == mirrored) return;
+                _mirrored = mirrored;
+                Place();
+            }));
+        }
     }
 
     /// <summary>A mount on a sprite nobody else looks after (the character in a fight): it keeps the Axebot's
@@ -96,7 +112,7 @@ public sealed class HeadMount
         }
 
         HeadMount? made = Attach(copy, worn._paint);
-        made?.Wear(card);
+        made?.Wear(card, worn._lean);
         return made;
     }
 
@@ -109,8 +125,9 @@ public sealed class HeadMount
 
     /// <summary>Wears a card; null puts the Axebot's own head back. The card is drawn facing right and is
     /// turned round with the rest of the body.</summary>
-    public void Wear(Texture2D? card)
+    public void Wear(Texture2D? card, float lean = Lean)
     {
+        _lean = lean;
         if (card == null)
         {
             _picture?.QueueFree();
@@ -128,10 +145,10 @@ public sealed class HeadMount
         {
             _picture = new Sprite2D { Centered = false, Offset = -CardSeat, Material = _paint };
             _node.AddChild(_picture);
-            Place();
         }
 
         _picture.Texture = card;
+        Place();
     }
 
     /// <summary>Hangs the helper node on the sprite ahead of time. The Spine runtime re-sorts its pictures when
@@ -194,7 +211,7 @@ public sealed class HeadMount
         }
 
         // The card is drawn facing right and the rig faces left: mirrored, then leant the way the collar leans.
-        float lean = Mathf.DegToRad(Lean);
+        float lean = Mathf.DegToRad(_lean);
         Transform2D seat = new(
             new Vector2(-Mathf.Cos(lean), Mathf.Sin(lean)) * Size,
             new Vector2(Mathf.Sin(lean), Mathf.Cos(lean)) * Size,
@@ -202,6 +219,7 @@ public sealed class HeadMount
         // In the card's own terms, with the seat at the origin: up is -y.
         float swell = 1f + 0.1f * _drop;
         Transform2D lifted = new(new Vector2(swell, 0f), new Vector2(0f, swell), new Vector2(0f, -70f * _drop));
-        _picture.Transform = Rest.AffineInverse() * seat * lifted;
+        Transform2D local = Rest.AffineInverse() * seat * lifted;
+        _picture.Transform = _mirrored ? new Transform2D(Vector2.Right, Vector2.Up, Vector2.Zero) * local : local;
     }
 }

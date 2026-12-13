@@ -62,6 +62,20 @@ public static class WorkshopFlow
         }).Where(head => head.Card != null));
         state.Head = state.Heads.Exists(head => head.Id == HeadStore.Current) ? HeadStore.Current : "";
 
+        state.Skins.Add(new WorkshopHead { Id = "", Name = SkinStore.Name(""), Icon = SkinStore.Icon("own") });
+        foreach (string id in SkinStore.Ids)
+        {
+            if (SkinStore.Art(id) is not { } art) continue;
+            bool locked = !SkinStore.IsUnlocked(id);
+            state.Skins.Add(new WorkshopHead
+            {
+                Id = id, Name = locked ? "???" : SkinStore.Name(id), Icon = SkinStore.Icon(id),
+                Locked = locked, Costume = art
+            });
+        }
+        state.Skin = state.Skins.Exists(item => item.Id == SkinStore.Current) ? SkinStore.Current : "";
+        string initialSkin = state.Skin;
+
         WorkshopView view = new(state, Texts(), Font());
         view.SoundRequested += (sound, volume) => SfxCmd.Play(sound switch
         {
@@ -96,6 +110,8 @@ public static class WorkshopFlow
             HeadStore.Save(state.Head);
         }
 
+        if (initialSkin != state.Skin) SkinStore.Equip(state.Skin);
+
         // Reflect any newly docked arms, head, or paint on the Axebot sitting at the rest site immediately.
         RestSiteSeat.Refresh(player);
 
@@ -116,6 +132,8 @@ public static class WorkshopFlow
         TabParts = Text("tabParts", "Parts"),
         TabHeads = Text("tabHeads", "Head"),
         HeadsHelp = Text("headsHelp", "Click a head to wear it. Heads cost nothing and stay between runs."),
+        TabSkins = Text("tabSkins", "Skins"),
+        SkinsHelp = Text("skinsHelp", "Find costumes in the Abandoned Doll Shop."),
         TabPaint = Text("tabPaint", "Paint"),
         PaintHelp = Text("paintHelp", "Drag a bar to change a colour. Paint costs nothing and stays between runs."),
         PaintOuter = Text("paintOuter", "Armor"),

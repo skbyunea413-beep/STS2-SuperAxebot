@@ -1,48 +1,25 @@
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
-using MegaCrit.Sts2.Core.ValueProps;
+using SuperAxebot.SuperAxebotCode.Commands;
 
 namespace SuperAxebot.SuperAxebotCode.Powers;
 
-/// <summary>근성 회로 (Guts Circuit): Once per turn, when you or your companion loses HP, gain Strength.</summary>
+/// <summary>근성 회로 (Guts Circuit): At the start of your turn, if your companion is alive, gain Strength.</summary>
 public sealed class GutsCircuitPower : SuperAxebotPower
 {
-    private bool _triggeredThisTurn;
-
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public override Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants,
-        ICombatState combatState)
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (side == Owner.Side)
-        {
-            _triggeredThisTurn = false;
-        }
-
-        return Task.CompletedTask;
-    }
-
-    public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target,
-        DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
-    {
-        if (_triggeredThisTurn || result.UnblockedDamage <= 0)
+        if (player != Owner.Player || !StockCmd.IsBuddyAlive(player))
         {
             return;
         }
 
-        bool isSelfOrBuddy = target == Owner || target.PetOwner?.Creature == Owner;
-        if (!isSelfOrBuddy)
-        {
-            return;
-        }
-
-        _triggeredThisTurn = true;
         Flash();
         await PowerCmd.Apply<StrengthPower>(choiceContext, Owner, Amount, Owner, null);
     }

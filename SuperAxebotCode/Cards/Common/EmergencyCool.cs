@@ -9,12 +9,12 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Common;
 
-/// <summary>긴급 냉각 (Emergency Cool): 0-cost 4 (6+) Block and add Retain to a card in Hand.</summary>
-public sealed class EmergencyCool() : SuperAxebotCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+/// <summary>긴급 냉각 (Emergency Cool): 1-cost 7 (10+) Block and add Retain to a card in Hand.</summary>
+public sealed class EmergencyCool() : SuperAxebotCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
     public override bool GainsBlock => true;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(4m, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7m, ValueProp.Move)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromKeyword(CardKeyword.Retain)];
 
@@ -35,6 +35,6 @@ public sealed class EmergencyCool() : SuperAxebotCard(0, CardType.Skill, CardRar
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(2m);
+        DynamicVars.Block.UpgradeValueBy(3m);
     }
 }

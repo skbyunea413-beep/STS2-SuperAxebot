@@ -147,6 +147,8 @@ public static class AxebotShopkeeper
                 _keeper = new WeakReference<RobedAxebot>(Keep(room, new RobedAxebot(merchant, behind, front,
                     Picture("keeper_hood_back"), Picture("keeper_hood_front"), Picture("keeper_mask"), Picture("keeper_hood_outline"))));
                 _room = new WeakReference<NMerchantRoom>(room);
+                if (room.Inventory?.MerchantHand?.GetParent() is Node2D hand)
+                    KeeperSleeve.Point(hand);
                 MainFile.Logger.Info($"The Axebot keeps this shop (the merchant's sprite was ready after {waited} frame(s)).");
             }
             catch (Exception exception)

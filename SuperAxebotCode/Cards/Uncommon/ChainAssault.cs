@@ -6,14 +6,14 @@ using SuperAxebot.SuperAxebotCode.Commands;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>연쇄 돌격 (Chain Assault): Companion deals 7 (10+) damage, plus 1 extra hit per prior companion attack this turn.</summary>
+/// <summary>연쇄 돌격 (Chain Assault): Companion deals 9 (13+) damage, plus 1 extra hit per prior companion attack this turn.</summary>
 public sealed class ChainAssault() : SuperAxebotCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     private const string BuddyDamageKey = "BuddyDamage";
 
     protected override bool ShouldGlowRedInternal => IsMutable && Owner != null && !StockCmd.IsBuddyAlive(Owner);
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar(BuddyDamageKey, 7m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar(BuddyDamageKey, 9m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [StockCmd.HoverTip()];
 
@@ -39,6 +39,6 @@ public sealed class ChainAssault() : SuperAxebotCard(1, CardType.Attack, CardRar
 
     protected override void OnUpgrade()
     {
-        DynamicVars[BuddyDamageKey].UpgradeValueBy(3m);
+        DynamicVars[BuddyDamageKey].UpgradeValueBy(4m);
     }
 }

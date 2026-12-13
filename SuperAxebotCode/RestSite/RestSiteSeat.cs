@@ -42,6 +42,7 @@ public static class RestSiteSeat
             rig.SetPaint(PaintStore.Current);
             rig.PrepareHead();
             rig.SetHead(HeadStore.Card(HeadStore.Current));
+            rig.SetSkin(SkinStore.Selected);
             Dress(rig, figure.Player);
 
             SittingAxebot sitting = new(rig, SittingAxebot.SeatSize);
@@ -77,6 +78,7 @@ public static class RestSiteSeat
 
             rig.SetPaint(PaintStore.Current);
             rig.SetHead(HeadStore.Card(HeadStore.Current));
+            rig.SetSkin(SkinStore.Selected);
             Dress(rig, player);
         }
     }

@@ -8,10 +8,10 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>강철 연대 (Steel Bond): Increases all companion attacks by 4 (6+) damage.</summary>
+/// <summary>강철 연대 (Steel Bond): Increases all companion attacks by 5 (8+) damage.</summary>
 public sealed class SteelBond() : SuperAxebotCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<SteelBondPower>(4m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<SteelBondPower>(5m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [StockCmd.HoverTip()];
 
@@ -23,6 +23,6 @@ public sealed class SteelBond() : SuperAxebotCard(1, CardType.Power, CardRarity.
 
     protected override void OnUpgrade()
     {
-        DynamicVars["SteelBondPower"].UpgradeValueBy(2m);
+        DynamicVars["SteelBondPower"].UpgradeValueBy(3m);
     }
 }

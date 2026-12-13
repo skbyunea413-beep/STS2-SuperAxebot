@@ -6,8 +6,8 @@ using SuperAxebot.SuperAxebotCode.Commands;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>예비기 총출동 (Full Deployment): Stock 18 (25+). Exhaust.</summary>
-public sealed class FullDeployment() : SuperAxebotCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+/// <summary>예비기 총출동 (Full Deployment): 3-cost Exhaust — Stock 18 (24+).</summary>
+public sealed class FullDeployment() : SuperAxebotCard(3, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     private const string StockKey = "Stock";
 
@@ -24,6 +24,6 @@ public sealed class FullDeployment() : SuperAxebotCard(2, CardType.Skill, CardRa
 
     protected override void OnUpgrade()
     {
-        DynamicVars[StockKey].UpgradeValueBy(7m);
+        DynamicVars[StockKey].UpgradeValueBy(6m);
     }
 }

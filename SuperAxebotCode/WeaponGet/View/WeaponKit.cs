@@ -3,8 +3,7 @@ using SuperAxebot.SuperAxebotCode.Moves.View;
 
 namespace SuperAxebot.SuperAxebotCode.WeaponGet.View;
 
-/// <summary>What happens to the enemies a weapon is shown off on: each says in a picture what the weapon's
-/// disc does to 대분화.</summary>
+/// <summary>The effect of each boss disc as demonstrated against a single training dummy.</summary>
 public enum WeaponAct
 {
     /// <summary>벤텀 (약화): black with ink, they sag under it.</summary>
@@ -13,22 +12,22 @@ public enum WeaponAct
     /// <summary>폭포 거인 (damage by 방어도): the torrent carries them off.</summary>
     Wash,
 
-    /// <summary>혈족 (the companion attacks too): a small Axebot comes bouncing in and lands on each of them.</summary>
+    /// <summary>혈족 (the companion attacks too): a small Axebot lands on the dummy once.</summary>
     Buddy,
 
-    /// <summary>의식의 신수 (힘 counts twice): they are sent into the sky.</summary>
+    /// <summary>의식의 신수 (damage and Strength): they are sent into the sky.</summary>
     Launch,
 
-    /// <summary>라가불린 대모 (힘 lost): they shrink and nod off.</summary>
+    /// <summary>라가불린 대모 (힘 lost): the dummy sags and loses 2 Strength.</summary>
     Sleep,
 
-    /// <summary>영혼 물교기 (cannot be blocked): they put shields up, and it goes through shields and all.</summary>
+    /// <summary>영혼 물교기 (cannot be blocked): the beam passes through the raised shield.</summary>
     Pierce,
 
-    /// <summary>The crab (fires once more): it comes, and comes back.</summary>
-    Twice,
+    /// <summary>The crab: a stronger eruption grants the Axebot Block.</summary>
+    Guard,
 
-    /// <summary>지식의 악마 (cards drawn): a ring of signs on each, and two cards fly to the hand.</summary>
+    /// <summary>지식의 악마 (cards drawn): two cards fly to the hand, and energy is gained.</summary>
     Lore,
 
     /// <summary>탐 (heals on a kill): they are swallowed up, and what was in them flies to the Axebot.</summary>
@@ -37,7 +36,7 @@ public enum WeaponAct
 
 /// <summary>What is particular to one boss's weapon in the show.</summary>
 /// <param name="Brew">What it makes of 대분화.</param>
-/// <param name="Act">What the enemies do when it is shown off on them.</param>
+/// <param name="Act">How the dummy reacts and what the player gains.</param>
 /// <param name="Emblem">The sign on its disc's label: 0 a crescent, 1 falling water, 2 three dots, 3 antlers,
 /// 4 a closed eye, 5 a flame, 6 a pincer, 7 an open eye, 8 a ring of teeth.</param>
 /// <param name="Colour">Its colour: the Axebot's glow once it is taken, and the light in the room.</param>
@@ -60,7 +59,7 @@ public sealed record WeaponKit(EruptionBrew Brew, WeaponAct Act, int Emblem, Col
             Rgb(0.08f, 0.2f, 0.2f), Rgb(0.14f, 0.32f, 0.32f), Rgb(0.82f, 0.97f, 0.9f)),
         "SoulFysh" => new WeaponKit(EruptionBrew.Soul, WeaponAct.Pierce, 5, Rgb(0.88f, 0.85f, 0.56f),
             Rgb(0.2f, 0.16f, 0.08f), Rgb(0.34f, 0.28f, 0.14f), Rgb(0.98f, 0.97f, 0.84f)),
-        "EmperorCrab" => new WeaponKit(EruptionBrew.Volley, WeaponAct.Twice, 6, Rgb(0.6f, 0.38f, 0.92f),
+        "EmperorCrab" => new WeaponKit(EruptionBrew.Volley, WeaponAct.Guard, 6, Rgb(0.6f, 0.38f, 0.92f),
             Rgb(0.08f, 0.07f, 0.2f), Rgb(0.16f, 0.14f, 0.36f), Rgb(0.9f, 0.8f, 1f)),
         "KnowledgeDemon" => new WeaponKit(EruptionBrew.Lore, WeaponAct.Lore, 7, Rgb(0.93f, 0.74f, 0.2f),
             Rgb(0.16f, 0.1f, 0.04f), Rgb(0.3f, 0.2f, 0.08f), Rgb(1f, 0.96f, 0.68f)),

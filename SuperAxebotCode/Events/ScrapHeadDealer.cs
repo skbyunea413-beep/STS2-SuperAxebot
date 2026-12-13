@@ -5,9 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Gold;
 using MegaCrit.Sts2.Core.Events;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.ValueProps;
 using SuperAxebot.SuperAxebotCode.Workshop;
@@ -50,58 +48,6 @@ public sealed class ScrapHeadDealer : SuperAxebotEvent
 
         return runState.MapPointHistory.Any(act =>
             act.Any(entry => entry.Rooms.Any(room => room.ModelId == id)));
-    }
-
-    /// <summary>
-    /// Gives <see cref="ScrapHeadDealer"/> a strong chance to appear once in Act 1 after <see cref="DeadStock"/>
-    /// (70% of runs while locked heads remain; 35% once all heads are collected), rather than forcing it every run.
-    /// When selected for a run, picks a deterministic floor (5..8) or the 3rd '?' event so pacing feels organic.
-    /// </summary>
-    internal static bool ShouldForceNow(IRunState runState)
-    {
-        if (runState.Players.Count != 1 || runState.CurrentActIndex != 0 || !HasAxebotPlayer(runState))
-        {
-            return false;
-        }
-
-        if (!DeadStock.HasVisitedDeadStock(runState) || HasVisitedScrapHeadDealer(runState))
-        {
-            return false;
-        }
-
-        uint chance = HeadStore.DealerLockedIds.Count > 0 ? 70u : 35u;
-        uint roll = StableHash((runState.Rng?.StringSeed ?? "") + ":head_dealer") % 100u;
-        if (roll >= chance)
-        {
-            return false;
-        }
-
-        int targetFloor = 5 + (int)(StableHash(runState.Rng?.StringSeed) % 4u);
-        if (runState.ActFloor >= targetFloor)
-        {
-            return true;
-        }
-
-        int unknownEventsSeen = runState.MapPointHistory.Count > 0
-            ? runState.MapPointHistory[0].Count(e =>
-                e.MapPointType == MapPointType.Unknown && e.HasRoomOfType(RoomType.Event))
-            : 0;
-        return unknownEventsSeen >= 2;
-    }
-
-    private static uint StableHash(string? value)
-    {
-        uint hash = 2166136261u;
-        if (!string.IsNullOrEmpty(value))
-        {
-            foreach (char c in value)
-            {
-                hash ^= c;
-                hash *= 16777619u;
-            }
-        }
-
-        return hash;
     }
 
     public override void CalculateVars()

@@ -223,6 +223,8 @@ internal sealed class SpineParts
                 {
                     helper.Set("slot_name", child.Get("slot_name"));
                     CopyPaint(child, helper);
+                    if (members.Any(i => names[i] == child.Get("slot_name").AsString()))
+                        DollMount.CopyPiece(child, helper);
                     copy.AddChild(helper);
                 }
             }

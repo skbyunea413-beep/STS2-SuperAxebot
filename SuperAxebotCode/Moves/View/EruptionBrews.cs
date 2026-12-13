@@ -27,7 +27,7 @@ public enum EruptionBrew
     /// <summary>영혼 물교기's: a pale flame that can be seen through.</summary>
     Soul,
 
-    /// <summary>The crab's (분쇄자 and 로켓): violet, and it comes twice.</summary>
+    /// <summary>The crab's (분쇄자 and 로켓): violet, with a braced recovery after the hit.</summary>
     Volley,
 
     /// <summary>지식의 악마's: gold.</summary>

@@ -138,7 +138,6 @@ public sealed class EruptionExtrasVar() : StringVar("EruptionExtras", "")
             if (furnace.HasDisc(BossDiscId.KnowledgeDemon))
             {
                 tags.Add(Tag("DRAW", 2));
-                tags.Add(Tag("ENERGY", 1));
             }
 
             if (furnace.HasDisc(BossDiscId.TheInsatiable))

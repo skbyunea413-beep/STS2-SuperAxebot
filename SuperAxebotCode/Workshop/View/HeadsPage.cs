@@ -24,7 +24,7 @@ internal sealed class HeadsPage
     private static readonly Color TileLit = new(0.1f, 0.3f, 0.34f, 0.75f);
     private static readonly Color ArrowDisabled = new(WorkshopView.Cream, 0.25f);
 
-    private readonly WorkshopState _state;
+    private readonly Func<string> _selected;
     private readonly List<Tile> _tiles = [];
     private readonly Control _pager = new() { MouseFilter = Control.MouseFilterEnum.Ignore };
     private readonly Button[] _pageArrows = new Button[2];
@@ -56,18 +56,19 @@ internal sealed class HeadsPage
     public event Action? Pointed;
 
     /// <param name="state">Its heads are listed; which one is worn is read from it, never written.</param>
-    public HeadsPage(WorkshopState state, Vector2 size)
+    public HeadsPage(WorkshopState state, Vector2 size, bool skins = false)
     {
-        _state = state;
+        _selected = () => skins ? state.Skin : state.Head;
+        List<WorkshopHead> items = skins ? state.Skins : state.Heads;
         Root.Size = size;
-        bool paged = state.Heads.Count > PageSize;
-        float tileHeight = paged ? PagedTileHeight : SinglePageTileHeight;
+        bool paged = items.Count > PageSize;
+        float tileHeight = skins && !paged ? 194f : paged ? PagedTileHeight : SinglePageTileHeight;
         Vector2 tileSize = new((size.X - Gap * (Columns - 1)) / Columns, tileHeight);
 
-        for (int i = 0; i < state.Heads.Count; i++)
+        for (int i = 0; i < items.Count; i++)
         {
             int slotInPage = i % PageSize;
-            Tile tile = Build(state.Heads[i], tileSize);
+            Tile tile = Build(items[i], tileSize);
             tile.Button.Position = new Vector2(
                 slotInPage % Columns * (tileSize.X + Gap),
                 slotInPage / Columns * (tileHeight + Gap));
@@ -75,7 +76,7 @@ internal sealed class HeadsPage
 
         BuildPager(size, RowsPerPage * (tileHeight + Gap) + 4f);
 
-        int wornIndex = state.Heads.FindIndex(head => head.Id == state.Head);
+        int wornIndex = items.FindIndex(head => head.Id == _selected());
         _page = wornIndex >= 0 ? wornIndex / PageSize : 0;
 
         Refresh();
@@ -116,7 +117,7 @@ internal sealed class HeadsPage
                 continue;
             }
 
-            bool worn = tile.Head.Id == _state.Head;
+            bool worn = tile.Head.Id == _selected();
             tile.Ring.Visible = worn;
             tile.Face.Modulate = tile.Lit || worn ? TileLit : TileDark;
             tile.Name.AddThemeColorOverride("font_color", tile.Lit || worn ? WorkshopView.Gold : WorkshopView.Cream);
@@ -223,7 +224,7 @@ internal sealed class HeadsPage
             {
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-                Texture = picture,
+                Texture = picture, SelfModulate = head.Locked ? new Color(0.14f, 0.14f, 0.14f) : Colors.White,
                 Position = new Vector2(12f, 8f),
                 Size = new Vector2(size.X - 24f, size.Y - NameHeight - 10f),
                 MouseFilter = Control.MouseFilterEnum.Ignore
@@ -265,7 +266,13 @@ internal sealed class HeadsPage
         button.MouseExited += () => Light(button.HasFocus());
         button.FocusEntered += () => Light(true);
         button.FocusExited += () => Light(false);
-        button.Pressed += () => Picked?.Invoke(head);
+        if (head.Locked)
+        {
+            button.Disabled = true;
+            button.FocusMode = Control.FocusModeEnum.None;
+            button.Modulate = new Color(0.62f, 0.62f, 0.62f, 0.8f);
+        }
+        else button.Pressed += () => Picked?.Invoke(head);
         Root.AddChild(button);
         _tiles.Add(tile);
         return tile;

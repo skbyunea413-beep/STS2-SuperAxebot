@@ -243,6 +243,7 @@ public sealed class GreatEruption : IAxebotMove
     private BrewLook[] _strands = [];
     private BlotLook[] _splashes = [];
     private bool _pools;
+    private bool _hasCrab;
 
     /// <summary>The newest brew's look, with the most of what any of them has (width, light, heat).</summary>
     private BrewLook _look;
@@ -513,6 +514,7 @@ public sealed class GreatEruption : IAxebotMove
         Stop();
         _aim = target;
         _sweep = target == null ? null : sweepTo;
+        _hasCrab = brews?.Contains(EruptionBrew.Volley) == true;
         _brews = (brews ?? []).Where(brew => brew != EruptionBrew.Molten).Distinct().TakeLast(MaxStrands).ToArray();
         _time = carry ? AgainFrom : 0f;
         _carryFrom = carry ? AgainFrom : -1f;
@@ -590,6 +592,18 @@ public sealed class GreatEruption : IAxebotMove
         _puppet.Add(_forearmR, BonePuppet.Channel.Rotation, Mathf.Sin(t * 53f + 1f) * 5f * kick);
         _puppet.Add(_armL, BonePuppet.Channel.Rotation, Mathf.Sin(t * 44f + 2f) * 2.5f * kick);
         _puppet.Add(_forearmL, BonePuppet.Channel.Rotation, Mathf.Sin(t * 57f) * 5f * kick);
+
+        // Carapace Eruption: catch the recoil with the hammer arm and brace as the grate closes.
+        // Let the combat HUD show the actual Block (which may be modified by other effects).
+        if (_hasCrab)
+        {
+            float brace = Window(t, 1.01f, 1.42f, 0.22f, 0.29f);
+            float catchUp = Window(t, 1.09f, 1.45f, 0.2f, 0.24f);
+            _puppet.Add(_cog, BonePuppet.Channel.Y, -72f * brace);
+            _puppet.Add(_body, BonePuppet.Channel.Rotation, 4f * brace);
+            _puppet.Add(_armL, BonePuppet.Channel.Rotation, 14f * brace);
+            _puppet.Add(_forearmL, BonePuppet.Channel.Rotation, -26f * catchUp);
+        }
 
         // The grate chatters on its seat before it flies open.
         float chatter = pressure * 0.045f * (0.5f + 0.5f * Mathf.Sin(t * 120f));

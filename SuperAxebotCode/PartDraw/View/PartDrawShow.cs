@@ -127,6 +127,10 @@ public sealed class PartDrawShow
 
     private readonly PartDrawPrize _prize;
     private readonly Font _font;
+    private readonly Texture2D? _panel;
+    private readonly Texture2D? _glow;
+    private readonly Texture2D? _sparkArt;
+    private readonly TextureRect? _ribbon;
     private readonly int _steps;
     private readonly ColorRect _dim;
     private readonly Node2D _stage = new();
@@ -184,10 +188,13 @@ public sealed class PartDrawShow
     /// <summary>True once the card is turned and a click would put it away.</summary>
     public bool Waiting => _phase == Phase.Reveal && _t >= ContinueAt;
 
-    public PartDrawShow(PartDrawPrize prize, PartDrawTexts texts, Font? font)
+    public PartDrawShow(PartDrawPrize prize, PartDrawTexts texts, Font? font, Func<string, Texture2D?> picture)
     {
         _prize = prize;
         _font = font ?? ThemeDB.FallbackFont;
+        _panel = picture("ui/reward_screen/reward_panel.png");
+        _glow = picture("vfx/common/common_glow.png");
+        _sparkArt = picture("vfx/starry_impact/starry_impact_small_star.png");
         _steps = (int)prize.Rarity + 1;
         _random.Randomize();
         Root.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
@@ -197,6 +204,8 @@ public sealed class PartDrawShow
         Root.AddChild(_dim);
         Root.AddChild(_stage);
 
+        // The game's glow and glint textures carry light on black. Only the effect layers add light.
+        _behind.Material = _front.Material = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
         _behind.Draw += DrawBehind;
         _stage.AddChild(_behind);
         for (int i = 0; i < CardCount; i++)
@@ -246,7 +255,17 @@ public sealed class PartDrawShow
         _applies.Size = new Vector2(wide, 32f);
         _face.AddChild(_applies);
 
-        _title = Words(texts.Title, Gold, Ink, 72, 18);
+        if (picture("ui/reward_screen/reward_banner.png") is { } ribbon)
+        {
+            _ribbon = new TextureRect
+            {
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, Texture = ribbon,
+                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+                MouseFilter = Control.MouseFilterEnum.Ignore, Modulate = Colors.Transparent
+            };
+            Root.AddChild(_ribbon);
+        }
+        _title = Words(texts.Title, Cream, _ribbon == null ? Ink : new Color("513b2e"), 46, 14);
         Root.AddChild(_title);
         _pick = Words(texts.Pick, Cream, Ink, 46, 11);
         Root.AddChild(_pick);
@@ -418,7 +437,13 @@ public sealed class PartDrawShow
         _screen = Root.Size;
         _k = _screen.Y / 1080f;
         float k = _k;
-        Place(_title, 0.11f, 72, 18);
+        Place(_title, 0.10f, 46, 14);
+        if (_ribbon != null)
+        {
+            _ribbon.Size = new Vector2(760f, 188f) * k;
+            _ribbon.PivotOffset = _ribbon.Size * 0.5f;
+            _ribbon.Position = new Vector2(_screen.X * 0.5f, _screen.Y * 0.10f + 22f * k) - _ribbon.PivotOffset;
+        }
         Place(_pick, 0.86f, 46, 11);
         Place(_stamp, 0.5f - (CardH / 2f + 62f) / 1080f, _prize.Rarity == PartDrawRarity.Common ? 46 : 60, 16);
         Place(_stored, 0.5f + (CardH / 2f + 52f) / 1080f, 30, 9);
@@ -509,6 +534,11 @@ public sealed class PartDrawShow
             card.Back.QueueRedraw();
         }
 
+        if (_ribbon != null)
+        {
+            _ribbon.Modulate = _title.Modulate;
+            _ribbon.Scale = _title.Scale;
+        }
         _behind.QueueRedraw();
         _front.QueueRedraw();
     }
@@ -808,11 +838,18 @@ public sealed class PartDrawShow
             Rays(card.At, _spin, 10, _rays * k, 0.12f, light with { A = 0.55f });
         }
 
-        // The leak: the card's own shape, a little bigger, flat.
+        // Soft light under the selected card. Keep it behind the art and text.
+        if (_glow != null)
+        {
+            Vector2 size = new Vector2(CardW * 2.45f, CardH * 2.1f) * k;
+            _behind.DrawTextureRect(_glow, new Rect2(card.At - size * 0.5f, size), false,
+                light with { A = Mathf.Clamp(_rays / 540f, 0f, 0.88f) });
+        }
+
         if (_phase == Phase.Charge || (_phase == Phase.Reveal && !_turned))
         {
             float jolt = Mathf.Exp(-9f * _stepAge);
-            float edge = 12f + 9f * _level + 16f * jolt + 4f * Mathf.Sin(_clock * 9f);
+            float edge = 3f + 3f * _level + 9f * jolt + 2f * Mathf.Sin(_clock * 9f);
             _behind.DrawSetTransform(card.At, Mathf.DegToRad(card.Tilt), card.Node.Scale);
             _behind.DrawColoredPolygon(Plate(CardW + edge * 2.6f, CardH + edge * 2.6f, Chamfer + edge), Darks[_level - 1] with { A = 0.75f });
             _behind.DrawColoredPolygon(Plate(CardW + edge * 1.5f, CardH + edge * 1.5f, Chamfer + edge * 0.6f), light);
@@ -826,9 +863,13 @@ public sealed class PartDrawShow
         {
             float angle = turn + Mathf.Tau * i / count;
             float far = reach * (i % 2 == 0 ? 1f : 0.64f);
-            _behind.DrawColoredPolygon(
-                [at, at + Vector2.FromAngle(angle - half) * far, at + Vector2.FromAngle(angle + half) * far],
-                i % 2 == 0 ? colour : colour with { A = colour.A * 0.7f });
+            // Vary the widths and let the beams fade out before their ends.
+            float spread = half * (0.84f + 0.28f * Mathf.Sin(i * 7.1f));
+            Color core = colour with { A = colour.A * (i % 2 == 0 ? 1.15f : 0.72f) };
+            Color edge = core with { A = 0f };
+            _behind.DrawPolygon(
+                [at, at + Vector2.FromAngle(angle - spread) * far, at + Vector2.FromAngle(angle + spread) * far],
+                [core, edge, edge]);
         }
     }
 
@@ -846,14 +887,9 @@ public sealed class PartDrawShow
                 continue;
             }
 
-            // Eight-sided, and closed over its own start so that the last corner is joined.
-            Vector2[] round = new Vector2[10];
-            for (int i = 0; i < round.Length; i++)
-            {
-                round[i] = Middle + Vector2.FromAngle(Mathf.Tau * (i + 0.5f) / 8f) * new Vector2(radius, radius * 0.92f);
-            }
-
-            _front.DrawPolyline(round, ring.Colour, width);
+            float alpha = 0.55f * (1f - Smooth(u));
+            _front.DrawArc(Middle, radius, 0f, Mathf.Tau, 96, ring.Colour with { A = alpha * 0.23f }, width, true);
+            _front.DrawArc(Middle, radius, 0f, Mathf.Tau, 96, ring.Colour with { A = alpha }, width * 0.25f, true);
         }
 
         foreach (Shard shard in _shards)
@@ -866,6 +902,17 @@ public sealed class PartDrawShow
                 // A four-pointed glint: comes up and goes.
                 float open = Mathf.Sin(Mathf.Pi * (1f - left));
                 float arm = size * open;
+                // A newborn or spent glint can have zero area, which Godot cannot triangulate.
+                if (arm < 1f)
+                {
+                    continue;
+                }
+                if (_sparkArt != null)
+                {
+                    Vector2 extent = Vector2.One * arm * 2f;
+                    _front.DrawTextureRect(_sparkArt, new Rect2(shard.At - extent, extent * 2f), false, colour);
+                    continue;
+                }
                 float waist = arm * 0.22f;
                 _front.DrawColoredPolygon(
                 [
@@ -894,32 +941,51 @@ public sealed class PartDrawShow
         bool lit = index == _picked && _level > 0;
         Color rim = lit ? Lights[_level - 1] : new Color("8d8778").Lerp(Cream, lift);
         on.DrawColoredPolygon(Moved(Plate(CardW + 14f, CardH + 14f, Chamfer + 5f), new Vector2(12f, 16f)), new Color(0f, 0f, 0f, 0.35f));
-        on.DrawColoredPolygon(Plate(CardW + 14f, CardH + 14f, Chamfer + 5f), Ink);
-        on.DrawColoredPolygon(Plate(CardW, CardH, Chamfer), rim);
-        on.DrawColoredPolygon(Plate(CardW - 16f, CardH - 16f, Chamfer - 6f), Steel);
-
-        // Warning stripes along the top and the bottom.
-        foreach (float top in new[] { -CardH / 2f + 34f, CardH / 2f - 66f })
+        if (_panel is { } panel)
         {
-            float left = -CardW / 2f + 46f;
-            float right = CardW / 2f - 46f;
-            on.DrawColoredPolygon(Box(left - 5f, top - 5f, right + 5f, top + 37f), Ink);
-            on.DrawColoredPolygon(Box(left, top, right, top + 32f), Hazard);
-            for (float x = left + 6f; x + 50f <= right; x += 44f)
+            Color paper = Colors.White.Lerp(rim, lit ? 0.22f : 0f);
+            on.DrawTextureRect(panel, new Rect2(-CardW / 2f, -CardH / 2f, CardW, CardH), false,
+                paper * new Color(1f + 0.24f * lift, 1f + 0.24f * lift, 1f + 0.18f * lift));
+        }
+        else
+        {
+            on.DrawColoredPolygon(Plate(CardW + 14f, CardH + 14f, Chamfer + 5f), Ink);
+            on.DrawColoredPolygon(Plate(CardW, CardH, Chamfer), rim);
+            on.DrawColoredPolygon(Plate(CardW - 16f, CardH - 16f, Chamfer - 6f), Steel);
+
+            // Warning stripes along the top and the bottom.
+            foreach (float top in new[] { -CardH / 2f + 34f, CardH / 2f - 66f })
             {
-                on.DrawColoredPolygon(
-                    [new Vector2(x + 24f, top), new Vector2(x + 46f, top), new Vector2(x + 22f, top + 32f), new Vector2(x, top + 32f)], Ink);
+                float left = -CardW / 2f + 46f;
+                float right = CardW / 2f - 46f;
+                on.DrawColoredPolygon(Box(left - 5f, top - 5f, right + 5f, top + 37f), Ink);
+                on.DrawColoredPolygon(Box(left, top, right, top + 32f), Hazard);
+                for (float x = left + 6f; x + 50f <= right; x += 44f)
+                {
+                    on.DrawColoredPolygon(
+                        [new Vector2(x + 24f, top), new Vector2(x + 46f, top), new Vector2(x + 22f, top + 32f), new Vector2(x, top + 32f)], Ink);
+                }
+            }
+
+            // The panel in the middle, bolted at its corners, and the mark on it.
+            on.DrawColoredPolygon(Plate(CardW - 78f, CardH - 196f, 26f), Ink);
+            on.DrawColoredPolygon(Plate(CardW - 90f, CardH - 208f, 22f), Panel);
+            foreach (Vector2 corner in new[] { new Vector2(-1f, -1f), new Vector2(1f, -1f), new Vector2(1f, 1f), new Vector2(-1f, 1f) })
+            {
+                Vector2 bolt = corner * new Vector2(CardW / 2f - 74f, CardH / 2f - 132f);
+                on.DrawColoredPolygon(Moved(Plate(22f, 22f, 6f), bolt), Ink);
+                on.DrawColoredPolygon(Moved(Plate(12f, 12f, 3f), bolt), rim);
             }
         }
 
-        // The panel in the middle, bolted at its corners, and the mark on it.
-        on.DrawColoredPolygon(Plate(CardW - 78f, CardH - 196f, 26f), Ink);
-        on.DrawColoredPolygon(Plate(CardW - 90f, CardH - 208f, 22f), Panel);
-        foreach (Vector2 corner in new[] { new Vector2(-1f, -1f), new Vector2(1f, -1f), new Vector2(1f, 1f), new Vector2(-1f, 1f) })
+        if (_panel != null)
         {
-            Vector2 bolt = corner * new Vector2(CardW / 2f - 74f, CardH / 2f - 132f);
-            on.DrawColoredPolygon(Moved(Plate(22f, 22f, 6f), bolt), Ink);
-            on.DrawColoredPolygon(Moved(Plate(12f, 12f, 3f), bolt), rim);
+            // Small brass rules keep the selection mark legible without covering the painted panel.
+            Color rule = rim with { A = 0.5f };
+            foreach (float y in new[] { -CardH / 2f + 87f, CardH / 2f - 87f })
+            {
+                on.DrawLine(new Vector2(-120f, y), new Vector2(120f, y), rule, 3f, true);
+            }
         }
 
         float wobble = Mathf.DegToRad(4f * Mathf.Sin(_clock * 2f + index * 1.7f)) * (1f - lift);
@@ -938,9 +1004,16 @@ public sealed class PartDrawShow
         Color light = Lights[rarity];
         Color dark = Darks[rarity];
         _face.DrawColoredPolygon(Moved(Plate(CardW + 14f, CardH + 14f, Chamfer + 5f), new Vector2(12f, 16f)), new Color(0f, 0f, 0f, 0.35f));
-        _face.DrawColoredPolygon(Plate(CardW + 14f, CardH + 14f, Chamfer + 5f), Ink);
-        _face.DrawColoredPolygon(Plate(CardW, CardH, Chamfer), light);
-        _face.DrawColoredPolygon(Plate(CardW - 18f, CardH - 18f, Chamfer - 7f), Paper);
+        if (_panel is { } panel)
+        {
+            _face.DrawTextureRect(panel, new Rect2(-CardW / 2f, -CardH / 2f, CardW, CardH), false);
+        }
+        else
+        {
+            _face.DrawColoredPolygon(Plate(CardW + 14f, CardH + 14f, Chamfer + 5f), Ink);
+            _face.DrawColoredPolygon(Plate(CardW, CardH, Chamfer), light);
+            _face.DrawColoredPolygon(Plate(CardW - 18f, CardH - 18f, Chamfer - 7f), Paper);
+        }
 
         // The name's bar.
         float top = -CardH / 2f + 26f;

@@ -12,23 +12,39 @@ namespace SuperAxebot.SuperAxebotCode.WeaponGet.View;
 public sealed record WeaponGetTexts(string Banner, string Name, string Description, string Skip);
 
 /// <summary>What the show is dressed in. All of it may be missing: the show then draws its own.</summary>
-/// <param name="Banner">The game's own ribbon (the one over its rewards).</param>
-/// <param name="Font">The game's bold font for the language.</param>
-/// <param name="HatchDoor">The belly grate's picture (images/moves/hatch_door.png).</param>
-public sealed record WeaponGetLook(Texture2D? Banner, Font? Font, Texture2D? HatchDoor);
-
-/// <summary>Somebody to try the weapon on.</summary>
-/// <param name="Node">Its picture, with its feet at its own origin, already at the size and facing it should
-/// have. The show puts it on its stage and moves it.</param>
-/// <param name="Height">How tall it stands on the screen, in pixels.</param>
-public sealed record WeaponGetVictim(Node2D Node, float Height);
+public sealed record WeaponGetLook(Font? Font, Texture2D? HatchDoor, Texture2D? Banner, Texture2D? Panel,
+    Texture2D? Forge, Texture2D? Portrait, Texture2D? BlockIcon, Texture2D? StrengthIcon, Texture2D? EnergyIcon,
+    Texture2D? CardEmblem, Texture2D? Shield, Texture2D? Weak, Texture2D? Slippery, Texture2D? Heal, Texture2D? Star)
+{
+    // Resolve the same art in the game's resources and the standalone preview. A missing picture is optional.
+    public static WeaponGetLook Load(string disc, Font? font, Func<string, Texture2D?> game, Func<string, Texture2D?> mod)
+    {
+        string boss = disc switch
+        {
+            "WaterfallGiant" => "waterfall_giant", "TheKin" => "the_kin", "CeremonialBeast" => "ceremonial_beast",
+            "LagavulinMatriarch" => "lagavulin_matriarch", "SoulFysh" => "soul_fysh", "EmperorCrab" => "kaiser_crab",
+            "KnowledgeDemon" => "knowledge_demon", "TheInsatiable" => "the_insatiable", _ => "vantom"
+        };
+        return new(font, mod("moves/hatch_door.png"), game("ui/reward_screen/reward_banner.png"),
+            game("ui/reward_screen/reward_panel.png"), mod("select/background.png"), game($"ui/run_history/{boss}_boss.png"),
+            disc == "EmperorCrab" ? game("ui/combat/block.png") : null,
+            disc is "CeremonialBeast" or "LagavulinMatriarch" ? game("powers/strength_power.png") : null,
+            disc == "KnowledgeDemon" ? mod("charui/big_energy.png") : null,
+            disc == "KnowledgeDemon" ? mod("charui/character_icon_axebot.png") : null,
+            disc is "SoulFysh" or "WaterfallGiant" ? game("vfx/vfx_block/vfx_block_02.png") : null,
+            disc == "Vantom" ? game("powers/weak_power.png") : null,
+            disc == "Vantom" ? game("powers/slippery_power.png") : null,
+            disc == "TheInsatiable" ? game("vfx/vfx_heal/cross_asset.png") : null,
+            disc == "CeremonialBeast" ? game("vfx/starry_impact/starry_impact_small_star.png") : null);
+    }
+}
 
 /// <summary>
 /// "무기 획득!": what plays when a boss is beaten and its disc goes into the furnace. Over a dark room, under
 /// the game's own ribbon, the Axebot drops in, big; the boss's disc comes spinning to it, the belly grate
 /// opens and takes it; the Axebot shudders, and the new power bursts through it: its glow changes colour and
-/// the weapon's name is written beside it with what it does. Then the view draws back, some enemies are
-/// pushed on, and the Axebot shows the weapon off on them: what they do then says what the disc does
+/// the weapon's name is written beside it with what it does. Then the view draws back and a training dummy
+/// comes on. Its response and the effects on the Axebot show what the disc does
 /// (<see cref="WeaponAct"/>). The stuff runs down over the whole screen and is gone, and the game is there
 /// again. A click skips to that.
 ///
@@ -54,12 +70,11 @@ public sealed class WeaponGetShow
     private const float PullAt = 6.15f; // the view draws back
     private const float PullFor = 0.7f;
     private const float EruptAt = 7.35f;
-    private const float SecondAfter = GreatEruption.DryTime + 0.1f; // a weapon that fires twice: the second
-    private const float HopFor = 0.3f; // the companion: from one enemy's head to the next
-    private const float FirstHop = 0.55f; // ...and in over the Axebot on to the first
-    private const float StompAfter = 0.95f; // ...which it lands on this long after the eruption starts
+    private const float HopFor = 0.47f; // the companion: springing away from its target
+    private const float FirstHop = 0.68f; // ...and in over the Axebot on to the first
+    private const float StompAfter = 1.17f; // ...which it lands on this long after the eruption starts
     private const float CardsAfter = 1.05f;
-    private const float CardFlies = 0.75f;
+    private const float CardFlies = 0.92f;
     private const float MoteAfter = 0.5f; // what was in an enemy leaves it this long after it is hit
     private const float MoteFlies = 0.5f;
 
@@ -75,7 +90,7 @@ public sealed class WeaponGetShow
     private const float FightSize = 0.2f;
     private static readonly Vector2 BigSpot = new(0.27f, 0.93f);
     private static readonly Vector2 FightSpot = new(0.2f, 0.8f);
-    private static readonly float[] VictimSpots = [0.57f, 0.71f, 0.85f];
+    private const float DummySpot = 0.71f;
 
     private static readonly Color Cream = new(1f, 0.965f, 0.886f);
     private static readonly Color Gold = new("efc851");
@@ -87,6 +102,8 @@ public sealed class WeaponGetShow
         render_mode unshaded;
 
         uniform sampler2D grain : repeat_enable, filter_linear;
+        uniform sampler2D forge : source_color, filter_linear, repeat_disable;
+        uniform bool has_forge = false;
         uniform float shown = 1.0;
         uniform float clock = 0.0;
         // The floor: how far down the screen it starts, and how much of it is to be seen.
@@ -110,6 +127,13 @@ public sealed class WeaponGetShow
             vec3 ground = mix(vec3(0.1, 0.092, 0.13), vec3(0.04, 0.038, 0.06), clamp((UV.y - floor_at) / (1.0 - floor_at), 0.0, 1.0));
             ground = mix(ground, ground * 1.5 + vec3(0.25, 0.23, 0.32), lit);
             room = mix(room, ground, under * floor_shown);
+            if (has_forge) {
+                // Keep the painted floor under the feet as the camera pulls back.
+                float y = UV.y < floor_at ? UV.y * 0.82 / floor_at
+                    : 0.82 + (UV.y - floor_at) * 0.18 / (1.0 - floor_at);
+                vec3 paint = texture(forge, vec2(mix(0.5, UV.x, 0.91 + lit * 0.09), y)).rgb;
+                room = room * 0.62 + paint * (0.72 + 0.18 * lit);
+            }
             room *= 1.0 - mix(0.55, 0.3, lit) * smoothstep(0.45, 0.95, length(UV - 0.5) * 1.25);
             COLOR = vec4(room, shown);
         }
@@ -152,6 +176,7 @@ public sealed class WeaponGetShow
         uniform vec4 sheen : source_color = vec4(1.0);
         // The sign on its label: which boss it came from.
         uniform int emblem = 0;
+        uniform bool portrait = false;
 
         float line(vec2 p, vec2 a, vec2 b) {
             vec2 pa = p - a;
@@ -217,7 +242,15 @@ public sealed class WeaponGetShow
             vec3 colour = mod(far * 14.0, 2.0) < 1.0 ? ink.rgb : body.rgb;
             colour = far > 0.86 && far < 0.94 ? sheen.rgb : colour;
             colour = far < 0.56 ? ink.rgb : colour;
-            colour = mix(colour, sheen.rgb, sign_of(p) * step(0.16, far));
+            if (portrait) {
+                // A lighter enamel centre for the boss portrait, with a narrow metal lip.
+                colour = mix(colour, mix(body.rgb, sheen.rgb, 0.54 - 0.19 * p.y), 1.0 - smoothstep(0.64, 0.67, far));
+                colour = mix(colour, sheen.rgb, 1.0 - smoothstep(0.012, 0.026, abs(far - 0.67)));
+                disc = smoothstep(1.0, 0.97, far);
+            } else {
+                colour = mix(colour, sheen.rgb, sign_of(p) * step(0.16, far));
+            }
+            colour += sheen.rgb * pow(abs(dot(normalize(p + 0.0001), vec2(0.6, 0.8))), 16.0) * 0.22 * step(0.68, far);
             COLOR = vec4(colour, disc);
         }
         """;
@@ -232,45 +265,61 @@ public sealed class WeaponGetShow
     private static readonly StringName Trail = "trail";
     private static readonly StringName ShapeName = "shape";
 
-    private sealed class Victim
+    // Use the dummy rig directly. Its game scene is a plain Node2D and cannot be cast to NCreatureVisuals.
+    internal sealed class Dummy
     {
-        public required Node2D Node;
-        public float Height;
-        public Vector2 Size;
-        public Color Tint;
-        public float Spot;
+        public const float Height = 412f;
+        public readonly Node2D Node = new() { Visible = false };
+        private readonly Node2D _sprite;
         public float HitAt = -1f;
-
-        /// <summary>How many of the eruptions have reached it.</summary>
-        public int Hits;
-
-        /// <summary>What the act gives it: a shield, a ring of signs, a twinkle where it left, what flies out
-        /// of it.</summary>
+        public float RecoverAt = -1f;
         public Node2D? Prop;
-        public Label[] Zs = [];
-        public bool Told;
+        public bool Stomped;
+
+        private Dummy(Node2D sprite)
+        {
+            _sprite = sprite;
+            sprite.Scale = Vector2.One * 0.34f;
+            sprite.Position = Vector2.Up * 29f;
+            Node.AddChild(sprite);
+            React(false);
+        }
+
+        public static Dummy? Create()
+        {
+            if (AxebotRig.CreateSprite("battleworn_dummy/battleworn_dummy", "battleworn_dummy_skel_data.tres") is not { } sprite)
+            {
+                return null;
+            }
+            if (sprite.Call("get_skeleton").AsGodotObject() is { } skeleton
+                && skeleton.Call("get_data").AsGodotObject()?.Call("find_skin", "v2").AsGodotObject() is { } skin)
+            {
+                skeleton.Call("set_skin", skin);
+                skeleton.Call("set_slots_to_setup_pose");
+            }
+            return new Dummy(sprite);
+        }
+
+        public void React(bool hurt)
+        {
+            _sprite.Call("get_animation_state").AsGodotObject()?.Call("set_animation", hurt ? "hurt" : "idle_loop", !hurt, 0);
+        }
     }
 
-    /// <summary>One eruption of the demonstration.</summary>
-    /// <param name="At">When it starts.</param>
-    /// <param name="Lead">How far into its build-up it starts (a second one starts part way in).</param>
-    /// <param name="Back">Swept from the last enemy to the first, not the first to the last.</param>
-    private readonly record struct Shot(float At, float Lead, bool Back);
-
-    private readonly WeaponGetTexts _texts;
     private readonly WeaponKit _kit;
     private readonly BrewLook _stuff;
     private readonly EruptionBrew[] _brews;
-    private readonly Shot[] _shots;
     private readonly PaintJob _paint;
     private readonly PaintJob _inkPaint = new();
     private readonly AxebotRig? _buddy;
     private readonly Node2D[] _cards = [];
-    private readonly Node2D? _plus;
+    private readonly Node2D? _targetBadge;
+    private readonly Sprite2D? _surgeShield;
+    private readonly Node2D? _benefitBadge;
     private float _healedAt = -1f;
     private readonly AxebotRig? _rig;
     private readonly AxebotMoves? _moves;
-    private readonly List<Victim> _victims = [];
+    private readonly Dummy? _dummy;
     private readonly RandomNumberGenerator _random = new();
     private readonly Action _onFrame;
 
@@ -284,7 +333,8 @@ public sealed class WeaponGetShow
     private readonly ColorRect _flash;
     private readonly Control _banner;
     private readonly Label _name;
-    private readonly ColorRect _rule;
+    private readonly Control _plaque = new() { MouseFilter = Control.MouseFilterEnum.Ignore, Visible = false };
+    private readonly TextureRect? _portrait;
     private readonly RichTextLabel _words;
     private readonly Label _skip;
     private readonly ColorRect _curtain;
@@ -321,25 +371,20 @@ public sealed class WeaponGetShow
     /// new one when it is shown off.</param>
     /// <param name="paint">The Axebot's paint.</param>
     /// <param name="head">The head it wears, if not its own.</param>
-    /// <param name="victims">Who it is shown off on: up to three.</param>
     public WeaponGetShow(WeaponGetTexts texts, WeaponGetLook look, WeaponKit kit, IReadOnlyList<EruptionBrew> owned,
-        PaintJob paint, Texture2D? head, IReadOnlyList<WeaponGetVictim> victims)
+        PaintJob paint, Texture2D? head, DollSkin? skin = null)
     {
-        _texts = texts;
         _kit = kit;
         _paint = paint;
         _stuff = BrewLook.Of(kit.Brew, FurnacePalette.From(kit.Colour));
         _brews = owned.Where(brew => brew != kit.Brew).Append(kit.Brew).ToArray();
-        _shots = kit.Act == WeaponAct.Twice
-            ? [new Shot(EruptAt, 0f, false), new Shot(EruptAt + SecondAfter, GreatEruption.AgainFrom, true)]
-            : [new Shot(EruptAt, 0f, false)];
-        _wipeAt = _shots[^1].At - _shots[^1].Lead + GreatEruption.Length + kit.Act switch
+        _wipeAt = EruptAt + GreatEruption.Length + kit.Act switch
         {
             WeaponAct.Buddy => 1.05f,
             WeaponAct.Sleep => 1.5f,
             WeaponAct.Pierce => 1f,
-            WeaponAct.Lore => 0.95f,
-            WeaponAct.Devour => 0.85f,
+            WeaponAct.Lore => 1.1f,
+            WeaponAct.Devour => 1.12f,
             WeaponAct.Wash or WeaponAct.Launch => 0.6f,
             _ => 0.75f
         };
@@ -357,19 +402,24 @@ public sealed class WeaponGetShow
         _backPaint = new ShaderMaterial { Shader = new Shader { Code = BackPaint } };
         _backPaint.SetShaderParameter("grain", art.Noise);
         _backPaint.SetShaderParameter("weapon", kit.Colour);
+        if (look.Forge != null)
+        {
+            _backPaint.SetShaderParameter("forge", look.Forge);
+            _backPaint.SetShaderParameter("has_forge", true);
+        }
         _back = Fill(new ColorRect { Material = _backPaint });
         Root.AddChild(_back);
         Root.AddChild(_stage);
 
-        foreach ((WeaponGetVictim victim, int i) in victims.Take(VictimSpots.Length).Select((victim, i) => (victim, i)))
+        _dummy = Dummy.Create();
+        if (_dummy != null)
         {
-            _victims.Add(new Victim
-            {
-                Node = victim.Node, Height = victim.Height, Size = victim.Node.Scale, Tint = victim.Node.Modulate,
-                Spot = VictimSpots[i]
-            });
-            victim.Node.Visible = false;
-            _stage.AddChild(victim.Node);
+            _stage.AddChild(_dummy.Node);
+        }
+        else
+        {
+            // Keep the reward and its description if a future game build moves the rig.
+            _wipeAt = PullAt;
         }
 
         _rig = AxebotRig.Create();
@@ -380,6 +430,7 @@ public sealed class WeaponGetShow
             _rig.SetPaint(paint);
             _rig.PrepareHead();
             _rig.SetHead(head);
+            _rig.SetSkin(skin);
             _moves = AxebotMoves.Attach(_rig.Node, look.HatchDoor, _rig.BodyPaint);
             _moves?.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, paint.Inner));
             if (_moves != null)
@@ -417,7 +468,7 @@ public sealed class WeaponGetShow
         };
         _stage.AddChild(_dust);
 
-        // What the act needs besides the enemies themselves.
+        // Extra props for each demonstration.
         Color pale = kit.DiscPale;
         Color dark = new(0.1f, 0.07f, 0.05f);
         switch (kit.Act)
@@ -429,56 +480,48 @@ public sealed class WeaponGetShow
                 {
                     _buddy.Node.Visible = false;
                     _buddy.SetPaint(paint);
+                    _buddy.SetSkin(skin);
                     _stage.AddChild(_buddy.Node);
                 }
 
                 break;
-            case WeaponAct.Launch:
-                // A twinkle where each one left.
-                foreach (Victim victim in _victims)
-                {
-                    victim.Prop = Flat(pale, new(0f, -60f), new(9f, -9f), new(60f, 0f), new(9f, 9f), new(0f, 60f), new(-9f, 9f), new(-60f, 0f), new(-9f, -9f));
-                }
-
+            case WeaponAct.Launch when _dummy != null:
+                _dummy.Prop = look.Star is { } star
+                    ? new Sprite2D
+                    {
+                        Texture = star, Material = new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add }
+                    }
+                    : Flat(pale, new(0f, -60f), new(9f, -9f), new(60f, 0f), new(9f, 9f), new(0f, 60f), new(-9f, 9f), new(-60f, 0f), new(-9f, -9f));
                 break;
-            case WeaponAct.Sleep:
-                foreach (Victim victim in _victims)
-                {
-                    victim.Zs = [Letter("Z", look.Font, pale, dark), Letter("Z", look.Font, pale, dark)];
-                }
-
+            case WeaponAct.Wash when look.Shield != null:
+                _surgeShield = new Sprite2D { Texture = look.Shield, Visible = false };
+                _stage.AddChild(_surgeShield);
                 break;
-            case WeaponAct.Pierce:
-                // A shield for each.
-                foreach (Victim victim in _victims)
+            case WeaponAct.Pierce when _dummy != null:
+                if (look.Shield is { } shieldArt)
+                {
+                    _dummy.Prop = new Node2D();
+                    _dummy.Prop.AddChild(new Sprite2D { Texture = shieldArt, Scale = Vector2.One * (164f / shieldArt.GetHeight()) });
+                }
+                else
                 {
                     Vector2[] rim = [new(-56f, -72f), new(56f, -72f), new(56f, 8f), new(0f, 82f), new(-56f, 8f)];
-                    Node2D shield = Flat(new Color(0.42f, 0.55f, 0.76f), rim);
-                    shield.AddChild(Rim(new Color(0.84f, 0.91f, 1f), 9f, rim));
-                    shield.AddChild(Flat(new Color(0.84f, 0.91f, 1f), new(-8f, -44f), new(8f, -44f), new(8f, 40f), new(0f, 50f), new(-8f, 40f)));
-                    victim.Prop = shield;
+                    _dummy.Prop = Flat(new Color(0.42f, 0.55f, 0.76f), rim);
+                    _dummy.Prop.AddChild(Rim(new Color(0.84f, 0.91f, 1f), 9f, rim));
                 }
-
                 break;
             case WeaponAct.Lore:
-                // A ring of signs round each, and two cards for the hand.
-                foreach (Victim victim in _victims)
-                {
-                    Node2D ring = new();
-                    ring.AddChild(Rim(pale, 0.11f, Enumerable.Range(0, 40).Select(i => Vector2.Right.Rotated(i * Mathf.Tau / 40f)).ToArray()));
-                    ring.AddChild(Rim(pale, 0.09f, Enumerable.Range(0, 3).Select(i => Vector2.Up.Rotated(i * Mathf.Tau / 3f) * 0.7f).ToArray()));
-                    for (int i = 0; i < 12; i++)
-                    {
-                        Vector2 out_ = Vector2.Right.Rotated(i * Mathf.Tau / 12f);
-                        ring.AddChild(new Line2D { Points = [out_ * 1.12f, out_ * (i % 3 == 0 ? 1.5f : 1.28f)], DefaultColor = pale, Width = 0.1f });
-                    }
-
-                    victim.Prop = ring;
-                }
-
+                // Two cards from the draw pile, then the energy refund.
                 _cards = new Node2D[2];
                 for (int i = 0; i < _cards.Length; i++)
                 {
+                    if (look.Panel is { } panel && look.CardEmblem is { } emblem)
+                    {
+                        _cards[i] = new Node2D();
+                        _cards[i].AddChild(new Sprite2D { Texture = panel, Scale = new Vector2(116f, 156f) / panel.GetSize() });
+                        _cards[i].AddChild(new Sprite2D { Texture = emblem, Scale = Vector2.One * (78f / emblem.GetWidth()) });
+                        continue;
+                    }
                     Vector2[] rim = [new(-48f, -66f), new(48f, -66f), new(48f, 66f), new(-48f, 66f)];
                     Node2D card = Flat(kit.DiscBody, rim);
                     card.AddChild(Rim(pale, 8f, rim));
@@ -488,31 +531,58 @@ public sealed class WeaponGetShow
                 }
 
                 break;
-            case WeaponAct.Devour:
-                // What was in each of them, and what it does for the Axebot.
-                foreach (Victim victim in _victims)
-                {
-                    Sprite2D mote = new() { Texture = art.Lump, Modulate = Healing };
-                    mote.AddChild(new Sprite2D { Texture = art.Lump, Modulate = new Color(0.86f, 1f, 0.8f), Scale = Vector2.One * 0.5f });
-                    victim.Prop = mote;
-                }
-
-                _plus = Flat(Healing, new(-10f, -32f), new(10f, -32f), new(10f, -10f), new(32f, -10f), new(32f, 10f), new(10f, 10f),
-                    new(10f, 32f), new(-10f, 32f), new(-10f, 10f), new(-32f, 10f), new(-32f, -10f), new(-10f, -10f));
-                _plus.Visible = false;
+            case WeaponAct.Devour when _dummy != null:
+                Sprite2D mote = new() { Texture = art.Soft, Modulate = Healing };
+                mote.AddChild(new Sprite2D { Texture = art.Lump, Modulate = new Color(0.86f, 1f, 0.8f), Scale = Vector2.One * 0.61f });
+                _dummy.Prop = mote;
                 break;
         }
 
-        foreach (Node node in _victims.Select(victim => (Node?)victim.Prop).Concat(_cards).Append(_plus).OfType<Node>())
+        // Time the start-of-combat effect separately from the on-hit effects.
+        _benefitBadge = kit.Act switch
         {
-            ((Node2D)node).Visible = false;
-            _stage.AddChild(node);
+            WeaponAct.Guard => Badge(look.BlockIcon, "6", Cream, true),
+            WeaponAct.Launch => Badge(look.StrengthIcon, "+1", Cream),
+            WeaponAct.Lore => Badge(look.EnergyIcon, "+1", Cream),
+            WeaponAct.Drench => Badge(look.Slippery, "1", Cream),
+            WeaponAct.Devour => Badge(look.Heal, "+4", Healing),
+            _ => null
+        };
+        _targetBadge = kit.Act switch
+        {
+            WeaponAct.Drench => Badge(look.Weak, "2", Cream),
+            WeaponAct.Sleep => Badge(look.StrengthIcon, "-2", new Color("ff9583")),
+            WeaponAct.Buddy => Badge(null, "6", new Color("ffbb77")),
+            _ => null
+        };
+
+        Node2D Badge(Texture2D? texture, string value, Color tint, bool centred = false)
+        {
+            Node2D badge = new() { Visible = false };
+            if (texture != null)
+            {
+                badge.AddChild(new Sprite2D
+                {
+                    Texture = texture, Scale = Vector2.One * (88f / Mathf.Max(texture.GetWidth(), texture.GetHeight()))
+                });
+            }
+
+            Label amount = Letter(value, look.Font, tint, dark);
+            amount.AddThemeFontSizeOverride("font_size", texture == null ? 58 : 40);
+            amount.AddThemeConstantOverride("outline_size", 8);
+            amount.Size = new Vector2(110f, 66f);
+            amount.Position = centred || texture == null ? new Vector2(-55f, -30f) : new Vector2(-22f, -4f);
+            amount.HorizontalAlignment = HorizontalAlignment.Center;
+            amount.VerticalAlignment = VerticalAlignment.Center;
+            badge.AddChild(amount);
+            _stage.AddChild(badge);
+            return badge;
         }
 
-        foreach (Label letter in _victims.SelectMany(victim => victim.Zs))
+        foreach (Node2D node in _cards.Append(_dummy?.Prop).OfType<Node2D>())
         {
-            letter.Visible = false;
-            _stage.AddChild(letter);
+            node.Visible = false;
+            _stage.AddChild(node);
         }
 
         // The disc: a glow behind it, and the record itself, turned edge-on and round again as it spins.
@@ -529,6 +599,12 @@ public sealed class WeaponGetShow
         _disc = new Sprite2D { Texture = art.Soft, Material = discPaint };
         _discNode.AddChild(_discGlow);
         _discNode.AddChild(_disc);
+        if (look.Portrait is { } portrait)
+        {
+            discPaint.SetShaderParameter("portrait", true);
+            // Only the rim spins. Hold the boss upright while the coin faces the player.
+            _discNode.AddChild(new Sprite2D { Texture = portrait, Name = "Boss" });
+        }
         _stage.AddChild(_discNode);
 
         _flash = Fill(new ColorRect { Color = Colors.Transparent });
@@ -558,11 +634,30 @@ public sealed class WeaponGetShow
         _banner.AddChild(title);
         Root.AddChild(_banner);
 
-        _name = new Label { Text = texts.Name, MouseFilter = Control.MouseFilterEnum.Ignore };
-        Style(_name, look.Font, Gold, new Color(0.1f, 0.07f, 0.05f));
-        Root.AddChild(_name);
-        _rule = new ColorRect { Color = Gold, MouseFilter = Control.MouseFilterEnum.Ignore };
-        Root.AddChild(_rule);
+        Root.AddChild(_plaque);
+        if (look.Panel != null)
+        {
+            _plaque.AddChild(Fill(new NinePatchRect
+            {
+                Texture = look.Panel, PatchMarginLeft = 104, PatchMarginRight = 104,
+                PatchMarginTop = 104, PatchMarginBottom = 104, AxisStretchVertical = NinePatchRect.AxisStretchMode.Tile
+            }));
+        }
+        if (look.Portrait != null)
+        {
+            _portrait = new TextureRect
+            {
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, Texture = look.Portrait,
+                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = Control.MouseFilterEnum.Ignore
+            };
+            _plaque.AddChild(_portrait);
+        }
+        _name = new Label
+        {
+            Text = texts.Name, MouseFilter = Control.MouseFilterEnum.Ignore, VerticalAlignment = VerticalAlignment.Center
+        };
+        Style(_name, look.Font, Gold, new Color("191722"));
+        _plaque.AddChild(_name);
         _words = new RichTextLabel
         {
             BbcodeEnabled = true, Text = texts.Description, FitContent = true, ScrollActive = false,
@@ -575,10 +670,11 @@ public sealed class WeaponGetShow
 
         _words.AddThemeColorOverride("default_color", Cream);
         _words.AddThemeColorOverride("font_outline_color", new Color(0.1f, 0.07f, 0.05f));
-        Root.AddChild(_words);
+        _words.AddThemeConstantOverride("line_separation", 5);
+        _plaque.AddChild(_words);
 
         _skip = new Label { Text = texts.Skip, MouseFilter = Control.MouseFilterEnum.Ignore, HorizontalAlignment = HorizontalAlignment.Right };
-        Style(_skip, look.Font, new Color(Cream, 0.5f), new Color(0.1f, 0.07f, 0.05f, 0.5f));
+        Style(_skip, look.Font, new Color(Cream, 0.78f), new Color(0.1f, 0.07f, 0.05f, 0.5f));
         Root.AddChild(_skip);
 
         _curtainPaint = new ShaderMaterial { Shader = new Shader { Code = CurtainPaint } };
@@ -667,31 +763,42 @@ public sealed class WeaponGetShow
         // The ribbon's face sits above the middle of its picture.
         title.OffsetBottom = -44f * k;
 
-        _name.AddThemeFontSizeOverride("font_size", Mathf.RoundToInt(104f * k));
-        _name.AddThemeConstantOverride("outline_size", Mathf.RoundToInt(22f * k));
-        _words.AddThemeFontSizeOverride("normal_font_size", Mathf.RoundToInt(38f * k));
-        _words.AddThemeConstantOverride("outline_size", Mathf.RoundToInt(10f * k));
-        _words.Size = new Vector2(0.4f * _screen.X, 10f);
+        // Measure translated titles before placing the description. The panel scales as one piece,
+        // keeping its painted corners and text margins in the same proportions on smaller windows.
+        float width = Mathf.Min(916f, 0.49f * _screen.X / k);
+        float inset = _portrait == null ? 88f : 202f;
+        float available = width - inset - 78f;
+        Font face = _name.GetThemeFont("font");
+        float titleWidth = face.GetStringSize(_name.Text, fontSize: 72).X;
+        int size = Mathf.FloorToInt(72f * Mathf.Min(1f, available / Mathf.Max(1f, titleWidth)));
+        _name.AddThemeFontSizeOverride("font_size", Mathf.Max(1, size));
+        _name.AddThemeConstantOverride("outline_size", 12);
+        _name.Position = new Vector2(inset, 68f);
+        _name.Size = new Vector2(available, 100f);
+        if (_portrait != null)
+        {
+            _portrait.Position = new Vector2(82f, 68f);
+            _portrait.Size = new Vector2(100f, 100f);
+        }
+        _words.AddThemeFontSizeOverride("normal_font_size", 36);
+        _words.AddThemeConstantOverride("outline_size", 7);
+        _words.Size = new Vector2(width - 176f, 10f);
+        _plaque.Size = new Vector2(width, 260f + Mathf.Max(90f, _words.GetContentHeight()));
+        _plaque.Scale = Vector2.One * k;
         _skip.AddThemeFontSizeOverride("font_size", Mathf.RoundToInt(24f * k));
         _skip.AddThemeConstantOverride("outline_size", Mathf.RoundToInt(6f * k));
         _skip.Size = new Vector2(600f * k, 40f * k);
         _skip.Position = _screen - new Vector2(640f, 70f) * k;
 
         _disc.Scale = Vector2.One * (190f * k / _disc.Texture.GetSize().X);
+        if (_discNode.GetNodeOrNull<Sprite2D>("Boss") is { } boss)
+        {
+            boss.Scale = Vector2.One * (106f * k / boss.Texture.GetSize().X);
+        }
         _discGlow.Scale = Vector2.One * (520f * k / _discGlow.Texture.GetSize().X);
         _dust.Scale = Vector2.One * k;
         _curtainPaint.SetShaderParameter(ShapeName, _screen.X / _screen.Y);
         _discFrom = new Vector2(_screen.X * 1.06f, _screen.Y * 0.16f);
-        foreach (Label letter in _victims.SelectMany(victim => victim.Zs))
-        {
-            letter.AddThemeFontSizeOverride("font_size", Mathf.RoundToInt(58f * k));
-            letter.AddThemeConstantOverride("outline_size", Mathf.RoundToInt(12f * k));
-        }
-
-        foreach (Victim victim in _victims)
-        {
-            victim.Node.Position = new Vector2(_screen.X * 1.3f, _screen.Y * FightSpot.Y);
-        }
     }
 
     private void Frame()
@@ -762,7 +869,7 @@ public sealed class WeaponGetShow
         Hero(t, pull);
         Disc(t);
         Words(t);
-        Victims(t, pull);
+        Target(t);
         Extras(t);
 
         // The power coming through lights the whole room for a moment, in the weapon's colour.
@@ -818,43 +925,19 @@ public sealed class WeaponGetShow
         float healed = _healedAt < 0f ? 0f : Mathf.Exp(-(t - _healedAt) * 8f);
         _rig.Node.Modulate = Colors.White.Lerp(new Color(0.7f, 1.4f, 0.68f), 0.6f * healed);
 
-        for (int i = 0; i < _shots.Length; i++)
+        if (Crossed(EruptAt) && _moves != null && _dummy != null)
         {
-            Shot shot = _shots[i];
-            if (!Crossed(shot.At) || _moves == null)
-            {
-                continue;
-            }
-
-            if (_victims.Count == 0)
-            {
-                _moves.PlayGreatEruption(null, _brews, again: i > 0);
-            }
-            else if (_kit.Act == WeaponAct.Pierce)
-            {
-                // Straight through all of them and off the screen.
-                // (The stream leaves level and comes down: aimed under the floor out there, it is at their
-                // middles, and their shields', where they stand.)
-                _moves.PlayGreatEruption(Root.GetGlobalTransform() * new Vector2(1.25f * _screen.X, Stands(_victims[0], 0f).Y + 110f * _k), _brews);
-            }
-            else
-            {
-                // At their middles (their feet, to wash them away), and along the line of them.
-                float up = _kit.Act == WeaponAct.Wash ? 0.32f : 0.5f;
-                Victim first = shot.Back ? _victims[^1] : _victims[0];
-                Victim last = shot.Back ? _victims[0] : _victims[^1];
-                Transform2D onScreen = Root.GetGlobalTransform();
-                _moves.PlayGreatEruption(onScreen * Stands(first, up), _brews, _victims.Count > 1 ? onScreen * Stands(last, up) : null,
-                    again: i > 0);
-            }
-
+            // Aim past the dummy only for the piercing beam. All other attacks stop at the target.
+            Vector2 aim = _kit.Act == WeaponAct.Pierce
+                ? new Vector2(1.25f * _screen.X, FightSpot.Y * _screen.Y + 108f * _k)
+                : Stands(_kit.Act == WeaponAct.Wash ? 0.32f : 0.55f);
+            _moves.PlayGreatEruption(Root.GetGlobalTransform() * aim, _brews);
             Tell("erupt");
         }
     }
 
-    /// <summary>Where an enemy stands for the demonstration: a point this far up it (0 its feet, 1 its head).</summary>
-    private Vector2 Stands(Victim victim, float up) =>
-        new(victim.Spot * _screen.X, _screen.Y * FightSpot.Y - up * victim.Height);
+    private Vector2 Stands(float up) =>
+        new(DummySpot * _screen.X, _screen.Y * FightSpot.Y - up * Dummy.Height * _k);
 
     private void Disc(float t)
     {
@@ -901,255 +984,204 @@ public sealed class WeaponGetShow
         float k = _k;
         float away = 1f - Mathf.Clamp((t - PullAt) / 0.3f, 0f, 1f);
         float written = Mathf.Clamp((t - NameAt) / 0.22f, 0f, 1f);
-        Vector2 at = new(_screen.X * 0.5f, _screen.Y * 0.37f);
-        _name.Visible = t >= NameAt && away > 0f;
-        _name.Position = at + new Vector2(70f * k * (1f - MoveCurve.Shape(written, Ease.Out)), 0f);
-        _name.Modulate = new Color(1f, 1f, 1f, written * away);
+        _plaque.Visible = t >= NameAt && away > 0f;
+        if (!_plaque.Visible)
+        {
+            return;
+        }
         if (Crossed(NameAt))
         {
             Tell("name");
         }
 
-        // Ruled under, from the left.
-        float ruled = MoveCurve.Shape(Mathf.Clamp((t - NameAt - 0.12f) / 0.3f, 0f, 1f), Ease.Out);
-        float tall = _name.GetMinimumSize().Y;
-        _rule.Visible = _name.Visible;
-        _rule.Position = at + new Vector2(0f, tall + 2f * k);
-        _rule.Size = new Vector2(Mathf.Max(_name.GetMinimumSize().X + 40f * k, 0.36f * _screen.X) * ruled, 6f * k);
-        _rule.Modulate = new Color(1f, 1f, 1f, away);
-
-        float told = Mathf.Clamp((t - NameAt - 0.45f) / 0.3f, 0f, 1f);
-        _words.Visible = told > 0f && away > 0f;
-        _words.Position = at + new Vector2(4f * k, tall + 30f * k + 14f * k * (1f - told));
-        _words.Modulate = new Color(1f, 1f, 1f, told * away);
+        float enter = MoveCurve.Shape(written, Ease.Out);
+        _plaque.Position = new Vector2(_screen.X * 0.73f, _screen.Y * 0.51f)
+            - _plaque.Size * k * 0.5f + new Vector2(46f * (1f - enter), -18f * (1f - away)) * k;
+        _plaque.Modulate = new Color(1f, 1f, 1f, written * away);
+        float told = MoveCurve.Shape(Mathf.Clamp((t - NameAt - 0.12f) / 0.24f, 0f, 1f), Ease.Out);
+        _words.Position = new Vector2(88f, 182f + 12f * (1f - told));
+        _words.Modulate = new Color(1f, 1f, 1f, told);
     }
 
-    private void Victims(float t, float pull)
+    private void Target(float t)
     {
+        if (_dummy is not { } victim)
+        {
+            return;
+        }
+
         float k = _k;
-        float ground = _screen.Y * FightSpot.Y;
-        if (Crossed(PullAt + 0.15f) && _victims.Count > 0)
+        float height = Dummy.Height * k;
+        if (Crossed(PullAt + 0.15f))
         {
             Tell("enemies");
         }
 
-        // Where each eruption is pointed now, as the move itself sweeps it: who it has reached is hit.
-        for (int s = 0; s < _shots.Length && _victims.Count > 0; s++)
+        float hit = _kit.Act == WeaponAct.Pierce ? 0.49f : GreatEruption.HitTime;
+        if (Crossed(EruptAt + hit))
         {
-            Shot shot = _shots[s];
-            float gush = t - shot.At + shot.Lead;
-            float reached;
-            bool there;
-            if (_kit.Act == WeaponAct.Pierce)
-            {
-                // It does not stop at anyone: its front runs the length of the screen.
-                there = gush >= 0.43f;
-                reached = Mathf.Lerp(FightSpot.X, 1.25f, Mathf.Clamp((gush - 0.43f) / 0.13f, 0f, 1f));
-            }
-            else
-            {
-                there = gush >= GreatEruption.HitTime;
-                float swept = MoveCurve.Shape(
-                    Mathf.Clamp((gush - GreatEruption.HitTime) / (0.9f - GreatEruption.HitTime), 0f, 1f), Ease.InOut);
-                reached = Mathf.Lerp(_victims[shot.Back ? ^1 : 0].Spot, _victims[shot.Back ? 0 : ^1].Spot, swept);
-            }
+            victim.HitAt = t;
+            victim.React(true);
+            victim.RecoverAt = t + 0.38f;
+            _shake = Mathf.Max(_shake, _kit.Act == WeaponAct.Launch ? 17f : 9f);
+        }
 
-            foreach (Victim victim in _victims)
+        if (victim.RecoverAt >= 0f && t >= victim.RecoverAt)
+        {
+            victim.React(false);
+            victim.RecoverAt = -1f;
+        }
+
+        // Roll in from the right and rock to a stop.
+        float since = t - (PullAt + 0.15f);
+        float come = MoveCurve.Shape(Mathf.Clamp(since / 0.5f, 0f, 1f), Ease.Out);
+        bool seen = since >= 0f;
+        Vector2 stands = Stands(0f);
+        Vector2 at = new(Mathf.Lerp(_screen.X + 0.3f * _screen.Y, stands.X, come), stands.Y);
+        float tip = since is >= 0.5f and < 1.1f ? -5f * Mathf.Exp(-(since - 0.5f) * 7f) * Mathf.Cos((since - 0.5f) * 22f) : since < 0.5f && since >= 0f ? 5f * come : 0f;
+        Vector2 size = Vector2.One * k;
+        Color tint = Colors.White;
+        Vector2 middle = stands + new Vector2(0f, -0.5f * height);
+
+        if (victim.HitAt >= 0f)
+        {
+            // A flash of the brew colour and a short recoil over the Spine hurt clip.
+            float wet = t - victim.HitAt;
+            float sent = Mathf.Exp(-wet * 5f);
+            Vector2 rattle = new Vector2(_random.RandfRange(-1f, 1f), _random.RandfRange(-1f, 1f)) * 7f * k * Mathf.Max(0f, 1f - wet / 0.30f);
+            // (Ink blackens; anything else lights it up in its own colour.)
+            Color lit = _stuff.Body * (1.55f / Mathf.Max(0.2f, Mathf.Max(_stuff.Body.R, Mathf.Max(_stuff.Body.G, _stuff.Body.B))));
+            Color struck = _kit.Act == WeaponAct.Drench ? Drenched : lit;
+            tint = Colors.White.Lerp(new Color(struck, Colors.White.A), 0.8f * Mathf.Exp(-wet * 4.5f));
+            at += new Vector2(40f * k * sent, 0f) + rattle;
+            tip += 9f * sent;
+
+            switch (_kit.Act)
             {
-                bool on = shot.Back ? reached <= victim.Spot + 0.03f : reached >= victim.Spot - 0.03f;
-                if (victim.Hits == s && there && gush < 1.1f && on)
+                case WeaponAct.Drench:
                 {
-                    victim.Hits = s + 1;
-                    victim.HitAt = t;
-                    _shake = Mathf.Max(_shake, _kit.Act == WeaponAct.Launch ? 17f : 9f);
+                    // Weakened: it sags, and stays sagged.
+                    float sag = MoveCurve.Shape(Mathf.Clamp((wet - 0.35f) / 0.5f, 0f, 1f), Ease.InOut);
+                    tip += -7f * sag + 1.5f * sag * Mathf.Sin(t * 3.1f);
+                    size *= new Vector2(1f + 0.05f * sag, 1f - 0.09f * sag);
+                    break;
+                }
+                case WeaponAct.Wash:
+                    // Off its feet and away on the flood, turning over as it goes.
+                    at += new Vector2((wet * wet * 2600f + wet * 420f) * k, -Mathf.Abs(Mathf.Sin(wet * 8f)) * 30f * k * Mathf.Min(1f, wet * 3f));
+                    tip += 170f * wet;
+                    break;
+                case WeaponAct.Buddy:
+                {
+                    // Landed on from above: flat for a moment, then never quite as tall again.
+                    float stomped = t - (EruptAt + StompAfter);
+                    if (stomped >= 0f)
+                    {
+                        float flat = Mathf.Exp(-stomped * 6f) * Mathf.Cos(stomped * 17f);
+                        size *= new Vector2(1.07f + 0.3f * flat, 0.85f - 0.42f * flat);
+                        if (!victim.Stomped)
+                        {
+                            victim.Stomped = true;
+                            _shake = Mathf.Max(_shake, 13f);
+                            victim.React(true);
+                            victim.RecoverAt = t + 0.36f;
+                            Tell("stomp");
+                        }
+                    }
+
+                    break;
+                }
+                case WeaponAct.Launch:
+                {
+                    // Into the sky, spinning, smaller and smaller; and a twinkle where it went.
+                    at += new Vector2(560f, -2700f) * k * wet;
+                    tip += 900f * wet;
+                    size *= 1f / (1f + 2.4f * wet);
+                    seen = wet < 0.5f;
+                    float twinkle = (wet - 0.5f) / 0.28f;
+                    if (victim.Prop is { } star)
+                    {
+                        star.Visible = twinkle is >= 0f and < 1f;
+                        star.Position = new Vector2(stands.X + 300f * k, 0.09f * _screen.Y);
+                        star.Scale = Vector2.One * k * 1.1f * Mathf.Sin(Mathf.Clamp(twinkle, 0f, 1f) * Mathf.Pi);
+                        star.Rotation = twinkle * 0.8f;
+                    }
+
+                    break;
+                }
+                case WeaponAct.Sleep:
+                {
+                    // The strength goes out of it: smaller, and it nods off where it stands.
+                    float sag = MoveCurve.Shape(Mathf.Clamp((wet - 0.3f) / 0.7f, 0f, 1f), Ease.InOut);
+                    size *= Mathf.Lerp(1f, 0.8f, sag) * new Vector2(1f + 0.04f * sag, 1f - 0.07f * sag);
+                    tip += -13f * sag + 2.4f * sag * Mathf.Sin(t * 2.2f);
+                    break;
+                }
+                case WeaponAct.Pierce:
+                {
+                    // Thrown back from behind its shield, and over on to its back.
+                    float thrown = 1f - Mathf.Exp(-wet * 6f);
+                    float over = MoveCurve.Shape(Mathf.Clamp((wet - 0.25f) / 0.4f, 0f, 1f), Ease.In);
+                    at += new Vector2(46f * k * thrown + 22f * k * over, -24f * k * over);
+                    tip += 12f * thrown + 74f * over;
+                    // Shaken to its soul: it flickers.
+                    tint = new Color(tint, Colors.White.A * (wet < 0.4f ? 0.55f + 0.45f * Mathf.Abs(Mathf.Sin(wet * 48f)) : 1f));
+                    break;
+                }
+                case WeaponAct.Guard:
+                {
+                    // One stronger impact; the accompanying Block appears on the Axebot.
+                    float down = MoveCurve.Shape(Mathf.Clamp(wet / 0.34f, 0f, 1f), Ease.Out);
+                    tip += 32f * down;
+                    at += new Vector2(65f * k * down, 0f);
+                    break;
+                }
+                case WeaponAct.Devour:
+                {
+                    // Swallowed whole; and what was in it flies to the Axebot.
+                    float gulp = MoveCurve.Shape(Mathf.Clamp((wet - 0.26f) / 0.26f, 0f, 1f), Ease.In);
+                    size *= new Vector2((1f - gulp) * (1f + 0.5f * Mathf.Sin(gulp * Mathf.Pi)), 1f - gulp);
+                    tip += 50f * gulp;
+                    at = at.Lerp(middle, gulp);
+                    seen = gulp < 1f;
+                    float flown = (wet - MoteAfter) / MoteFlies;
+                    if (victim.Prop is Sprite2D mote)
+                    {
+                        Vector2 chest = FightSpot * _screen + new Vector2(0f, -0.45f * RigTall * FightSize * k);
+                        float gone = MoveCurve.Shape(Mathf.Clamp(flown, 0f, 1f), Ease.InOut);
+                        mote.Visible = flown is >= 0f and < 1f;
+                        mote.Position = middle.Lerp(chest, gone) + new Vector2(0f, -0.2f * _screen.Y * Mathf.Sin(gone * Mathf.Pi));
+                        mote.Scale = Vector2.One * (92f * k / mote.Texture.GetSize().X) * (1f + 0.2f * Mathf.Sin(t * 30f));
+                        mote.Rotation = t * 9f;
+                    }
+
+                    if (flown >= 1f && _healedAt < 0f)
+                    {
+                        _healedAt = t;
+                        Tell("heal");
+                    }
+
+                    break;
                 }
             }
         }
 
-        for (int i = 0; i < _victims.Count; i++)
+        if (_kit.Act == WeaponAct.Pierce && victim.Prop is { } shield)
         {
-            Victim victim = _victims[i];
-            // Pushed on from the side, one after another, and rocking to a stop.
-            float since = t - (PullAt + 0.15f + i * 0.13f);
-            float come = MoveCurve.Shape(Mathf.Clamp(since / 0.5f, 0f, 1f), Ease.Out);
-            bool seen = since >= 0f;
-            Vector2 stands = new(victim.Spot * _screen.X, ground + (i % 2) * 16f * k);
-            Vector2 at = new(Mathf.Lerp(_screen.X + 0.3f * _screen.Y, stands.X, come), stands.Y);
-            float tip = since is >= 0.5f and < 1.1f ? -5f * Mathf.Exp(-(since - 0.5f) * 7f) * Mathf.Cos((since - 0.5f) * 22f) : since < 0.5f && since >= 0f ? 5f * come : 0f;
-            Vector2 size = victim.Size;
-            Color tint = victim.Tint;
-            Vector2 head = stands + new Vector2(0f, -victim.Height);
-            Vector2 middle = stands + new Vector2(0f, -0.5f * victim.Height);
-
-            if (victim.HitAt >= 0f)
-            {
-                // Every one of them is struck first: the colour of the stuff for a moment, driven back on
-                // its heels, rattled. Nothing stays on it.
-                float wet = t - victim.HitAt;
-                float sent = Mathf.Exp(-wet * 5f);
-                Vector2 rattle = new Vector2(_random.RandfRange(-1f, 1f), _random.RandfRange(-1f, 1f)) * 7f * k * Mathf.Max(0f, 1f - wet / 0.45f);
-                // (Ink blackens; anything else lights it up in its own colour.)
-                Color lit = _stuff.Body * (1.55f / Mathf.Max(0.2f, Mathf.Max(_stuff.Body.R, Mathf.Max(_stuff.Body.G, _stuff.Body.B))));
-                Color struck = _kit.Act == WeaponAct.Drench ? Drenched : lit;
-                tint = victim.Tint.Lerp(new Color(struck, victim.Tint.A), 0.8f * Mathf.Exp(-wet * 4.5f));
-                at += new Vector2(40f * k * sent, 0f) + rattle;
-                tip += 9f * sent;
-
-                switch (_kit.Act)
-                {
-                    case WeaponAct.Drench:
-                    {
-                        // Weakened: it sags, and stays sagged.
-                        float sag = MoveCurve.Shape(Mathf.Clamp((wet - 0.35f) / 0.5f, 0f, 1f), Ease.InOut);
-                        tip += -7f * sag + 1.5f * sag * Mathf.Sin(t * 3.1f + i);
-                        size *= new Vector2(1f + 0.05f * sag, 1f - 0.09f * sag);
-                        break;
-                    }
-                    case WeaponAct.Wash:
-                        // Off its feet and away on the flood, turning over as it goes.
-                        at += new Vector2((wet * wet * 2600f + wet * 420f) * k, -Mathf.Abs(Mathf.Sin(wet * 8f + i)) * 30f * k * Mathf.Min(1f, wet * 3f));
-                        tip += 170f * wet;
-                        break;
-                    case WeaponAct.Buddy:
-                    {
-                        // Landed on from above: flat for a moment, then never quite as tall again.
-                        float stomped = t - (EruptAt + StompAfter + i * HopFor);
-                        if (stomped >= 0f)
-                        {
-                            float flat = Mathf.Exp(-stomped * 6f) * Mathf.Cos(stomped * 17f);
-                            size *= new Vector2(1.07f + 0.3f * flat, 0.85f - 0.42f * flat);
-                            if (!victim.Told)
-                            {
-                                victim.Told = true;
-                                _shake = Mathf.Max(_shake, 13f);
-                                Tell("stomp");
-                            }
-                        }
-
-                        break;
-                    }
-                    case WeaponAct.Launch:
-                    {
-                        // Into the sky, spinning, smaller and smaller; and a twinkle where it went.
-                        at += new Vector2(560f, -2700f) * k * wet;
-                        tip += 900f * wet;
-                        size *= 1f / (1f + 2.4f * wet);
-                        seen = wet < 0.5f;
-                        float twinkle = (wet - 0.5f) / 0.28f;
-                        if (victim.Prop is { } star)
-                        {
-                            star.Visible = twinkle is >= 0f and < 1f;
-                            star.Position = new Vector2(stands.X + 300f * k, 0.09f * _screen.Y + i * 22f * k);
-                            star.Scale = Vector2.One * k * 1.1f * Mathf.Sin(Mathf.Clamp(twinkle, 0f, 1f) * Mathf.Pi);
-                            star.Rotation = twinkle * 0.8f;
-                        }
-
-                        break;
-                    }
-                    case WeaponAct.Sleep:
-                    {
-                        // The strength goes out of it: smaller, and it nods off where it stands.
-                        float sag = MoveCurve.Shape(Mathf.Clamp((wet - 0.3f) / 0.7f, 0f, 1f), Ease.InOut);
-                        size *= Mathf.Lerp(1f, 0.8f, sag) * new Vector2(1f + 0.04f * sag, 1f - 0.07f * sag);
-                        tip += -13f * sag + 2.4f * sag * Mathf.Sin(t * 2.2f + i);
-                        for (int z = 0; z < victim.Zs.Length; z++)
-                        {
-                            Label letter = victim.Zs[z];
-                            float asleep = wet - 1f - z * 0.5f;
-                            float risen = asleep < 0f ? 0f : asleep / 1f % 1f;
-                            letter.Visible = asleep >= 0f;
-                            letter.Scale = Vector2.One * (0.55f + 0.75f * risen);
-                            letter.Position = stands + new Vector2(-0.2f * victim.Height, -0.8f * victim.Height * 0.8f)
-                                              + new Vector2(-(30f + 70f * risen) * k + Mathf.Sin(risen * 7f) * 9f * k, -(30f + 150f * risen) * k);
-                            letter.Modulate = new Color(1f, 1f, 1f, Mathf.Sin(risen * Mathf.Pi));
-                        }
-
-                        break;
-                    }
-                    case WeaponAct.Pierce:
-                    {
-                        // Thrown back from behind its shield, and over on to its back.
-                        float thrown = 1f - Mathf.Exp(-wet * 6f);
-                        float over = MoveCurve.Shape(Mathf.Clamp((wet - 0.25f) / 0.4f, 0f, 1f), Ease.In);
-                        at += new Vector2(80f * k * thrown + 50f * k * over, 0f);
-                        tip += 12f * thrown + 74f * over;
-                        // Shaken to its soul: it flickers.
-                        tint = new Color(tint, victim.Tint.A * (wet < 0.4f ? 0.55f + 0.45f * Mathf.Abs(Mathf.Sin(wet * 48f)) : 1f));
-                        break;
-                    }
-                    case WeaponAct.Twice:
-                        if (victim.Hits > 1)
-                        {
-                            // The second time it goes down and stays down.
-                            float down = MoveCurve.Shape(Mathf.Clamp(wet / 0.3f, 0f, 1f), Ease.Out);
-                            float bounce = wet > 0.3f ? Mathf.Exp(-(wet - 0.3f) * 9f) * Mathf.Sin((wet - 0.3f) * 21f) : 0f;
-                            tip += 84f * down - 9f * bounce;
-                            at += new Vector2(90f * k * down, 0f);
-                        }
-
-                        break;
-                    case WeaponAct.Lore:
-                        if (victim.Prop is { } ring)
-                        {
-                            // Read like a book: a ring of signs turns round it, and is gone.
-                            float drawn = MoveCurve.Shape(Mathf.Clamp(wet / 0.2f, 0f, 1f), Ease.Back);
-                            float closing = Mathf.Clamp((wet - 0.75f) / 0.25f, 0f, 1f);
-                            ring.Visible = closing < 1f;
-                            ring.Position = head + new Vector2(0f, -0.12f * victim.Height);
-                            ring.Scale = Vector2.One * 0.27f * victim.Height * drawn * (1f - closing);
-                            ring.Rotation = wet * 1.7f + i;
-                        }
-
-                        break;
-                    case WeaponAct.Devour:
-                    {
-                        // Swallowed whole; and what was in it flies to the Axebot.
-                        float gulp = MoveCurve.Shape(Mathf.Clamp((wet - 0.26f) / 0.26f, 0f, 1f), Ease.In);
-                        size *= new Vector2((1f - gulp) * (1f + 0.5f * Mathf.Sin(gulp * Mathf.Pi)), 1f - gulp);
-                        tip += 50f * gulp;
-                        at = at.Lerp(middle, gulp);
-                        seen = gulp < 1f;
-                        float flown = (wet - MoteAfter) / MoteFlies;
-                        if (victim.Prop is Sprite2D mote)
-                        {
-                            Vector2 chest = FightSpot * _screen + new Vector2(0f, -0.45f * RigTall * FightSize * k);
-                            float gone = MoveCurve.Shape(Mathf.Clamp(flown, 0f, 1f), Ease.InOut);
-                            mote.Visible = flown is >= 0f and < 1f;
-                            mote.Position = middle.Lerp(chest, gone) + new Vector2(0f, -0.2f * _screen.Y * Mathf.Sin(gone * Mathf.Pi));
-                            mote.Scale = Vector2.One * (92f * k / mote.Texture.GetSize().X) * (1f + 0.2f * Mathf.Sin(t * 30f));
-                            mote.Rotation = t * 9f;
-                        }
-
-                        if (flown >= 1f && !victim.Told)
-                        {
-                            victim.Told = true;
-                            _healedAt = t;
-                            Tell("heal");
-                        }
-
-                        break;
-                    }
-                }
-            }
-
-            if (_kit.Act == WeaponAct.Pierce && victim.Prop is { } shield)
-            {
-                // Each puts its shield up as the furnace builds, and the shield is still there, whole, when
-                // its owner is not behind it any more; then it falls.
-                float raised = t - (EruptAt + 0.05f + i * 0.07f);
-                float dropped = victim.HitAt < 0f ? 0f : Mathf.Max(0f, t - victim.HitAt - 0.85f);
-                shield.Visible = raised >= 0f && dropped < 0.6f;
-                shield.Position = stands + new Vector2(-0.3f * victim.Height - 46f * k, -0.5f * victim.Height + 1900f * k * dropped * dropped);
-                shield.Scale = Vector2.One * k * 1.25f * MoveCurve.Shape(Mathf.Clamp(raised / 0.18f, 0f, 1f), Ease.Back);
-                shield.RotationDegrees = -60f * dropped;
-            }
-
-            victim.Node.Visible = seen;
-            victim.Node.Position = at;
-            victim.Node.RotationDegrees = tip;
-            victim.Node.Scale = size;
-            victim.Node.Modulate = tint;
+            // The beam knocks the dummy back but leaves the shield intact.
+            float raised = t - (EruptAt - 0.36f);
+            float dropped = victim.HitAt < 0f ? 0f : Mathf.Max(0f, t - victim.HitAt - 0.85f);
+            shield.Visible = raised >= 0f && dropped < 0.6f;
+            shield.Position = stands + new Vector2(-0.3f * height - 46f * k, -0.72f * height + 1900f * k * dropped * dropped);
+            shield.Scale = Vector2.One * k * 1.25f * MoveCurve.Shape(Mathf.Clamp(raised / 0.18f, 0f, 1f), Ease.Back);
+            shield.RotationDegrees = -60f * dropped;
         }
+
+        victim.Node.Visible = seen;
+        victim.Node.Position = at;
+        victim.Node.RotationDegrees = tip;
+        victim.Node.Scale = size;
+        victim.Node.Modulate = tint;
     }
 
     /// <summary>What an act has besides the enemies: the companion, the cards, the sign of healing.</summary>
@@ -1157,24 +1189,21 @@ public sealed class WeaponGetShow
     {
         float k = _k;
         float ground = _screen.Y * FightSpot.Y;
-        if (_buddy != null)
+        if (_buddy != null && _dummy != null)
         {
-            // It comes in over the Axebot's head, turning over in the air, and goes from one enemy's head to
-            // the next, and off.
-            List<Vector2> stops = [new Vector2(-0.07f * _screen.X, ground - 0.1f * _screen.Y)];
-            stops.AddRange(_victims.Select(victim => new Vector2(victim.Spot * _screen.X, ground - 0.86f * victim.Height)));
-            stops.Add(new Vector2(1.1f * _screen.X, ground - 0.3f * _screen.Y));
-            float landsFirst = EruptAt + StompAfter;
-            float into = t - (landsFirst - FirstHop);
-            int hop = into < FirstHop ? 0 : 1 + Mathf.FloorToInt((t - landsFirst) / HopFor);
-            _buddy.Node.Visible = into >= 0f && hop < stops.Count - 1;
+            float landed = t - (EruptAt + StompAfter);
+            bool incoming = landed < 0f;
+            _buddy.Node.Visible = landed >= -FirstHop && landed < HopFor;
             if (_buddy.Node.Visible)
             {
-                float through = hop == 0 ? into / FirstHop : (t - landsFirst) / HopFor % 1f;
+                Vector2 contact = Stands(0.94f);
+                Vector2 from = incoming ? new Vector2(-0.07f * _screen.X, ground - 0.1f * _screen.Y) : contact;
+                Vector2 to = incoming ? contact : new Vector2(1.1f * _screen.X, ground - 0.3f * _screen.Y);
+                float through = incoming ? 1f + landed / FirstHop : landed / HopFor;
                 float tall = RigTall * FightSize * 0.5f * k;
                 float size = FightSize * 0.5f * k;
-                Vector2 feet = stops[hop].Lerp(stops[hop + 1], through)
-                               + new Vector2(0f, -(hop == 0 ? 0.36f : 0.17f) * _screen.Y * Mathf.Sin(through * Mathf.Pi));
+                Vector2 feet = from.Lerp(to, through)
+                               + new Vector2(0f, -(incoming ? 0.35f : 0.17f) * _screen.Y * Mathf.Sin(through * Mathf.Pi));
                 float turned = through * Mathf.Tau;
                 // Turned about its middle, not its feet.
                 _buddy.Node.Position = feet + new Vector2(0f, -0.5f * tall) + new Vector2(0f, 0.5f * tall).Rotated(turned);
@@ -1183,21 +1212,20 @@ public sealed class WeaponGetShow
             }
         }
 
-        for (int i = 0; i < _cards.Length && _victims.Count > 0; i++)
+        for (int i = 0; i < _cards.Length && _dummy != null; i++)
         {
-            // Out of an enemy and down into the hand, off the bottom of the screen, turning as it comes.
+            // The draw pile is on the lower left. Deal into two distinct hand positions.
             Node2D card = _cards[i];
-            float leaves = EruptAt + CardsAfter + i * 0.17f;
+            float leaves = EruptAt + CardsAfter + i * 0.21f;
             float flown = (t - leaves) / CardFlies;
-            Victim from = i == 0 ? _victims[0] : _victims[^1];
-            Vector2 start = new(from.Spot * _screen.X, ground - 0.5f * from.Height);
-            Vector2 hand = new((0.36f + 0.1f * i) * _screen.X, 1.14f * _screen.Y);
+            Vector2 start = new(0.055f * _screen.X, 1.05f * _screen.Y);
+            Vector2 hand = new((0.45f + 0.1f * i) * _screen.X, 1.16f * _screen.Y);
             float gone = MoveCurve.Shape(Mathf.Clamp(flown, 0f, 1f), Ease.InOut);
             card.Visible = flown is >= 0f and < 1f;
             card.Position = start.Lerp(hand, gone) + new Vector2(0f, -0.34f * _screen.Y * Mathf.Sin(gone * Mathf.Pi));
-            // One turn over on the way; face on at both ends.
-            float face = Mathf.Cos(Mathf.Clamp((gone - 0.25f) / 0.4f, 0f, 1f) * Mathf.Tau);
-            card.Scale = new Vector2(Mathf.Abs(face) < 0.08f ? 0.08f : face, 1f) * k * (1.1f + 1.3f * gone);
+            // Tilt the cards just enough to catch the light without hiding either draw.
+            float face = 1f - 0.32f * Mathf.Sin(gone * Mathf.Pi);
+            card.Scale = new Vector2(face, 1f) * k * (0.86f + 0.68f * gone);
             card.RotationDegrees = -50f * (1f - gone) + 12f * (i == 0 ? -1f : 1f);
             if (Crossed(leaves))
             {
@@ -1205,14 +1233,48 @@ public sealed class WeaponGetShow
             }
         }
 
-        if (_plus != null)
+        if (_surgeShield is { } shield)
         {
-            float risen = _healedAt < 0f ? -1f : (t - _healedAt) / 0.7f;
-            _plus.Visible = risen is >= 0f and < 1f;
-            _plus.Position = FightSpot * _screen + new Vector2(0.03f * _screen.X, -(1.02f * RigTall * FightSize + 20f + 70f * risen) * k);
-            _plus.Scale = Vector2.One * k * (1.5f + 0.5f * Mathf.Sin(Mathf.Clamp(risen, 0f, 1f) * Mathf.Pi));
-            _plus.Modulate = new Color(1f, 1f, 1f, Mathf.Clamp((1f - risen) / 0.3f, 0f, 1f));
+            // The shield stays on the caster: the torrent scales with Block without spending it.
+            float age = t - EruptAt;
+            float pulse = Mathf.Exp(-Mathf.Abs(age - 0.43f) * 7f);
+            float opacity = Mathf.Clamp((age + 0.56f) / 0.22f, 0f, 1f) * Mathf.Clamp((1.55f - age) / 0.42f, 0f, 1f);
+            shield.Visible = opacity > 0f;
+            shield.Position = FightSpot * _screen + new Vector2(272f + 35f * pulse, -278f) * k;
+            shield.Scale = new Vector2(0.78f, 1f) * ((245f + 45f * pulse) * k / shield.Texture.GetHeight());
+            shield.Modulate = new Color(1f, 1f + pulse * 0.6f, 1f + pulse, opacity * (0.67f + 0.2f * pulse));
         }
+
+        if (_benefitBadge != null)
+        {
+            float start = _kit.Act switch
+            {
+                WeaponAct.Drench => EruptAt - 0.60f,
+                WeaponAct.Devour => _healedAt < 0f ? float.PositiveInfinity : _healedAt,
+                WeaponAct.Lore => EruptAt + 1.50f,
+                _ => EruptAt + 1.05f
+            };
+            FloatBadge(_benefitBadge, t - start, FightSpot * _screen + new Vector2(276f, -437f) * k);
+        }
+        if (_targetBadge != null && _dummy is { } target)
+        {
+            float start = _kit.Act == WeaponAct.Buddy ? EruptAt + StompAfter : target.HitAt + 0.32f;
+            float age = target.HitAt < 0f ? -1f : t - start;
+            FloatBadge(_targetBadge, age, Stands(1f) + new Vector2(100f, -60f) * k);
+        }
+    }
+
+    private void FloatBadge(Node2D badge, float age, Vector2 anchor)
+    {
+        badge.Visible = age is >= 0f and < 1.18f;
+        if (!badge.Visible)
+        {
+            return;
+        }
+        float pop = MoveCurve.Shape(Mathf.Clamp(age / 0.20f, 0f, 1f), Ease.Back);
+        badge.Position = anchor + Vector2.Up * ((18f * pop + 30f * age) * _k);
+        badge.Scale = Vector2.One * _k * 1.27f * pop;
+        badge.Modulate = new Color(1f, 1f, 1f, Mathf.Clamp((1.18f - age) / 0.30f, 0f, 1f));
     }
 
     private void Wipe(float t)
@@ -1239,9 +1301,7 @@ public sealed class WeaponGetShow
             _moves?.StopAll();
             _stage.Visible = false;
             _banner.Visible = false;
-            _name.Visible = false;
-            _rule.Visible = false;
-            _words.Visible = false;
+            _plaque.Visible = false;
             _flash.Visible = false;
             _back.Visible = false;
             Tell("covered");

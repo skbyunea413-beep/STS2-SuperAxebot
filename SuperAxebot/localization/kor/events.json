@@ -63,5 +63,13 @@
   "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.DRINK_HONEY.description": "창살에 입을 대고 실컷 들이켰습니다. 윤활유보다 훨씬 답니다. 관절이 조금 끈적해졌지만 기분은 좋습니다.",
   "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.HAUL_AWAY.description": "밀랍을 뜯어내다 외장이 여기저기 긁혔습니다. 꿀이 가득 찬 동체를 통째로 짊어지고 길을 나섭니다. 예비기들이 벌써 줄을 섭니다.",
   "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.TAKE_HEAD.description": "밀랍으로 굳은 머리를 비틀어 뽑았습니다. 틈새에 낀 꿀도 값을 잘 쳐줍니다. [gold]벌집[/gold] 머리를 얻었습니다!",
-  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.SCRAPE_WAX.description": "벌집 머리는 이미 있습니다. 대신 질 좋은 밀랍을 긁어모아 주머니를 채웠습니다."
+  "SUPERAXEBOT-HONEYCOMB_FURNACE.pages.SCRAPE_WAX.description": "벌집 머리는 이미 있습니다. 대신 질 좋은 밀랍을 긁어모아 주머니를 채웠습니다.",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.title": "버려진 인형가게",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.description": "문을 미는 순간 낡은 스피커에서 박수 소리가 터집니다. 객석엔 먼지뿐입니다.\n\n무대 한가운데, 당신의 규격에 꼭 맞는 상자가 놓여 있습니다. 뚜껑에 붙은 쪽지에는 한 줄이 적혀 있습니다.\n\n[gold]오늘 공연은 네 차례야.[/gold]",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.OPEN.title": "상자를 연다",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.OPEN.description": "아직 없는 무작위 [gold]스킨[/gold] 하나를 영구히 얻고 착용합니다.",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.LEAVE.title": "막을 내린다",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.INITIAL.options.LEAVE.description": "아무것도 가져가지 않습니다.",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.OPEN.description": "나비넥타이를 매는 순간, 누가 시키지도 않았는데 마이크를 든 팔이 올라갑니다.\n\n[gold]{SkinName}[/gold] 스킨을 얻었습니다. 휴식처의 [blue]개조[/blue]에서 다시 갈아입을 수 있습니다.",
+  "SUPERAXEBOT-ABANDONED_DOLL_SHOP.pages.LEAVE.description": "커튼을 닫자 박수 소리가 멎습니다. 잠시 뒤, 한 쌍의 손이 두 번 더 박수를 칩니다."
 }

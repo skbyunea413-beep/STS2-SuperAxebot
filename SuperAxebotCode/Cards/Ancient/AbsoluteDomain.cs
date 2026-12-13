@@ -10,11 +10,11 @@ namespace SuperAxebot.SuperAxebotCode.Cards.Ancient;
 
 /// <summary>
 /// 절대영역 (Absolute Domain): Dusty Tome Ancient Power (3 cost).
-/// Immediately deploys Barrier 25 (30+); at the start of each turn, deploys Barrier with 5 less until it fades.
+/// Immediately deploys Barrier 23 (28+); at the start of each turn, deploys Barrier with 5 less until it fades.
 /// </summary>
 public sealed class AbsoluteDomain() : SuperAxebotCard(3, CardType.Power, CardRarity.Ancient, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<AbsoluteDomainPower>(25m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<AbsoluteDomainPower>(23m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BarrierPower>()];
 

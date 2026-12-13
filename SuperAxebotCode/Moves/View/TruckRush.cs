@@ -433,7 +433,11 @@ public sealed class TruckRush : IAxebotMove
                 if (child != _back && child.IsClass("SpineSlotNode") && ClassDB.Instantiate("SpineSlotNode").AsGodotObject() is Node2D helper)
                 {
                     helper.Set("slot_name", child.Get("slot_name"));
-                    CopyPaint(child, helper);
+                    // The wheels reuse the belly grate. The suit hides it on the body only.
+                    if (!spec.Name.StartsWith("wheel") ||
+                        child.Get("normal_material").AsGodotObject() is not ShaderMaterial { ResourceName: "DollHidden" })
+                        CopyPaint(child, helper);
+                    if (spec.Slots.Contains(child.Get("slot_name").AsString())) DollMount.CopyPiece(child, helper);
                     copy.AddChild(helper);
                 }
             }

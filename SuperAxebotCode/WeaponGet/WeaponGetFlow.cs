@@ -4,9 +4,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Localization;
-using MegaCrit.Sts2.Core.Localization.Fonts;
 using MegaCrit.Sts2.Core.Nodes;
-using MegaCrit.Sts2.Core.Nodes.Combat;
 using SuperAxebot.SuperAxebotCode.Discs;
 using SuperAxebot.SuperAxebotCode.Extensions;
 using SuperAxebot.SuperAxebotCode.Moves.View;
@@ -26,12 +24,6 @@ public static class WeaponGetFlow
 {
     private const string Table = "rest_site_ui";
     private const string Prefix = "SUPERAXEBOT_WEAPON_GET.";
-    private const string GameRibbon = "res://images/ui/reward_screen/reward_banner.png";
-    private const string HatchDoorPicture = "moves/hatch_door.png";
-
-    /// <summary>Who the weapon is tried on: the game's own pictures of them, by scene name. Any that will not
-    /// load is left out.</summary>
-    private static readonly string[] Victims = ["sneaky_gremlin", "battleworn_dummy", "fat_gremlin"];
 
     // Borrowed from the game until the mod has sounds of its own.
     private static readonly Dictionary<string, string[]> Sounds = new()
@@ -61,29 +53,18 @@ public static class WeaponGetFlow
 
         try
         {
-            List<WeaponGetVictim> victims = [];
-            foreach (string name in Victims)
-            {
-                if (Victim(name) is { } victim)
-                {
-                    victims.Add(victim);
-                }
-            }
-
-            string door = HatchDoorPicture.ImagePath();
+            static Texture2D? Picture(string path) => ResourceLoader.Exists(path) ? ResourceLoader.Load<Texture2D>(path) : null;
             WeaponGetShow show = new(
                 new WeaponGetTexts(
                     Text("banner", "Weapon Get!"),
                     Text($"{disc}.name", "Great Eruption"),
                     WorkshopFlow.ToBbcode(Text($"{disc}.description", "")),
                     Text("skip", "Click to skip")),
-                new WeaponGetLook(
-                    ResourceLoader.Exists(GameRibbon) ? ResourceLoader.Load<Texture2D>(GameRibbon) : null,
-                    WorkshopFlow.Font(),
-                    ResourceLoader.Exists(door) ? ResourceLoader.Load<Texture2D>(door) : null),
+                WeaponGetLook.Load(disc.ToString(), WorkshopFlow.Font(),
+                    file => Picture("res://images/" + file), file => Picture(file.ImagePath())),
                 WeaponKit.Of(disc.ToString()),
                 (owned ?? []).Where(had => had != disc).Select(had => BrewLook.OfDisc(had.ToString())).ToArray(),
-                PaintStore.Current, HeadStore.Card(HeadStore.Current), victims);
+                PaintStore.Current, HeadStore.Card(HeadStore.Current), SkinStore.Selected);
 
             show.Beat += beat =>
             {
@@ -110,45 +91,6 @@ public static class WeaponGetFlow
         {
             // A show: the run must go on without it.
             MainFile.Logger.Warn($"The weapon get show could not be played: {exception}");
-        }
-    }
-
-    /// <summary>One of the game's monsters, as a picture to try the weapon on: standing in its idle loop.</summary>
-    private static WeaponGetVictim? Victim(string name)
-    {
-        string path = $"res://scenes/creature_visuals/{name}.tscn";
-        if (!ResourceLoader.Exists(path))
-        {
-            return null;
-        }
-
-        try
-        {
-            if (ResourceLoader.Load<PackedScene>(path).Instantiate() is not NCreatureVisuals visuals)
-            {
-                return null;
-            }
-
-            float height = 300f;
-            visuals.Ready += () =>
-            {
-                // Nobody owns it, so nobody starts it moving.
-                if (visuals.GetCurrentBody() is { } body && body.HasMethod("get_animation_state"))
-                {
-                    body.Call("get_animation_state").AsGodotObject()?.Call("set_animation", "idle_loop", true, 0);
-                }
-            };
-            if (visuals.GetNodeOrNull<Control>("%Bounds") is { } bounds)
-            {
-                height = Mathf.Max(120f, bounds.Size.Y);
-            }
-
-            return new WeaponGetVictim(visuals, height);
-        }
-        catch (Exception exception)
-        {
-            MainFile.Logger.Warn($"No {name} to try the weapon on: {exception.Message}");
-            return null;
         }
     }
 

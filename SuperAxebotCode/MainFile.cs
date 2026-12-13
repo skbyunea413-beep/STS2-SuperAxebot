@@ -2,7 +2,9 @@ using System.Reflection;
 using Godot;
 using Godot.Bridge;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Modding;
+using SuperAxebot.SuperAxebotCode.Moves;
 using SuperAxebot.SuperAxebotCode.Config;
 
 namespace SuperAxebot.SuperAxebotCode;
@@ -26,5 +28,6 @@ public partial class MainFile : Node
         harmony.PatchAll();
 
         SuperAxebotToggle.Register();
+        CombatManager.Instance.CombatBegan += AxebotMoveCmd.OnCombatBegan;
     }
 }

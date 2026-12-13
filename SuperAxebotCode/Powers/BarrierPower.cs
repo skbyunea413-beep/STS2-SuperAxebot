@@ -21,11 +21,11 @@ public interface IBarrierListener
 
 /// <summary>
 /// 배리어 N: Until the start of your next turn, negates all incoming powered attack damage of N or less before
-/// Block or Companion absorption. If a hit exceeds N, the Barrier shatters and blocks none of that hit.
+/// Block or Companion absorption. If a hit exceeds N, the Barrier reduces that hit's damage by N and shatters.
 /// </summary>
 public sealed class BarrierPower : SuperAxebotPower
 {
-    private bool _blockedCurrentHit;
+    private bool _modifiedCurrentHit;
     private bool _broken;
     private int _lastAmount;
 
@@ -68,21 +68,22 @@ public sealed class BarrierPower : SuperAxebotPower
 
     public override Task AfterModifyingDamageAmount(CardModel? cardSource)
     {
-        _blockedCurrentHit = true;
+        _modifiedCurrentHit = true;
         return Task.CompletedTask;
     }
 
     public override async Task BeforeDamageReceived(PlayerChoiceContext choiceContext, Creature target, decimal amount,
         ValueProp props, Creature? dealer, CardModel? cardSource)
     {
-        if (target != Owner || !props.IsPoweredAttack())
+        if (target != Owner || !props.IsPoweredAttack() || !_modifiedCurrentHit)
         {
             return;
         }
 
-        if (_blockedCurrentHit)
+        _modifiedCurrentHit = false;
+
+        if (amount <= 0m)
         {
-            _blockedCurrentHit = false;
             Flash();
             AxebotMoveCmd.BarrierHit(Owner, dealer);
             foreach (IBarrierListener listener in GetListeners())
@@ -93,19 +94,16 @@ public sealed class BarrierPower : SuperAxebotPower
             return;
         }
 
-        if (amount > Amount)
+        int brokenThreshold = Amount;
+        _broken = true;
+        Flash();
+        AxebotMoveCmd.BarrierBreak(Owner, dealer);
+        foreach (IBarrierListener listener in GetListeners())
         {
-            int brokenThreshold = Amount;
-            _broken = true;
-            Flash();
-            AxebotMoveCmd.BarrierBreak(Owner, dealer);
-            foreach (IBarrierListener listener in GetListeners())
-            {
-                await listener.OnBarrierBroken(choiceContext, Owner, dealer, brokenThreshold);
-            }
-
-            await PowerCmd.Remove(this);
+            await listener.OnBarrierBroken(choiceContext, Owner, dealer, brokenThreshold);
         }
+
+        await PowerCmd.Remove(this);
     }
 
     private List<IBarrierListener> GetListeners()
@@ -160,9 +158,9 @@ public static class BarrierModifyDamagePatch
             return;
         }
 
-        if (target.GetPower<BarrierPower>() is { Amount: > 0 } barrier && __result <= barrier.Amount)
+        if (target.GetPower<BarrierPower>() is { Amount: > 0 } barrier)
         {
-            __result = 0m;
+            __result = __result <= barrier.Amount ? 0m : __result - barrier.Amount;
             if (modifiers is List<AbstractModel> list)
             {
                 list.Add(barrier);

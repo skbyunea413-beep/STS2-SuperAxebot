@@ -10,8 +10,7 @@ namespace SuperAxebot.SuperAxebotCode.Moves.View;
 /// moment and comes down on its own spot with a thud.
 ///
 /// The arm really leaves: its root bone is carried across the screen (<see cref="BonePuppet.Carry"/>), so it
-/// is the rig's own arm that flies, in its own paint. The enemy is somebody else's node; while the move runs
-/// it is moved by hand and put back exactly where it was.
+/// is the rig's own arm that flies, in its own paint. Only the rendered image of the enemy travels. Its node remains under combat control.
 /// </summary>
 public sealed class RocketPunch : IAxebotMove
 {
@@ -147,7 +146,6 @@ public sealed class RocketPunch : IAxebotMove
     private float _bodyTurn;
     private Vector2? _aim;
     private Node2D? _victim;
-    private Transform2D _victimHome;
     private Vector2 _victimGrip;
     private Vector2 _target;
     private Vector2 _hold;
@@ -158,6 +156,20 @@ public sealed class RocketPunch : IAxebotMove
     private float _blade;
     private bool _hasBlade;
     private int _warm = 3;
+    private RocketRingOut? _finish;
+    public bool Finishing => _finish != null;
+    public float Clock => _clock;
+    public const float ExitTime = SmashTime + RocketRingOut.Exit;
+    public const float FinishLength = SmashTime + RocketRingOut.Length;
+
+    public bool ArmFinish(Node behind, Node front)
+    {
+        if (!Playing || _clock >= SmashTime || !GodotObject.IsInstanceValid(_victim) || Finishing) return false;
+        _finish = new RocketRingOut(_sprite, behind, front);
+        return true;
+    }
+
+    public void ConfirmFinish() => _finish?.Confirm();
 
     /// <summary>The beats of the move as they pass: "launch", "punch", "tether", "dock", "smash", "land",
     /// "end". For sounds, screen shake and the like.</summary>
@@ -168,6 +180,7 @@ public sealed class RocketPunch : IAxebotMove
     public RocketPunch(Node2D sprite, BonePuppet puppet, MoveArt art)
     {
         _sprite = sprite;
+        sprite.TreeExiting += ReleaseVictim;
         _puppet = puppet;
         _tracks = Body.Select(track => (puppet.Bone(track.Bone), track.Channel, track.Curve)).ToArray();
         _hammerArm = puppet.Bone("arm_upper_l");
@@ -269,7 +282,7 @@ public sealed class RocketPunch : IAxebotMove
         _victim = target == null ? null : victim;
         if (_victim != null)
         {
-            _victimHome = _victim.GlobalTransform;
+            _victim.TreeExiting += ReleaseVictim;
             _victimGrip = target!.Value;
         }
 
@@ -294,13 +307,10 @@ public sealed class RocketPunch : IAxebotMove
         }
 
         _clock = -1f;
+        ReleaseVictim();
+        _finish?.Stop();
+        _finish = null;
         _puppet.Clear();
-        if (_victim != null && GodotObject.IsInstanceValid(_victim))
-        {
-            _victim.GlobalTransform = _victimHome;
-        }
-
-        _victim = null;
         _fx.Visible = false;
         _bolts.Visible = false;
         _flame.Visible = false;
@@ -324,13 +334,23 @@ public sealed class RocketPunch : IAxebotMove
         }
 
         _clock += delta;
+        if (_finish is { Confirmed: false })
+            _clock = Mathf.Min(_clock, SmashTime + RocketRingOut.Title - 0.01f);
         _last = _time;
         // The world holds its breath as each blow lands.
         _time = _clock < Punch ? _clock : Mathf.Max(Punch, _clock - PunchStop);
-        _time = _time < Smash ? _time : Mathf.Max(Smash, _time - SmashStop);
-        _time = _time < Land ? _time : Mathf.Max(Land, _time - LandStop);
+        if (Finishing)
+        {
+            // Hold the actual contact pose, then follow through without a landing bounce.
+            _time = Mathf.Min(End, _time < Smash ? _time : Mathf.Max(Smash, _time - RocketRingOut.Freeze));
+        }
+        else
+        {
+            _time = _time < Smash ? _time : Mathf.Max(Smash, _time - SmashStop);
+            _time = _time < Land ? _time : Mathf.Max(Land, _time - LandStop);
+        }
         _delta = _time - _last;
-        if (_time >= End)
+        if (Finishing ? _clock >= FinishLength : _time >= End)
         {
             Beat?.Invoke("end");
             Stop();
@@ -356,7 +376,15 @@ public sealed class RocketPunch : IAxebotMove
         _puppet.Set(_hammerForearm, BonePuppet.Channel.Rotation, -64f * cock + 66f * straight);
 
         // The axe arm: a windmill that gathers speed, meets the enemy coming up from below, and runs down.
-        _puppet.Set(_axeArm, BonePuppet.Channel.Rotation, Spin(t));
+        float spin = Spin(t);
+        if (Finishing && t >= Smash)
+        {
+            float lift = Mathf.Clamp((t - Smash) / 0.155f, 0f, 1f);
+            float recover = Mathf.SmoothStep(Smash + 0.46f, Smash + 0.94f, t);
+            spin = SpinToSmash - 49f * lift * (2f - lift);
+            spin = Mathf.Lerp(spin, -720f, recover);
+        }
+        _puppet.Set(_axeArm, BonePuppet.Channel.Rotation, spin);
 
         // The empty shoulder shakes with the lightning's pull.
         float pull = MoveKit.Window(t, Reel, Dock, 0.05f, 0.03f);
@@ -370,6 +398,7 @@ public sealed class RocketPunch : IAxebotMove
             return;
         }
 
+        _finish?.ResetView();
         float t = _time;
         // With the arm's bone sent home by the puppet, this is the bare shoulder.
         _socket = _puppet.Where(_hammerArm);
@@ -397,7 +426,7 @@ public sealed class RocketPunch : IAxebotMove
         Vector2 fist = _plug + way * FistReach;
 
         // ---- The enemy ------------------------------------------------------------------------------
-        float hold = Mathf.Min(HoldReach, distance);
+        float hold = Mathf.Min(Finishing ? HoldReach - 190f : HoldReach, distance);
         Vector2 grip = _target;
         float tumble = 0f;
         float squash = 0f;
@@ -415,6 +444,18 @@ public sealed class RocketPunch : IAxebotMove
             }
 
             grip = _holding ? _hold : fist;
+        }
+        else if (t >= Smash && _finish != null)
+        {
+            if (!_holding)
+            {
+                _holding = true;
+                _hold = _socket + way * hold;
+            }
+            Transform2D world = _sprite.GlobalTransform;
+            Vector2 shift = _finish.Flight(_clock - SmashTime, world * _hold,
+                world.BasisXform(way).X, out tumble);
+            grip = _hold + world.AffineInverse().BasisXform(shift);
         }
         else if (t >= Smash && t < Land)
         {
@@ -453,7 +494,7 @@ public sealed class RocketPunch : IAxebotMove
             grip = _target + Vector2.Up * 150f * Mathf.Sin(Mathf.Pi * Mathf.Clamp((since - 0.07f) / 0.22f, 0f, 1f));
         }
 
-        PlaceVictim(grip - _target, tumble, squash);
+        Transform2D pose = VictimPose(grip - _target, tumble, squash);
 
         // ---- Effects --------------------------------------------------------------------------------
         if (Crossed(Launch))
@@ -479,17 +520,27 @@ public sealed class RocketPunch : IAxebotMove
             Beat?.Invoke("dock");
         }
 
-        if (Crossed(Smash))
+        if (_finish != null)
+        {
+            _finish.Frame(_clock - SmashTime, ref pose, Beat);
+        }
+        else if (Crossed(Smash))
         {
             _smashFx.Fire(_holding ? _hold : fist, (way + Vector2.Up).Normalized(), 1.5f, 80f);
             Beat?.Invoke("smash");
         }
 
-        if (Crossed(Land))
+        if (t >= Punch && _victim != null)
+        {
+            if (!Finishing && t >= Land + 0.29f) ReleaseVictim();
+            else DrawVictim(pose);
+        }
+
+        if (!Finishing && Crossed(Land))
         {
             if (_victim != null)
             {
-                Vector2 feet = _sprite.GetGlobalTransform().AffineInverse() * _victimHome.Origin;
+                Vector2 feet = _sprite.GetGlobalTransform().AffineInverse() * _victim.GlobalPosition;
                 _dust.Position = feet;
                 _dust.Restart();
                 _dust.Emitting = true;
@@ -568,34 +619,52 @@ public sealed class RocketPunch : IAxebotMove
         return Mathf.Lerp(SpinToSmash, SpinToRest, MoveCurve.Shape((t - Smash) / 0.55f, Ease.Out));
     }
 
-    private void PlaceVictim(Vector2 moved, float turns, float squash)
+    // Card resolution can start a hurt/curl animation or a layout tween while the
+    // target is airborne. A saved world transform would then restore the wrong local
+    // position. Never let the game or a follow-up move sample our temporary pose.
+    private void DrawVictim(Transform2D world)
     {
-        if (_victim == null)
+        if (_victim == null) return;
+        if (!_victim.TopLevel && _victim.GetParent() is CanvasItem parent)
         {
-            return;
+            Transform2D basis = parent.GetGlobalTransform();
+            if (Mathf.IsZeroApprox(basis.Determinant())) return;
+            world = basis.AffineInverse() * world;
         }
+        RenderingServer.CanvasItemSetTransform(_victim.GetCanvasItem(), world);
+    }
 
-        if (!GodotObject.IsInstanceValid(_victim))
-        {
-            _victim = null;
-            return;
-        }
+    private void ReleaseVictim()
+    {
+        if (_victim is not { } victim) return;
+        _victim = null;
+        if (!GodotObject.IsInstanceValid(victim)) return;
+        victim.TreeExiting -= ReleaseVictim;
+        // Keep a confirmed KO beyond the rim until the death animation is removed.
+        if (_finish?.Confirmed != true)
+            RenderingServer.CanvasItemSetTransform(victim.GetCanvasItem(), victim.Transform);
+    }
+
+    private Transform2D VictimPose(Vector2 moved, float turns, float squash)
+    {
+        if (_victim == null || _time < Punch) return Transform2D.Identity;
+        Transform2D home = _victim.GlobalTransform;
 
         Transform2D toScreen = _sprite.GetGlobalTransform();
         Vector2 shift = toScreen.BasisXform(moved);
         // It turns over the way it is thrown: top first.
         float thrown = Mathf.Sign(toScreen.BasisXform(_target - _hold).X);
         float angle = turns * Mathf.Tau * (thrown == 0f ? 1f : thrown);
-        Transform2D pose = new Transform2D(angle, _victimGrip + shift) * new Transform2D(0f, -_victimGrip) * _victimHome;
+        Transform2D pose = new Transform2D(angle, _victimGrip + shift) * new Transform2D(0f, -_victimGrip) * home;
         if (squash > 0f)
         {
             // Wider and shorter, about its feet.
-            Vector2 feet = _victimHome.Origin + shift;
+            Vector2 feet = home.Origin + shift;
             Transform2D flat = new(new Vector2(1f + 0.26f * squash, 0f), new Vector2(0f, 1f - 0.34f * squash), Vector2.Zero);
             pose = new Transform2D(0f, feet) * flat * new Transform2D(0f, -feet) * pose;
         }
 
-        _victim.GlobalTransform = pose;
+        return pose;
     }
 
     private void DrawSwoosh()

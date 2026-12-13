@@ -11,7 +11,7 @@ namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 /// <summary>장비 동기화 (Gear Sync): Playing Strike grants Block; playing Defend empowers Great Eruption.</summary>
 public sealed class GearSync() : SuperAxebotCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<GearSyncPower>(2m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<GearSyncPower>(1m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromCard<GreatEruptionCard>()];

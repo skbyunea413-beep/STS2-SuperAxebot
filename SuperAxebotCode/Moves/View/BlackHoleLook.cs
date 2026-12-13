@@ -34,10 +34,10 @@ namespace SuperAxebot.SuperAxebotCode.Moves.View;
 /// holes grow, and spring open as they burst. The holes are drawn in front of the enemies, on the fight's
 /// own effect layer, and run on by themselves: the card that asked for them is not kept waiting.
 /// </summary>
-public sealed class BlackHoleLook : IAxebotMove
+public sealed partial class BlackHoleLook : IAxebotMove
 {
     /// <summary>Seconds into the change at which the belly grate bangs open.</summary>
-    public const float OpenTime = 0.06f;
+    public const float OpenTime = 0.18f;
 
     /// <summary>Seconds in at which the black hole comes up out of the collar: the form is on from here.</summary>
     public const float RiseTime = 1.5f;
@@ -348,6 +348,8 @@ public sealed class BlackHoleLook : IAxebotMove
         _cog = puppet.Bone("cog");
         _body = puppet.Bone("body");
         _armBones = [puppet.Bone("arm_upper_r"), puppet.Bone("arm_upper_l")];
+        _nearElbow = puppet.Bone("arm_lower_r");
+        _farElbow = puppet.Bone("arm_lower_l");
         _behind.Connect(CanvasItem.SignalName.Draw, Callable.From(DrawBehind));
         _front.Connect(CanvasItem.SignalName.Draw, Callable.From(DrawFront));
 
@@ -370,6 +372,10 @@ public sealed class BlackHoleLook : IAxebotMove
         _burstFlip.Connect(CanvasItem.SignalName.Draw, Callable.From(DrawBurstFlip));
         _burstOn.Connect(CanvasItem.SignalName.Draw, Callable.From(DrawBurst));
         sprite.AddChild(_burstCopy);
+        _castGlitch.Material = new ShaderMaterial { Shader = new Shader { Code = CastGlitchShader } };
+        _castGlitch.Connect(CanvasItem.SignalName.Draw, Callable.From(DrawGlitch));
+        sprite.AddChild(_castGlitch);
+        AttachRupture();
         sprite.AddChild(_burstFlip);
         sprite.AddChild(_burstOn);
         _burstSplit.Material = _splitPaint;
@@ -479,6 +485,9 @@ public sealed class BlackHoleLook : IAxebotMove
     {
         _wanted = true;
         _off = 0f;
+        EndCast();
+        _casting = change;
+        if (change) _castFrame = _sprite.GetGlobalTransformWithCanvas();
         _age = change ? 0f : RiseTime;
         _last = _age - 0.001f;
         _shaking = true;
@@ -1030,6 +1039,7 @@ public sealed class BlackHoleLook : IAxebotMove
         }
 
         float a = _age;
+        if (_casting && (a >= CastEnd || !_wanted)) EndCast();
         // Going: everything is let go of in turn, the arms first and the hole last.
         float holeLeft = 1f - MoveCurve.Shape((_off - 0.4f) / 0.6f, Ease.InOut);
         bool back = _off > 0.62f;
@@ -1040,6 +1050,12 @@ public sealed class BlackHoleLook : IAxebotMove
         _hatch.SetColours(new FurnacePalette(DustDeep, Void, Void, Void));
         _hatch.SetFire(0f, _clock);
         _belly = MoveCurve.Shape((a - OpenTime - 0.04f) / 0.26f, Ease.Back) * (1f - MoveCurve.Shape((a - Swallowed) / 0.22f, Ease.InOut));
+
+        if (_casting)
+        {
+            float pulse = MoveKit.Window(a, Tear - 0.07f, Tear + 0.23f, 0.10f, 0.20f);
+            _belly *= 1f + 0.39f * pulse + 0.23f * MoveKit.Window(a, 0.64f, Swallowed, 0.25f, 0.08f);
+        }
 
         // What is dragged in: the head, then an arm, then the other.
         _headIn = back ? 0f : MoveCurve.Shape((a - HeadGoes) / (HeadGone - HeadGoes), Ease.In);
@@ -1062,11 +1078,18 @@ public sealed class BlackHoleLook : IAxebotMove
         if (a < Length)
         {
             float pull = Mathf.Clamp((a - 0.2f) / 0.95f, 0f, 1f) * (a < Swallowed + 0.1f ? 1f : 0f);
-            float rise = MoveKit.Window(a, RiseTime, RiseTime + 0.34f, 0.03f, 0.3f);
-            float burst = MoveKit.Window(a, ArmsTime, ArmsTime + 0.4f, 0.03f, 0.36f);
-            _puppet.Set(_cog, BonePuppet.Channel.X, Mathf.Sin(a * 96f) * 30f * pull + Mathf.Sin(a * 71f) * 16f * (rise + burst));
-            _puppet.Set(_cog, BonePuppet.Channel.Y, Mathf.Sin(a * 83f + 1f) * 14f * pull - 80f * rise + 40f * burst);
-            _puppet.Set(_body, BonePuppet.Channel.Rotation, Mathf.Sin(a * 89f) * 1.8f * pull);
+            if (_casting)
+            {
+                Resist(a, pull);
+            }
+            else
+            {
+                float rise = MoveKit.Window(a, RiseTime, RiseTime + 0.34f, 0.03f, 0.3f);
+                float burst = MoveKit.Window(a, ArmsTime, ArmsTime + 0.4f, 0.03f, 0.36f);
+                _puppet.Set(_cog, BonePuppet.Channel.X, Mathf.Sin(a * 96f) * 30f * pull + Mathf.Sin(a * 71f) * 16f * (rise + burst));
+                _puppet.Set(_cog, BonePuppet.Channel.Y, Mathf.Sin(a * 83f + 1f) * 14f * pull - 80f * rise + 40f * burst);
+                _puppet.Set(_body, BonePuppet.Channel.Rotation, Mathf.Sin(a * 89f) * 1.8f * pull);
+            }
         }
         else if (_gamma.Playing)
         {
@@ -1087,7 +1110,7 @@ public sealed class BlackHoleLook : IAxebotMove
 
         foreach ((float at, string beat) in new[]
                  {
-                     (OpenTime, "open"), (0.3f, "pull"), (HeadGone, "head"), (ArmGone, "arm"), (ArmGone + ArmGap, "arm"),
+                     (OpenTime, "open"), (Tear, "pull"), (HeadGone, "head"), (ArmGone, "arm"), (ArmGone + ArmGap, "arm"),
                      (Swallowed, "shut"), (RiseTime, "rise"), (ArmsTime, "arms"), (Length, "settled")
                  })
         {
@@ -1120,6 +1143,7 @@ public sealed class BlackHoleLook : IAxebotMove
 
     private void End()
     {
+        EndCast();
         _age = -1f;
         _behind.Visible = false;
         _front.Visible = false;
@@ -1160,6 +1184,12 @@ public sealed class BlackHoleLook : IAxebotMove
         _waist = _puppet.Where(_cog);
         _mouth = _hatch.MouthPosition;
         Vector2 collar = _puppet.Where(_head);
+        if (_casting && a < Swallowed)
+        {
+            float thrust = MoveKit.Window(a, Tear - 0.075f, Swallowed, 0.11f, 0.27f);
+            float jar = MoveKit.Window(a, Tear - 0.045f, 0.55f, 0.08f, 0.195f);
+            _mouth += new Vector2(-161f * thrust - 132f * jar, -70f * thrust - 26f * jar);
+        }
 
         // The pieces being dragged in: tugged at first, the hold breaking, then all the way.
         Tow(_head, collar, _headIn, MoveKit.Window(a, 0.3f, HeadGoes, 0.25f, 0.001f));
@@ -1246,7 +1276,11 @@ public sealed class BlackHoleLook : IAxebotMove
         _front.QueueRedraw();
         bool burst = _blast >= 0f;
         bool flip = burst && _blast < FlipFor;
-        _burstCopy.Visible = flip;
+        UpdateRupture(a - Tear);
+        _fault = _casting && !burst ? Fault(a) : 0f;
+        _castGlitch.Visible = _fault > 0f;
+        if (_castGlitch.Visible) _castGlitch.QueueRedraw();
+        _burstCopy.Visible = flip || _castGlitch.Visible;
         _burstFlip.Visible = flip;
         if (flip)
         {
@@ -1324,6 +1358,7 @@ public sealed class BlackHoleLook : IAxebotMove
 
         _to = _behindShapes;
         _to.Clear();
+        if (_casting) CastSky();
         if (_ringGrown > 0f)
         {
             Ring(near: false);
@@ -1342,6 +1377,7 @@ public sealed class BlackHoleLook : IAxebotMove
         _to = _frontShapes;
         _to.Clear();
         float t = _clock;
+        if (_casting) CastFront();
         Belly(t);
 
         // The arms first: they come out of the middle of the hole, which is drawn over where they start.
@@ -1659,7 +1695,7 @@ public sealed class BlackHoleLook : IAxebotMove
                 float size = Mathf.Sin(Mathf.Pi * fall) * pull;
                 if (size * draught.Wide > 5f)
                 {
-                    Diamond(_mouth + way * far, way * draught.Long * (0.4f + fall) * size, way.Orthogonal() * draught.Wide * size, Tone(draught.Tone));
+                    Diamond(_mouth + way * far, way * draught.Long * (0.4f + fall) * size, way.Orthogonal() * draught.Wide * size, _casting ? CastTone(draught.Tone) : Tone(draught.Tone));
                 }
             }
         }
@@ -1676,12 +1712,12 @@ public sealed class BlackHoleLook : IAxebotMove
             gulp += MoveKit.Window(a, at - 0.03f, at + 0.2f, 0.03f, 0.2f);
         }
 
-        float size_ = BellySize * _belly * (1f + 0.22f * gulp + 0.03f * Mathf.Sin(t * 31f));
+        float size_ = BellySize * _belly * (1f + 0.12f * gulp + 0.03f * Mathf.Sin(t * 31f));
         // The belly is seen a little from the side: the hole is taller than it is wide.
         _to.Place(new Transform2D(Mathf.DegToRad(-5f), new Vector2(0.8f, 1f), 0f, _mouth));
-        _to.Circle(Vector2.Zero, size_ + 46f, Ember);
-        _to.Arc(Vector2.Zero, size_ + 26f, t * 2.4f, t * 2.4f + 4.2f, 36, Flame, 40f);
-        _to.Arc(Vector2.Zero, size_ + 30f, t * -3.1f, t * -3.1f + 2.2f, 24, Glare, 28f);
+        _to.Circle(Vector2.Zero, size_ + 46f, _casting ? Cinder : Ember);
+        _to.Arc(Vector2.Zero, size_ + 26f, t * 2.4f, t * 2.4f + 4.2f, 36, _casting ? Rust : Flame, 40f);
+        _to.Arc(Vector2.Zero, size_ + 30f, t * -3.1f, t * -3.1f + 2.2f, 24, _casting ? Copper : Glare, 28f);
         for (int i = 0; i < 9; i++)
         {
             // A small ring of its own, whirling.
@@ -1695,7 +1731,7 @@ public sealed class BlackHoleLook : IAxebotMove
                 float thick = streak.Thick * 1.1f * _belly * Mathf.Sin(Mathf.Pi * (step + 0.5f) / Steps);
                 float one = from + streak.Long * step / Steps;
                 float other = from + streak.Long * (step + 1) / Steps;
-                _to.Line(Vector2.FromAngle(one) * radius, Vector2.FromAngle(other) * radius, Tone(streak.Tone), thick);
+                _to.Line(Vector2.FromAngle(one) * radius, Vector2.FromAngle(other) * radius, _casting ? CastTone(streak.Tone) : Tone(streak.Tone), thick);
             }
         }
 
