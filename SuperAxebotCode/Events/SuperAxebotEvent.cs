@@ -3,15 +3,13 @@ using BaseLib.Extensions;
 using Godot;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Runs;
-using SuperAxebot.SuperAxebotCode.Character;
 using SuperAxebot.SuperAxebotCode.Extensions;
-using SuperAxebot.SuperAxebotCode.Relics;
 
 namespace SuperAxebot.SuperAxebotCode.Events;
 
 /// <summary>
 /// Base class for SuperAxebot-exclusive events.
-/// Automatically restricts spawning to runs containing Axebot and falls back cleanly to a vanilla event portrait
+/// Restricts spawning to solo Axebot or all-Axebot parties and uses a vanilla event portrait
 /// until custom event art is placed at <c>SuperAxebot/images/events/&lt;entry&gt;.png</c>.
 /// </summary>
 public abstract class SuperAxebotEvent : CustomEventModel
@@ -29,11 +27,7 @@ public abstract class SuperAxebotEvent : CustomEventModel
         }
     }
 
-    protected static bool HasAxebotPlayer(IRunState runState) =>
-        runState.Players.Any(p => p.Character is AxebotCharacter || p.Relics.OfType<SuperheatedFurnace>().Any());
-
-    public override bool IsAllowed(IRunState runState) =>
-        runState.Players.Count == 1 && HasAxebotPlayer(runState);
+    public override bool IsAllowed(IRunState runState) => AxebotParty.Allows(runState);
 
     /// <summary>
     /// Builds an event option localization key using <c>Id.Entry</c> (which includes the mod prefix

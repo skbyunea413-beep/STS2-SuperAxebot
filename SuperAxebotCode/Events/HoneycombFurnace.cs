@@ -51,16 +51,24 @@ public sealed class HoneycombFurnace : SuperAxebotEvent
 
     protected override IReadOnlyList<EventOption> GenerateInitialOptions()
     {
-        return
+        List<EventOption> options =
         [
             new EventOption(this, DrinkHoney, ModOptionKey("DRINK_HONEY")),
             new EventOption(this, HaulAway, ModOptionKey("HAUL_AWAY"),
                     HoverTipFactory.FromRelic<Honeypot>())
-                .ThatDoesDamage(DynamicVars.HpLoss.IntValue),
-            HeadStore.IsUnlocked(HeadId)
-                ? new EventOption(this, ScrapeWax, ModOptionKey("SCRAPE_WAX"))
-                : new EventOption(this, TakeHead, ModOptionKey("TAKE_HEAD"))
+                .ThatDoesDamage(DynamicVars.HpLoss.IntValue)
         ];
+
+        // Vanilla transmits the option index. Give each payout its own index in co-op so a
+        // remote player's 75 Gold can never turn into 50 Gold on a different profile.
+        bool local = Owner == null || AxebotParty.IsLocal(Owner);
+        bool hasHead = local && HeadStore.IsUnlocked(HeadId);
+        bool multiplayer = Owner != null && Owner.RunState.Players.Count > 1;
+        if (multiplayer || !hasHead)
+            options.Add(new EventOption(this, hasHead ? null : TakeHead, ModOptionKey("TAKE_HEAD")));
+        if (multiplayer || hasHead)
+            options.Add(new EventOption(this, local && !hasHead ? null : ScrapeWax, ModOptionKey("SCRAPE_WAX")));
+        return options;
     }
 
     private async Task DrinkHoney()
@@ -94,7 +102,7 @@ public sealed class HoneycombFurnace : SuperAxebotEvent
             return;
         }
 
-        HeadStore.Save(HeadId);
+        if (AxebotParty.IsLocal(Owner)) HeadStore.Save(HeadId);
         await PlayerCmd.GainGold(DynamicVars.Gold.BaseValue, Owner);
         SetEventFinished(PageDescription("TAKE_HEAD"));
     }

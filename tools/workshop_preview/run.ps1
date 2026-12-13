@@ -47,7 +47,7 @@
 #   pwsh tools/workshop_preview/run.ps1 thumb -Move alloy_awakening   the same for 초합금 장갑: the gems, the burst, the gold (alloy_<frame>.png)
 param(
     [ValidateSet('', 'play', 'perf', 'bench', 'arms', 'head', 'heads', 'skins', 'move', 'select', 'weapon', 'rest', 'draw', 'thumb', 'shop', 'keeper')][string]$Mode = '',
-    [ValidateSet('great_eruption', 'rocket_punch', 'barrier', 'drill_break', 'buddy_barrage', 'truck_rush', 'buddy_gulp', 'synchro_kick', 'synchro_finish', 'ink_eruption', 'mix_eruption', 'grand_eruption', 'alloy_awakening', 'black_hole', 'black_hole_strike', 'gamma_ray', 'supernova_defend', 'supernova_reflect', 'sacrifice_cannon', 'megaton_strike', 'golden_hammer_strike', 'scrap_pouch', 'final_output', 'faceoff', 'flourish')][string]$Move = 'great_eruption',
+    [ValidateSet('great_eruption', 'rocket_punch', 'barrier', 'drill_break', 'buddy_barrage', 'truck_rush', 'buddy_gulp', 'synchro_kick', 'synchro_finish', 'ink_eruption', 'mix_eruption', 'grand_eruption', 'alloy_awakening', 'black_hole', 'black_hole_strike', 'gamma_ray', 'supernova_defend', 'supernova_reflect', 'sacrifice_cannon', 'megaton_strike', 'golden_hammer_strike', 'roller_finish', 'scrap_pouch', 'final_output', 'faceoff', 'flourish')][string]$Move = 'great_eruption',
     [ValidateSet('overgrowth', 'hive', 'glory', 'probe')][string]$Act = 'overgrowth',
     [switch]$Bare,
     [switch]$Close,

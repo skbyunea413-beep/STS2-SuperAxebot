@@ -2,9 +2,11 @@ using System.Text.RegularExpressions;
 using Godot;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.GameActions;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Localization.Fonts;
 using MegaCrit.Sts2.Core.Nodes.Screens.Overlays;
+using MegaCrit.Sts2.Core.Runs;
 using SuperAxebot.SuperAxebotCode.Parts;
 using SuperAxebot.SuperAxebotCode.Relics;
 using SuperAxebot.SuperAxebotCode.RestSite;
@@ -22,10 +24,54 @@ public static class WorkshopFlow
     /// count.</returns>
     public static async Task<bool> Open(Player player, SuperheatedFurnace furnace, AxebotPart? newPart)
     {
-        if (NOverlayStack.Instance is not { } overlays)
+        // OwnedParts follows the canonical catalog order, independent of acquisition order and UI sorting.
+        IReadOnlyList<AxebotPart> parts = furnace.OwnedParts;
+        List<int> choices = await ChooseArms(player, parts, newPart);
+        bool changed = ApplyArms(player, parts, choices);
+        if (changed || AxebotParty.IsLocal(player)) RestSiteSeat.Refresh(player);
+        return changed;
+    }
+
+    private static async Task<List<int>> ChooseArms(Player player, IReadOnlyList<AxebotPart> parts, AxebotPart? newPart)
+    {
+        if (player.RunState.Players.Count == 1) return await SelectLocal(player, parts, newPart);
+
+        var sync = RunManager.Instance.PlayerChoiceSynchronizer;
+        uint choiceId = sync.ReserveChoiceId(player);
+        if (!AxebotParty.IsLocal(player))
         {
-            return false;
+            return (await sync.WaitForRemoteChoice(player, choiceId)).AsIndexes();
         }
+
+        List<int> choices = [];
+        try
+        {
+            choices = await SelectLocal(player, parts, newPart);
+            return choices;
+        }
+        finally
+        {
+            // Even a closed or unavailable overlay must release the other clients.
+            sync.SyncLocalChoice(player, choiceId, PlayerChoiceResult.FromIndexes(choices));
+        }
+    }
+
+    private static bool ApplyArms(Player player, IReadOnlyList<AxebotPart> parts, List<int> choices)
+    {
+        // [] means no change. Zero restores the basic arm. Validate both slots before touching the deck.
+        if (choices is not [int strike, int defend]) return false;
+        bool Valid(int index, PartSlot slot) =>
+            index == 0 || (index > 0 && index <= parts.Count && parts[index - 1].Slot == slot);
+        if (!Valid(strike, PartSlot.Strike) || !Valid(defend, PartSlot.Defend)) return false;
+
+        PartInstaller.Dock(player, PartSlot.Strike, strike == 0 ? null : parts[strike - 1]);
+        PartInstaller.Dock(player, PartSlot.Defend, defend == 0 ? null : parts[defend - 1]);
+        return true;
+    }
+
+    private static async Task<List<int>> SelectLocal(Player player, IReadOnlyList<AxebotPart> parts, AxebotPart? newPart)
+    {
+        if (NOverlayStack.Instance is not { } overlays) return [];
 
         PartSlot[] slots = [PartSlot.Strike, PartSlot.Defend];
         WorkshopPart[] basics = slots.Select(slot => new WorkshopPart
@@ -37,15 +83,14 @@ public static class WorkshopFlow
             IsBasic = true
         }).ToArray();
 
-        Dictionary<string, AxebotPart> models = furnace.OwnedParts.ToDictionary(part => part.Id.Entry);
-        Dictionary<string, WorkshopPart> owned = models.ToDictionary(pair => pair.Key, pair => new WorkshopPart
+        Dictionary<string, WorkshopPart> owned = parts.ToDictionary(part => part.Id.Entry, part => new WorkshopPart
         {
-            Id = pair.Key,
-            Name = pair.Value.Title.GetFormattedText(),
-            Description = ToBbcode(pair.Value.DynamicDescription.GetFormattedText()),
-            Slot = (int)pair.Value.Slot,
-            Graft = pair.Value.Graft,
-            IsNew = pair.Value.Id == newPart?.Id
+            Id = part.Id.Entry,
+            Name = part.Title.GetFormattedText(),
+            Description = ToBbcode(part.DynamicDescription.GetFormattedText()),
+            Slot = (int)part.Slot,
+            Graft = part.Graft,
+            IsNew = part.Id == newPart?.Id
         });
 
         WorkshopPart[] installed = slots.Select(slot =>
@@ -93,13 +138,7 @@ public static class WorkshopFlow
             overlays.Remove(screen);
         }
 
-        foreach (PartSlot slot in slots)
-        {
-            WorkshopPart chosen = state.Installed[(int)slot];
-            PartInstaller.Dock(player, slot, chosen.IsBasic ? null : models[chosen.Id]);
-        }
-
-        // Paint and the head are kept whatever else happens, and cost nothing.
+        // Cosmetics are local and free, even when neither arm moved.
         if (view.PaintChanged)
         {
             PaintStore.Save(state.Paint);
@@ -112,10 +151,10 @@ public static class WorkshopFlow
 
         if (initialSkin != state.Skin) SkinStore.Equip(state.Skin);
 
-        // Reflect any newly docked arms, head, or paint on the Axebot sitting at the rest site immediately.
-        RestSiteSeat.Refresh(player);
-
-        return view.Changed;
+        if (!view.Changed) return [];
+        var indexes = parts.Select((part, i) => (part.Id.Entry, Index: i + 1))
+            .ToDictionary(pair => pair.Entry, pair => pair.Index);
+        return state.Installed.Select(part => part.IsBasic ? 0 : indexes[part.Id]).ToList();
     }
 
     private static WorkshopTexts Texts() => new()

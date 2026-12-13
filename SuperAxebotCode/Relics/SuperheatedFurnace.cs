@@ -143,11 +143,10 @@ public class SuperheatedFurnace : SuperAxebotRelic
 
     public override Task AfterObtained()
     {
-        // In multiplayer, Axebot-exclusive events, shop weapon packs, and the Rest Site workshop are disabled to
-        // keep co-op clean and desync-free. Grant and immediately dock 1 random Strike arm + 1 random Defend arm
-        // using deterministic per-player Rewards RNG so Axebot starts equipped from Floor 1.
+        // Only mixed parties need starter arms. All-Axebot parties draw their own parts at Dead Stock.
         if (GetType() == typeof(SuperheatedFurnace)
             && Owner.RunState.Players.Count > 1
+            && !AxebotParty.Allows(Owner.RunState)
             && OwnedParts.Count == 0)
         {
             GrantAndDockStartingSlot(PartSlot.Strike);
@@ -181,7 +180,7 @@ public class SuperheatedFurnace : SuperAxebotRelic
 
     public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)
     {
-        if (player != Owner || player.RunState.Players.Count > 1)
+        if (player != Owner || !AxebotParty.Allows(player.RunState))
         {
             return false;
         }
@@ -279,7 +278,7 @@ public class SuperheatedFurnace : SuperAxebotRelic
 
             if (HasDisc(BossDiscId.TheKin))
             {
-                await StockCmd.Stock(choiceContext, Owner, 5m, this);
+                await StockCmd.Stock(choiceContext, Owner, 3m, this);
                 triggered = true;
             }
 
@@ -309,27 +308,22 @@ public class SuperheatedFurnace : SuperAxebotRelic
 
             if (HasDisc(BossDiscId.SoulFysh))
             {
-                bonus += 6m;
+                bonus += 2m;
             }
 
             if (HasDisc(BossDiscId.TheInsatiable))
             {
-                bonus += 10m;
+                bonus += 4m;
             }
 
             if (HasDisc(BossDiscId.WaterfallGiant))
             {
-                bonus += Owner.Creature.Block;
-            }
-
-            if (HasDisc(BossDiscId.CeremonialBeast))
-            {
-                bonus += 4m;
+                bonus += Math.Floor(Owner.Creature.Block / 2m);
             }
 
             if (HasDisc(BossDiscId.EmperorCrab))
             {
-                bonus += 6m;
+                bonus += 2m;
             }
         }
 

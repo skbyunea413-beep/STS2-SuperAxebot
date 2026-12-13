@@ -226,7 +226,7 @@ public sealed class WorkshopView
     public bool PaintChanged { get; private set; }
 
     /// <summary>The page showing.</summary>
-    public WorkshopTab Tab { get; private set; }
+    public WorkshopTab Tab { get; private set; } = WorkshopTab.Parts;
 
     public event Action? DonePressed;
     /// <summary>A sound to play, and how loud (0..1).</summary>
@@ -327,11 +327,6 @@ public sealed class WorkshopView
 
         RefreshCallouts();
         RebuildRows();
-        if (State.Skin != "" && !State.Inventory.Any(part => part.IsNew))
-        {
-            _rigShift = 240f;
-            ShowTab(WorkshopTab.Skins);
-        }
         for (int slot = 0; slot < State.Installed.Length; slot++)
         {
             _spare[slot] = MakeSpare(State.Installed[slot]);

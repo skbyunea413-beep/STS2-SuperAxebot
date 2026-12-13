@@ -7,16 +7,16 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
 /// <summary>
-/// 타격=수비 (Strike=Defend): 3 (2+) cost — 12 damage, 12 Block. Belongs to both Strike and Defend tags.
+/// 타격=수비 (Strike=Defend): 2-cost — 9 (12+) damage, 9 (12+) Block. Belongs to both Strike and Defend tags.
 /// </summary>
-public sealed class DualBurst() : SuperAxebotCard(3, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public sealed class DualBurst() : SuperAxebotCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
     public override bool GainsBlock => true;
 
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike, CardTag.Defend];
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(12m, ValueProp.Move), new BlockVar(12m, ValueProp.Move)];
+        [new DamageVar(9m, ValueProp.Move), new BlockVar(9m, ValueProp.Move)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -33,6 +33,7 @@ public sealed class DualBurst() : SuperAxebotCard(3, CardType.Attack, CardRarity
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars.Damage.UpgradeValueBy(3m);
+        DynamicVars.Block.UpgradeValueBy(3m);
     }
 }

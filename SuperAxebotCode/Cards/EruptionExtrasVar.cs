@@ -42,24 +42,19 @@ public sealed class EruptionExtrasVar() : StringVar("EruptionExtras", "")
                 flatDmg += ProngArmPart.Bonus;
             }
 
-            if (furnace.HasDisc(BossDiscId.CeremonialBeast))
-            {
-                flatDmg += 4;
-            }
-
             if (furnace.HasDisc(BossDiscId.SoulFysh))
             {
-                flatDmg += 6;
+                flatDmg += 2;
             }
 
             if (furnace.HasDisc(BossDiscId.TheInsatiable))
             {
-                flatDmg += 10;
+                flatDmg += 4;
             }
 
             if (furnace.HasDisc(BossDiscId.EmperorCrab))
             {
-                flatDmg += 6;
+                flatDmg += 2;
             }
 
             if (flatDmg > 0)
@@ -122,32 +117,32 @@ public sealed class EruptionExtrasVar() : StringVar("EruptionExtras", "")
 
             if (furnace.HasDisc(BossDiscId.Vantom))
             {
-                tags.Add(Tag("WEAK", 2));
+                tags.Add(Tag("WEAK", 1));
             }
 
             if (furnace.HasDisc(BossDiscId.LagavulinMatriarch))
             {
-                tags.Add(Tag("STR_DOWN", 2));
+                tags.Add(Tag("STR_DOWN", 5));
             }
 
             if (furnace.HasDisc(BossDiscId.TheKin))
             {
-                tags.Add(Tag("BUDDY", 6));
+                tags.Add(Tag("BUDDY", 4));
             }
 
             if (furnace.HasDisc(BossDiscId.KnowledgeDemon))
             {
-                tags.Add(Tag("DRAW", 2));
+                tags.Add(Tag("DRAW", 1));
             }
 
             if (furnace.HasDisc(BossDiscId.TheInsatiable))
             {
-                tags.Add(Tag("KILL_HEAL", 4));
+                tags.Add(Tag("KILL_HEAL", 3));
             }
 
             if (furnace.HasDisc(BossDiscId.EmperorCrab))
             {
-                tags.Add(Tag("BLOCK", 6));
+                tags.Add(Tag("BLOCK", 4));
             }
         }
 

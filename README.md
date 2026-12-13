@@ -48,7 +48,7 @@ arms owned are saved on the Toolbox. Every arm wears another monster's piece on 
 `WorkshopGrafts` entry: the donor rig, the pictures to show, the bone that lands on the arm's end, and a size,
 turn and shift found by eye with `run.ps1 arms`).
 
-Arms have a rarity (`AxebotPart.Rarity`), which only says how often an arm comes up at Modify: the offer is
+Arms have a rarity (`AxebotPart.Rarity`), which determines how often an arm appears in a draw. Each part is
 drawn by weight, Common 6, Uncommon 3, Rare 1, never the same arm twice. The four arms the mod began with are
 the strong ones and Rare (the user: "지금 있는것들을 레어로"); the second and third batches are plainer. The
 effects and numbers of the second and third batches are a first proposal, not yet played.
@@ -105,11 +105,17 @@ documented in `docs/arms_batch4.md` with painted cards from `parts5`/`parts6`) a
 pair (`art/render/arms/worn_*.png`). `DualBurst` names the
 first four arms by type and knows nothing of the others.
 
-**Modify** (개조, `SuperAxebotCode/RestSite`, `SuperAxebotCode/Workshop`). The Toolbox adds a rest site option
-beside Rest and Smith: pick one new arm out of up to three, then the workshop screen opens. Backing out
-without taking an arm or moving one does not use up the rest site. The storage panel has room for five arms;
-with more the list moves a row at a time (the wheel over the panel, the arrows above and below it, or focus
-stepping past either end), and an arm taken off goes to the place in the list of the one put on.
+**Modify** (개조, `SuperAxebotCode/RestSite`, `SuperAxebotCode/Workshop`). The furnace adds a free rest site
+option beside Rest and Smith. The workshop always opens on the Parts tab, including while wearing a skin.
+Click a stored arm to swap it with the equipped one. Scroll to see more than five stored arms.
+
+**Co-op.** Axebot events and Modify are available in solo play and when everyone plays Axebot.
+All-Axebot parties start with basic arms. At the first eligible Act 1 question mark, each player
+independently draws one part for free or two for 8 HP at Dead Stock. Each draw uses that player's
+reward RNG and goes into storage. Mixed parties keep the auto-equipped starting pair and skip these
+events and Modify.
+The game synchronizes the two equipped arms for each owner. Heads, skins and paint stay on the local profile.
+The Honeycomb Furnace uses separate option indices for the head and wax payouts in co-op.
 
 The workshop screen (`Workshop/View`) uses the Godot engine only, never the game's classes, so the same files
 run in the game and in `tools/workshop_preview`, which shows the screen without starting the game. Loose arms
@@ -117,17 +123,17 @@ are whole Axebot rigs showing one limb; all of them are built when the screen op
 (building, hiding or re-parenting a Spine sprite mid-swap is a visible hitch), and the names of Spine calls
 are made once (`AxebotRig.Method`) because a name made per call piles up garbage.
 
-**Paint** (도색, `Workshop/View/AxebotPaint.cs`, `PaintPage.cs`, `Workshop/PaintStore.cs`). The workshop screen
-has two tabs, laid out after the game's settings screen: Parts and Paint. Paint turns colours round the colour
-wheel: one bar for the armour, one for the glow from inside, and a switch that gives the head, arms and legs a
+**Paint** (도색, `Workshop/View/AxebotPaint.cs`, `PaintPage.cs`, `Workshop/PaintStore.cs`). The Paint tab has
+one colour bar for the armour, one for the glow from inside, and a switch that gives the head, arms and legs a
 bar each. It costs nothing, is saved in `user://superaxebot_paint.cfg` (this machine, every run) and is put on
 the character in combat by `AxebotCharacter.CreateCustomVisuals`. Each picture of the rig gets a Spine slot
 node carrying a material for its group; inside a picture the glow is told from the armour by its colour.
 Turning a colour cannot make white, black or grey, and stone pieces (axe, hammer, toes) stay as they are. The
 game's one-second potion splash recolours the whole sprite and will not show on painted pieces.
 
-**Skins** (스킨). Abandoned Doll Shop appears in the shared solo Axebot event pool while an
-uncollected costume remains. The box unlocks and equips a random missing suit (Stage Bear, Midnight Bear,
+**Skins** (스킨). In solo play, Abandoned Doll Shop appears while an uncollected costume remains.
+All-Axebot parties share the same event pool regardless of their personal collections. Players who own
+every skin can only leave. The box unlocks and equips a random missing suit (Stage Bear, Midnight Bear,
 Zaku II or Char's Zaku II). The workshop's Skins tab switches suits or restores the original appearance. A suit covers
 the head, paint and graft visuals without changing the player's equipment. The other tabs preview
 the underlying setup. Unlocks and the current choice persist in `user://superaxebot_skins.cfg`.

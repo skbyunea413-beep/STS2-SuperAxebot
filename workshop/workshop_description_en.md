@@ -11,7 +11,7 @@ Adds the Act 3 mass-produced guard robot [b]Axebot[/b] as a full playable charac
 [*][b]Stock & Backup Buddies[/b] - Deploy mass-produced [b]Backup Axebots[/b] alongside you, perform [b]Synchro[/b] combination moves, or recycle and launch them for massive payoffs.
 [*][b]Barrier & Super-Robot Moves[/b] - Protect yourself with damage-absorbing [b]Barrier[/b] and trigger full-screen custom animations and cut-ins (Megaton Strike, Golden Hammer Strike, Rocket Punch, Drill Break, Synchro Kick, Sacrifice Cannon, Truck Rush, Black Hole Form, and more).
 [*][b]Heads & Paint Workshop[/b] - Customize Axebot's appearance freely at the Rest Site Workshop with [b]13 interchangeable heads[/b] (Anvil + Duck + Hero unlocked from the start; 10 more unlockable in-run) and full armor/glow/per-part paint sliders saved across runs.
-[*][b]Full-body skins[/b] – Find the Abandoned Doll Shop in solo runs to unlock one of four skins at random. Change skins at the Rest Site Workshop. Equipped monster arms keep their effects while hidden.
+[*][b]Full-body skins[/b] – The Abandoned Doll Shop unlocks a random skin from the ones you haven’t collected yet. Change skins at the Rest Site Workshop. Equipped monster arms keep their effects while hidden.
 [/list]
 
 [h1]Included Content[/h1]
@@ -30,6 +30,7 @@ Adds the Act 3 mass-produced guard robot [b]Axebot[/b] as a full playable charac
 [*]Open [b]Mods -> Mod Configuration[/b] from the main menu to enable or disable this mod at runtime without restarting the game.
 [*]Includes an optional warning prompt when joining a friend's multiplayer lobby so you can toggle the mod off in one click if your friends don't have it installed.
 [*]For multiplayer runs with Super Axebot enabled, all players should install this mod and its dependency.
+[*]In co-op, Axebot events and the Rest Site Workshop appear only when everyone plays Axebot. Each player chooses their own rewards and arms. The Workshop always opens on the Parts tab for arm swaps.
 [/list]
 
 [h1]AI Disclosure[/h1]
@@ -40,6 +41,8 @@ Adds the Act 3 mass-produced guard robot [b]Axebot[/b] as a full playable charac
 
 [h1]Current Notes[/h1]
 [list]
+[*][b]v0.1.39[/b] Rebalanced all 9 Boss Discs so Great Eruption relies on setup cards rather than free flat damage (Slumber Eruption now reduces enemy Strength by 5 this turn instead of permanently, Waterfall scales off half your Block, and flat bonuses were toned down). Also tuned Sacrifice Cannon (1→0 cost, 2x fixed) and Strike=Defend (2-cost, 9/12+ Damage & Block).
+[*][b]v0.1.38[/b] All-Axebot parties now get exclusive events and the Rest Site Workshop. Instead of receiving two starting arms, each player draws one part for free or two for 8 HP at Dead Stock. Mixed parties keep their starting arms. The Workshop opens on Parts even with a skin equipped.
 [*][b]v0.1.37[/b] Reworked Hot Swap into a 0-cost non-Exhaust Skill: gain 3 (6+) Block and destroy your companion, then Stock equal to its HP at the start of your next turn — letting you evacuate your buddy on full-block turns or trigger destruction synergies.
 [*][b]v0.1.36[/b] Cost-efficiency tuning! Adjusted Armored Charge (1-cost Ethereal, companion HP only), Emergency Vent (1→0 cost Exhaust), Strike=Defend (3→2 cost 12/12), Scrap Pocket (removed Scrap recovery & Retain, 8/10+ hits), Sacrifice Cannon (2-cost), Force Reboot (2 draw fixed), Phase Leap (Barrier 6/8+), and Field Reinforce (Stock 9/11+, removed Strength), while buffing 6 underpicked cards (Meltdown, Field Converter, Hot Swap, Emergency Evade, Chain Ignition, Scrap Shards).
 [*][b]v0.1.35[/b] Major balance overhaul! Reworked Barrier so hits exceeding its threshold are reduced by its value before shattering, buffed Spin Strike (returns to Hand next turn) and 16 underpicked companion/utility cards, and toned down overtuned staples (Boot Up, Emergency Cool, Golden Hammer Strike, Guts Circuit, Full Deployment, Megaton Strike, Phase Leap, and more) toward vanilla STS2 balance.

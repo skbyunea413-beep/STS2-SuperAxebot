@@ -52,6 +52,11 @@ public sealed class ScrapHeadDealer : SuperAxebotEvent
 
     public override void CalculateVars()
     {
+        int affordable = Owner != null ? Math.Min(DefaultGoldCost, Owner.Gold) : DefaultGoldCost;
+        DynamicVars.Gold.BaseValue = affordable;
+        // Only the owner sees these names. HP, price and upgrades still resolve on every peer.
+        if (Owner != null && !AxebotParty.IsLocal(Owner)) return;
+
         List<string> locked = HeadStore.DealerLockedIds.ToList();
         List<string> pool = [];
 
@@ -75,9 +80,6 @@ public sealed class ScrapHeadDealer : SuperAxebotEvent
 
         ((StringVar)DynamicVars["HeadA"]).StringValue = HeadStore.DisplayName(_headA);
         ((StringVar)DynamicVars["HeadB"]).StringValue = HeadStore.DisplayName(_headB);
-
-        int affordable = Owner != null ? Math.Min(DefaultGoldCost, Owner.Gold) : DefaultGoldCost;
-        DynamicVars.Gold.BaseValue = affordable;
     }
 
     protected override IReadOnlyList<EventOption> GenerateInitialOptions()
@@ -100,7 +102,7 @@ public sealed class ScrapHeadDealer : SuperAxebotEvent
 
         await CreatureCmd.Damage(new ThrowingPlayerChoiceContext(), Owner.Creature, DynamicVars.HpLoss.IntValue,
             ValueProp.Unblockable | ValueProp.Unpowered, null, null, null);
-        HeadStore.Save(_headA);
+        if (AxebotParty.IsLocal(Owner)) HeadStore.Save(_headA);
         await CreatureCmd.GainMaxHp(Owner.Creature, DynamicVars["MaxHp"].BaseValue);
         SetEventFinished(PageDescription("TAKE_HEAD_A"));
     }
@@ -117,7 +119,7 @@ public sealed class ScrapHeadDealer : SuperAxebotEvent
             await PlayerCmd.LoseGold(DynamicVars.Gold.IntValue, Owner, GoldLossType.Spent);
         }
 
-        HeadStore.Save(_headB);
+        if (AxebotParty.IsLocal(Owner)) HeadStore.Save(_headB);
         IEnumerable<CardModel> chosen = await CardSelectCmd.FromDeckForUpgrade(Owner,
             new CardSelectorPrefs(CardSelectorPrefs.UpgradeSelectionPrompt, 1));
         foreach (CardModel card in chosen)

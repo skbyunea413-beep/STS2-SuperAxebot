@@ -123,18 +123,18 @@ public sealed class GrandEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
             {
                 if (furnace.HasDisc(BossDiscId.Vantom) && aliveVictims.Count > 0)
                 {
-                    await PowerCmd.Apply<WeakPower>(choiceContext, aliveVictims, 2m, Owner.Creature, this);
+                    await PowerCmd.Apply<WeakPower>(choiceContext, aliveVictims, 1m, Owner.Creature, this);
                 }
 
                 if (furnace.HasDisc(BossDiscId.LagavulinMatriarch) && aliveVictims.Count > 0)
                 {
-                    await PowerCmd.Apply<StrengthPower>(choiceContext, aliveVictims, -2m, Owner.Creature, this);
+                    await PowerCmd.Apply<EnfeeblingTouchPower>(choiceContext, aliveVictims, 5m, Owner.Creature, this);
                 }
 
                 if (furnace.HasDisc(BossDiscId.TheKin) && StockCmd.GetAliveBuddy(Owner) is { } buddy
                     && aliveVictims.FirstOrDefault() is { } buddyTarget)
                 {
-                    await StockCmd.BuddyAttack(choiceContext, buddy, buddyTarget, 6m, this, cardPlay);
+                    await StockCmd.BuddyAttack(choiceContext, buddy, buddyTarget, 4m, this, cardPlay);
                 }
 
                 if (furnace.HasDisc(BossDiscId.CeremonialBeast))
@@ -144,17 +144,17 @@ public sealed class GrandEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
 
                 if (furnace.HasDisc(BossDiscId.KnowledgeDemon))
                 {
-                    await CardPileCmd.Draw(choiceContext, 2m, Owner);
+                    await CardPileCmd.Draw(choiceContext, 1m, Owner);
                 }
 
                 if (furnace.HasDisc(BossDiscId.TheInsatiable) && damageResults.Any(result => result.WasTargetKilled))
                 {
-                    await CreatureCmd.Heal(Owner.Creature, 4m);
+                    await CreatureCmd.Heal(Owner.Creature, 3m);
                 }
 
                 if (furnace.HasDisc(BossDiscId.EmperorCrab))
                 {
-                    await CreatureCmd.GainBlock(Owner.Creature, 6m, ValueProp.Move, cardPlay);
+                    await CreatureCmd.GainBlock(Owner.Creature, 4m, ValueProp.Move, cardPlay);
                 }
             }
 

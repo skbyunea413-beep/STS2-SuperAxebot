@@ -1336,18 +1336,20 @@ public partial class PreviewMain : Control
             using var rollerImage = new Image();
             if (rollerImage.LoadSvgFromString(rollerSource) != Error.Ok) throw new InvalidDataException("road_roller.svg");
             var roller = ImageTexture.CreateFromImage(rollerImage);
-            hero.Node.Scale = new Vector2(-0.126f, 0.126f);
-            hero.Node.Position = new Vector2(screen.X * 0.204f, ground);
+            // Match the combat room's 1080p layout and the Axebot sprite's offset from its feet.
+            float unit = screen.Y / 1080f;
+            hero.Node.Scale = new Vector2(-0.13f, 0.13f) * unit;
+            hero.Node.Position = new Vector2(screen.X * 0.204f, (540f + 200f - 44f) * unit);
             foe.Node.Visible = true;
-            foe.Node.Scale = Vector2.One * 0.7875f;
-            foe.Node.Position = new Vector2(screen.X * 0.708f, ground);
+            foe.Node.Scale = Vector2.One * unit;
+            foe.Node.Position = new Vector2(screen.X * 0.708f, (540f + 200f) * unit);
             moves.Roller.Beat += beat =>
             {
                 shake = beat switch { "jump" => 6f, "impact" => 24f, "clank" => 10f, "roar" => 9f, _ => shake };
                 if (beat == "impact") foe.Node.Visible = false;
             };
             await Wait(0.53);
-            moves.PlayRoller(roller, [foe.Node.GlobalPosition + Vector2.Up * 182f], front);
+            moves.PlayRoller(roller, [foe.Node.GlobalPosition + Vector2.Up * (182f * unit)], front);
             await Wait(RoadRollerFinish.Length + 0.3);
             return;
         }

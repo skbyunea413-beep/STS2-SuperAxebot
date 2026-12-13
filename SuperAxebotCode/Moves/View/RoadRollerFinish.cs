@@ -22,7 +22,7 @@ public sealed class RoadRollerFinish(Node2D sprite, BonePuppet rig) : IAxebotMov
     private float _travel;
     private readonly ShapeBatch _fx = new(), _rays = new();
     private Vector2 _size, _hit, _deck;
-    private float _width, _scale;
+    private float _width, _riderScale;
     private int _z;
     private GodotObject? _shadow;
     private Color _shadowColor;
@@ -42,9 +42,14 @@ public sealed class RoadRollerFinish(Node2D sprite, BonePuppet rig) : IAxebotMov
         float left = targets.Min(v => v.X), right = targets.Max(v => v.X);
         _width = Mathf.Clamp(right - left + _size.Y * 0.76f, _size.Y * 1.20f, _size.Y * 1.44f);
         _width = Mathf.Min(_width, _size.X * 0.81f);
-        _hit = new Vector2(Mathf.Clamp((left + right) / 2f, _width * 0.51f, _size.X - _width * 0.51f), _start.Origin.Y);
         _deck = new Vector2(120, -278) * (_width / 900f);
-        _scale = Mathf.Clamp((_hit.Y + _deck.Y - _size.Y * 0.11f) / (3000f * _start.Y.Length()), 0.52f, 1f);
+        // The combat row can start high on screen, especially in co-op. Frame the deck
+        // for the rider instead of shrinking him into the space left above the roller.
+        float frame = Mathf.Min(_size.Y, _size.X * 0.65f);
+        float floor = Mathf.Max(_start.Origin.Y, 0.38f * frame - _deck.Y);
+        _hit = new Vector2(Mathf.Clamp((left + right) / 2f, _width * 0.51f, _size.X - _width * 0.51f), floor);
+        // About 2800 rig units from heel to crown. The push-in takes 40% of the frame to 55%.
+        _riderScale = 0.40f * frame / (2800f * _start.Y.Length());
         _rear = new Node2D();
         sprite.GetParent().AddChild(_rear);
         sprite.GetParent().MoveChild(_rear, sprite.GetIndex());
@@ -217,16 +222,22 @@ public sealed class RoadRollerFinish(Node2D sprite, BonePuppet rig) : IAxebotMov
             float roll = Part(t - Exit, 0.39f);
             _travel = (_size.X + _width / 2f - _hit.X) * roll * roll;
             foot = _roller.Land(t - HitTime, tilt, _width, origin, _travel, out a);
-            foot = foot.Lerp(_start.Origin, back) + Vector2.Up * (height * 0.27f * hop);
-            scale = Mathf.Lerp(_scale, 1f, back);
+            float arc = Mathf.Clamp((_start.Origin.Y + foot.Y) * 0.5f - 0.365f * height, 0.08f * height, 0.27f * height);
+            foot = foot.Lerp(_start.Origin, back) + Vector2.Up * (arc * hop);
+            scale = Mathf.Lerp(_riderScale, 1f, back);
         }
         // Push in on the rider after the suspension bottoms out. This local camera
         // never touches the combat camera, HUD, or screen-space lettering.
-        float zoom = Ease(Roar - 0.14f, Roar + 0.015f) - Ease(Exit - 0.13f, Exit + 0.08f);
+        float pullBack = Ease(Exit - 0.13f, Exit + 0.08f);
+        float zoom = Ease(Roar - 0.14f, Roar + 0.015f) - pullBack;
         float punch = Ease(Roar - 0.07f, Roar + 0.01f) - Ease(Roar + 0.01f, Roar + 0.14f);
         float magnification = 1f + 0.37f * zoom + 0.095f * punch;
         Vector2 chest = _hit + _deck - Vector2.Down * (0.18f * height);
-        _focus = chest.Lerp(_size * new Vector2(0.776f, 0.331f), zoom);
+        _focus = chest.Lerp(_size * new Vector2(0.776f, 0.37f), zoom);
+        // Open the lens first, then let the framing follow the jump home. Pulling
+        // both back together would cut off the raised hammer as he leaves the deck.
+        float follow = pullBack - Ease(Exit + 0.145f, Length - 0.09f);
+        _focus.Y += Mathf.Max(0f, 0.545f * height - (_hit.Y + _deck.Y)) * follow;
         _closeUp.Scale = Vector2.One * magnification;
         _closeUp.Position = _focus - chest * magnification;
         sprite.ZIndex = _z + 2;
