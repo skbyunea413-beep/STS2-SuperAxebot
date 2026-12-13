@@ -75,8 +75,8 @@
   "SUPERAXEBOT-CHAIN_IGNITION_POWER.description": "スクラップをプレイするたび、大噴火のダメージが増加する。",
   "SUPERAXEBOT-CHAIN_IGNITION_POWER.smartDescription": "[gold]スクラップ[/gold]をプレイするたび、この戦闘中[gold]大噴火[/gold]ダメージ+[blue]{Amount}[/blue]。",
   "SUPERAXEBOT-HOT_SWAP_POWER.title": "予備機交代",
-  "SUPERAXEBOT-HOT_SWAP_POWER.description": "このターン自分が受けるダメージをすべて相棒が代わりに受ける。",
-  "SUPERAXEBOT-HOT_SWAP_POWER.smartDescription": "このターン自分が受けるダメージをすべて相棒が代わりに受ける。",
+  "SUPERAXEBOT-HOT_SWAP_POWER.description": "次のターン開始時、保存したHP分の在庫を得る。",
+  "SUPERAXEBOT-HOT_SWAP_POWER.smartDescription": "次のターン開始時、[gold]在庫[/gold][blue]{Amount}[/blue]。",
   "SUPERAXEBOT-PHASE_LEAP_POWER.title": "位相跳躍",
   "SUPERAXEBOT-PHASE_LEAP_POWER.description": "次のターン開始時にカードとエナジーを得る。",
   "SUPERAXEBOT-PHASE_LEAP_POWER.smartDescription": "次のターン開始時、カードを2枚引き、エナジーを1得る（[blue]{Amount}[/blue]スタック）。"

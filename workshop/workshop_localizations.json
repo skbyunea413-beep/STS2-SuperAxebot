@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.36 - Cost-Efficiency Balance Tuning!\n- Adjustments: Armored Charge (1-cost Ethereal, companion current HP only, removes Ethereal on upgrade), Emergency Vent (1->0 cost Exhaust), Strike=Defend (3->2 cost 12/12), Scrap Pocket (no longer recovers Scrap or gains Retain; 8/10+ damage per Exhausted Scrap), Sacrifice Cannon (2-cost 2x/3x+), Force Reboot (2 draw fixed, Stock 3/5+), Phase Leap (Barrier 6/8+ Exhaust), Field Reinforce (Stock 9/11+, removed Strength).\n- Buffs: Meltdown (Burn 2->1), Field Converter (1->0 cost), Hot Swap (0-cost Exhaust, Retain+), Emergency Evade (Barrier 7/10+), Chain Ignition (+6/9+), Scrap Shards (14/18+ AoE)."
+      "changeNote": "v0.1.37 - Hot Swap Rework!\n- Reworked Hot Swap into a 0-cost non-Exhaust Skill: Gain 3 (6+) Block and destroy your companion. At the start of your next turn, Stock equal to its HP.\n- Lets you evacuate your companion on full-block turns to preserve its HP, or trigger companion-destruction synergies (Infinite Factory, Honeypot, Auto Reassembler)."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.36 - 코스트 효율 정밀 밸런스 조정!\n- 조정: 철벽 돌격(1코 휘발성, 추가피해 없이 동료 현재 체력만 사용, 강화 시 휘발성 제거), 긴급 개방(1→0코 소멸), 타격=수비(3→2코 12/12), 고철 주머니(회수·보존 제거, 소멸된 고철당 8/10+ 피해), 동료 희생포(2코 2배/3배+), 강제 재부팅(2드로우 고정, 재고 3/5+), 위상 도약(배리어 6/8+ 소멸), 현장 증원(재고 9/11+, 힘 제거).\n- 버프: 용광로 폭주(화상 2→1), 역장 변환기(1→0코), 예비기 교체(0코 소멸, 강화 시 보존), 긴급 회피(배리어 7/10+), 연쇄 점화(+6/9+), 파편 산탄(전체 14/18+)."
+      "changeNote": "v0.1.37 - 예비기 교체 리워크!\n- 예비기 교체를 0코스트(비소멸) 스킬로 개편했습니다: 방어도를 3(강화 6) 얻고 동료를 파괴합니다. 다음 턴 시작 시 그 동료의 체력만큼 재고를 얻습니다.\n- 완막 가능한 턴에 동료를 대피시켜 체력을 보존하거나, 동료 파괴 트리거(무한 공장·꿀단지·자동 재조립기)와 연계할 수 있습니다."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.36 - 费用效率精细平衡调整！\n- 调整：铁壁突击（1费虚无，仅按同伴当前生命值造成伤害，升级移除虚无）、紧急泄压（1→0费消耗）、打击=防御（3→2费 12/12）、废铁口袋（移除回收与保留，每张已消耗废铁造成 8/10+ 伤害）、同伴牺牲炮（2费 2倍/3倍+）、强制重启（固定抽2张，库存 3/5+）、相位跃迁（屏障 6/8+ 消耗）、现场增援（库存 9/11+，移除力量）。\n- 加强：熔炉暴走（灼伤 2→1）、力场转换器（1→0费）、热插拔（0费消耗，升级保留）、紧急闪避（屏障 7/10+）、连锁点火（+6/9+）、碎片霰弹（全体 14/18+）。"
+      "changeNote": "v0.1.37 - 热插拔重做！\n- 热插拔重做为 0 费（不消耗）技能牌：获得 3（升级 6）点格挡并摧毁同伴。下回合开始时，获得等同于其生命值的库存。\n- 可在满格挡回合保护同伴生命值，或配合同伴摧毁效果（无限工厂、蜂蜜罐、自动重组器）触发联动。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.36 - コスト効率の精密バランス調整！\n- 調整：鉄壁突撃（1コスト・エセリアル、相棒の現在HPのみ、強化でエセリアル削除）、緊急開放（1→0コスト廃棄）、ストライク＝防御（3→2コスト 12/12）、スクラップ袋（回収・保留削除、廃棄スクラップ1枚につき8/10+ダメージ）、相棒犠牲砲（2コスト 2倍/3倍+）、強制再起動（2ドロー固定、在庫3/5+）、位相跳躍（バリア6/8+廃棄）、現場増員（在庫9/11+、筋力削除）。\n- 強化：炉心暴走（火傷2→1）、力場変換器（1→0コスト）、予備機換装（0コスト廃棄、強化で保留）、緊急回避（バリア7/10+）、連鎖点火（+6/9+）、破片散弾（全体14/18+）。"
+      "changeNote": "v0.1.37 - 予備機換装リワーク！\n- 予備機換装を0コスト（非廃棄）スキルにリワークしました：ブロック3（強化6）を得て相棒を破壊し、次のターン開始時にそのHP分の在庫を得ます。\n- 完封できるターンに相棒を退避させてHPを温存したり、破壊シナジー（無限工場・ハニーポット・自動再組立機）の発動に活用できます。"
     }
   ]
 }

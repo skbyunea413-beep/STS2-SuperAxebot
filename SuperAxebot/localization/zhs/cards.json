@@ -189,7 +189,7 @@
   "SUPERAXEBOT-ARM_CHECK.title": "武装整备",
   "SUPERAXEBOT-ARM_CHECK.description": "将[gold]抽牌堆[/gold]中{Cards:diff()}张随机[gold]打击[/gold]或[gold]防御[/gold]牌放入你的[gold]手牌[/gold]。",
   "SUPERAXEBOT-HOT_SWAP.title": "备用机轮换",
-  "SUPERAXEBOT-HOT_SWAP.description": "本回合你将受到的所有伤害均由同伴代为承受。",
+  "SUPERAXEBOT-HOT_SWAP.description": "获得{Block:diff()}点[gold]格挡[/gold]并摧毁同伴。\n下回合开始时，获得等同于其生命值的[gold]库存[/gold]。",
   "SUPERAXEBOT-BLACK_HOLE_FORM.title": "黑洞形态",
   "SUPERAXEBOT-BLACK_HOLE_FORM.description": "本场战斗中将基础[gold]打击[/gold]、基础[gold]防御[/gold]与[gold]大喷发[/gold]转化为宇宙形态。",
   "SUPERAXEBOT-BLACK_HOLE_STRIKE.title": "黑洞打击",

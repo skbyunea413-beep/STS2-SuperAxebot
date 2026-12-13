@@ -189,7 +189,7 @@
   "SUPERAXEBOT-ARM_CHECK.title": "武装点検",
   "SUPERAXEBOT-ARM_CHECK.description": "[gold]山札[/gold]からランダムな[gold]ストライク[/gold]または[gold]防御[/gold]カードを{Cards:diff()}枚[gold]手札[/gold]に加える。",
   "SUPERAXEBOT-HOT_SWAP.title": "予備機交代",
-  "SUPERAXEBOT-HOT_SWAP.description": "このターン自分が受けるダメージをすべて相棒が代わりに受ける。",
+  "SUPERAXEBOT-HOT_SWAP.description": "[gold]ブロック[/gold]{Block:diff()}を得て相棒を破壊する。\n次のターン開始時、そのHP分の[gold]在庫[/gold]を得る。",
   "SUPERAXEBOT-BLACK_HOLE_FORM.title": "ブラックホール化",
   "SUPERAXEBOT-BLACK_HOLE_FORM.description": "この戦闘中、基本[gold]ストライク[/gold]・基本[gold]防御[/gold]・[gold]大噴火[/gold]を宇宙形態へ変換する。",
   "SUPERAXEBOT-BLACK_HOLE_STRIKE.title": "ブラックホールストライク",

@@ -189,7 +189,7 @@
   "SUPERAXEBOT-ARM_CHECK.title": "Arm Check",
   "SUPERAXEBOT-ARM_CHECK.description": "Put {Cards:diff()} random [gold]Strike[/gold] or [gold]Defend[/gold] cards from your [gold]Draw Pile[/gold] into your [gold]Hand[/gold].",
   "SUPERAXEBOT-HOT_SWAP.title": "Hot Swap",
-  "SUPERAXEBOT-HOT_SWAP.description": "Your companion takes all damage you would take this turn.",
+  "SUPERAXEBOT-HOT_SWAP.description": "Gain {Block:diff()} [gold]Block[/gold] and destroy your companion.\nAt the start of your next turn, [gold]Stock[/gold] equal to its HP.",
   "SUPERAXEBOT-BLACK_HOLE_FORM.title": "Black Hole Form",
   "SUPERAXEBOT-BLACK_HOLE_FORM.description": "Transform your basic [gold]Strikes[/gold], basic [gold]Defends[/gold], and [gold]Great Eruption[/gold] into their Cosmic forms for this combat.",
   "SUPERAXEBOT-BLACK_HOLE_STRIKE.title": "Black Hole Strike",

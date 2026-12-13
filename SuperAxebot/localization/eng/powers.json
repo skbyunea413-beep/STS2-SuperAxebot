@@ -75,8 +75,8 @@
   "SUPERAXEBOT-CHAIN_IGNITION_POWER.description": "Whenever you play a Scrap, increase Great Eruption's damage this combat.",
   "SUPERAXEBOT-CHAIN_IGNITION_POWER.smartDescription": "Whenever you play a [gold]Scrap[/gold], increase [gold]Great Eruption's[/gold] damage by [blue]{Amount}[/blue].",
   "SUPERAXEBOT-HOT_SWAP_POWER.title": "Hot Swap",
-  "SUPERAXEBOT-HOT_SWAP_POWER.description": "Your companion takes all damage you would take this turn.",
-  "SUPERAXEBOT-HOT_SWAP_POWER.smartDescription": "Your companion takes all damage you would take this turn.",
+  "SUPERAXEBOT-HOT_SWAP_POWER.description": "At the start of your next turn, gain Stock equal to the stored HP.",
+  "SUPERAXEBOT-HOT_SWAP_POWER.smartDescription": "Next turn: [gold]Stock[/gold] [blue]{Amount}[/blue].",
   "SUPERAXEBOT-PHASE_LEAP_POWER.title": "Phase Leap",
   "SUPERAXEBOT-PHASE_LEAP_POWER.description": "At the start of your next turn, draw cards and gain Energy.",
   "SUPERAXEBOT-PHASE_LEAP_POWER.smartDescription": "Next turn, draw 2 cards and gain 1 Energy ([blue]{Amount}[/blue] stack(s))."
