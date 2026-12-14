@@ -209,7 +209,7 @@
   "SUPERAXEBOT-SACRIFICE_CANNON.title": "Sacrifice Cannon",
   "SUPERAXEBOT-SACRIFICE_CANNON.description": "Destroy your companion and deal {Mult:diff()} times its current HP to ALL enemies.",
   "SUPERAXEBOT-COMBINE_PROTOCOL.title": "Combine Protocol",
-  "SUPERAXEBOT-COMBINE_PROTOCOL.description": "At the end of your turn, if your companion is alive, gain {CombineProtocolPower:diff()} [gold]Block[/gold].",
+  "SUPERAXEBOT-COMBINE_PROTOCOL.description": "At the end of your turn, if your companion is alive, gain {Block:diff()} [gold]Block[/gold].",
   "SUPERAXEBOT-EMERGENCY_RECALL.title": "Emergency Recall",
   "SUPERAXEBOT-EMERGENCY_RECALL.description": "Move all [gold]Scrap[/gold] from your [gold]Exhaust Pile[/gold] into your [gold]Hand[/gold].",
   "SUPERAXEBOT-EMERGENCY_OUTPUT.title": "Emergency Output",

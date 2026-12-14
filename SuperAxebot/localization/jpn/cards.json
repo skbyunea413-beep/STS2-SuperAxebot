@@ -209,7 +209,7 @@
   "SUPERAXEBOT-SACRIFICE_CANNON.title": "相棒犠牲砲",
   "SUPERAXEBOT-SACRIFICE_CANNON.description": "相棒を破壊し、その現在HPの{Mult:diff()}倍のダメージをすべての敵に与える。",
   "SUPERAXEBOT-COMBINE_PROTOCOL.title": "合体プロトコル",
-  "SUPERAXEBOT-COMBINE_PROTOCOL.description": "ターン終了時、相棒が生存しているなら[gold]ブロック[/gold]{CombineProtocolPower:diff()}を得る。",
+  "SUPERAXEBOT-COMBINE_PROTOCOL.description": "ターン終了時、相棒が生存しているなら[gold]ブロック[/gold]{Block:diff()}を得る。",
   "SUPERAXEBOT-EMERGENCY_RECALL.title": "緊急回収",
   "SUPERAXEBOT-EMERGENCY_RECALL.description": "[gold]廃棄札[/gold]のすべての[gold]スクラップ[/gold]を[gold]手札[/gold]に加える。",
   "SUPERAXEBOT-EMERGENCY_OUTPUT.title": "非常出力",

@@ -11,18 +11,20 @@ namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 /// <summary>합체 프로토콜 (Combine Protocol): 1-cost Rare Power — At the end of your turn, if your companion is alive, gain 4 (6+) Block.</summary>
 public sealed class CombineProtocol() : SuperAxebotCard(1, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<CombineProtocolPower>(4m)];
+    private const string BlockKey = "Block";
+
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar(BlockKey, 4m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [StockCmd.HoverTip()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<CombineProtocolPower>(choiceContext, Owner.Creature,
-            DynamicVars["CombineProtocolPower"].BaseValue, Owner.Creature, this);
+            DynamicVars[BlockKey].BaseValue, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars["CombineProtocolPower"].UpgradeValueBy(2m);
+        DynamicVars[BlockKey].UpgradeValueBy(2m);
     }
 }

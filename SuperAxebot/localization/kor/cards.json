@@ -209,7 +209,7 @@
   "SUPERAXEBOT-SACRIFICE_CANNON.title": "동료 희생포",
   "SUPERAXEBOT-SACRIFICE_CANNON.description": "동료를 파괴하고, 동료의 현재 체력의 {Mult:diff()}배만큼 모든 적에게 피해를 줍니다.",
   "SUPERAXEBOT-COMBINE_PROTOCOL.title": "합체 프로토콜",
-  "SUPERAXEBOT-COMBINE_PROTOCOL.description": "매 턴이 끝날 때마다 동료가 살아있으면 [gold]방어도[/gold]를 {CombineProtocolPower:diff()} 얻습니다.",
+  "SUPERAXEBOT-COMBINE_PROTOCOL.description": "매 턴이 끝날 때마다 동료가 살아있으면 [gold]방어도[/gold]를 {Block:diff()} 얻습니다.",
   "SUPERAXEBOT-EMERGENCY_RECALL.title": "긴급 회수",
   "SUPERAXEBOT-EMERGENCY_RECALL.description": "[gold]소멸된 카드 더미[/gold]의 모든 [gold]고철[/gold]을 [gold]손[/gold]으로 가져옵니다.",
   "SUPERAXEBOT-EMERGENCY_OUTPUT.title": "비상 출력",
