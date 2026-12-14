@@ -49,10 +49,14 @@ public sealed class AxebotBuddy : CustomMonsterModel
         {
             body.Scale = new Vector2(-body.Scale.X, body.Scale.Y);
             body.Position = new Vector2(-body.Position.X, body.Position.Y);
-            AxebotPainter? painter = PaintStore.Paint(body);
-            if (!SkinStore.Wear(body, painter))
+            // In co-op the reserve is dressed with its PetOwner in AxebotCombatGraftsPatch.
+            if (!AppearanceSync.Active)
             {
-                HeadStore.Wear(body, painter?.HeadMaterial);
+                AxebotPainter? painter = PaintStore.Paint(body);
+                if (!SkinStore.Wear(body, painter))
+                {
+                    HeadStore.Wear(body, painter?.HeadMaterial);
+                }
             }
         }
 

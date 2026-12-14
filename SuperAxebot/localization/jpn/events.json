@@ -47,7 +47,7 @@
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_GRAVE.title": "山を漁る",
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_GRAVE.description": "レリック[gold]使える腕[/gold]を得る。（ランダムな[gold]改造パーツ[/gold][blue]1[/blue]個獲得）",
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.title": "奥まで掘り返す",
-  "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.description": "HPを[red]{HpLoss}[/red]失う。レリック[gold]使える腕[/gold]と追加の[gold]改造パーツ[/gold][blue]1[/blue]個を得る。",
+  "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.description": "HPを[red]{HpLoss}[/red]失い、レリック[gold]使える腕[/gold]を得る。追加分を含め、[gold]ストライク[/gold]用と[gold]防御[/gold]用の改造パーツを[blue]1[/blue]個ずつ得る。",
   "SUPERAXEBOT-DEAD_STOCK.pages.DIG_GRAVE.description": "残骸の山から無傷の[gold]{PartName}[/gold]を掘り出した！休憩所の[gold]改造[/gold]画面でいつでも付け替えられる。",
   "SUPERAXEBOT-DEAD_STOCK.pages.DIG_DEEP.description": "鋭い破片で傷を負ったが、山の奥底から[gold]{PartName}[/gold]と[gold]{SecondPartName}[/gold]の両方を手に入れた！",
   "SUPERAXEBOT-HONEYCOMB_FURNACE.title": "蜂の巣になった溶鉱炉",

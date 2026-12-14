@@ -7,9 +7,12 @@ using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Cards;
+using MegaCrit.Sts2.Core.Rewards;
 using MegaCrit.Sts2.Core.Rooms;
 using SuperAxebot.SuperAxebotCode.Cards.Parts;
+using SuperAxebot.SuperAxebotCode.Cards.Token;
 using SuperAxebot.SuperAxebotCode.Parts;
+using SuperAxebot.SuperAxebotCode.Shop;
 
 namespace SuperAxebot.SuperAxebotCode.Relics;
 
@@ -22,6 +25,21 @@ namespace SuperAxebot.SuperAxebotCode.Relics;
 public sealed class SalvagedArm : SuperAxebotRelic
 {
     public override RelicRarity Rarity => RelicRarity.Event;
+
+    // Hidden perk: an optional extra reward, not a slot in the normal boss card selection.
+    public override bool TryModifyRewards(Player player, List<Reward> rewards, AbstractRoom? room)
+    {
+        if (player != Owner || room?.RoomType != RoomType.Boss || player.RunState.CurrentActIndex is not (0 or 1)
+            || !AxebotParty.Allows(player.RunState) || WeaponPackStock.ArmsLeft(player) == 0)
+            return false;
+
+        WeaponPack pack = ModelDb.Card<WeaponPack>();
+        if (rewards.OfType<SpecialCardReward>().Any(reward => reward.IsPopulated && reward.ToSerializable().SpecialCard?.Id == pack.Id))
+            return false;
+
+        rewards.Add(new SpecialCardReward(player.RunState.CreateCard(pack, player), player));
+        return true;
+    }
 
     public override Task AfterObtained()
     {
@@ -42,13 +60,22 @@ public sealed class SalvagedArm : SuperAxebotRelic
     /// (without auto-docking, so the player docks it at a Rest Site) and displays its <see cref="PartCard"/>
     /// briefly via the game's native card preview container.
     /// </summary>
-    public static AxebotPart? GrantRandomPart(Player owner, SuperheatedFurnace furnace)
+    public static AxebotPart? GrantRandomPart(Player owner, SuperheatedFurnace furnace) =>
+        GrantPart(owner, furnace, null);
+
+    // Filter before rolling so every peer consumes exactly one reward roll, even for a specific arm.
+    internal static AxebotPart? GrantPart(Player owner, SuperheatedFurnace furnace, PartSlot? preferred)
     {
         HashSet<ModelId> owned = [.. furnace.OwnedParts.Select(p => p.Id)];
         List<AxebotPart> remaining = PartInstaller.AllParts.Where(p => !owned.Contains(p.Id)).ToList();
         if (remaining.Count == 0)
         {
             return null;
+        }
+
+        if (preferred is { } slot && remaining.Any(part => part.Slot == slot))
+        {
+            remaining.RemoveAll(part => part.Slot != slot);
         }
 
         int totalWeight = remaining.Sum(p => p.OfferWeight);

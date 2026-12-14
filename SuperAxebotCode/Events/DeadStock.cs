@@ -17,7 +17,7 @@ namespace SuperAxebot.SuperAxebotCode.Events;
 /// <summary>
 /// 악성재고 (Dead Stock): Guaranteed to appear on Axebot's very first '?' room in Act 1 on any map.
 /// Welcomes the player to the Axebot Graveyard and grants the Salvaged Arm relic (+ 1 random arm part,
-/// or + 2 arm parts for 8 HP).
+/// or a Strike and a Defend part for 8 HP).
 /// </summary>
 public sealed class DeadStock : SuperAxebotEvent
 {
@@ -82,12 +82,20 @@ public sealed class DeadStock : SuperAxebotEvent
 
         await RelicCmd.Obtain<SalvagedArm>(Owner);
 
-        if (furnace?.OwnedParts.FirstOrDefault(p => !before.Contains(p.Id)) is { } first)
+        AxebotPart? first = furnace?.OwnedParts.FirstOrDefault(p => !before.Contains(p.Id));
+        if (first != null)
         {
             ((StringVar)DynamicVars["PartName"]).StringValue = first.Title.GetFormattedText();
         }
 
-        if (furnace != null && SalvagedArm.GrantRandomPart(Owner, furnace) is { } extra)
+        // Pair this relic's actual roll, even when the player already owned other parts before the event.
+        PartSlot? other = first?.Slot switch
+        {
+            PartSlot.Strike => PartSlot.Defend,
+            PartSlot.Defend => PartSlot.Strike,
+            _ => null
+        };
+        if (furnace != null && SalvagedArm.GrantPart(Owner, furnace, other) is { } extra)
         {
             ((StringVar)DynamicVars["SecondPartName"]).StringValue = extra.Title.GetFormattedText();
         }

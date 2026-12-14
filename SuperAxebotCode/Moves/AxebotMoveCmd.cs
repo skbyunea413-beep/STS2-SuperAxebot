@@ -809,7 +809,7 @@ public static class AxebotMoveCmd
             return;
         }
 
-        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintOf(owner).Inner));
         Vector2? aim = target == null ? null : room.GetCreatureNode(target)?.VfxSpawnPosition;
         SfxCmd.Play(BuildUpSfx);
         // Every disc in the furnace has its part in what comes out.
@@ -889,7 +889,7 @@ public static class AxebotMoveCmd
             return;
         }
 
-        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintOf(owner).Inner));
         SfxCmd.Play(BuildUpSfx);
         // The card plays the move once for each time it fires: another straight after one comes sooner...
         bool again = moves.GrandEruption.Playing;
@@ -937,7 +937,7 @@ public static class AxebotMoveCmd
             return;
         }
 
-        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintOf(owner).Inner));
         NCreature? enemy = target == null ? null : room.GetCreatureNode(target);
         moves.PlayRocketPunch(enemy?.VfxSpawnPosition, VictimBody(enemy));
         await WaitMove(moves, View.RocketPunch.PunchTime);
@@ -1012,7 +1012,7 @@ public static class AxebotMoveCmd
             return;
         }
 
-        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintOf(owner).Inner));
         PlaceBackdrop(room, moves.DrillBreak.Backdrop.Node);
         NCreature? enemy = target == null ? null : room.GetCreatureNode(target);
         moves.PlayDrillBreak(enemy?.VfxSpawnPosition, VictimBody(enemy));
@@ -1055,7 +1055,7 @@ public static class AxebotMoveCmd
             return;
         }
 
-        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintOf(owner).Inner));
         NCreature? enemy = target == null ? null : room.GetCreatureNode(target);
         moves.PlayTruckRush(enemy?.VfxSpawnPosition, VictimBody(enemy));
         await WaitMove(moves, View.TruckRush.ContactTime);
@@ -1138,7 +1138,7 @@ public static class AxebotMoveCmd
             waiting?.TrySetResult();
         };
         moves.BuddyBarrage.Struck += _barrageHits;
-        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintOf(owner).Inner));
         await Settle(buddy.Body ?? (Node2D)buddy.Visuals);
         _barrageInPlay = moves.BuddyBarrage;
         moves.PlayBuddyBarrage(buddy.Body ?? (Node2D)buddy.Visuals, targets, victims, plan, room.CombatVfxContainer, buddy.VfxSpawnPosition);
@@ -1249,7 +1249,7 @@ public static class AxebotMoveCmd
             return;
         }
 
-        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintOf(owner).Inner));
         await Settle(buddy.Body ?? (Node2D)buddy.Visuals);
         moves.PlayBuddyGulp(buddy.Body ?? (Node2D)buddy.Visuals, room.CombatVfxContainer);
         await WaitMove(moves, View.BuddyGulp.SwallowTime);
@@ -1279,7 +1279,7 @@ public static class AxebotMoveCmd
             return;
         }
 
-        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintOf(owner).Inner));
         NCreature? enemy = target == null ? null : room.GetCreatureNode(target);
         Node2D?[] others = (everyone ?? []).Where(other => other != target).Select(other => VictimBody(room.GetCreatureNode(other))).ToArray();
         moves.PlayMegatonStrike(enemy?.VfxSpawnPosition, VictimBody(enemy), others, room.CombatVfxContainer);
@@ -1301,7 +1301,7 @@ public static class AxebotMoveCmd
             return null;
         }
 
-        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintOf(owner).Inner));
         moves.PlayFinalOutput(nearest.VfxSpawnPosition, count);
         moves.SpeedScale = BaseMoveSpeed();
         _outputInPlay = moves.FinalOutput;
@@ -1373,7 +1373,7 @@ public static class AxebotMoveCmd
             waiting?.TrySetResult();
         };
         moves.ScrapPouch.Struck += _pouchHits;
-        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintOf(owner).Inner));
         _pouchInPlay = null;
         moves.PlayScrapPouch(target == null ? null : room.GetCreatureNode(target)?.VfxSpawnPosition, count, room.CombatVfxContainer);
         // No wait here to set the move's speed by, so it is set here: faster in the game's fast mode.
@@ -1508,7 +1508,7 @@ public static class AxebotMoveCmd
         NCreature?[] nodes = enemies.Select(room.GetCreatureNode).ToArray();
         Vector2[] targets = nodes.Where(node => node != null).Select(node => node!.VfxSpawnPosition).ToArray();
         Node2D?[] victims = nodes.Where(node => node != null).Select(VictimBody).ToArray();
-        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintOf(owner).Inner));
         await Settle(buddy.Body ?? (Node2D)buddy.Visuals);
         moves.PlaySacrificeCannon(buddy.Body ?? (Node2D)buddy.Visuals, targets, victims, room.CombatVfxContainer);
         await WaitMove(moves, View.SacrificeCannon.HitTime);
@@ -1556,7 +1556,7 @@ public static class AxebotMoveCmd
             return;
         }
 
-        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintOf(owner).Inner));
         NCreature? buddy = companion == null ? null : room.GetCreatureNode(companion);
         NCreature? enemy = target == null ? null : room.GetCreatureNode(target);
         // The finish is for the kick that ends the fight: nobody else may be left standing but minions (the
@@ -1570,7 +1570,8 @@ public static class AxebotMoveCmd
             {
                 cutIn.SetPictures(Picture(SynchroFacesPicture), Picture(SynchroKickPicture));
             }
-            cutIn.SetPaint(PaintStore.Current.Outer, PaintStore.Current.Inner);
+            PaintJob paint = PaintOf(owner);
+            cutIn.SetPaint(paint.Outer, paint.Inner);
             PlaceCutIn(room, cutIn.Node);
         }
 
@@ -1662,7 +1663,7 @@ public static class AxebotMoveCmd
             return;
         }
 
-        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintOf(owner).Inner));
         moves.Barrier.Raise();
         if (IsInstantMode)
         {
@@ -1926,9 +1927,11 @@ public static class AxebotMoveCmd
             return;
         }
 
-        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintStore.Current.Inner));
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintOf(owner).Inner));
         moves.PlayFlourish(kind, at == null ? null : room.GetCreatureNode(at)?.VfxSpawnPosition, room.CombatVfxContainer);
     }
+
+    private static PaintJob PaintOf(Creature owner) => AppearanceSync.For(owner.Player ?? owner.PetOwner).Paint;
 
     private static AxebotMoves? MovesOf(Creature owner) =>
         NCombatRoom.Instance?.GetCreatureNode(owner)?.Body is { } body ? AxebotMoves.Of(body) : null;

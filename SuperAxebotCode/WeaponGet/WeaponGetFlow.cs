@@ -22,6 +22,9 @@ namespace SuperAxebot.SuperAxebotCode.WeaponGet;
 /// </summary>
 public static class WeaponGetFlow
 {
+    // Part draws can follow a disc in the same victory hook. Only the local UI waits.
+    internal static Task CurrentShow { get; private set; } = Task.CompletedTask;
+
     private const string Table = "rest_site_ui";
     private const string Prefix = "SUPERAXEBOT_WEAPON_GET.";
 
@@ -107,7 +110,7 @@ public static class WeaponGetFlow
             {
                 if (__result && LocalContext.IsMe(__instance.Owner))
                 {
-                    _ = Play(disc, __instance.OwnedDiscs);
+                    CurrentShow = Play(disc, __instance.OwnedDiscs);
                 }
             }
             catch (Exception exception)

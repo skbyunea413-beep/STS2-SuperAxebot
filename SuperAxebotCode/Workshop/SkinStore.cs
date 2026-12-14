@@ -61,6 +61,7 @@ public static class SkinStore
         file.SetValue("skins", "worn", id);
         file.SetValue("skins", "unlocked", string.Join(',', Ids.Where(Owned.Contains)));
         if (file.Save(FilePath) != Error.Ok) MainFile.Logger.Warn("Could not save the Axebot costumes.");
+        AppearanceSync.Publish();
     }
 
     private static void Load()

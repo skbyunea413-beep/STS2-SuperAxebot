@@ -49,10 +49,8 @@ public static class ShopStand
                 return;
             }
 
-            rig.SetPaint(PaintStore.Current);
             rig.PrepareHead();
-            rig.SetHead(HeadStore.Card(HeadStore.Current));
-            rig.SetSkin(SkinStore.Selected);
+            AppearanceSync.Bind(rig.Node, player, look => look.Dress(rig));
             Dress(rig, player);
 
             BrowsingAxebot browsing = new(rig, BrowsingAxebot.StandSize);

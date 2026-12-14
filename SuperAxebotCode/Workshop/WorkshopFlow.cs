@@ -138,7 +138,7 @@ public static class WorkshopFlow
             overlays.Remove(screen);
         }
 
-        // Cosmetics are local and free, even when neither arm moved.
+        // Each store publishes the new look separately from the gameplay choice, even when neither arm moved.
         if (view.PaintChanged)
         {
             PaintStore.Save(state.Paint);

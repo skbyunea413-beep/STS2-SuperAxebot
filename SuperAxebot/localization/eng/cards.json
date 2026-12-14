@@ -88,7 +88,7 @@
   "SUPERAXEBOT-IRONWALL_DEFEND.title": "Ironwall Defend",
   "SUPERAXEBOT-IRONWALL_DEFEND.description": "Gain {Block:diff()} [gold]Block[/gold] twice.",
   "SUPERAXEBOT-ARM_OVERCLOCK.title": "Arm Overclock",
-  "SUPERAXEBOT-ARM_OVERCLOCK.description": "Draw {Cards:diff()} card.\nReduce the cost of all [gold]Strike[/gold] and [gold]Defend[/gold] cards in Hand by 1 this turn.",
+  "SUPERAXEBOT-ARM_OVERCLOCK.description": "Reduce the cost of all [gold]Strike[/gold] and [gold]Defend[/gold] cards in Hand by 1 this turn.",
   "SUPERAXEBOT-GEAR_SYNC.title": "Gear Sync",
   "SUPERAXEBOT-GEAR_SYNC.description": "Whenever you play a [gold]Strike[/gold], gain {GearSyncPower:diff()} [gold]Block[/gold].\nWhenever you play a [gold]Defend[/gold], increase [gold]Great Eruption's[/gold] damage by {GearSyncPower:diff()}.",
   "SUPERAXEBOT-WIDE_ERUPTION.title": "Wide Eruption",

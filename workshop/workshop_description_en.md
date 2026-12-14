@@ -41,6 +41,8 @@ Adds the Act 3 mass-produced guard robot [b]Axebot[/b] as a full playable charac
 
 [h1]Current Notes[/h1]
 [list]
+[*][b]v0.1.41[/b] Tuned Arm Overclock: removed Draw 1 and Innate (now 1→0 cost, reduces Strike and Defend cards in Hand by 1 this turn) so Turn-1 full-blocks aren't effortless.
+[*][b]v0.1.40[/b] Fixed a Workshop bug that made every Axebot wear your skin. Each player now sees the skins, heads and paint chosen by their teammates. Spending 8 HP at Dead Stock now gives one Strike part and one Defend part when both are available. Added another way to find arm parts.
 [*][b]v0.1.39[/b] Rebalanced all 9 Boss Discs so Great Eruption relies on setup cards rather than free flat damage (Slumber Eruption now reduces enemy Strength by 5 this turn instead of permanently, Waterfall scales off half your Block, and flat bonuses were toned down). Also tuned Sacrifice Cannon (1→0 cost, 2x fixed) and Strike=Defend (2-cost, 9/12+ Damage & Block).
 [*][b]v0.1.38[/b] All-Axebot parties now get exclusive events and the Rest Site Workshop. Instead of receiving two starting arms, each player draws one part for free or two for 8 HP at Dead Stock. Mixed parties keep their starting arms. The Workshop opens on Parts even with a skin equipped.
 [*][b]v0.1.37[/b] Reworked Hot Swap into a 0-cost non-Exhaust Skill: gain 3 (6+) Block and destroy your companion, then Stock equal to its HP at the start of your next turn — letting you evacuate your buddy on full-block turns or trigger destruction synergies.

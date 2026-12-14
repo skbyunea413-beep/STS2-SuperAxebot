@@ -47,7 +47,7 @@
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_GRAVE.title": "翻找废铁堆",
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_GRAVE.description": "获得遗物[gold]可用机械臂[/gold]。（随机获得 [blue]1[/blue] 个[gold]改装部件[/gold]）",
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.title": "往深处挖掘",
-  "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.description": "失去 [red]{HpLoss}[/red] 点生命。获得遗物[gold]可用机械臂[/gold]，并额外获得 [blue]1[/blue] 个[gold]改装部件[/gold]。",
+  "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.description": "失去 [red]{HpLoss}[/red] 点生命，获得遗物[gold]可用机械臂[/gold]。算上额外部件，共获得[gold]打击[/gold]和[gold]防御[/gold]改装部件各 [blue]1[/blue] 个。",
   "SUPERAXEBOT-DEAD_STOCK.pages.DIG_GRAVE.description": "你从废铁堆里翻出了一根完好的[gold]{PartName}[/gold]！随时可以在休息处的[gold]改装[/gold]界面更换手臂。",
   "SUPERAXEBOT-DEAD_STOCK.pages.DIG_DEEP.description": "虽然被尖锐残骸划伤，但你从最深处一举翻出了[gold]{PartName}[/gold]与[gold]{SecondPartName}[/gold]！",
   "SUPERAXEBOT-HONEYCOMB_FURNACE.title": "变成蜂巢的熔炉",

@@ -107,6 +107,7 @@ public static class HeadStore
         }
 
         WriteFile();
+        AppearanceSync.Publish();
     }
 
     /// <summary>Localized display name for a head ID.</summary>

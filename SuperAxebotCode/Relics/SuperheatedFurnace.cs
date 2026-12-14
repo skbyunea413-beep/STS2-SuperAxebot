@@ -200,16 +200,24 @@ public class SuperheatedFurnace : SuperAxebotRelic
         return false;
     }
 
-    /// <summary>A weapon card pack bought at the merchant's arrives in the deck like any card (so the shop's
-    /// own purchase, and its sync between players, carry it). It does not stay: it is taken out again here, on
-    /// every machine alike, and a random arm comes out of it.</summary>
+    /// <summary>The merchant and the boss reward both deliver the same single-use card. The game's
+    /// synchronized card acquisition opens the pack on every peer, only after the owner takes it.</summary>
     public override Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? source)
     {
         if (card is WeaponPack && card.Owner == Owner && card.Pile?.Type == PileType.Deck)
         {
             card.RemoveFromCurrentPile();
             card.RemoveFromState();
-            if (SalvagedArm.GrantRandomPart(Owner, this) != null)
+            PartSlot? preferred = null;
+            if (Owner.RunState.CurrentRoom?.RoomType == RoomType.Boss)
+            {
+                IReadOnlyList<AxebotPart> parts = OwnedParts;
+                int strike = parts.Count(part => part.Slot == PartSlot.Strike);
+                int defend = parts.Count - strike;
+                if (strike != defend) preferred = strike < defend ? PartSlot.Strike : PartSlot.Defend;
+            }
+
+            if (SalvagedArm.GrantPart(Owner, this, preferred) != null)
             {
                 Flash();
             }

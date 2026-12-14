@@ -12,6 +12,7 @@ using SuperAxebot.SuperAxebotCode.Cards.Parts;
 using SuperAxebot.SuperAxebotCode.PartDraw.View;
 using SuperAxebot.SuperAxebotCode.Parts;
 using SuperAxebot.SuperAxebotCode.Relics;
+using SuperAxebot.SuperAxebotCode.WeaponGet;
 using SuperAxebot.SuperAxebotCode.Workshop;
 
 namespace SuperAxebot.SuperAxebotCode.PartDraw;
@@ -49,7 +50,7 @@ public static class PartDrawFlow
         IRunState? run = owner?.RunState;
         int startFloor = run?.TotalFloor ?? -1;
         AbstractRoom? startRoom = run?.CurrentRoom;
-        Task before = _queue;
+        Task before = Task.WhenAll(_queue, WeaponGetFlow.CurrentShow);
         _queue = After(before, part, run, startFloor, startRoom);
     }
 

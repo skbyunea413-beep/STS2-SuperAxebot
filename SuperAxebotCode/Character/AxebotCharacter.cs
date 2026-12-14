@@ -81,7 +81,9 @@ public class AxebotCharacter : PlaceholderCharacterModel
             .Instantiate<NCreatureVisuals>(PackedScene.GenEditState.Disabled);
         EnsureFormVfxHolder(visuals);
         FaceRight(visuals);
-        if ((visuals.GetNodeOrNull<Node2D>("Visuals") ?? visuals.GetNodeOrNull<Node2D>("%Visuals")) is { } body)
+        // Multiplayer needs the owning player. Creature.CreateVisuals supplies it before the first frame.
+        if (!AppearanceSync.Active &&
+            (visuals.GetNodeOrNull<Node2D>("Visuals") ?? visuals.GetNodeOrNull<Node2D>("%Visuals")) is { } body)
         {
             // The colours, head, and arm graft mount chosen on the workshop screen, plus card move animations.
             AxebotPainter? painter = PaintStore.Paint(body);

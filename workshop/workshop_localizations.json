@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.39 - Boss Disc Rebalance, Card Tuning & All-Axebot Co-op Support!\n- All 9 Boss Discs tuned down so Great Eruption relies on setup rather than free flat damage: Slumber Eruption (-5 Strength this turn instead of permanent -2), Insatiable (+4 dmg / heal 3), Soul (+2 dmg / unblockable), Shell (+2 dmg / 4 Block), Ceremonial (+1 Strength only), Waterfall (+half Block dmg), Kin (4 buddy dmg / 3 start Stock), Knowledge (Draw 1), Ink (1 Weak / 1 Slippery).\n- Cards: Sacrifice Cannon (1->0 cost, 2x fixed), Strike=Defend (2-cost, 9/12+ Damage & Block).\n- Co-op: All-Axebot parties now get exclusive events & the Rest Site Workshop (each player draws parts at Dead Stock; Workshop opens on Parts even with a skin equipped)."
+      "changeNote": "v0.1.41 - Arm Overclock Balance Adjustment\n- Arm Overclock: removed Draw 1 and Innate (remains 1->0 cost, reduces the cost of Strike and Defend cards in Hand by 1 this turn)."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.39 - 보스 디스크 9종 밸런스 조정, 카드 튜닝 및 올 잘라봇 멀티 지원!\n- 보스 디스크 9종을 전반적으로 절제했습니다: 수면(영구 제거 → 이번 턴 적 힘 -5), 탐식(+4 피해/회복 3), 영혼(+2 피해/방어도 무시), 갑각(+2 피해/방어도 4), 의식(추가 피해 제거/힘 +1), 폭포(방어도의 절반 피해), 혈족(동료 4 피해/시작 재고 3), 지식(1드로우), 잉크(약화 1/미끈거림 1).\n- 카드 조정: 동료 희생포(1→0코, 2배 고정), 타격=수비(2코, 피해·방어도 9/12+).\n- 멀티플레이: 전원 잘라봇 파티에서도 전용 이벤트와 휴식처 공방이 열리며, 스킨 착용 중에도 공방이 부품 탭으로 열립니다."
+      "changeNote": "v0.1.41 - 팔 오버클럭 밸런스 조정\n- 팔 오버클럭: 드로우 1과 선천성 제거 (1→0코스트, 이번 턴 손의 타격·수비 비용 1 감소)."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.39 - 首领光盘 9 种全面平衡调整、卡牌微调与全巨斧机器人联机支持！\n- 下调全部 9 种首领光盘直伤：沉眠（本回合敌人力量 -5）、贪食（+4 伤/回复 3）、幽魂（+2 伤/无视格挡）、甲壳（+2 伤/格挡 4）、仪式（移除加伤/力量 +1）、瀑布（当前格挡一半加伤）、血亲（同伴 4 伤/开局库存 3）、知识（抽 1 张牌）、墨水（虚弱 1/滑溜 1）。\n- 卡牌调整：同伴牺牲炮（1→0费，固定 2 倍）、打击=防御（2费，9/12+ 伤害与格挡）。\n- 联机：全员巨斧机器人队伍现可触发专属事件与休息处工坊，穿戴皮肤时工坊也默认打开部件页。"
+      "changeNote": "v0.1.41 - 机械臂超频平衡性调整\n- 机械臂超频：移除抽1张牌与固有效果（1→0费，本回合手牌中所有打击与防御耗能减少1）。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.39 - ボスディスク9種バランス調整・カード調整＆全員アックスボット協力プレイ対応！\n- 全9種のボスディスクを調整：眠り（今ターン敵の筋力-5）、飽くなき（+4ダメージ/回復3）、魂（+2ダメージ/ブロック無視）、甲殻（+2ダメージ/ブロック4）、儀式（加傷削除/筋力+1）、滝（ブロック半分加算）、血族（相棒4ダメージ/開始在庫3）、知識（1ドロー）、インク（脱力1/スリップ1）。\n- カード調整：相棒犠牲砲（1→0コスト・2倍固定）、ストライク＝防御（2コスト・9/12+）。\n- 協力プレイ：全員アックスボットのパーティでも専用イベントと休憩所工房が利用可能になり、スキン装着時もパーツタブで開くようになりました。"
+      "changeNote": "v0.1.41 - アーム・オーバークロックのバランス調整\n- アーム・オーバークロック：1枚ドローと天賦を削除（1→0コスト、今ターン手札のストライク・防御のコストを1軽減）。"
     }
   ]
 }

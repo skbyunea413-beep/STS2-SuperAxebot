@@ -111,10 +111,13 @@ Click a stored arm to swap it with the equipped one. Scroll to see more than fiv
 
 **Co-op.** Axebot events and Modify are available in solo play and when everyone plays Axebot.
 All-Axebot parties start with basic arms. At the first eligible Act 1 question mark, each player
-independently draws one part for free or two for 8 HP at Dead Stock. Each draw uses that player's
-reward RNG and goes into storage. Mixed parties keep the auto-equipped starting pair and skip these
+independently draws one part for free or spends 8 HP for one Strike part and one Defend part at
+Dead Stock. If either slot is exhausted, the draw uses the remaining unowned parts.
+Each draw uses that player's reward RNG and goes into storage. Mixed parties keep the auto-equipped starting pair and skip these
 events and Modify.
-The game synchronizes the two equipped arms for each owner. Heads, skins and paint stay on the local profile.
+The game synchronizes both equipped arms for each owner. Each player keeps their own cosmetic unlocks.
+The party receives the equipped skin, head and paint at launch, on changes and when someone rejoins.
+Combat sprites, reserves, rest site seats and merchant figures use their owner's appearance.
 The Honeycomb Furnace uses separate option indices for the head and wax payouts in co-op.
 
 The workshop screen (`Workshop/View`) uses the Godot engine only, never the game's classes, so the same files
@@ -126,7 +129,7 @@ are made once (`AxebotRig.Method`) because a name made per call piles up garbage
 **Paint** (도색, `Workshop/View/AxebotPaint.cs`, `PaintPage.cs`, `Workshop/PaintStore.cs`). The Paint tab has
 one colour bar for the armour, one for the glow from inside, and a switch that gives the head, arms and legs a
 bar each. It costs nothing, is saved in `user://superaxebot_paint.cfg` (this machine, every run) and is put on
-the character in combat by `AxebotCharacter.CreateCustomVisuals`. Each picture of the rig gets a Spine slot
+the solo character in combat by `AxebotCharacter.CreateCustomVisuals`. Each picture of the rig gets a Spine slot
 node carrying a material for its group; inside a picture the glow is told from the armour by its colour.
 Turning a colour cannot make white, black or grey, and stone pieces (axe, hammer, toes) stay as they are. The
 game's one-second potion splash recolours the whole sprite and will not show on painted pieces.

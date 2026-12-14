@@ -5,7 +5,7 @@ namespace SuperAxebot.SuperAxebotCode.Workshop;
 
 /// <summary>
 /// The Axebot's paint job, kept in a small file of its own beside the game's saves, so it stays from one run
-/// to the next. It belongs to this machine, not to a run: in multiplayer every Axebot on screen wears it.
+/// to the next. Only this player saves it. Other clients receive a temporary copy of the equipped colours.
 /// </summary>
 public static class PaintStore
 {
@@ -24,6 +24,7 @@ public static class PaintStore
         ConfigFile file = new();
         file.SetValue(Section, Key, job.Write());
         Error error = file.Save(FilePath);
+        AppearanceSync.Publish();
         if (error != Error.Ok)
         {
             MainFile.Logger.Warn($"Could not save the paint job to {FilePath}: {error}");
@@ -33,12 +34,14 @@ public static class PaintStore
     /// <summary>Paints a Spine sprite showing the Axebot (the character in combat).</summary>
     /// <returns>The painter, whose materials a picture standing in for a piece of the Axebot borrows (a head
     /// card, the belly grate when a move opens it); null when painting failed.</returns>
-    public static AxebotPainter? Paint(Node2D sprite)
+    public static AxebotPainter? Paint(Node2D sprite) => Paint(sprite, Current);
+
+    internal static AxebotPainter? Paint(Node2D sprite, PaintJob job)
     {
         try
         {
             AxebotPainter painter = new(sprite);
-            painter.Apply(Current);
+            painter.Apply(job);
             return painter;
         }
         catch (Exception exception)

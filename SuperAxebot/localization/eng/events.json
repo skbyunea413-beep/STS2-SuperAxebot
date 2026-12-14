@@ -47,7 +47,7 @@
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_GRAVE.title": "Search the Heap",
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_GRAVE.description": "Obtain [gold]Salvaged Arm[/gold]. (Gain [blue]1[/blue] random [gold]modification part[/gold])",
   "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.title": "Dig Deeper",
-  "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.description": "Lose [red]{HpLoss}[/red] HP. Obtain [gold]Salvaged Arm[/gold] plus [blue]1[/blue] extra random [gold]modification part[/gold].",
+  "SUPERAXEBOT-DEAD_STOCK.pages.INITIAL.options.DIG_DEEP.description": "Lose [red]{HpLoss}[/red] HP. Obtain [gold]Salvaged Arm[/gold] and an extra part, for [blue]1[/blue] [gold]Strike[/gold] part and [blue]1[/blue] [gold]Defend[/gold] part in total.",
   "SUPERAXEBOT-DEAD_STOCK.pages.DIG_GRAVE.description": "You pull an intact [gold]{PartName}[/gold] out of the rubble! You can freely swap collected arms at any Rest Site.",
   "SUPERAXEBOT-DEAD_STOCK.pages.DIG_DEEP.description": "Jagged scrap slices your chassis, yet you walk away with both [gold]{PartName}[/gold] and [gold]{SecondPartName}[/gold]!",
   "SUPERAXEBOT-HONEYCOMB_FURNACE.title": "Honeycomb Furnace",

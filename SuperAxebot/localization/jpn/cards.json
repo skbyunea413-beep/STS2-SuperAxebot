@@ -88,7 +88,7 @@
   "SUPERAXEBOT-IRONWALL_DEFEND.title": "鉄壁防御",
   "SUPERAXEBOT-IRONWALL_DEFEND.description": "{Block:diff()}[gold]ブロック[/gold]を2回得る。",
   "SUPERAXEBOT-ARM_OVERCLOCK.title": "アーム・オーバークロック",
-  "SUPERAXEBOT-ARM_OVERCLOCK.description": "カードを{Cards:diff()}枚引く。\nこのターン、[gold]手札[/gold]にあるすべての[gold]ストライク[/gold]と[gold]防御[/gold]のコストを1減らす。",
+  "SUPERAXEBOT-ARM_OVERCLOCK.description": "このターン、[gold]手札[/gold]にあるすべての[gold]ストライク[/gold]と[gold]防御[/gold]のコストを1減らす。",
   "SUPERAXEBOT-GEAR_SYNC.title": "装備同期",
   "SUPERAXEBOT-GEAR_SYNC.description": "[gold]ストライク[/gold]をプレイするたび、{GearSyncPower:diff()}[gold]ブロック[/gold]を得る。\n[gold]防御[/gold]をプレイするたび、[gold]大噴火[/gold]のダメージが{GearSyncPower:diff()}増加する。",
   "SUPERAXEBOT-WIDE_ERUPTION.title": "広域噴出",

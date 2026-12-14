@@ -39,10 +39,8 @@ public static class RestSiteSeat
                 return;
             }
 
-            rig.SetPaint(PaintStore.Current);
             rig.PrepareHead();
-            rig.SetHead(HeadStore.Card(HeadStore.Current));
-            rig.SetSkin(SkinStore.Selected);
+            AppearanceSync.Bind(rig.Node, figure.Player, look => look.Dress(rig));
             Dress(rig, figure.Player);
 
             SittingAxebot sitting = new(rig, SittingAxebot.SeatSize);
@@ -76,9 +74,7 @@ public static class RestSiteSeat
                 continue;
             }
 
-            rig.SetPaint(PaintStore.Current);
-            rig.SetHead(HeadStore.Card(HeadStore.Current));
-            rig.SetSkin(SkinStore.Selected);
+            AppearanceSync.For(player).Dress(rig);
             Dress(rig, player);
         }
     }

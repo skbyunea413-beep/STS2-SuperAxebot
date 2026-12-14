@@ -4,32 +4,73 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
+using SuperAxebot.SuperAxebotCode.Companions;
+using SuperAxebot.SuperAxebotCode.Moves;
 using SuperAxebot.SuperAxebotCode.Parts;
+using SuperAxebot.SuperAxebotCode.Workshop;
 using SuperAxebot.SuperAxebotCode.Workshop.View;
 
 namespace SuperAxebot.SuperAxebotCode.Character;
 
 /// <summary>
-/// Applies each Axebot player's currently docked monster arm grafts to their combat visuals whenever a combat
-/// <see cref="NCreature"/> is created or a part is swapped mid-run.
+/// Bind at the creature level so combat and the run summary both use the actual owner.
+/// Reserve units use their summoner's appearance without copying any grafts.
 /// </summary>
-[HarmonyPatch(typeof(NCreature), nameof(NCreature.Create))]
+[HarmonyPatch(typeof(Creature), nameof(Creature.CreateVisuals))]
 public static class AxebotCombatGraftsPatch
 {
-    private static void Postfix(Creature entity, NCreature? __result)
+    private static void Postfix(Creature __instance, NCreatureVisuals? __result)
     {
-        if (__result == null || entity.Player is not { Character: AxebotCharacter } player)
+        if (__result is not { } visuals) return;
+        bool buddy = __instance.Monster is AxebotBuddy;
+        Player? player = buddy ? __instance.PetOwner : __instance.Player;
+        if (player == null || (!buddy && player.Character is not AxebotCharacter)) return;
+        if (!AppearanceSync.Active)
         {
+            if (!buddy) Apply(visuals, player);
             return;
         }
 
-        Apply(__result.Visuals, player);
+        if ((visuals.GetNodeOrNull<Node2D>("Visuals") ?? visuals.GetNodeOrNull<Node2D>("%Visuals")) is not { } body)
+            return;
+
+        AxebotPainter? painter = PaintStore.Paint(body, AppearanceSync.For(player).Paint);
+        try
+        {
+            HeadMount? head = HeadMount.Attach(body, painter?.HeadMaterial);
+            ArmGraftMount? arms = buddy ? null : ArmGraftMount.Attach(body, painter);
+            DollMount? costume = null;
+            AppearanceSync.Bind(body, player, look =>
+            {
+                costume?.Remove();
+                costume = null;
+                if (painter != null && SkinStore.Art(look.Skin) is { } skin)
+                {
+                    arms?.Wear(null, null);
+                    painter.Apply(new PaintJob());
+                    head?.Wear(skin.Head, DollSkin.HeadLean);
+                    costume = new DollMount(body, painter, skin);
+                }
+                else
+                {
+                    painter?.Apply(look.Paint);
+                    head?.Wear(HeadStore.Card(look.Head));
+                    if (!buddy) Apply(visuals, player);
+                }
+            });
+        }
+        catch (Exception exception)
+        {
+            MainFile.Logger.Warn($"Could not dress the Axebot in combat: {exception.Message}");
+        }
+        if (!buddy) AxebotMoveCmd.Attach(body, painter?.BodyMaterial);
     }
 
     /// <summary>Updates the player's live combat visuals if currently in combat.</summary>
     public static void Refresh(Player player)
     {
-        if (player.Character is not AxebotCharacter)
+        // A costume covers the grafts. Docking still updates the player's cards and storage.
+        if (player.Character is not AxebotCharacter || (AppearanceSync.Active && AppearanceSync.For(player).Skin != ""))
         {
             return;
         }
