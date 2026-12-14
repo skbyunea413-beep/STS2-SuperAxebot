@@ -7,14 +7,14 @@ using SuperAxebot.SuperAxebotCode.Commands;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
-/// <summary>긴급 수리 (Field Repair): Stock 5 (7+) and heal your companion for 8 (12+) HP.</summary>
+/// <summary>긴급 수리 (Field Repair): Stock 4 (5+) and heal your companion for 4 (6+) HP.</summary>
 public sealed class FieldRepair() : SuperAxebotCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     private const string StockKey = "Stock";
     private const string HealKey = "Heal";
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new IntVar(StockKey, 5m), new IntVar(HealKey, 8m)];
+        [new IntVar(StockKey, 4m), new IntVar(HealKey, 4m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [StockCmd.HoverTip(DynamicVars[StockKey])];
 
@@ -29,7 +29,7 @@ public sealed class FieldRepair() : SuperAxebotCard(1, CardType.Skill, CardRarit
 
     protected override void OnUpgrade()
     {
-        DynamicVars[StockKey].UpgradeValueBy(2m);
-        DynamicVars[HealKey].UpgradeValueBy(4m);
+        DynamicVars[StockKey].UpgradeValueBy(1m);
+        DynamicVars[HealKey].UpgradeValueBy(2m);
     }
 }

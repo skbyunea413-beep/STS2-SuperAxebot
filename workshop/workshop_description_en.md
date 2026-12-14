@@ -41,6 +41,7 @@ Adds the Act 3 mass-produced guard robot [b]Axebot[/b] as a full playable charac
 
 [h1]Current Notes[/h1]
 [list]
+[*][b]v0.1.43[/b] Balance tuning: Scrap Pocket (5/7+ per Exhausted Scrap), Spin Strike (6/8+ AoE), Field Repair (Stock 4/5+, heal companion 4/6+), and Furnace Wall (6/9+ Block on Great Eruption).
 [*][b]v0.1.42[/b] Fixed Primordial Furnace so ALL 22 docked monster arm parts (not just the original 4) now properly trigger and display previews on Great Eruption, Grand Eruption, and Gamma-Ray Eruption! Also buffed Rare cards: Strike=Defend (11/14+ Damage & Block), Full Deployment (21/27+ Stock), and Megaton Strike (2/3+ Weak & Vulnerable).
 [*][b]v0.1.41[/b] Tuned Arm Overclock: removed Draw 1 and Innate (now 1→0 cost, reduces Strike and Defend cards in Hand by 1 this turn) so Turn-1 full-blocks aren't effortless.
 [*][b]v0.1.40[/b] Fixed a Workshop bug that made every Axebot wear your skin. Each player now sees the skins, heads and paint chosen by their teammates. Spending 8 HP at Dead Stock now gives one Strike part and one Defend part when both are available. Added another way to find arm parts.

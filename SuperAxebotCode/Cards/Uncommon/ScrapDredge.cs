@@ -15,7 +15,7 @@ using SuperAxebot.SuperAxebotCode.Moves;
 namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 
 /// <summary>
-/// 고철 주머니 (Scrap Pocket; 부품 인양 / Scrap Dredge): 1-cost Uncommon Attack — Deal 8 (10+) damage to a single
+/// 고철 주머니 (Scrap Pocket; 부품 인양 / Scrap Dredge): 1-cost Uncommon Attack — Deal 5 (7+) damage to a single
 /// enemy for each Scrap in your Exhaust Pile (multi-hit; does not recover Scrap).
 /// </summary>
 public sealed class ScrapDredge() : SuperAxebotCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
@@ -27,7 +27,7 @@ public sealed class ScrapDredge() : SuperAxebotCard(1, CardType.Attack, CardRari
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new DamageVar(8m, ValueProp.Move),
+        new DamageVar(5m, ValueProp.Move),
         new CalculationBaseVar(0m),
         new CalculationExtraVar(1m),
         new CalculatedVar(CalculatedHitsKey).WithMultiplier((CardModel card, Creature? _) =>

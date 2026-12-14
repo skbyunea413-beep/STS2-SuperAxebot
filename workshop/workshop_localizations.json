@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.42 - Primordial Furnace 22-Arm Fix & Rare Card Buffs\n- Bug Fix: Primordial Furnace now applies ALL 22 docked monster arm parts (including previews & hover tips) to Great Eruption, Grand Eruption, and Gamma-Ray Eruption.\n- Rare Card Buffs: Strike=Defend 11 (14+) Damage & Block, Full Deployment 21 (27+) Stock, Megaton Strike 2 (3+) Weak & Vulnerable."
+      "changeNote": "v0.1.43 - Card Balance Tuning\n- Scrap Pocket: 8 (10+) -> 5 (7+) damage per Exhausted Scrap.\n- Spin Strike: 8 (11+) -> 6 (8+) AoE damage.\n- Field Repair: Stock 5 (7+) / Heal 8 (12+) -> Stock 4 (5+) / Heal 4 (6+).\n- Furnace Wall: Great Eruption Block 10 (14+) -> 6 (9+)."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.42 - 태초의 용광로 22종 팔 파츠 버그 수정 및 희귀 카드 상향\n- 버그 수정: 태초의 용광로 장착 시 22종 모든 몬스터 팔 파츠 효과가 대분화·대 분 화!·감마선 대분화에 정상 적용(미리보기·툴팁 포함)됩니다.\n- 희귀 카드 상향: 타격=수비 피해/방어 11(14+), 예비기 총출동 재고 21(27+), 메가톤 타격 강화 시 약화·취약 2→3."
+      "changeNote": "v0.1.43 - 카드 밸런스 조정\n- 고철 주머니: 소멸 고철당 피해 8(10+) → 5(7+).\n- 회전 타격: 광역 피해 8(11+) → 6(8+).\n- 긴급 수리: 재고 5(7+) / 동료 회복 8(12+) → 재고 4(5+) / 동료 회복 4(6+).\n- 용광로 방벽: 대분화 방어도 10(14+) → 6(9+)."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.42 - 太初熔炉全22种手臂部件Bug修复与稀有牌加强\n- Bug修复：太初熔炉现可将全部22种怪物手臂部件效果与预览正确应用于大喷发、大喷发！及伽马射线大喷发。\n- 稀有牌加强：打击=防御 11(14+) 伤害/格挡，预备机总出击 库存 21(27+)，百万吨打击 升级后虚弱/易伤 2→3。"
+      "changeNote": "v0.1.43 - 卡牌平衡性调整\n- 废铁袋：每张消耗废铁伤害 8(10+) → 5(7+)。\n- 回旋打击：全体伤害 8(11+) → 6(8+)。\n- 紧急修理：库存 5(7+) / 回复 8(12+) → 库存 4(5+) / 回复 4(6+)。\n- 熔炉壁垒：大喷发格挡 10(14+) → 6(9+)。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.42 - 太初の溶鉱炉の全22種パーツ不具合修正＆レアカード上方修正\n- 不具合修正：太初の溶鉱炉で全22種のモンスターアーム改造パーツが大噴火・大噴火！・ガンマ線大噴火に正しく適用・プレビュー表示されるように修正しました。\n- レアカード上方修正：ストライク＝防御 11(14+)ダメージ/ブロック、予備機総出撃 在庫21(27+)、メガトンストライク 強化時 脱力・弱体 2→3。"
+      "changeNote": "v0.1.43 - カードバランス調整\n- スクラップ袋：廃棄スクラップ1枚につきダメージ 8(10+) → 5(7+)。\n- 回転ストライク：全体ダメージ 8(11+) → 6(8+)。\n- 応急修理：在庫 5(7+) / 相棒回復 8(12+) → 在庫 4(5+) / 相棒回復 4(6+)。\n- 溶鉱炉の障壁：大噴火ブロック 10(14+) → 6(9+)。"
     }
   ]
 }

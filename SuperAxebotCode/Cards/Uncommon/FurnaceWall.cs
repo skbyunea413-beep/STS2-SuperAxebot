@@ -11,7 +11,7 @@ namespace SuperAxebot.SuperAxebotCode.Cards.Uncommon;
 /// <summary>용광로 방벽 (Furnace Wall): Great Eruption also grants Block.</summary>
 public sealed class FurnaceWall() : SuperAxebotCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FurnaceWallPower>(10m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FurnaceWallPower>(6m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromCard<GreatEruptionCard>()];
@@ -24,6 +24,6 @@ public sealed class FurnaceWall() : SuperAxebotCard(1, CardType.Power, CardRarit
 
     protected override void OnUpgrade()
     {
-        DynamicVars["FurnaceWallPower"].UpgradeValueBy(4m);
+        DynamicVars["FurnaceWallPower"].UpgradeValueBy(3m);
     }
 }
