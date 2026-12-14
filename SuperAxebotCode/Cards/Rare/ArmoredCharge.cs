@@ -23,7 +23,7 @@ public sealed class ArmoredCharge() : SuperAxebotCard(1, CardType.Attack, CardRa
             return;
         }
 
-        await StockCmd.BuddyAttack(choiceContext, buddy, cardPlay.Target, buddy.CurrentHp);
+        await StockCmd.LaunchBuddy(choiceContext, buddy, cardPlay.Target);
     }
 
     protected override void OnUpgrade()

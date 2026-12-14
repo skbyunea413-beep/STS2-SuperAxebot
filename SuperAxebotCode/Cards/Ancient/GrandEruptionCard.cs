@@ -38,7 +38,10 @@ public sealed class GrandEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
 
     public override string CustomPortraitPath => Picture("card_portraits", "big").BigCardImagePath();
 
-    public override bool GainsBlock => FurnaceWallAmount > 0 || Furnace?.HasDisc(BossDiscId.EmperorCrab) == true;
+    public override bool GainsBlock => FurnaceWallAmount > 0
+        || Furnace?.HasDisc(BossDiscId.EmperorCrab) == true
+        || (Furnace?.AppliesArmsToEruption == true
+            && (PartInstaller.Docked(Owner, PartSlot.Defend)?.EnchantBlockAdditive(0m) ?? 0m) > 0m);
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -68,8 +71,8 @@ public sealed class GrandEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
             + Owner.Creature.GetPowerAmount<DoubleEruptionPower>();
 
         bool applyArms = furnace?.AppliesArmsToEruption == true;
-        AxebotPart? strikeArm = applyArms ? PartInstaller.Docked(Owner, PartSlot.Strike) : null;
         AxebotPart? defendArm = applyArms ? PartInstaller.Docked(Owner, PartSlot.Defend) : null;
+        decimal defendArmBlock = defendArm?.EnchantBlockAdditive(0m) ?? 0m;
 
         // Boss Disc, Primordial Furnace, and Furnace Charge damage boosts are applied via ModifyDamageAdditive
         // so the card's live damage preview matches the executed attack exactly.
@@ -104,18 +107,13 @@ public sealed class GrandEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
             List<Creature> aliveVictims = victims.Where(victim => victim.IsAlive).ToList();
             if (aliveVictims.Count > 0)
             {
-                decimal vuln = DynamicVars["VulnerablePower"].BaseValue + (strikeArm is SpikeArmPart ? 1m : 0m);
-                await PowerCmd.Apply<VulnerablePower>(choiceContext, aliveVictims, vuln, Owner.Creature, this);
+                await PowerCmd.Apply<VulnerablePower>(choiceContext, aliveVictims,
+                    DynamicVars["VulnerablePower"].BaseValue, Owner.Creature, this);
             }
 
-            if (defendArm is ShieldArmPart)
+            if (defendArmBlock > 0m)
             {
-                await CreatureCmd.GainBlock(Owner.Creature, ShieldArmPart.Bonus, ValueProp.Move, cardPlay);
-            }
-
-            if (defendArm is SpeakerArmPart && CombatState is { HittableEnemies.Count: > 0 })
-            {
-                await PowerCmd.Apply<WeakPower>(choiceContext, CombatState.HittableEnemies, 1m, Owner.Creature, this);
+                await CreatureCmd.GainBlock(Owner.Creature, defendArmBlock, ValueProp.Move, cardPlay);
             }
 
             // What the boss discs add, as on 대분화.

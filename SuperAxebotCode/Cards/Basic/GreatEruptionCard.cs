@@ -24,7 +24,10 @@ public sealed class GreatEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
 {
     public override TargetType TargetType => HasWideEruption ? TargetType.AllEnemies : TargetType.AnyEnemy;
 
-    public override bool GainsBlock => FurnaceWallAmount > 0 || Furnace?.HasDisc(BossDiscId.EmperorCrab) == true;
+    public override bool GainsBlock => FurnaceWallAmount > 0
+        || Furnace?.HasDisc(BossDiscId.EmperorCrab) == true
+        || (Furnace?.AppliesArmsToEruption == true
+            && (PartInstaller.Docked(Owner, PartSlot.Defend)?.EnchantBlockAdditive(0m) ?? 0m) > 0m);
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
@@ -50,8 +53,8 @@ public sealed class GreatEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
             + Owner.Creature.GetPowerAmount<DoubleEruptionPower>();
 
         bool applyArms = furnace?.AppliesArmsToEruption == true;
-        AxebotPart? strikeArm = applyArms ? PartInstaller.Docked(Owner, PartSlot.Strike) : null;
         AxebotPart? defendArm = applyArms ? PartInstaller.Docked(Owner, PartSlot.Defend) : null;
+        decimal defendArmBlock = defendArm?.EnchantBlockAdditive(0m) ?? 0m;
 
         // Boss Disc, Primordial Furnace, and Furnace Charge damage boosts are applied via ModifyDamageAdditive
         // so the card's live damage preview matches the executed attack exactly.
@@ -107,22 +110,18 @@ public sealed class GreatEruptionCard() : SuperAxebotCard(2, CardType.Attack, Ca
                 damageResults = executed.Results.SelectMany(list => list);
             }
 
-            // Base effect: Vulnerable 2 (3+) + Spike Arm (+1 Vulnerable with Primordial Furnace)
+            // Base effect: Vulnerable 2 (3+). All 22 docked arm OnPlay/Unblockable/Damage effects run via SuperheatedFurnace;
+            // pure Block-additive Defend arms (Shield/Fist) grant their Block here because Eruption has no base BlockVar.
             List<Creature> aliveVictims = victims.Where(v => v.IsAlive).ToList();
             if (aliveVictims.Count > 0)
             {
-                decimal vuln = DynamicVars["VulnerablePower"].BaseValue + (strikeArm is SpikeArmPart ? 1m : 0m);
-                await PowerCmd.Apply<VulnerablePower>(choiceContext, aliveVictims, vuln, Owner.Creature, this);
+                await PowerCmd.Apply<VulnerablePower>(choiceContext, aliveVictims,
+                    DynamicVars["VulnerablePower"].BaseValue, Owner.Creature, this);
             }
 
-            if (defendArm is ShieldArmPart)
+            if (defendArmBlock > 0m)
             {
-                await CreatureCmd.GainBlock(Owner.Creature, ShieldArmPart.Bonus, ValueProp.Move, cardPlay);
-            }
-
-            if (defendArm is SpeakerArmPart && CombatState is { HittableEnemies.Count: > 0 })
-            {
-                await PowerCmd.Apply<WeakPower>(choiceContext, CombatState.HittableEnemies, 1m, Owner.Creature, this);
+                await CreatureCmd.GainBlock(Owner.Creature, defendArmBlock, ValueProp.Move, cardPlay);
             }
 
             // Boss Disc payloads

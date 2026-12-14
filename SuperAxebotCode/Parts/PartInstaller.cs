@@ -196,15 +196,16 @@ internal static class ArmEnchantmentCoexistencePatches
             return [];
         }
 
-        bool isStrike = card.Tags.Contains(CardTag.Strike);
-        bool isDefend = card.Tags.Contains(CardTag.Defend);
-        if (!isStrike && !isDefend)
+        furnace = owner.Relics.OfType<SuperheatedFurnace>().FirstOrDefault();
+        if (furnace == null)
         {
             return [];
         }
 
-        furnace = owner.Relics.OfType<SuperheatedFurnace>().FirstOrDefault();
-        if (furnace == null)
+        bool eruptionArms = furnace.AppliesArmsToEruption && SuperheatedFurnace.IsEruptionCard(card);
+        bool isStrike = card.Tags.Contains(CardTag.Strike) || eruptionArms;
+        bool isDefend = card.Tags.Contains(CardTag.Defend) || eruptionArms;
+        if (!isStrike && !isDefend)
         {
             return [];
         }

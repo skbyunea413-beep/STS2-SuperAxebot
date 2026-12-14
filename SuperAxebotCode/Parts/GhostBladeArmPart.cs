@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using SuperAxebot.SuperAxebotCode.Powers;
+using SuperAxebot.SuperAxebotCode.Relics;
 using SuperAxebot.SuperAxebotCode.Workshop.View;
 
 namespace SuperAxebot.SuperAxebotCode.Parts;
@@ -94,7 +95,9 @@ internal static class GhostBladeUnblockablePatch
         if (cardSource.Owner is { } owner
             && PartInstaller.Docked(owner, PartSlot.Strike) is GhostBladeArmPart
             && (cardSource.Tags.Contains(CardTag.Strike)
-                || (cardSource.Tags.Contains(CardTag.Defend) && owner.Creature.HasPower<DualResonancePower>())))
+                || (cardSource.Tags.Contains(CardTag.Defend) && owner.Creature.HasPower<DualResonancePower>())
+                || (SuperheatedFurnace.IsEruptionCard(cardSource)
+                    && owner.Relics.OfType<SuperheatedFurnace>().FirstOrDefault()?.AppliesArmsToEruption == true)))
         {
             props |= ValueProp.Unblockable;
         }

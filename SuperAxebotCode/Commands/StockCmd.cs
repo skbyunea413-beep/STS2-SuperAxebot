@@ -221,8 +221,16 @@ public static class StockCmd
     /// Deals damage with the companion as the dealer (just like Osty), so it ignores the player's
     /// Strength, Weak, and arm enchantments while still respecting target Vulnerable and companion powers.
     /// </summary>
-    public static async Task BuddyAttack(PlayerChoiceContext choiceContext, Creature buddy, Creature target,
-        decimal damage, CardModel? cardSource = null, CardPlay? cardPlay = null)
+    public static Task BuddyAttack(PlayerChoiceContext choiceContext, Creature buddy, Creature target,
+        decimal damage, CardModel? cardSource = null, CardPlay? cardPlay = null) =>
+        StrikeWithBuddy(choiceContext, buddy, target, damage, launch: false);
+
+    /// <summary>Only the card's own hit launches the companion. Extra attacks from parts stay ordinary.</summary>
+    public static Task LaunchBuddy(PlayerChoiceContext choiceContext, Creature buddy, Creature target) =>
+        StrikeWithBuddy(choiceContext, buddy, target, buddy.CurrentHp, launch: true);
+
+    private static async Task StrikeWithBuddy(PlayerChoiceContext choiceContext, Creature buddy, Creature target,
+        decimal damage, bool launch)
     {
         if (!buddy.IsAlive || !target.IsAlive)
         {
@@ -232,10 +240,27 @@ public static class StockCmd
         BuddyArrival.Settle(NCombatRoom.Instance?.GetCreatureNode(buddy)?.Body);
         RecordBuddyAttack(buddy.CombatState, buddy.PetOwner);
         decimal total = damage + BuddyBonusDamage(buddy.PetOwner);
-        SfxCmd.Play(AxebotBuddy.AttackSfxPath);
-        await CreatureCmd.TriggerAnim(buddy, "Attack", 0.2f);
-        VfxCmd.PlayOnCreatureCenters([target], "vfx/vfx_attack_slash");
-        await CreatureCmd.Damage(choiceContext, target, total, ValueProp.Move, buddy, null, null);
+        AxebotMoves? charge = launch && buddy.PetOwner is { } player
+            ? await AxebotMoveCmd.ArmoredCharge(player.Creature, buddy, target)
+            : null;
+        if (charge == null)
+        {
+            SfxCmd.Play(AxebotBuddy.AttackSfxPath);
+            await CreatureCmd.TriggerAnim(buddy, "Attack", 0.2f);
+            VfxCmd.PlayOnCreatureCenters([target], "vfx/vfx_attack_slash");
+        }
+
+        // The boot is only the launch. The companion deals its one normal hit at contact.
+        try
+        {
+            await CreatureCmd.Damage(choiceContext, target, total, ValueProp.Move, buddy, null, null);
+            if (charge != null) await AxebotMoveCmd.ArmoredChargeHome(charge);
+        }
+        catch
+        {
+            charge?.ArmoredCharge.Stop();
+            throw;
+        }
     }
 
     /// <summary>Has the live companion strike ALL hittable enemies (unaffected by player Strength/Weak).</summary>

@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>메가톤 타격 (Megaton Strike): 2-cost Exhausting Strike dealing 15 (20+) damage + 2 Weak + 2 Vulnerable.</summary>
+/// <summary>메가톤 타격 (Megaton Strike): 2-cost Exhausting Strike dealing 15 (20+) damage + 2 (3+) Weak + 2 (3+) Vulnerable.</summary>
 public sealed class MegatonStrike() : SuperAxebotCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
     protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
@@ -45,5 +45,7 @@ public sealed class MegatonStrike() : SuperAxebotCard(2, CardType.Attack, CardRa
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(5m);
+        DynamicVars["WeakPower"].UpgradeValueBy(1m);
+        DynamicVars["VulnerablePower"].UpgradeValueBy(1m);
     }
 }

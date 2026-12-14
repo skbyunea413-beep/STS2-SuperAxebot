@@ -33,14 +33,11 @@ public sealed class EruptionExtrasVar() : StringVar("EruptionExtras", "")
         SuperheatedFurnace? furnace = owner.Relics.OfType<SuperheatedFurnace>().FirstOrDefault();
         List<string> tags = [];
 
-        // Out of combat, DamageVar doesn't run global relic hooks, so surface permanent flat damage boosts here.
+        // Out of combat, DamageVar doesn't run global relic hooks, so surface permanent Boss Disc flat damage boosts here.
+        // (Docked Strike arm damage boosts are already added to DamageVar by PartInstaller.PreviewUnattachedDockedArmDamage.)
         if (!runGlobalHooks && furnace != null)
         {
             int flatDmg = 0;
-            if (furnace.AppliesArmsToEruption && PartInstaller.Docked(owner, PartSlot.Strike) is ProngArmPart)
-            {
-                flatDmg += ProngArmPart.Bonus;
-            }
 
             if (furnace.HasDisc(BossDiscId.SoulFysh))
             {
@@ -82,19 +79,10 @@ public sealed class EruptionExtrasVar() : StringVar("EruptionExtras", "")
 
         if (furnace?.AppliesArmsToEruption == true)
         {
-            if (PartInstaller.Docked(owner, PartSlot.Strike) is SpikeArmPart)
+            decimal defendArmBlock = PartInstaller.Docked(owner, PartSlot.Defend)?.EnchantBlockAdditive(0m) ?? 0m;
+            if (defendArmBlock > 0m)
             {
-                tags.Add(Tag("VULN", 1));
-            }
-
-            if (PartInstaller.Docked(owner, PartSlot.Defend) is ShieldArmPart)
-            {
-                tags.Add(Tag("BLOCK", ShieldArmPart.Bonus));
-            }
-
-            if (PartInstaller.Docked(owner, PartSlot.Defend) is SpeakerArmPart)
-            {
-                tags.Add(Tag("WEAK", 1));
+                tags.Add(Tag("BLOCK", (int)defendArmBlock));
             }
         }
 

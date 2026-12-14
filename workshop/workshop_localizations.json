@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.41 - Arm Overclock Balance Adjustment\n- Arm Overclock: removed Draw 1 and Innate (remains 1->0 cost, reduces the cost of Strike and Defend cards in Hand by 1 this turn)."
+      "changeNote": "v0.1.42 - Primordial Furnace 22-Arm Fix & Rare Card Buffs\n- Bug Fix: Primordial Furnace now applies ALL 22 docked monster arm parts (including previews & hover tips) to Great Eruption, Grand Eruption, and Gamma-Ray Eruption.\n- Rare Card Buffs: Strike=Defend 11 (14+) Damage & Block, Full Deployment 21 (27+) Stock, Megaton Strike 2 (3+) Weak & Vulnerable."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.41 - 팔 오버클럭 밸런스 조정\n- 팔 오버클럭: 드로우 1과 선천성 제거 (1→0코스트, 이번 턴 손의 타격·수비 비용 1 감소)."
+      "changeNote": "v0.1.42 - 태초의 용광로 22종 팔 파츠 버그 수정 및 희귀 카드 상향\n- 버그 수정: 태초의 용광로 장착 시 22종 모든 몬스터 팔 파츠 효과가 대분화·대 분 화!·감마선 대분화에 정상 적용(미리보기·툴팁 포함)됩니다.\n- 희귀 카드 상향: 타격=수비 피해/방어 11(14+), 예비기 총출동 재고 21(27+), 메가톤 타격 강화 시 약화·취약 2→3."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.41 - 机械臂超频平衡性调整\n- 机械臂超频：移除抽1张牌与固有效果（1→0费，本回合手牌中所有打击与防御耗能减少1）。"
+      "changeNote": "v0.1.42 - 太初熔炉全22种手臂部件Bug修复与稀有牌加强\n- Bug修复：太初熔炉现可将全部22种怪物手臂部件效果与预览正确应用于大喷发、大喷发！及伽马射线大喷发。\n- 稀有牌加强：打击=防御 11(14+) 伤害/格挡，预备机总出击 库存 21(27+)，百万吨打击 升级后虚弱/易伤 2→3。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.41 - アーム・オーバークロックのバランス調整\n- アーム・オーバークロック：1枚ドローと天賦を削除（1→0コスト、今ターン手札のストライク・防御のコストを1軽減）。"
+      "changeNote": "v0.1.42 - 太初の溶鉱炉の全22種パーツ不具合修正＆レアカード上方修正\n- 不具合修正：太初の溶鉱炉で全22種のモンスターアーム改造パーツが大噴火・大噴火！・ガンマ線大噴火に正しく適用・プレビュー表示されるように修正しました。\n- レアカード上方修正：ストライク＝防御 11(14+)ダメージ/ブロック、予備機総出撃 在庫21(27+)、メガトンストライク 強化時 脱力・弱体 2→3。"
     }
   ]
 }

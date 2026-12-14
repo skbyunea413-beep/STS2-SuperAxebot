@@ -15,7 +15,7 @@ namespace SuperAxebot.SuperAxebotCode.Moves;
 /// for 동료 폭파 the companion goes up. Nothing waits for any of it. To change what a card gets, change
 /// <see cref="Kinds"/>; a card that gets a real move leaves it.
 ///
-/// Left with nothing on purpose (not everything needs a show): 철벽 돌격 (the companion's own blow), 타격=수비
+/// Left with nothing on purpose (not everything needs a show): 타격=수비
 /// (the game's own blow), 긴급 회수 and 연쇄 점화 (they open a card choice first), 위상 도약
 /// (the barrier's own coming up).
 /// </summary>

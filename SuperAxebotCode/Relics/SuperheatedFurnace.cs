@@ -45,6 +45,9 @@ public class SuperheatedFurnace : SuperAxebotRelic
     /// <summary>When true (Primordial Furnace), docked arm parts also apply to Great Eruption / Grand Eruption.</summary>
     public virtual bool AppliesArmsToEruption => false;
 
+    public static bool IsEruptionCard(CardModel? card) =>
+        card is GreatEruptionCard or GrandEruptionCard or GammaRayEruption;
+
     /// <summary>Hover tip for Vigor.</summary>
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<VigorPower>()];
 
@@ -307,13 +310,8 @@ public class SuperheatedFurnace : SuperAxebotRelic
 
         decimal bonus = 0m;
 
-        if (cardSource is (GreatEruptionCard or GrandEruptionCard or GammaRayEruption) && props.IsPoweredAttack())
+        if (IsEruptionCard(cardSource) && props.IsPoweredAttack())
         {
-            if (AppliesArmsToEruption && PartInstaller.Docked(Owner, PartSlot.Strike) is ProngArmPart)
-            {
-                bonus += ProngArmPart.Bonus;
-            }
-
             if (HasDisc(BossDiscId.SoulFysh))
             {
                 bonus += 2m;
@@ -335,7 +333,7 @@ public class SuperheatedFurnace : SuperAxebotRelic
             }
         }
 
-        if (cardSource.Tags.Contains(CardTag.Strike))
+        if (cardSource.Tags.Contains(CardTag.Strike) || (AppliesArmsToEruption && IsEruptionCard(cardSource)))
         {
             AxebotPart? strikeArm = PartInstaller.Docked(Owner, PartSlot.Strike);
             if (strikeArm != null && cardSource.Enchantment?.Id != strikeArm.Id
@@ -399,12 +397,13 @@ public class SuperheatedFurnace : SuperAxebotRelic
             return;
         }
 
-        if (card.Tags.Contains(CardTag.Strike))
+        bool eruptionArms = AppliesArmsToEruption && IsEruptionCard(card);
+        if (card.Tags.Contains(CardTag.Strike) || eruptionArms)
         {
             await TriggerUnattachedPartAsync(choiceContext, cardPlay, PartInstaller.Docked(Owner, PartSlot.Strike));
         }
 
-        if (card.Tags.Contains(CardTag.Defend))
+        if (card.Tags.Contains(CardTag.Defend) || eruptionArms)
         {
             await TriggerUnattachedPartAsync(choiceContext, cardPlay, PartInstaller.Docked(Owner, PartSlot.Defend));
         }

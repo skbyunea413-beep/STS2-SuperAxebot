@@ -624,6 +624,35 @@ public static class AxebotMoveCmd
                 }
             };
 
+            moves.ArmoredCharge.Beat += beat =>
+            {
+                switch (beat)
+                {
+                    case "kick":
+                        SfxCmd.Play(BarrierHitSfx, 0.9f);
+                        NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
+                        break;
+                    case "launch":
+                        SfxCmd.Play(DashSfx, 0.8f);
+                        break;
+                    case "hit":
+                        SfxCmd.Play(BoomSfx);
+                        SfxCmd.Play(BarrierBreakSfx, 0.68f);
+                        NGame.Instance?.ScreenShake(ShakeStrength.Strong, ShakeDuration.Short);
+                        break;
+                    case "bounce":
+                        SfxCmd.Play(BarrierHitSfx, 0.72f);
+                        NGame.Instance?.ScreenShake(ShakeStrength.Weak, ShakeDuration.Short);
+                        break;
+                    case "roll":
+                        SfxCmd.Play(BarrierHitSfx, 0.4f);
+                        break;
+                    case "plant":
+                        SfxCmd.Play(ForgeSfx, 0.36f);
+                        break;
+                }
+            };
+
             moves.SynchroKick.Beat += beat =>
             {
                 switch (beat)
@@ -1591,6 +1620,39 @@ public static class AxebotMoveCmd
     public static Task SynchroKickHome(Creature owner) =>
         MovesOf(owner) is { SynchroKick: { Playing: true } kick } moves
             ? WaitMove(moves, kick.Length - kick.HitTime)
+            : Task.CompletedTask;
+
+    /// <summary>Wait only until the shoulder lands. StockCmd resolves the hit while the pair recoil.</summary>
+    public static async Task<AxebotMoves?> ArmoredCharge(Creature owner, Creature companion, Creature target)
+    {
+        NCombatRoom? room = NCombatRoom.Instance;
+        if (room?.GetCreatureNode(owner)?.Body is not { } body || AxebotMoves.Of(body) is not { } moves
+            || room.GetCreatureNode(companion)?.Body is not { } buddy || room.GetCreatureNode(target) is not { } enemy)
+            return null;
+
+        if (IsInstantMode)
+        {
+            moves.StopAll();
+            return moves;
+        }
+
+        moves.SetGlow(PaintJob.Turn(FurnacePalette.FactoryGlow, PaintOf(owner).Inner));
+        try
+        {
+            moves.PlayArmoredCharge(buddy, enemy.VfxSpawnPosition, room.CombatVfxContainer);
+            await WaitMove(moves, ArmoredChargeMove.HitTime);
+            return moves;
+        }
+        catch
+        {
+            moves.ArmoredCharge.Stop();
+            throw;
+        }
+    }
+
+    public static Task ArmoredChargeHome(AxebotMoves moves) =>
+        moves.ArmoredCharge.Playing
+            ? WaitMove(moves, ArmoredChargeMove.Length - moves.ArmoredCharge.Clock)
             : Task.CompletedTask;
 
     private static Texture2D? Picture(string name)

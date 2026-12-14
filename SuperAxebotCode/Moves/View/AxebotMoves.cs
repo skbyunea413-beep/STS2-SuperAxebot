@@ -75,6 +75,9 @@ public sealed class AxebotMoves
     /// on the enemy; its parts come home one by one.</summary>
     public TruckRush TruckRush { get; }
 
+    /// <summary>철벽 돌격: kick the companion at an enemy, then roll back into formation.</summary>
+    public ArmoredChargeMove ArmoredCharge { get; }
+
     /// <summary>싱크로 킥: the Axebot and its companion leap as one, a close-up of the pair covers the fight
     /// for a moment, and they come down on the enemy feet first, side by side.</summary>
     public SynchroKick SynchroKick { get; }
@@ -124,6 +127,7 @@ public sealed class AxebotMoves
         MegatonStrike = new MegatonStrike(sprite, _puppet);
         GoldenHammerStrike = new GoldenHammerBlow(sprite, skeleton, _puppet, art);
         Roller = new RoadRollerFinish(sprite, _puppet);
+        ArmoredCharge = new ArmoredChargeMove(sprite, _puppet);
         SynchroKick = new SynchroKick(sprite, skeleton, _puppet, art);
         DiscIntake = new DiscIntake(sprite, _puppet, _hatch, art);
         Flourish = new QuickFlourish(sprite, _puppet, art);
@@ -131,8 +135,8 @@ public sealed class AxebotMoves
         FinalOutput = new FinalOutputRush(sprite, _puppet, art);
         ScrapPouch = new ScrapPouch(sprite, _puppet, _hatch, art);
         BlackHoleLook = new BlackHoleLook(sprite, skeleton, _puppet, _hatch);
-        _acts = [Roller, GreatEruption, GrandEruption, RocketPunch, DrillBreak, BuddyBarrage, TruckRush, BuddyGulp, SacrificeCannon, MegatonStrike, GoldenHammerStrike, SynchroKick, DiscIntake, AlloyAwakening, ScrapPouch, FinalOutput, Flourish];
-        _all = [Roller, GreatEruption, GrandEruption, RocketPunch, DrillBreak, BuddyBarrage, TruckRush, BuddyGulp, SacrificeCannon, MegatonStrike, GoldenHammerStrike, SynchroKick, DiscIntake, AlloyAwakening, ScrapPouch, FinalOutput, Flourish, Barrier, BlackHoleLook];
+        _acts = [Roller, GreatEruption, GrandEruption, RocketPunch, DrillBreak, BuddyBarrage, TruckRush, BuddyGulp, SacrificeCannon, MegatonStrike, GoldenHammerStrike, ArmoredCharge, SynchroKick, DiscIntake, AlloyAwakening, ScrapPouch, FinalOutput, Flourish];
+        _all = [Roller, GreatEruption, GrandEruption, RocketPunch, DrillBreak, BuddyBarrage, TruckRush, BuddyGulp, SacrificeCannon, MegatonStrike, GoldenHammerStrike, ArmoredCharge, SynchroKick, DiscIntake, AlloyAwakening, ScrapPouch, FinalOutput, Flourish, Barrier, BlackHoleLook];
 
         // "before": the animation has posed the bones and the runtime has not yet worked out where everything
         // ends up, the moment to move a bone by hand. "changed": final positions are known, effects go there.
@@ -155,6 +159,7 @@ public sealed class AxebotMoves
         Known[id] = moves;
         sprite.TreeExited += () =>
         {
+            moves.ArmoredCharge.Stop();
             moves.CancelDuet();
             Known.Remove(id);
         };
@@ -280,6 +285,12 @@ public sealed class AxebotMoves
     {
         StopAll();
         Roller.Start(picture, targets, layer);
+    }
+
+    public void PlayArmoredCharge(Node2D buddy, Vector2 target, Node? layer = null)
+    {
+        StopAll();
+        ArmoredCharge.Start(buddy, target, layer);
     }
 
     /// <summary>Plays 싱크로 킥, cutting short any move still running. See <see cref="View.SynchroKick.Start"/>

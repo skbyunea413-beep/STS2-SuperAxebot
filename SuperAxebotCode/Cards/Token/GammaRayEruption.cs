@@ -25,7 +25,10 @@ public sealed class GammaRayEruption() : SuperAxebotCard(2, CardType.Attack, Car
     public override bool CanBeGeneratedInCombat => false;
     public override bool CanBeGeneratedByModifiers => false;
     public override bool GainsBlock => FurnaceWallAmount > 0
-        || (IsMutable && Owner?.Relics.OfType<SuperheatedFurnace>().FirstOrDefault()?.HasDisc(BossDiscId.EmperorCrab) == true);
+        || (IsMutable && Owner?.Relics.OfType<SuperheatedFurnace>().FirstOrDefault() is { } f
+            && (f.HasDisc(BossDiscId.EmperorCrab)
+                || (f.AppliesArmsToEruption
+                    && (PartInstaller.Docked(Owner, PartSlot.Defend)?.EnchantBlockAdditive(0m) ?? 0m) > 0m)));
 
     private int FurnaceWallAmount => IsMutable && Owner != null ? Owner.Creature.GetPowerAmount<FurnaceWallPower>() : 0;
 
@@ -50,8 +53,8 @@ public sealed class GammaRayEruption() : SuperAxebotCard(2, CardType.Attack, Car
         int triggers = 1 + Owner.Creature.GetPowerAmount<DoubleEruptionPower>();
 
         bool applyArms = furnace?.AppliesArmsToEruption == true;
-        AxebotPart? strikeArm = applyArms ? PartInstaller.Docked(Owner, PartSlot.Strike) : null;
         AxebotPart? defendArm = applyArms ? PartInstaller.Docked(Owner, PartSlot.Defend) : null;
+        decimal defendArmBlock = defendArm?.EnchantBlockAdditive(0m) ?? 0m;
 
         // Boss Disc, Primordial Furnace, and Furnace Charge damage boosts are applied via ModifyDamageAdditive.
         decimal baseDamage = DynamicVars.Damage.BaseValue;
@@ -97,18 +100,13 @@ public sealed class GammaRayEruption() : SuperAxebotCard(2, CardType.Attack, Car
             List<Creature> aliveVictims = victims.Where(v => v.IsAlive).ToList();
             if (aliveVictims.Count > 0)
             {
-                decimal vuln = DynamicVars["VulnerablePower"].BaseValue + (strikeArm is SpikeArmPart ? 1m : 0m);
-                await PowerCmd.Apply<VulnerablePower>(choiceContext, aliveVictims, vuln, Owner.Creature, this);
+                await PowerCmd.Apply<VulnerablePower>(choiceContext, aliveVictims,
+                    DynamicVars["VulnerablePower"].BaseValue, Owner.Creature, this);
             }
 
-            if (defendArm is ShieldArmPart)
+            if (defendArmBlock > 0m)
             {
-                await CreatureCmd.GainBlock(Owner.Creature, ShieldArmPart.Bonus, ValueProp.Move, cardPlay);
-            }
-
-            if (defendArm is SpeakerArmPart && CombatState is { HittableEnemies.Count: > 0 })
-            {
-                await PowerCmd.Apply<WeakPower>(choiceContext, CombatState.HittableEnemies, 1m, Owner.Creature, this);
+                await CreatureCmd.GainBlock(Owner.Creature, defendArmBlock, ValueProp.Move, cardPlay);
             }
 
             if (furnace != null)
