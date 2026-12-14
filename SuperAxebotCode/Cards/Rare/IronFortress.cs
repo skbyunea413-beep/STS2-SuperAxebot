@@ -7,10 +7,10 @@ using SuperAxebot.SuperAxebotCode.Powers;
 
 namespace SuperAxebot.SuperAxebotCode.Cards.Rare;
 
-/// <summary>철벽 요새 (Iron Fortress): At the start of each turn, deploy Barrier 5.</summary>
+/// <summary>철벽 요새 (Iron Fortress): 2-cost Rare Power — At the start of each turn, deploy Barrier 4 (6+).</summary>
 public sealed class IronFortress() : SuperAxebotCard(2, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<IronFortressPower>(5m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<IronFortressPower>(4m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BarrierPower>()];
 
@@ -22,6 +22,6 @@ public sealed class IronFortress() : SuperAxebotCard(2, CardType.Power, CardRari
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars["IronFortressPower"].UpgradeValueBy(2m);
     }
 }

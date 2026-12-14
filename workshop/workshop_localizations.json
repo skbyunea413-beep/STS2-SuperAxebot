@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.43 - Card Balance Tuning\n- Scrap Pocket: 8 (10+) -> 5 (7+) damage per Exhausted Scrap.\n- Spin Strike: 8 (11+) -> 6 (8+) AoE damage.\n- Field Repair: Stock 5 (7+) / Heal 8 (12+) -> Stock 4 (5+) / Heal 4 (6+).\n- Furnace Wall: Great Eruption Block 10 (14+) -> 6 (9+)."
+      "changeNote": "v0.1.44 - Combine Protocol Rework & Iron Fortress Tuning\n- Combine Protocol: reworked into 1-cost Power (end of turn, if your companion is alive, gain 4/6+ Block).\n- Iron Fortress: 2 (1+) cost Barrier 5 -> 2-cost Barrier 4 (6+) each turn."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.43 - 카드 밸런스 조정\n- 고철 주머니: 소멸 고철당 피해 8(10+) → 5(7+).\n- 회전 타격: 광역 피해 8(11+) → 6(8+).\n- 긴급 수리: 재고 5(7+) / 동료 회복 8(12+) → 재고 4(5+) / 동료 회복 4(6+).\n- 용광로 방벽: 대분화 방어도 10(14+) → 6(9+)."
+      "changeNote": "v0.1.44 - 합체 프로토콜 리워크 & 철벽 요새 조정\n- 합체 프로토콜: 1코스트 파워로 리워크 (매 턴 종료 시 동료가 살아있으면 방어도 4/6+ 획득).\n- 철벽 요새: 2(1+)코 배리어 5 → 2코스트 배리어 4(6+)."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.43 - 卡牌平衡性调整\n- 废铁袋：每张消耗废铁伤害 8(10+) → 5(7+)。\n- 回旋打击：全体伤害 8(11+) → 6(8+)。\n- 紧急修理：库存 5(7+) / 回复 8(12+) → 库存 4(5+) / 回复 4(6+)。\n- 熔炉壁垒：大喷发格挡 10(14+) → 6(9+)。"
+      "changeNote": "v0.1.44 - 合体协议重做与铁壁要塞调整\n- 合体协议：重做为 1 费能力牌（回合结束时若同伴存活获得 4/6+ 格挡）。\n- 铁壁要塞：2(1+)费屏障 5 → 2 费屏障 4(6+)。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.43 - カードバランス調整\n- スクラップ袋：廃棄スクラップ1枚につきダメージ 8(10+) → 5(7+)。\n- 回転ストライク：全体ダメージ 8(11+) → 6(8+)。\n- 応急修理：在庫 5(7+) / 相棒回復 8(12+) → 在庫 4(5+) / 相棒回復 4(6+)。\n- 溶鉱炉の障壁：大噴火ブロック 10(14+) → 6(9+)。"
+      "changeNote": "v0.1.44 - 合体プロトコルリワーク＆鉄壁要塞調整\n- 合体プロトコル：1コストパワーにリワーク（ターン終了時、相棒生存ならブロック4/6+獲得）。\n- 鉄壁要塞：2(1+)コストバリア5 → 2コストバリア4(6+)。"
     }
   ]
 }

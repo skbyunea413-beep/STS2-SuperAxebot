@@ -9,7 +9,7 @@ using SuperAxebot.SuperAxebotCode.Commands;
 
 namespace SuperAxebot.SuperAxebotCode.Powers;
 
-/// <summary>합체 프로토콜 (Combine Protocol): At the end of your turn, gain Block equal to half your companion's current HP (per stack).</summary>
+/// <summary>합체 프로토콜 (Combine Protocol): At the end of your turn, if your companion is alive, gain Amount Block.</summary>
 public sealed class CombineProtocolPower : SuperAxebotPower
 {
     public override PowerType Type => PowerType.Buff;
@@ -19,19 +19,12 @@ public sealed class CombineProtocolPower : SuperAxebotPower
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
         IEnumerable<Creature> participants)
     {
-        if (side != Owner.Side || Owner.Player == null)
+        if (side != Owner.Side || Owner.Player == null || !StockCmd.IsBuddyAlive(Owner.Player))
         {
             return;
         }
 
-        if (StockCmd.GetAliveBuddy(Owner.Player) is { CurrentHp: > 0 } buddy)
-        {
-            int block = buddy.CurrentHp * Amount / 2;
-            if (block > 0)
-            {
-                Flash();
-                await CreatureCmd.GainBlock(Owner, block, ValueProp.Unpowered, null);
-            }
-        }
+        Flash();
+        await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Unpowered, null);
     }
 }
