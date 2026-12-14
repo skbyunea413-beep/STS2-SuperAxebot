@@ -33,6 +33,8 @@ public class SuperheatedFurnace : SuperAxebotRelic
     private const char Separator = ',';
     private ICombatState? _dualTagOnceCombat;
     private readonly HashSet<(CardModel, ModelId)> _dualTagOnceUsed = [];
+    private ICombatState? _crusherTurnCombat;
+    private int _crusherTurnRound = -1;
 
     public override RelicRarity Rarity => RelicRarity.Starter;
 
@@ -409,6 +411,18 @@ public class SuperheatedFurnace : SuperAxebotRelic
         }
 
         Moves.AxebotMoveCmd.AfterAction(Owner);
+    }
+
+    internal bool TryConsumeCrusherThisTurn(ICombatState combatState)
+    {
+        if (combatState == _crusherTurnCombat && combatState.RoundNumber == _crusherTurnRound)
+        {
+            return false;
+        }
+
+        _crusherTurnCombat = combatState;
+        _crusherTurnRound = combatState.RoundNumber;
+        return true;
     }
 
     internal bool IsUnattachedOnceSpent(CardModel card, AxebotPart arm)

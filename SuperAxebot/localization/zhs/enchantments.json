@@ -58,6 +58,6 @@
   "SUPERAXEBOT-CUBE_ARM_PART.description": "[gold]屏障[/gold] [blue]1[/blue]。\n如果你已拥有[gold]屏障[/gold]，改为使其数值提高[blue]1[/blue]。",
   "SUPERAXEBOT-CUBE_ARM_PART.extraCardText": "[gold]屏障[/gold] 2。\n如果你已拥有[gold]屏障[/gold]，改为使其数值提高2。",
   "SUPERAXEBOT-CRUSHER_ARM_PART.title": "碾碎爪臂",
-  "SUPERAXEBOT-CRUSHER_ARM_PART.description": "第一次打出这张牌时，将[blue]1[/blue]张[gold]废铁[/gold]加入你的[gold]手牌[/gold]。",
-  "SUPERAXEBOT-CRUSHER_ARM_PART.extraCardText": "第一次打出这张牌时，将1张[gold]废铁[/gold]加入你的[gold]手牌[/gold]。"
+  "SUPERAXEBOT-CRUSHER_ARM_PART.description": "每回合限一次，将[blue]1[/blue]张[gold]废铁[/gold]加入你的[gold]手牌[/gold]。",
+  "SUPERAXEBOT-CRUSHER_ARM_PART.extraCardText": "将1张[gold]废铁[/gold]加入你的[gold]手牌[/gold]（每回合限一次）。"
 }

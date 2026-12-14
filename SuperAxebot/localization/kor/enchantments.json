@@ -58,6 +58,6 @@
   "SUPERAXEBOT-CUBE_ARM_PART.description": "[gold]배리어[/gold] [blue]1[/blue].\n이미 [gold]배리어[/gold]가 있다면 대신 수치를 [blue]1[/blue] 높입니다.",
   "SUPERAXEBOT-CUBE_ARM_PART.extraCardText": "[gold]배리어[/gold] 2.\n이미 [gold]배리어[/gold]가 있다면 대신 수치를 2 높입니다.",
   "SUPERAXEBOT-CRUSHER_ARM_PART.title": "압축 팔",
-  "SUPERAXEBOT-CRUSHER_ARM_PART.description": "이 카드를 처음 사용 시, [gold]손[/gold]에 [gold]고철[/gold]을 [blue]1[/blue]장 추가합니다.",
-  "SUPERAXEBOT-CRUSHER_ARM_PART.extraCardText": "이 카드를 처음 사용 시, [gold]손[/gold]에 [gold]고철[/gold]을 1장 추가합니다."
+  "SUPERAXEBOT-CRUSHER_ARM_PART.description": "턴당 1회, [gold]손[/gold]에 [gold]고철[/gold]을 [blue]1[/blue]장 추가합니다.",
+  "SUPERAXEBOT-CRUSHER_ARM_PART.extraCardText": "[gold]손[/gold]에 [gold]고철[/gold] 1장 추가 (턴당 1회)."
 }

@@ -6,25 +6,25 @@
       "language": "english",
       "title": "Super Axebot",
       "descriptionFile": "workshop_description_en.md",
-      "changeNote": "v0.1.44 - Combine Protocol Rework & Iron Fortress Tuning\n- Combine Protocol: reworked into 1-cost Power (end of turn, if your companion is alive, gain 4/6+ Block).\n- Iron Fortress: 2 (1+) cost Barrier 5 -> 2-cost Barrier 4 (6+) each turn."
+      "changeNote": "v0.1.45 - Crusher Arm Once-Per-Turn Limit\n- Crusher Arm: changed from once per card per combat to once per turn (adds 1 Scrap to Hand), preventing single-turn Scrap printing."
     },
     {
       "language": "koreana",
       "title": "슈퍼 잘라봇 (Super Axebot)",
       "descriptionFile": "workshop_description_ko.md",
-      "changeNote": "v0.1.44 - 합체 프로토콜 리워크 & 철벽 요새 조정\n- 합체 프로토콜: 1코스트 파워로 리워크 (매 턴 종료 시 동료가 살아있으면 방어도 4/6+ 획득).\n- 철벽 요새: 2(1+)코 배리어 5 → 2코스트 배리어 4(6+)."
+      "changeNote": "v0.1.45 - 압축 팔 턴당 1회 제한\n- 압축 팔: 카드당 1회 → 턴당 1회로 변경 (손에 고철 1장 추가), 한 턴 대량 고철 복사 방지."
     },
     {
       "language": "schinese",
       "title": "超级巨斧机器人 (Super Axebot)",
       "descriptionFile": "workshop_description_zhs.md",
-      "changeNote": "v0.1.44 - 合体协议重做与铁壁要塞调整\n- 合体协议：重做为 1 费能力牌（回合结束时若同伴存活获得 4/6+ 格挡）。\n- 铁壁要塞：2(1+)费屏障 5 → 2 费屏障 4(6+)。"
+      "changeNote": "v0.1.45 - 碾碎爪臂每回合限一次\n- 碾碎爪臂：由每张牌限一次改为每回合限一次（将1张废铁加入手牌），避免单回合大量复制废铁。"
     },
     {
       "language": "japanese",
       "title": "スーパーアックスボット (Super Axebot)",
       "descriptionFile": "workshop_description_jpn.md",
-      "changeNote": "v0.1.44 - 合体プロトコルリワーク＆鉄壁要塞調整\n- 合体プロトコル：1コストパワーにリワーク（ターン終了時、相棒生存ならブロック4/6+獲得）。\n- 鉄壁要塞：2(1+)コストバリア5 → 2コストバリア4(6+)。"
+      "changeNote": "v0.1.45 - クラッシャーアームのターン1回制限\n- クラッシャーアーム：カードごとに1回 → ターンに1回（手札にスクラップ1枚追加）に変更。"
     }
   ]
 }

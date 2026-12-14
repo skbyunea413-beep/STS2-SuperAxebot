@@ -58,6 +58,6 @@
   "SUPERAXEBOT-CUBE_ARM_PART.description": "[gold]バリア[/gold][blue]1[/blue]。\nすでに[gold]バリア[/gold]がある場合、代わりに数値を[blue]1[/blue]増加させる。",
   "SUPERAXEBOT-CUBE_ARM_PART.extraCardText": "[gold]バリア[/gold]2。\nすでに[gold]バリア[/gold]がある場合、代わりに数値を2増加させる。",
   "SUPERAXEBOT-CRUSHER_ARM_PART.title": "クラッシャーアーム",
-  "SUPERAXEBOT-CRUSHER_ARM_PART.description": "各戦闘で初めてプレイした時、[gold]スクラップ[/gold]を[blue]1[/blue]枚[gold]手札[/gold]に加える。",
-  "SUPERAXEBOT-CRUSHER_ARM_PART.extraCardText": "各戦闘で初めてプレイした時、[gold]スクラップ[/gold]を1枚[gold]手札[/gold]に加える。"
+  "SUPERAXEBOT-CRUSHER_ARM_PART.description": "ターンに1回、[gold]スクラップ[/gold]を[blue]1[/blue]枚[gold]手札[/gold]に加える。",
+  "SUPERAXEBOT-CRUSHER_ARM_PART.extraCardText": "[gold]スクラップ[/gold]を1枚[gold]手札[/gold]に加える（ターンに1回）。"
 }
